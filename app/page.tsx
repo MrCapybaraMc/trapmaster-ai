@@ -5,6 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../lib/supabase/client";
+import EnchantingTablePage from "./update-1/enchant/page";
+import EnchantTradePage from "./update-1/trade/page";
+import CommunityPage from "./update-1/community/page";
 
 type Package = {
   id: "day" | "week" | "month" | "forever";
@@ -26,6 +29,9 @@ type Tab =
   | "recruitment"
   | "creators"
   | "daily"
+  | "enchant"
+  | "trade"
+  | "community"
   | "support-admin"
   | "recruitment-admin";
 
@@ -1116,6 +1122,9 @@ export default function Home() {
     { id: "recruitment", label: t.recruitment },
     { id: "creators", label: t.creators },
     { id: "daily", label: t.daily },
+    { id: "enchant", label: "✨ Enchanting" },
+    { id: "trade", label: "Giełda enchantów" },
+    { id: "community", label: "Społeczność" },
   ];
 
   if (isAdmin) {
@@ -1767,6 +1776,11 @@ export default function Home() {
                 </div>
               </div>
             )}
+
+            {/* NOWE FUNKCJE — ZINTEGROWANE ZE STARYM INTERFEJSEM */}
+            {activeTab === "enchant" && <div className="overflow-hidden rounded-3xl border border-violet-300/20 bg-[#080912]"><EnchantingTablePage /></div>}
+            {activeTab === "trade" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><EnchantTradePage /></div>}
+            {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><CommunityPage /></div>}
 
             {/* DAILY */}
             {activeTab === "daily" && (
