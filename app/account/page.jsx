@@ -27,11 +27,12 @@ export default function AccountPage() {
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) { setUser(null); setLoading(false); return; }
     setUser(auth.user);
-    const [{ data: profileData }, { data: orderData }] = await Promise.all([
-      supabase.from("profiles").select("user_id,nickname,avatar_url,points,daily_streak,last_daily_claim").eq("user_id", auth.user.id).maybeSingle(),
-      supabase.from("orders").select("id,minecraft_nick,package_type,price_m,status,created_at,expires_at").order("created_at", { ascending: false })
+    const [{ data: profileData }, { data: orderData }, { data: dailyPoints }] = await Promise.all([
+      supabase.from("profiles").select("user_id,nickname,avatar_url,daily_streak,last_daily_claim").eq("user_id", auth.user.id).maybeSingle(),
+      supabase.from("orders").select("id,minecraft_nick,package_type,price_m,status,created_at,expires_at").order("created_at", { ascending: false }),
+      supabase.from("daily_points").select("balance").eq("user_id", auth.user.id).maybeSingle()
     ]);
-    setProfile(profileData);
+    setProfile(profileData ? { ...profileData, points: dailyPoints?.balance ?? 0 } : null);
     setNickname(profileData?.nickname || auth.user.user_metadata?.minecraft_nick || "");
     setOrders(orderData || []);
     setLoading(false);
