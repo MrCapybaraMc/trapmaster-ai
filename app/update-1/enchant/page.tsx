@@ -28,6 +28,7 @@ export default function EnchantingTablePage() {
   const [busyTier, setBusyTier] = useState<Tier | null>(null);
   const [reveal, setReveal] = useState<DrawResult | null>(null);
   const [message, setMessage] = useState("");
+  const [isPreview, setIsPreview] = useState(false);
 
   async function refresh() {
     const { data: auth } = await db.auth.getUser();
@@ -43,12 +44,23 @@ export default function EnchantingTablePage() {
 
   useEffect(() => { void refresh(); }, []);
 
+  async function preview(tier: typeof tiers[number]) {
+    setMessage("");
+    setReveal(null);
+    setIsPreview(true);
+    setBusyTier(tier.id);
+    await new Promise<void>(resolve => window.setTimeout(resolve, tier.duration));
+    setReveal({ enchant_code: "daily", enchant_level: 3, remaining_balance: balance });
+    setBusyTier(null);
+  }
+
   async function draw(tier: typeof tiers[number]) {
     if (!userId) { setMessage("Zaloguj się, aby zaklinać enchanty."); return; }
     if (owned >= 8) { setMessage("Ekwipunek jest pełny (8/8). Wymień lub załóż posiadane enchanty przed kolejnym losowaniem."); return; }
     if (balance < tier.cost) { setMessage("Masz za mało Daily Points na ten pakiet."); return; }
     setMessage("");
     setReveal(null);
+    setIsPreview(false);
     setBusyTier(tier.id);
     const { data, error } = await db.rpc("tm_draw_enchant", { p_tier: tier.id });
     if (error) {
@@ -72,8 +84,8 @@ export default function EnchantingTablePage() {
         <section className="mb-6 grid gap-4 md:grid-cols-[1.3fr_.7fr]">
           <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-[#21163d]/95 via-[#151727]/95 to-[#10121b]/95 p-6 shadow-2xl">
             <p className="text-xs font-black tracking-[.3em] text-violet-300">STÓŁ ZAKLINANIA</p>
-            <h1 className="mt-2 text-3xl font-black sm:text-4xl">Zaklnij swój ekwipunek</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">Wybierz poziom zaklinania, zapłać Daily Points i odkryj enchant, który trafi prosto do Twojego ekwipunku.</p>
+            <h1 className="mt-2 text-3xl font-black sm:text-4xl">Zaklinaj ekwipunek. Rozwijaj konto.</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">Wybierz pakiet i poznaj nowe możliwości swojego ekwipunku. Zdobyte enchanty trafiają bezpośrednio na konto.</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <article className="rounded-2xl border border-amber-300/20 bg-[#17150f]/90 p-5"><p className="text-xs text-white/55">Daily Points</p><p className="mt-2 text-3xl font-black text-amber-200">{balance.toLocaleString("pl-PL")}</p></article>
@@ -85,22 +97,6 @@ export default function EnchantingTablePage() {
         {!userId && <p className="mb-5 rounded-xl border border-amber-300/20 bg-amber-500/10 p-4 text-sm text-amber-100">Zaloguj się, aby korzystać ze stołu zaklinania.</p>}
 
         <section className="mb-6 grid gap-4 lg:grid-cols-[.95fr_1.05fr]">
-          <div className="rounded-3xl border border-[#716b80] bg-[#24212b] p-3 shadow-[0_20px_70px_rgba(0,0,0,.5)]">
-            <div className="flex items-center justify-between border-b border-white/10 px-3 pb-3"><h2 className="font-black tracking-wide">STÓŁ ZAKLINANIA</h2><span className="text-xs text-violet-200">GUI · 1.0</span></div>
-            <div className="minecraft-panel mt-3 p-4 sm:p-5">
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                <div className="inventory-slot"><span className="text-4xl">📘</span><small>Księga</small></div>
-                <div className="text-3xl font-black text-violet-200">＋</div>
-                <div className="inventory-slot"><span className="text-4xl">✨</span><small>Energia</small></div>
-              </div>
-              <div className="my-4 flex items-center justify-center"><span className="h-px flex-1 bg-black/25" /><span className="px-3 text-[10px] font-black tracking-[.25em] text-[#ded6ec]">WYBIERZ PAKIET</span><span className="h-px flex-1 bg-black/25" /></div>
-              <div className="grid grid-cols-3 gap-2">
-                {tiers.map(tier => <div key={tier.id} className={"price-slot " + (tier.id === "best" ? "best-slot" : tier.id === "medium" ? "medium-slot" : "")}><span className="text-lg">{"basic"===tier.id?"🟩":tier.id==="medium"?"🟪":"🟨"}</span><strong>{tier.cost}</strong><small>DP</small></div>)}
-              </div>
-              <p className="mt-4 text-center text-xs text-[#e7e0f0]/65">Wynik zostanie dodany automatycznie do ekwipunku.</p>
-            </div>
-          </div>
-
           <div className="relative flex min-h-[310px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-violet-300/20 bg-[#0c0d18] p-6 text-center shadow-2xl">
             {busyTier ? (
               <div className={"magic-stage " + busyTier}>
@@ -111,12 +107,12 @@ export default function EnchantingTablePage() {
               </div>
             ) : reveal ? (
               <div className="reveal-card">
-                <div className="text-xs font-black tracking-[.35em] text-emerald-300">ZAKLINANIE ZAKOŃCZONE</div>
+                <div className="text-xs font-black tracking-[.35em] text-emerald-300">{isPreview ? "PODGLĄD ANIMACJI" : "ZAKLINANIE ZAKOŃCZONE"}</div>
                 <div className="mt-5 text-7xl">{icons[reveal.enchant_code] ?? "✨"}</div>
                 <h2 className="mt-4 text-3xl font-black">{enchantNames[reveal.enchant_code] ?? reveal.enchant_code}</h2>
                 <p className="mt-2 text-lg font-bold text-violet-200">{reveal.enchant_level ? "Poziom " + roman(reveal.enchant_level) : "Enchant specjalny · bez poziomu"}</p>
-                <p className="mt-3 text-sm text-white/55">Enchant dodany do Twojego ekwipunku.</p>
-                <button onClick={() => setReveal(null)} className="mt-6 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold hover:bg-white/15">Zamknij</button>
+                <p className="mt-3 text-sm text-white/55">{isPreview ? "To tylko demonstracja — nie pobrano punktów ani nie zmieniono ekwipunku." : "Enchant dodany do Twojego ekwipunku."}</p>
+                <button onClick={() => { setReveal(null); setIsPreview(false); }} className="mt-6 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold hover:bg-white/15">Zamknij</button>
               </div>
             ) : (
               <div className="max-w-sm">
@@ -137,6 +133,7 @@ export default function EnchantingTablePage() {
               <div className="mt-5 flex items-baseline gap-2"><strong className="text-3xl">{tier.cost.toLocaleString("pl-PL")}</strong><span className="text-xs text-white/50">DAILY POINTS</span></div>
               <button onClick={() => void draw(tier)} disabled={!userId||!!busyTier||owned>=8||balance<tier.cost} className="mt-5 w-full rounded-xl bg-white px-4 py-3 font-black text-[#15131e] transition hover:-translate-y-0.5 hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-35">{busyTier===tier.id?"Zaklinanie…":"ZAKLINAJ"}</button>
               <p className="mt-3 text-center text-[11px] text-white/40">{tier.id==="basic"?"Krótka animacja":tier.id==="medium"?"Dłuższe runy i wir energii":"Pełny rytuał, rozbłysk i finał"}</p>
+              <button onClick={() => void preview(tier)} disabled={!!busyTier} className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-white/80 transition hover:bg-white/10 disabled:opacity-40">Podgląd animacji · bez kosztu</button>
             </article>
           ))}
         </section>
