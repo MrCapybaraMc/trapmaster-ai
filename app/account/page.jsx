@@ -16,6 +16,7 @@ export default function AccountPage() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [orders, setOrders] = useState([]);
+  const [ownedEnchants, setOwnedEnchants] = useState([]);
   const [nickname, setNickname] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -27,14 +28,16 @@ export default function AccountPage() {
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) { setUser(null); setLoading(false); return; }
     setUser(auth.user);
-    const [{ data: profileData }, { data: orderData }, { data: dailyPoints }] = await Promise.all([
+    const [{ data: profileData }, { data: orderData }, { data: dailyPoints }, { data: enchantData }] = await Promise.all([
       supabase.from("profiles").select("user_id,nickname,avatar_url,daily_streak,last_daily_claim").eq("user_id", auth.user.id).maybeSingle(),
       supabase.from("orders").select("id,minecraft_nick,package_type,price_m,status,created_at,expires_at").order("created_at", { ascending: false }),
-      supabase.from("daily_points").select("balance").eq("user_id", auth.user.id).maybeSingle()
+      supabase.from("daily_points").select("balance").eq("user_id", auth.user.id).maybeSingle(),
+      supabase.from("tm_user_enchants").select("enchant_code,level,quantity,equipped_quantity").eq("user_id", auth.user.id).order("enchant_code", { ascending: true }).order("level", { ascending: true })
     ]);
     setProfile(profileData ? { ...profileData, points: dailyPoints?.balance ?? 0 } : null);
     setNickname(profileData?.nickname || auth.user.user_metadata?.minecraft_nick || "");
     setOrders(orderData || []);
+    setOwnedEnchants(enchantData || []);
     setLoading(false);
   }, [supabase]);
 
@@ -99,6 +102,8 @@ export default function AccountPage() {
   if (!user) return <main className="min-h-screen bg-[#070910] text-white grid place-items-center p-5"><div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center"><h1 className="text-3xl font-black">Moje konto</h1><p className="mt-4 text-gray-400">Zaloguj się, aby zobaczyć swój profil.</p><a href="/register" className="mt-6 inline-block rounded-xl bg-purple-600 px-7 py-3 font-bold">ZALOGUJ SIĘ</a></div></main>;
 
   const canClaim = profile?.last_daily_claim !== new Date().toISOString().slice(0,10);
+  const enchantLabels = { discount: "Zniżka", duration: "Długość", premium: "Premium", enchanter: "Enchantowiec", weakness: "Słabość", daily: "Daily", lucky: "Lucky", curiosity: "Ciekawicz", trapmaster: "TrapMaster", capybara: "Kapibarątko" };
+  const romanLevel = (level) => ["", "I", "II", "III", "IV", "V", "VI"][level] || "";
   const balance = profile?.points ?? 0;
 
   return (
@@ -131,6 +136,14 @@ export default function AccountPage() {
             <button onClick={redeemAccess} disabled={busy || balance < 2150} className="mt-4 w-full rounded-xl border border-purple-300/30 bg-purple-600/20 px-5 py-4 font-bold text-purple-100 disabled:opacity-40">Wymień 2150 pkt na 24h TrapMaster</button>
             <p className="mt-2 text-xs text-white/40">Przy regularnym odbieraniu nagród próg można osiągnąć w około 20 dni.</p>
           </div>
+        </section>
+
+        <section className="mt-8 rounded-3xl border border-violet-300/20 bg-gradient-to-br from-violet-950/40 to-[#10121d] p-6 md:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-xs font-bold uppercase tracking-[.25em] text-violet-300">Enchant inventory</p><h2 className="mt-2 text-3xl font-black">Moje enchanty</h2><p className="mt-2 text-sm text-white/55">Enchanty przypisane do Twojego konta.</p></div>
+            <span className="rounded-full border border-violet-300/20 bg-violet-400/10 px-4 py-2 text-sm font-bold text-violet-100">{ownedEnchants.reduce((sum, item) => sum + Number(item.quantity || 0), 0)}/8 szt.</span>
+          </div>
+          {ownedEnchants.length === 0 ? <p className="mt-6 rounded-xl bg-black/20 p-5 text-sm text-white/55">Nie masz jeszcze żadnych enchantów.</p> : <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{ownedEnchants.map((item, index) => <article key={item.enchant_code + "-" + item.level + "-" + index} className="rounded-2xl border border-white/10 bg-black/25 p-4"><div className="flex items-center justify-between gap-2"><strong>{enchantLabels[item.enchant_code] || item.enchant_code}</strong><span className="text-xs text-violet-200">{item.level > 0 ? "Poziom " + romanLevel(item.level) : "Specjalny"}</span></div><div className="mt-3 flex items-center justify-between text-sm text-white/60"><span>Ilość: {item.quantity}</span><span>{item.equipped_quantity > 0 ? "Założony: " + item.equipped_quantity : "Niezałożony"}</span></div></article>)}</div>}
         </section>
 
         {message && <p className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-gray-200">{message}</p>}
