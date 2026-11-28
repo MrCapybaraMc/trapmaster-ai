@@ -1125,7 +1125,7 @@ export default function Home() {
     { id: "creators", label: t.creators },
     { id: "daily", label: t.daily },
     { id: "enchant", label: "✨ Enchanting" },
-    { id: "trade", label: "Giełda enchantów" },
+    { id: "trade", label: "Giełda wymian" },
     { id: "community", label: "Społeczność" },
     { id: "daily-points", label: "Punkty i osiągnięcia" },
   ];
