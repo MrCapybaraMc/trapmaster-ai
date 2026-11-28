@@ -28,7 +28,6 @@ export default function EnchantingTablePage() {
   const [busyTier, setBusyTier] = useState<Tier | null>(null);
   const [reveal, setReveal] = useState<DrawResult | null>(null);
   const [message, setMessage] = useState("");
-  const [isPreview, setIsPreview] = useState(false);
 
   async function refresh() {
     const { data: auth } = await db.auth.getUser();
@@ -44,23 +43,12 @@ export default function EnchantingTablePage() {
 
   useEffect(() => { void refresh(); }, []);
 
-  async function preview(tier: typeof tiers[number]) {
-    setMessage("");
-    setReveal(null);
-    setIsPreview(true);
-    setBusyTier(tier.id);
-    await new Promise<void>(resolve => window.setTimeout(resolve, tier.duration));
-    setReveal({ enchant_code: "daily", enchant_level: 3, remaining_balance: balance });
-    setBusyTier(null);
-  }
-
   async function draw(tier: typeof tiers[number]) {
     if (!userId) { setMessage("Zaloguj się, aby zaklinać enchanty."); return; }
     if (owned >= 8) { setMessage("Ekwipunek jest pełny (8/8). Wymień lub załóż posiadane enchanty przed kolejnym losowaniem."); return; }
     if (balance < tier.cost) { setMessage("Masz za mało Daily Points na ten pakiet."); return; }
     setMessage("");
     setReveal(null);
-    setIsPreview(false);
     setBusyTier(tier.id);
     const { data, error } = await db.rpc("tm_draw_enchant", { p_tier: tier.id });
     if (error) {
@@ -100,19 +88,33 @@ export default function EnchantingTablePage() {
           <div className="relative flex min-h-[310px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-violet-300/20 bg-[#0c0d18] p-6 text-center shadow-2xl">
             {busyTier ? (
               <div className={"magic-stage " + busyTier}>
-                <div className="magic-aura" /><div className="magic-ring ring-one" /><div className="magic-ring ring-two" /><div className="magic-ring ring-three" />
-                <span className="magic-rune rune-one">✦</span><span className="magic-rune rune-two">ᛟ</span><span className="magic-rune rune-three">✧</span><span className="magic-rune rune-four">ᚱ</span>
-                <div className="magic-book">📖</div>
-                <p className="magic-caption">{busyTier==="basic"?"Ładowanie run…":busyTier==="medium"?"Łączenie starożytnych run…":"Przebudzenie mocy TrapMasters…"}</p>
+                {busyTier==="basic" ? (
+                  <div className="basic-ritual">
+                    <div className="magic-ring ring-one" /><div className="magic-ring ring-two" />
+                    <div className="rune-orbit"><span>ᛟ</span><span>✦</span><span>ᚱ</span><span>✧</span><span>ᚷ</span><span>✺</span></div>
+                    <div className="basic-seal">📖</div><p className="magic-caption">Runy łączą się w zaklęcie…</p>
+                  </div>
+                ) : busyTier==="medium" ? (
+                  <div className="chest-ritual">
+                    <div className="chest-glow" /><div className="chest-rays">✦ ✧ ✦</div>
+                    <div className="chest-lid">▰</div><div className="chest-box">▣</div>
+                    <p className="magic-caption">Pieczęć skrzyni ustępuje…</p>
+                  </div>
+                ) : (
+                  <div className="best-ritual">
+                    <div className="best-galaxy" /><div className="best-star star-a">✦</div><div className="best-star star-b">✧</div><div className="best-star star-c">✹</div><div className="best-core">👑</div>
+                    <p className="magic-caption">Przebudzenie mocy TrapMasters…</p>
+                  </div>
+                )}
               </div>
             ) : reveal ? (
               <div className="reveal-card">
-                <div className="text-xs font-black tracking-[.35em] text-emerald-300">{isPreview ? "PODGLĄD ANIMACJI" : "ZAKLINANIE ZAKOŃCZONE"}</div>
+                <div className="text-xs font-black tracking-[.35em] text-emerald-300">"ZAKLINANIE ZAKOŃCZONE"</div>
                 <div className="mt-5 text-7xl">{icons[reveal.enchant_code] ?? "✨"}</div>
                 <h2 className="mt-4 text-3xl font-black">{enchantNames[reveal.enchant_code] ?? reveal.enchant_code}</h2>
                 <p className="mt-2 text-lg font-bold text-violet-200">{reveal.enchant_level ? "Poziom " + roman(reveal.enchant_level) : "Enchant specjalny · bez poziomu"}</p>
-                <p className="mt-3 text-sm text-white/55">{isPreview ? "To tylko demonstracja — nie pobrano punktów ani nie zmieniono ekwipunku." : "Enchant dodany do Twojego ekwipunku."}</p>
-                <button onClick={() => { setReveal(null); setIsPreview(false); }} className="mt-6 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold hover:bg-white/15">Zamknij</button>
+                <p className="mt-3 text-sm text-white/55">"Enchant dodany do Twojego ekwipunku."</p>
+                <button onClick={() => { setReveal(null); }} className="mt-6 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold hover:bg-white/15">Zamknij</button>
               </div>
             ) : (
               <div className="max-w-sm">
@@ -133,7 +135,6 @@ export default function EnchantingTablePage() {
               <div className="mt-5 flex items-baseline gap-2"><strong className="text-3xl">{tier.cost.toLocaleString("pl-PL")}</strong><span className="text-xs text-white/50">DAILY POINTS</span></div>
               <button onClick={() => void draw(tier)} disabled={!userId||!!busyTier||owned>=8||balance<tier.cost} className="mt-5 w-full rounded-xl bg-white px-4 py-3 font-black text-[#15131e] transition hover:-translate-y-0.5 hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-35">{busyTier===tier.id?"Zaklinanie…":"ZAKLINAJ"}</button>
               <p className="mt-3 text-center text-[11px] text-white/40">{tier.id==="basic"?"Krótka animacja":tier.id==="medium"?"Dłuższe runy i wir energii":"Pełny rytuał, rozbłysk i finał"}</p>
-              <button onClick={() => void preview(tier)} disabled={!!busyTier} className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-white/80 transition hover:bg-white/10 disabled:opacity-40">Podgląd animacji · bez kosztu</button>
             </article>
           ))}
         </section>
@@ -141,6 +142,20 @@ export default function EnchantingTablePage() {
         <div className="mt-6 rounded-2xl border border-violet-300/15 bg-violet-500/5 p-4 text-xs leading-6 text-white/60"><p className="font-black uppercase tracking-[.18em] text-violet-200">Maksymalne poziomy enchantów</p><p className="mt-2">Zniżka: <strong className="text-white">V</strong> · Długość, Enchantowiec, Słabość, Daily i Lucky: <strong className="text-white">VI</strong> · Premium i Ciekawicz: <strong className="text-white">III</strong> · TrapMaster i Kapibarątko: <strong className="text-white">bez poziomu</strong>.</p><p className="mt-2">Żaden enchant nie może osiągnąć poziomu VII. Limit ekwipunku: 8 sztuk.</p></div>
       </div>
       <style jsx>{`
+        .basic-ritual,.chest-ritual,.best-ritual{position:relative;width:260px;height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate}
+        .basic-seal{z-index:2;display:grid;place-items:center;width:82px;height:82px;border:1px solid rgba(196,181,253,.7);border-radius:24px;background:linear-gradient(145deg,#31204f,#11101d);font-size:42px;box-shadow:0 0 42px rgba(167,139,250,.5);animation:seal-pulse 1.1s ease-in-out infinite alternate}
+        .rune-orbit{position:absolute;inset:15px;border:1px solid rgba(196,181,253,.28);border-radius:50%;animation:orbit 5s linear infinite}
+        .rune-orbit span{position:absolute;color:#ddd6fe;font-size:23px;text-shadow:0 0 16px #a78bfa}
+        .rune-orbit span:nth-child(1){left:48%;top:-12px}.rune-orbit span:nth-child(2){right:2px;top:28%}.rune-orbit span:nth-child(3){right:18px;bottom:2px}.rune-orbit span:nth-child(4){left:8px;bottom:20px}.rune-orbit span:nth-child(5){left:-8px;top:28%}.rune-orbit span:nth-child(6){left:42%;bottom:-15px}
+        .chest-glow{position:absolute;width:180px;height:100px;border-radius:50%;background:rgba(251,191,36,.28);filter:blur(28px);animation:chest-glow 1.1s ease-in-out infinite alternate}
+        .chest-box{z-index:2;font-size:86px;line-height:1;color:#fbbf24;text-shadow:0 8px 0 #713f12,0 0 28px rgba(251,191,36,.8);animation:chest-bounce 1.1s ease-in-out infinite}
+        .chest-lid{position:absolute;z-index:3;top:46px;color:#fde68a;font-size:48px;transform-origin:20% 90%;animation:lid-open 2.5s ease-in-out infinite}
+        .chest-rays{position:absolute;top:10px;color:#fde68a;letter-spacing:18px;font-size:23px;animation:rays 1s ease-in-out infinite alternate}
+        .best-galaxy{position:absolute;width:190px;height:190px;border-radius:50%;background:conic-gradient(from 0deg,transparent,#8b5cf6,transparent,#22d3ee,transparent,#fbbf24,transparent);filter:blur(3px);animation:orbit 5s linear infinite;box-shadow:0 0 55px rgba(139,92,246,.55)}
+        .best-core{z-index:2;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:1px solid rgba(253,230,138,.8);background:radial-gradient(circle,#6d28d9,#17102e 70%);font-size:45px;box-shadow:0 0 55px rgba(250,204,21,.55);animation:seal-pulse .8s ease-in-out infinite alternate}
+        .best-star{position:absolute;color:#fef3c7;font-size:26px;text-shadow:0 0 18px #fbbf24;animation:star-flash .8s ease-in-out infinite alternate}
+        .star-a{top:12px;left:40px}.star-b{right:25px;top:70px;animation-delay:.2s}.star-c{left:42px;bottom:28px;animation-delay:.4s}
+        @keyframes orbit{to{transform:rotate(360deg)}}@keyframes seal-pulse{to{transform:scale(1.09);box-shadow:0 0 65px rgba(167,139,250,.85)}}@keyframes chest-glow{to{opacity:.95;transform:scale(1.25)}}@keyframes chest-bounce{50%{transform:translateY(-9px) scale(1.04)}}@keyframes lid-open{0%,20%{transform:rotate(0)}65%,100%{transform:rotate(-32deg) translateY(-9px)}}@keyframes rays{to{opacity:.35;transform:scale(1.2)}}@keyframes star-flash{to{opacity:.35;transform:scale(.7)}}
         .enchant-page{background:#080912}
         .enchant-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 0%,rgba(124,58,237,.22),transparent 42%),radial-gradient(ellipse at 85% 55%,rgba(14,165,233,.12),transparent 45%),linear-gradient(180deg,#0b0c18,#080912)}
         .minecraft-panel{background:linear-gradient(145deg,#8b8790,#65616b);border:3px solid #aaa4b0;box-shadow:inset 2px 2px 0 #d5d0d8,inset -3px -3px 0 #45414b}
