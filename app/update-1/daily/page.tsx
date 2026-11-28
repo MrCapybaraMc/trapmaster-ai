@@ -41,7 +41,7 @@ export default function DailyPage() {
   setBusy(false);setMessage(error?error.message:"Przelew wykonany.");if(!error){setNickname("");await load();}
  }
  const field="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white";
- return <main className="relative min-h-screen overflow-hidden bg-[#100d08] px-4 py-8 text-white sm:px-8">
+ return <section className="relative w-full overflow-hidden bg-[#100d08] px-4 py-8 text-white sm:px-8">
   <video className="fixed inset-0 h-full w-full object-cover opacity-25" src="/videos/daily.mp4" autoPlay loop muted playsInline/>
   <div className="pointer-events-none fixed inset-0 bg-gradient-to-br from-[#100d08]/90 via-[#16100b]/85 to-purple-950/70"/>
   <div className="relative mx-auto max-w-5xl">
@@ -52,5 +52,5 @@ export default function DailyPage() {
    <section className="mb-6 rounded-2xl border border-white/10 bg-black/40 p-6"><h2 className="mb-4 text-xl font-bold">Osiągnięcia</h2><div className="grid gap-2 sm:grid-cols-2">{achievements.map(item=>{const achievement=Array.isArray(item.tm_achievements)?item.tm_achievements[0]:item.tm_achievements;return <article key={item.achievement_id} className="rounded-xl bg-white/5 p-3"><strong>{achievement?.title??item.achievement_id}</strong><p className="mt-1 text-sm text-white/60">{achievement?.description}</p><p className="mt-2 text-xs text-emerald-200">+{achievement?.points??0} pkt</p></article>;})}</div>{!achievements.length&&<p className="text-sm text-white/50">Zdobądź pierwsze osiągnięcie, pobierając schemat lub oceniając trap.</p>}</section>
    <section className="rounded-2xl border border-white/10 bg-black/40 p-6"><h2 className="mb-4 text-xl font-bold">Historia przelewów</h2><div className="space-y-2">{transfers.map(t=><article key={t.id} className="flex flex-wrap justify-between gap-2 rounded-xl bg-white/5 p-3"><span>{t.sender_id===userId?"Wysłano":"Otrzymano"}</span><strong className={t.sender_id===userId?"text-red-300":"text-emerald-300"}>{t.sender_id===userId?"−":"+"}{t.amount} pkt</strong><time className="text-xs text-white/40">{new Date(t.created_at).toLocaleString("pl-PL")}</time></article>)}{!transfers.length&&<p className="text-white/50">Brak przelewów.</p>}</div></section>
   </div>
- </main>;
+ </section>;
 }
