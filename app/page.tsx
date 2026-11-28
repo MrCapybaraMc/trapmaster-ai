@@ -8,6 +8,7 @@ import { createClient } from "../lib/supabase/client";
 import EnchantingTablePage from "./update-1/enchant/page";
 import EnchantTradePage from "./update-1/trade/page";
 import CommunityPage from "./update-1/community/page";
+import DailyPointsPage from "./update-1/daily/page";
 
 type Package = {
   id: "day" | "week" | "month" | "forever";
@@ -32,6 +33,7 @@ type Tab =
   | "enchant"
   | "trade"
   | "community"
+  | "daily-points"
   | "support-admin"
   | "recruitment-admin";
 
@@ -1125,6 +1127,7 @@ export default function Home() {
     { id: "enchant", label: "✨ Enchanting" },
     { id: "trade", label: "Giełda enchantów" },
     { id: "community", label: "Społeczność" },
+    { id: "daily-points", label: "Punkty i osiągnięcia" },
   ];
 
   if (isAdmin) {
@@ -1781,6 +1784,7 @@ export default function Home() {
             {activeTab === "enchant" && <div className="overflow-hidden rounded-3xl border border-violet-300/20 bg-[#080912]"><EnchantingTablePage /></div>}
             {activeTab === "trade" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><EnchantTradePage /></div>}
             {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><CommunityPage /></div>}
+            {activeTab === "daily-points" && <div className="overflow-hidden rounded-3xl border border-amber-300/20 bg-[#100d08]"><DailyPointsPage /></div>}
 
             {/* DAILY */}
             {activeTab === "daily" && (
