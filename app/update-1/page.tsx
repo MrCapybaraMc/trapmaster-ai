@@ -117,6 +117,13 @@ export default function UpdateOnePage() {
     if (!error) setComboCode("");
   }
 
+  async function downloadSchematic(trap: Trap) {
+    if (!trap.schematic_url) return;
+    const { error } = await supabase.rpc("tm_record_trap_download", { p_trap_id: trap.id });
+    if (error) { setMessage(error.message); return; }
+    window.location.assign(trap.schematic_url);
+  }
+
   async function openTrap(trap: Trap) {
     setSelected(trap);
     await supabase.from("trap_views").insert({ user_id: userId, trap_id: trap.id });
@@ -228,7 +235,7 @@ export default function UpdateOnePage() {
         </section>
         {selected ? <article className="rounded-2xl border border-purple-400/30 bg-white/5 p-6">
           <button onClick={()=>setSelected(null)} className="mb-4 text-sm text-purple-300">← Wróć do listy</button><h2 className="text-3xl font-black">{selected.title}</h2><p className="mt-2 text-white/70">{selected.summary}</p><p className="mt-4 whitespace-pre-wrap">{selected.description}</p><p className="mt-3 text-sm text-white/60">Średnia ocena: {reviewSummary.average.toFixed(1)}/10 ({reviewSummary.count} ocen)</p><section className="mt-5 rounded-xl bg-black/20 p-4"><h3 className="font-bold">Opinie użytkowników</h3><div className="mt-3 space-y-3">{reviewList.map(review=><article key={review.id} className="border-b border-white/10 pb-3"><div className="flex justify-between gap-2"><strong>{review.user_id===userId?"Twoja opinia":"Użytkownik"}</strong><span className="text-sm text-amber-200">{review.rating}/10</span></div><p className="mt-1 whitespace-pre-wrap text-sm text-white/70">{review.body}</p></article>)}{!reviewList.length&&<p className="text-sm text-white/50">Brak opinii. Możesz dodać pierwszą.</p>}</div></section><h3 className="mt-5 font-bold">Instrukcja</h3><p className="mt-2 whitespace-pre-wrap text-white/80">{selected.instructions||"Brak instrukcji."}</p>
-          <div className="mt-5 flex flex-wrap gap-3">{selected.video_url&&<a className="rounded-xl bg-red-600 px-4 py-2" href={selected.video_url} target="_blank" rel="noreferrer">Otwórz film</a>}{(selected.feather_falling||selected.totems)&&!selected.puller&&selected.extra_video_url&&<a className="rounded-xl bg-red-800 px-4 py-2" href={selected.extra_video_url} target="_blank" rel="noreferrer">Dodatkowy film</a>}{selected.schematic_url&&<a className="rounded-xl bg-blue-600 px-4 py-2" href={selected.schematic_url} onClick={() => { void supabase.rpc("tm_record_trap_download", { p_trap_id: selected.id }); }} target="_blank" rel="noreferrer">Pobierz schemat</a>}</div>
+          <div className="mt-5 flex flex-wrap gap-3">{selected.video_url&&<a className="rounded-xl bg-red-600 px-4 py-2" href={selected.video_url} target="_blank" rel="noreferrer">Otwórz film</a>}{(selected.feather_falling||selected.totems)&&!selected.puller&&selected.extra_video_url&&<a className="rounded-xl bg-red-800 px-4 py-2" href={selected.extra_video_url} target="_blank" rel="noreferrer">Dodatkowy film</a>}{selected.schematic_url&&<button type="button" className="rounded-xl bg-blue-600 px-4 py-2" onClick={() => void downloadSchematic(selected)}>Pobierz schemat</button>}</div>
           {(!selected.feather_falling&&!selected.totems)&&<p className="mt-5 rounded-xl bg-amber-500/10 p-3 text-amber-200">proszę po wybudowaniu trapa po funnelach 30blokow w dół i dripstone</p>}
           {(selected.feather_falling||selected.totems)&&!selected.puller&&<p className="mt-3 text-sm text-purple-200">Dla konfiguracji z totemami lub Feather Falling bez Pullera wymagany jest dodatkowy film instruktażowy.</p>}
           <div className="mt-5 flex flex-wrap gap-2">{(selected.created_by===userId||isStaff)&&<button onClick={()=>editTrap(selected)} className="rounded-xl border border-white/20 px-4 py-2">Edytuj trap</button>}{isStaff&&<button onClick={()=>void deleteTrap(selected.id)} className="rounded-xl border border-red-400/30 px-4 py-2 text-red-300">Usuń trap</button>}<button onClick={()=>void toggleFavorite(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">☆ Ulubione</button><button onClick={()=>void addReview(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Oceń 1–10</button><button onClick={()=>void deleteReview(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Usuń moją opinię</button><button onClick={()=>void reportTrap(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Zgłoś błąd</button></div>
