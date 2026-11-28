@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 type Tier = "basic" | "medium" | "best";
@@ -70,18 +69,6 @@ export default function EnchantingTablePage() {
     <main className="enchant-page relative min-h-screen overflow-hidden px-4 py-8 text-white sm:px-7">
       <div className="enchant-backdrop" />
       <div className="relative z-10 mx-auto max-w-6xl">
-        <header className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#11131c]/85 p-4 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center gap-4">
-            <img src="/trapmasters-wordmark.webp" alt="TrapMasters" className="h-10 w-auto max-w-[190px] object-contain" />
-            <span className="hidden h-9 w-px bg-white/15 sm:block" />
-            <div><p className="text-[10px] font-black tracking-[.32em] text-violet-300">TRAPMASTERS</p><p className="text-sm font-bold">MAGIC FORGE</p></div>
-          </div>
-          <nav className="flex flex-wrap gap-2 text-sm">
-            <Link href="/update-1/daily" className="rounded-lg border border-white/10 px-3 py-2 hover:bg-white/10">Daily</Link>
-            <Link href="/update-1/trade" className="rounded-lg border border-violet-300/30 bg-violet-500/10 px-3 py-2 text-violet-100 hover:bg-violet-500/20">Giełda enchantów</Link>
-          </nav>
-        </header>
-
         <section className="mb-6 grid gap-4 md:grid-cols-[1.3fr_.7fr]">
           <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-[#21163d]/95 via-[#151727]/95 to-[#10121b]/95 p-6 shadow-2xl">
             <p className="text-xs font-black tracking-[.3em] text-violet-300">STÓŁ ZAKLINANIA</p>
