@@ -508,8 +508,11 @@ export default function Home() {
 
   const loadProfile = useCallback(async (id: string) => {
     if (!id) { setProfile(null); return; }
-    const { data } = await supabase.from("profiles").select("nickname,avatar_url,points,daily_streak,last_daily_claim").eq("user_id", id).maybeSingle();
-    setProfile(data as UserProfile | null);
+    const [{ data }, { data: dailyPoints }] = await Promise.all([
+      supabase.from("profiles").select("nickname,avatar_url,daily_streak,last_daily_claim").eq("user_id", id).maybeSingle(),
+      supabase.from("daily_points").select("balance").eq("user_id", id).maybeSingle(),
+    ]);
+    setProfile(data ? ({ ...data, points: dailyPoints?.balance ?? 0 } as UserProfile) : null);
   }, [supabase]);
 
   useEffect(() => {
