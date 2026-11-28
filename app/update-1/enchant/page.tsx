@@ -138,7 +138,7 @@ export default function EnchantingTablePage() {
           ))}
         </section>
 
-        <p className="mt-6 text-center text-xs leading-5 text-white/40">W obrębie wybranego pakietu każda dostępna kombinacja enchantu i poziomu ma równą szansę. Enchanty bez poziomów (TrapMaster i Kapibarątko) mogą wypaść w każdym pakiecie. Limit ekwipunku: 8 sztuk.</p>
+        <div className="mt-6 rounded-2xl border border-violet-300/15 bg-violet-500/5 p-4 text-xs leading-6 text-white/60"><p className="font-black uppercase tracking-[.18em] text-violet-200">Maksymalne poziomy enchantów</p><p className="mt-2">Zniżka: <strong className="text-white">V</strong> · Długość, Enchantowiec, Słabość, Daily i Lucky: <strong className="text-white">VI</strong> · Premium i Ciekawicz: <strong className="text-white">III</strong> · TrapMaster i Kapibarątko: <strong className="text-white">bez poziomu</strong>.</p><p className="mt-2">Żaden enchant nie może osiągnąć poziomu VII. Limit ekwipunku: 8 sztuk.</p></div>
       </div>
       <style jsx>{`
         .enchant-page{background:#080912}
