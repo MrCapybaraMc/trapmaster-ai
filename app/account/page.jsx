@@ -23,13 +23,14 @@ export default function AccountPage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [clockNow, setClockNow] = useState(Date.now());
 
   const refresh = useCallback(async () => {
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) { setUser(null); setLoading(false); return; }
     setUser(auth.user);
     const [{ data: profileData }, { data: orderData }, { data: dailyPoints }, { data: enchantData }] = await Promise.all([
-      supabase.from("profiles").select("user_id,nickname,avatar_url,daily_streak,last_daily_claim").eq("user_id", auth.user.id).maybeSingle(),
+      supabase.from("profiles").select("user_id,nickname,avatar_url,daily_streak,last_daily_claim,last_daily_claim_at").eq("user_id", auth.user.id).maybeSingle(),
       supabase.from("orders").select("id,minecraft_nick,package_type,price_m,status,created_at,expires_at").order("created_at", { ascending: false }),
       supabase.from("daily_points").select("balance").eq("user_id", auth.user.id).maybeSingle(),
       supabase.from("tm_user_enchants").select("enchant_code,level,quantity,equipped_quantity").eq("user_id", auth.user.id).order("enchant_code", { ascending: true }).order("level", { ascending: true })
@@ -42,6 +43,7 @@ export default function AccountPage() {
   }, [supabase]);
 
   useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => { const timer = window.setInterval(() => setClockNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   async function saveProfile(e) {
     e.preventDefault();
@@ -101,7 +103,12 @@ export default function AccountPage() {
   if (loading) return <main className="min-h-screen bg-[#070910] text-white grid place-items-center">Ładowanie konta...</main>;
   if (!user) return <main className="min-h-screen bg-[#070910] text-white grid place-items-center p-5"><div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center"><h1 className="text-3xl font-black">Moje konto</h1><p className="mt-4 text-gray-400">Zaloguj się, aby zobaczyć swój profil.</p><a href="/register" className="mt-6 inline-block rounded-xl bg-purple-600 px-7 py-3 font-bold">ZALOGUJ SIĘ</a></div></main>;
 
-  const canClaim = profile?.last_daily_claim !== new Date().toISOString().slice(0,10);
+  const nextClaimAt = profile?.last_daily_claim_at ? new Date(profile.last_daily_claim_at).getTime() + 24 * 60 * 60 * 1000 : 0;
+  const remainingDailyMs = Math.max(0, nextClaimAt - clockNow);
+  const canClaim = remainingDailyMs === 0;
+  const remainingHours = Math.floor(remainingDailyMs / 3600000);
+  const remainingMinutes = Math.floor((remainingDailyMs % 3600000) / 60000);
+  const remainingSeconds = Math.floor((remainingDailyMs % 60000) / 1000);
   const enchantLabels = { discount: "Zniżka", duration: "Długość", premium: "Premium", enchanter: "Enchantowiec", weakness: "Słabość", daily: "Daily", lucky: "Lucky", curiosity: "Ciekawicz", trapmaster: "TrapMaster", capybara: "Kapibarątko" };
   const romanLevel = (level) => ["", "I", "II", "III", "IV", "V", "VI"][level] || "";
   const balance = profile?.points ?? 0;
@@ -131,7 +138,7 @@ export default function AccountPage() {
             <p className="text-xs font-bold uppercase tracking-[.25em] text-amber-300">Daily rewards</p>
             <div className="mt-3 flex items-end gap-2"><span className="text-5xl font-black tabular-nums">{balance}</span><span className="pb-1 text-white/50">punktów</span></div>
             <div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl bg-black/25 p-4"><p className="text-xs text-white/50">Seria logowań</p><p className="mt-1 text-2xl font-black">{profile?.daily_streak || 0} dni</p></div><div className="rounded-xl bg-black/25 p-4"><p className="text-xs text-white/50">Dzisiejsza nagroda</p><p className="mt-1 text-2xl font-black">{(profile?.daily_streak || 0) >= 13 ? "150" : (profile?.daily_streak || 0) >= 4 ? "100" : "50"} pkt</p></div></div>
-            <button onClick={claimDaily} disabled={busy || !canClaim} className="mt-5 w-full rounded-xl bg-amber-400 px-5 py-4 font-black text-black disabled:cursor-not-allowed disabled:opacity-40">{canClaim ? "ODBIERZ DZIENNĄ NAGRODĘ" : "NAGRODA ODEBRANA DZISIAJ"}</button>
+            <button onClick={claimDaily} disabled={busy || !canClaim} className="mt-5 w-full rounded-xl bg-amber-400 px-5 py-4 font-black text-black disabled:cursor-not-allowed disabled:opacity-40">{canClaim ? "ODBIERZ DZIENNĄ NAGRODĘ" : "KOLEJNA NAGRODA ZA " + String(remainingHours).padStart(2, "0") + ":" + String(remainingMinutes).padStart(2, "0") + ":" + String(remainingSeconds).padStart(2, "0")}</button>
             <div className="mt-5 rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-white/65"><p>1–4 dni: 50 pkt/dzień</p><p>5–13 dni: 100 pkt/dzień</p><p>Od 14. dnia: 150 pkt/dzień</p></div>
             <button onClick={redeemAccess} disabled={busy || balance < 2150} className="mt-4 w-full rounded-xl border border-purple-300/30 bg-purple-600/20 px-5 py-4 font-bold text-purple-100 disabled:opacity-40">Wymień 2150 pkt na 24h TrapMaster</button>
             <p className="mt-2 text-xs text-white/40">Przy regularnym odbieraniu nagród próg można osiągnąć w około 20 dni.</p>
