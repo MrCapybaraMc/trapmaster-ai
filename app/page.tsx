@@ -37,7 +37,7 @@ type Tab =
   | "support-admin"
   | "recruitment-admin";
 
-type UserProfile = { nickname: string; avatar_url: string | null; points: number; daily_streak: number; last_daily_claim: string | null; };
+type UserProfile = { nickname: string; avatar_url: string | null; points: number; daily_streak: number; last_daily_claim: string | null; last_daily_claim_at: string | null; };
 
 type ForumPost = {
   id: string;
@@ -449,6 +449,7 @@ export default function Home() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [dailyMessage, setDailyMessage] = useState("");
   const [dailyBusy, setDailyBusy] = useState(false);
+  const [dailyClock, setDailyClock] = useState(Date.now());
   const [userRole, setUserRole] = useState<UserRole>("user");
   const [hasTrapperAccess, setHasTrapperAccess] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
@@ -512,16 +513,24 @@ export default function Home() {
   const [adminMessage, setAdminMessage] = useState("");
 
   const t = translations[language];
+  const dailyNextAt = profile?.last_daily_claim_at ? new Date(profile.last_daily_claim_at).getTime() + 24 * 60 * 60 * 1000 : 0;
+  const dailyRemainingMs = Math.max(0, dailyNextAt - dailyClock);
+  const dailyReady = dailyRemainingMs === 0;
+  const dailyHours = Math.floor(dailyRemainingMs / 3600000);
+  const dailyMinutes = Math.floor((dailyRemainingMs % 3600000) / 60000);
+  const dailySeconds = Math.floor((dailyRemainingMs % 60000) / 1000);
   const isAdmin = userRole === "admin" || userRole === "headadmin" || userRole === "owner";
 
   const loadProfile = useCallback(async (id: string) => {
     if (!id) { setProfile(null); return; }
     const [{ data }, { data: dailyPoints }] = await Promise.all([
-      supabase.from("profiles").select("nickname,avatar_url,daily_streak,last_daily_claim").eq("user_id", id).maybeSingle(),
+      supabase.from("profiles").select("nickname,avatar_url,daily_streak,last_daily_claim,last_daily_claim_at").eq("user_id", id).maybeSingle(),
       supabase.from("daily_points").select("balance").eq("user_id", id).maybeSingle(),
     ]);
     setProfile(data ? ({ ...data, points: dailyPoints?.balance ?? 0 } as UserProfile) : null);
   }, [supabase]);
+
+  useEffect(() => { const timer = window.setInterval(() => setDailyClock(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1802,7 +1811,7 @@ export default function Home() {
                       <div className="rounded-2xl border border-amber-300/20 bg-black/45 p-5"><p className="text-sm text-white/55">Dzisiejsza nagroda</p><p className="mt-2 text-4xl font-black text-amber-200">{(profile?.daily_streak ?? 0) >= 13 ? 150 : (profile?.daily_streak ?? 0) >= 4 ? 100 : 50} <span className="text-base font-semibold text-white/60">pkt</span></p></div>
                     </div>
                     <div className="mt-7 flex flex-wrap gap-3">
-                      <button onClick={claimDailyReward} disabled={dailyBusy || profile?.last_daily_claim === new Date().toISOString().slice(0,10)} className="rounded-xl bg-amber-300 px-7 py-4 font-black text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40">{profile?.last_daily_claim === new Date().toISOString().slice(0,10) ? "NAGRODA ODEBRANA DZISIAJ" : dailyBusy ? "CHWILA..." : "ODBIERZ DZIENNĄ NAGRODĘ"}</button>
+                      <button onClick={claimDailyReward} disabled={dailyBusy || !dailyReady} className="rounded-xl bg-amber-300 px-7 py-4 font-black text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40">{dailyReady ? (dailyBusy ? "CHWILA..." : "ODBIERZ DZIENNĄ NAGRODĘ") : "KOLEJNA NAGRODA ZA " + String(dailyHours).padStart(2,"0") + ":" + String(dailyMinutes).padStart(2,"0") + ":" + String(dailySeconds).padStart(2,"0")}</button>
                       <a href="/account" className="rounded-xl border border-white/15 bg-white/5 px-6 py-4 font-bold text-white/80 hover:bg-white/10">Moje konto</a>
                     </div>
                   </> : <div className="mt-8 rounded-2xl border border-white/10 bg-black/40 p-6"><p className="text-white/80">Zaloguj się, aby zbierać punkty i odbierać nagrody.</p><a href="/login" className="mt-4 inline-block rounded-xl bg-amber-300 px-6 py-3 font-black text-black">ZALOGUJ SIĘ</a></div>}
