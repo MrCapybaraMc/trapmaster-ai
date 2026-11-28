@@ -38,13 +38,12 @@ export default function EnchantTradePage(){
   setInventory((items??[]) as Enchant[]);setOffers((list??[]) as Offer[]);setBalance(points?.balance??0);
  }
  useEffect(()=>{void load();},[]);
- async function toggleEquip(item:Enchant){
+ async function changeEquip(item:Enchant,action:"equip"|"unequip"){
   setBusy(true);setMessage("");
-  const isEquipped=item.equipped_quantity>0;
-  const {error}=await db.rpc(isEquipped?"tm_unequip_enchant":"tm_equip_enchant",{
+  const {error}=await db.rpc(action==="equip"?"tm_equip_enchant":"tm_unequip_enchant",{
    p_enchant_code:item.enchant_code,p_level:item.level,p_quantity:1
   });
-  setBusy(false);setMessage(error?error.message:isEquipped?"Enchant zdjęty.":"Enchant założony.");
+  setBusy(false);setMessage(error?error.message:action==="equip"?"Enchant założony.":"Enchant zdjęty.");
   if(!error)await load();
  }
  async function createOffer(e:FormEvent){
@@ -77,7 +76,7 @@ export default function EnchantTradePage(){
   <section className="mb-8 rounded-2xl border border-white/10 bg-black/40 p-5"><h2 className="mb-3 text-xl font-bold">Twój ekwipunek</h2>
    <div className="space-y-2">{inventory.map(item=><article key={item.enchant_code+item.level} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/5 p-3">
     <div><strong>{names[item.enchant_code]??item.enchant_code}{item.level? " · poziom "+item.level:""}</strong><p className="mt-1 text-xs text-white/55">Sztuki: {item.quantity} · Założone: {item.equipped_quantity}</p></div>
-    <button disabled={busy||(item.equipped_quantity===0&&equipped>=3)} onClick={()=>void toggleEquip(item)} className="rounded-lg border border-purple-300/30 bg-purple-500/15 px-3 py-2 text-sm font-bold disabled:opacity-40">{item.equipped_quantity>0?"Zdejmij 1":"Załóż 1"}</button>
+    <div className="flex gap-2"><button disabled={busy||item.quantity<=item.equipped_quantity||equipped>=3} onClick={()=>void changeEquip(item,"equip")} className="rounded-lg border border-purple-300/30 bg-purple-500/15 px-3 py-2 text-sm font-bold disabled:opacity-40">Załóż 1</button><button disabled={busy||item.equipped_quantity<=0} onClick={()=>void changeEquip(item,"unequip")} className="rounded-lg border border-white/15 px-3 py-2 text-sm disabled:opacity-40">Zdejmij 1</button></div>
    </article>)}{!inventory.length&&<p className="text-sm text-white/50">Ekwipunek jest pusty. Enchanty pojawią się tutaj po zdobyciu ich w systemie.</p>}</div>
    <p className="mt-3 text-xs text-white/40">Limit: 8 posiadanych enchantów łącznie, z czego maksymalnie 3 mogą być założone jednocześnie.</p>
   </section>
