@@ -83,7 +83,7 @@ export default function EnchantingTablePage() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <section className="mb-6 grid gap-4 md:grid-cols-[1.3fr_.7fr]">
           <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-[#21163d]/95 via-[#151727]/95 to-[#10121b]/95 p-6 shadow-2xl">
-            <p className="text-xs font-black tracking-[.3em] text-violet-300">STÓŁ ZAKLINANIA</p>
+            <p className="text-xs font-black tracking-[.3em] text-violet-300">MAGIC FORGE · TRAPMASTERS</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">Zaklinaj ekwipunek. Rozwijaj konto.</h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">Wybierz pakiet i poznaj nowe możliwości swojego ekwipunku. Zdobyte enchanty trafiają bezpośrednio na konto.</p>
           </div>
@@ -118,7 +118,7 @@ export default function EnchantingTablePage() {
               <div className="max-w-sm">
                 <div className="mx-auto grid h-24 w-24 place-items-center rounded-3xl border border-violet-300/20 bg-violet-500/10 text-5xl shadow-[0_0_50px_rgba(139,92,246,.2)]">📖</div>
                 <h2 className="mt-5 text-xl font-black">Twoja księga czeka</h2>
-                <p className="mt-2 text-sm leading-6 text-white/55">Wybierz jeden z pakietów po lewej stronie. Im lepszy pakiet, tym szersza pula poziomów i bardziej rozbudowana animacja.</p>
+                <p className="mt-2 text-sm leading-6 text-white/55">Wybierz pakiet poniżej. Każdy poziom ma własną oprawę i animację zaklinania.</p>
               </div>
             )}
           </div>
