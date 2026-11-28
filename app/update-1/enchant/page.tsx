@@ -66,7 +66,7 @@ export default function EnchantingTablePage() {
 
   const roman = (level: number) => ["", "I", "II", "III", "IV", "V", "VI"][level] ?? "";
   return (
-    <main className="enchant-page relative min-h-screen overflow-hidden px-4 py-8 text-white sm:px-7">
+    <section className="enchant-page relative w-full overflow-hidden px-4 py-8 text-white sm:px-7">
       <div className="enchant-backdrop" />
       <div className="relative z-10 mx-auto max-w-6xl">
         <section className="mb-6 grid gap-4 md:grid-cols-[1.3fr_.7fr]">
@@ -171,6 +171,6 @@ export default function EnchantingTablePage() {
         @keyframes spin{to{transform:rotate(360deg)}}@keyframes orbit{to{transform:rotate(360deg) translateX(12px) rotate(-360deg)}}@keyframes aura{to{transform:scale(1.35);opacity:.65}}@keyframes float{to{transform:translateY(-13px) rotate(4deg)}}@keyframes reveal{from{opacity:0;transform:scale(.75) translateY(15px);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
         @media(prefers-reduced-motion:reduce){.magic-stage *,.reveal-card{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
       `}</style>
-    </main>
+    </section>
   );
 }
