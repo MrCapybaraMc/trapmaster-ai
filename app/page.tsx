@@ -1377,7 +1377,7 @@ export default function Home() {
                       {userRole !== "owner" && <p className="mt-2 text-sm text-white/70">{t.serverDollars}</p>}
                     </div>
 
-                    <p className="mb-8 text-sm text-white/85">{packageTranslations[language][pkg.id].duration}</p>
+                    <p className="mb-2 text-sm text-white/85">{packageTranslations[language][pkg.id].duration}</p><p className="mb-8 text-xs font-semibold text-emerald-200">Schematy dziennie: {pkg.id === "day" ? 3 : pkg.id === "week" ? 5 : pkg.id === "month" ? 8 : 12}</p>
 
                     {userRole === "owner" ? (
                       <a
@@ -1821,7 +1821,7 @@ export default function Home() {
                       <div className="mt-5 grid gap-3 md:grid-cols-3">
                         {[{id:"access_24h",name:"TrapMaster 24 godziny",cost:2150,detail:"1 dzień dostępu"},{id:"access_7d",name:"TrapMaster 7 dni",cost:12000,detail:"Tydzień dostępu"},{id:"access_30d",name:"TrapMaster 30 dni",cost:40000,detail:"Miesiąc dostępu"}].map((item) => (
                           <article key={item.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
-                            <h5 className="font-bold">{item.name}</h5><p className="mt-1 text-sm text-white/50">{item.detail}</p>
+                            <h5 className="font-bold">{item.name}</h5><p className="mt-1 text-sm text-white/50">{item.detail}</p><p className="mt-1 text-xs font-semibold text-emerald-200">Schematy dziennie: {item.id === "access_24h" ? 3 : item.id === "access_7d" ? 5 : 8}</p>
                             <p className="mt-4 text-xl font-black text-amber-200">{item.cost.toLocaleString("pl-PL")} pkt</p>
                             <button onClick={() => redeemPointsShop(item.id)} disabled={dailyBusy || (profile?.points ?? 0) < item.cost} className="mt-3 w-full rounded-lg bg-purple-600 px-4 py-3 font-bold disabled:opacity-40">Wymień punkty</button>
                           </article>
