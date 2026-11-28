@@ -67,7 +67,7 @@ export default function EnchantTradePage(){
  const requestedMaxLevel=levelCaps[wantCode]??0;
  const owned=inventory.reduce((n,x)=>n+x.quantity,0);
  const equipped=inventory.reduce((n,x)=>n+x.equipped_quantity,0);
- return <main className="min-h-screen bg-[#080812] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl">
+ return <section className="w-full bg-[#080812] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl">
   <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-emerald-300">TRAPMASTERS · ENCHANT EXCHANGE</p><h1 className="mt-2 text-4xl font-black">Giełda enchantów</h1><p className="mt-2 text-white/60">Wystawiaj enchanty za Daily Points i kupuj oferty innych graczy.</p></header>
   {message&&<p role="status" className="mb-5 rounded-xl border border-white/10 bg-white/10 p-3">{message}</p>}
   <section className="mb-6 grid gap-4 sm:grid-cols-3">
@@ -97,5 +97,5 @@ export default function EnchantTradePage(){
   </form>
   <section className="rounded-2xl border border-white/10 bg-black/40 p-5"><h2 className="mb-4 text-xl font-bold">Aktywne oferty</h2><div className="space-y-3">{offers.map(o=><article key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-4"><div><strong>{names[o.enchant_code]??o.enchant_code} {o.enchant_level?"· poziom "+o.enchant_level:""}</strong><p className="mt-1 text-sm text-white/60">Ilość: {o.quantity} · Sprzedający: {o.seller_id===userId?"Ty":o.seller_id.slice(0,8)}</p><p className="mt-1 text-sm text-emerald-300">{o.price_points.toLocaleString("pl-PL")} Daily Points{o.requested_enchant_code?" + "+(names[o.requested_enchant_code]??o.requested_enchant_code)+" poziom "+o.requested_enchant_level+" × "+o.requested_quantity:""}</p></div><div className="flex gap-2">{o.seller_id===userId?<button disabled={busy} onClick={()=>void cancel(o.id)} className="rounded-lg border border-white/20 px-3 py-2 text-sm">Anuluj</button>:<button disabled={busy||!userId} onClick={()=>void accept(o.id)} className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold">Kup</button>}</div></article>)}{!offers.length&&<p className="text-white/50">Brak aktywnych ofert. Wystaw pierwszą!</p>}</div></section>
   <p className="mt-5 text-xs text-white/40">Transakcje są wykonywane po stronie bazy. Limit 8/3 jest sprawdzany również przez bazę danych, nie tylko interfejs.</p>
- </div></main>;
+ </div></section>;
 }
