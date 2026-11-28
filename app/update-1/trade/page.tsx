@@ -62,11 +62,13 @@ export default function EnchantTradePage(){
   setMessage(error?error.message:"Oferta anulowana, enchant wrócił do ekwipunku.");if(!error)await load();
  }
  const selected=inventory.find(x=>x.enchant_code===code&&x.level===Number(level));
- const maxLevel=code==="trapmaster"||code==="capybara"?0:code==="discount"?5:code==="premium"||code==="curiosity"?3:6;
+ const levelCaps:Record<string,number>={discount:5,duration:6,premium:3,enchanter:6,weakness:6,daily:6,lucky:6,curiosity:3,trapmaster:0,capybara:0};
+ const maxLevel=levelCaps[code]??0;
+ const requestedMaxLevel=levelCaps[wantCode]??0;
  const owned=inventory.reduce((n,x)=>n+x.quantity,0);
  const equipped=inventory.reduce((n,x)=>n+x.equipped_quantity,0);
  return <main className="min-h-screen bg-[#080812] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl">
-  <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-emerald-300">TRAPMASTERS · MARKET</p><h1 className="mt-2 text-4xl font-black">Rynek enchantów</h1><p className="mt-2 text-white/60">Wystawiaj enchanty za Daily Points i kupuj oferty innych graczy.</p></header>
+  <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-emerald-300">TRAPMASTERS · ENCHANT EXCHANGE</p><h1 className="mt-2 text-4xl font-black">Giełda enchantów</h1><p className="mt-2 text-white/60">Wystawiaj enchanty za Daily Points i kupuj oferty innych graczy.</p></header>
   {message&&<p role="status" className="mb-5 rounded-xl border border-white/10 bg-white/10 p-3">{message}</p>}
   <section className="mb-6 grid gap-4 sm:grid-cols-3">
    <article className="rounded-2xl border border-emerald-400/20 bg-black/40 p-5"><p className="text-sm text-white/60">Twoje Daily Points</p><p className="mt-2 text-3xl font-black text-emerald-300">{balance.toLocaleString("pl-PL")}</p></article>
@@ -88,7 +90,7 @@ export default function EnchantTradePage(){
    <input className={fields} type="number" min="0" step="1" value={price} onChange={e=>setPrice(e.target.value)} placeholder="Cena w Daily Points (0 = bez punktów)"/>
    <h3 className="mt-2 font-semibold">Opcjonalnie: czego oczekujesz w zamian?</h3>
    <select className={fields} value={wantCode} onChange={e=>{setWantCode(e.target.value);setWantQuantity(e.target.value?"1":"0");}}><option value="">Tylko Daily Points</option>{Object.entries(names).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select>
-   {wantCode&&<><input className={fields} type="number" min="0" max="6" value={wantLevel} onChange={e=>setWantLevel(e.target.value)} placeholder="Poziom wymaganego enchantu (0–6)"/><input className={fields} type="number" min="1" max="99" value={wantQuantity} onChange={e=>setWantQuantity(e.target.value)} placeholder="Ilość wymaganego enchantu"/></>}
+   {wantCode&&<><select className={fields} value={wantLevel} onChange={e=>setWantLevel(e.target.value)}>{Array.from({length:requestedMaxLevel+1},(_,i)=>requestedMaxLevel===0?0:i+1).map(x=><option key={x} value={x}>{x===0?"Bez poziomu":"Poziom "+x}</option>)}</select><input className={fields} type="number" min="1" max="99" value={wantQuantity} onChange={e=>setWantQuantity(e.target.value)} placeholder="Ilość wymaganego enchantu"/></>}
    <p className="text-xs text-white/50">Możesz ustawić cenę w Daily Points, wymagać innego enchantu albo połączyć oba warunki. Założonych enchantów nie można wystawić.</p>
    <button disabled={busy||!userId||!selected||Number(quantity)>selected.quantity-selected.equipped_quantity||Number(quantity)<1||Number(price)<0||(Number(price)===0&&Number(wantQuantity)===0)} className="rounded-xl bg-purple-600 px-5 py-3 font-bold disabled:opacity-40">{busy?"Przetwarzanie…":"Wystaw ofertę"}</button>
    {!inventory.length&&<p className="text-sm text-amber-200">Nie masz jeszcze enchantów w ekwipunku. Gdy system losowania zacznie przyznawać enchanty na konto, pojawią się tutaj do wystawienia.</p>}
