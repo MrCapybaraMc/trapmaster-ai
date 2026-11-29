@@ -1139,11 +1139,7 @@ export default function Home() {
     { id: "help", label: t.help },
     { id: "recruitment", label: t.recruitment },
     { id: "creators", label: t.creators },
-    { id: "daily", label: t.daily },
-    { id: "enchant", label: "✨ Enchanting" },
-    { id: "trade", label: "Giełda wymian" },
     { id: "community", label: "Społeczność" },
-    { id: "daily-points", label: "Punkty i osiągnięcia" },
   ];
 
   if (isAdmin) {
@@ -1327,212 +1323,22 @@ export default function Home() {
               </div>
             </section>
 
-            {/* OFERTA */}
-            <section id="oferta" className="mx-auto max-w-7xl px-6 py-24">
-              <div className="mb-14 text-center">
-                <p className="mb-3 font-bold tracking-[0.3em] text-purple-300">
-                  {t.choosePlan}
-                </p>
-                <h2 className="text-4xl font-black md:text-5xl">{t.ourOffer}</h2>
-                <p className="mt-4 text-white/80">{t.offerDescription}</p>
+            {/* FREE COMMUNITY PLATFORM */}
+            <section id="oferta" className="mx-auto max-w-6xl px-6 py-24 text-center">
+              <p className="mb-3 font-bold tracking-[0.3em] text-emerald-300">TRAPMASTERS · 100% FREE</p>
+              <h2 className="text-4xl font-black md:text-5xl">{language === "en" ? "Everything is free" : "Wszystko jest darmowe"}</h2>
+              <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-white/75">
+                {language === "en"
+                  ? "Browse and download every published trap schematic for free. No paid plans, premium packages, discount codes or point shop."
+                  : "Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego."}
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <a href="/update-1" className="rounded-xl bg-purple-600 px-7 py-4 font-bold">{language === "en" ? "Browse traps" : "Przeglądaj trapy"}</a>
+                <a href="/update-1/stats" className="rounded-xl border border-white/20 px-7 py-4 font-bold">{language === "en" ? "Community rankings" : "Rankingi społeczności"}</a>
+                <a href="/update-1/opinions" className="rounded-xl border border-white/20 px-7 py-4 font-bold">{language === "en" ? "Rate the website" : "Oceń stronę"}</a>
               </div>
-
-              <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-                {packages.map((pkg) => (
-                  <div
-                    key={pkg.id}
-                    className={`relative flex flex-col rounded-3xl border p-8 backdrop-blur-sm transition hover:-translate-y-2 ${
-                      pkg.popular
-                        ? "border-purple-400/70 bg-purple-950/45"
-                        : "border-white/20 bg-black/40"
-                    }`}
-                  >
-                    {pkg.popular && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-purple-600 px-5 py-2 text-xs font-black">
-                        {t.popular}
-                      </div>
-                    )}
-
-                    <h3 className="mt-3 text-xl font-black">{packageTranslations[language][pkg.id].name}</h3>
-                    <p className="mt-3 text-sm text-white/75">{packageTranslations[language][pkg.id].description}</p>
-
-                    <div className="my-8">
-                      {userRole === "owner" ? (
-                        <div className="rounded-2xl border border-amber-300/40 bg-amber-300/10 p-4">
-                          <p className="text-lg font-black text-amber-200">DARMOWY DOSTĘP OWNERA</p>
-                          <p className="mt-1 text-sm text-amber-100/80">Pełny TrapMaster bez opłat i bez zamawiania pakietu.</p>
-                        </div>
-                      ) : userRole === "admin" ? (
-                        <>
-                          <p className="mb-2 inline-flex rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1 text-xs font-black text-green-200">
-                            ZNIŻKA {pkg.id === "forever" ? "20%" : "30%"} DLA ADMINA
-                          </p>
-                          <div className="flex flex-wrap items-baseline gap-3">
-                            <span className="text-5xl font-black text-purple-300">
-                              {formatPrice(pkg.price * (pkg.id === "forever" ? 0.8 : 0.7))}
-                            </span>
-                            <span className="text-lg text-white/45 line-through">
-                              {formatPrice(pkg.price)}
-                            </span>
-                          </div>
-                        </>
-                      ) : (
-                        <span className="text-5xl font-black text-purple-300">
-                          {formatPrice(pkg.price)}
-                        </span>
-                      )}
-                      {userRole !== "owner" && <p className="mt-2 text-sm text-white/70">{t.serverDollars}</p>}
-                    </div>
-
-                    <p className="mb-2 text-sm text-white/85">{packageTranslations[language][pkg.id].duration}</p><p className="mb-8 text-xs font-semibold text-emerald-200">Schematy dziennie: {pkg.id === "day" ? 3 : pkg.id === "week" ? 5 : pkg.id === "month" ? 8 : 12}</p>
-
-                    {userRole === "owner" ? (
-                      <a
-                        href="/trapmaster"
-                        className="mt-auto block w-full rounded-xl bg-amber-400 py-4 text-center font-black text-black hover:bg-amber-300"
-                      >
-                        OTWÓRZ TRAPMASTER
-                      </a>
-                    ) : (
-                      <button
-                        onClick={() => choosePackage(pkg)}
-                        className="mt-auto w-full rounded-xl bg-purple-600 py-4 font-bold hover:bg-purple-500"
-                      >
-                        {t.choose}
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-    <p className="mt-8 text-center text-sm text-white/70">
-  {language === "pl"
-    ? "Płatności przyjmowane są w dolarach serwerowych BananaSMP.pl."
-    : "Payments are accepted in BananaSMP.pl server dollars."}
-</p>
             </section>
 
-            {/* PĹATNOĹšÄ† */}
-            {selected && (
-              <section id="payment" className="mx-auto max-w-3xl px-6 py-20">
-                <div className="rounded-3xl border border-purple-400/50 bg-[#100d20]/95 p-8 text-center backdrop-blur-sm md:p-12">
-                  <p className="font-bold tracking-[0.25em] text-purple-300">
-                    {t.paymentTitle}
-                  </p>
-                  <h2 className="mt-5 text-4xl font-black">{selected.name}</h2>
-                  <p className="mt-3 text-white/70">{selected.duration}</p>
-
-                  <div className="mt-8 text-left">
-                    <label className="mb-2 block text-sm text-white/80">
-                      {t.minecraftNick}
-                    </label>
-                    <input
-                      value={minecraftNick}
-                      onChange={(e) => setMinecraftNick(e.target.value)}
-                      maxLength={16}
-                      placeholder="MrCapybara"
-                      className="w-full rounded-xl border border-white/20 bg-black/50 px-4 py-4 text-white outline-none focus:border-purple-400"
-                    />
-                  </div>
-
-
-                  {userRole === "user" && <div className="mb-5 rounded-xl border border-white/15 bg-black/40 p-5">
-                    <label className="mb-2 block text-sm text-white/80">Kod rabatowy</label>
-                    <div className="flex flex-wrap gap-2">
-                      <input value={discountCode} onChange={(e) => { setDiscountCode(e.target.value); setCouponDiscount(0); setCouponMessage(""); }} placeholder="Wpisz kod" className="min-w-0 flex-1 rounded-xl bg-black/50 p-3 text-white" />
-                      <button onClick={applyDiscountCode} className="rounded-xl bg-purple-600 px-4 py-3 font-bold">Zastosuj</button>
-                    </div>
-                    {couponMessage && <p className="mt-2 text-sm text-white/80">{couponMessage}</p>}
-                  </div>}
-                  <div className="mt-8 rounded-xl border border-white/15 bg-black/40 p-5">
-                    <p className="text-white/70">{t.priceToPay}</p>
-                    <p className="mt-2 text-4xl font-black text-purple-300">
-                      {formatPrice(finalPrice)}
-                    </p>
-                    {discount > 0 && (
-                      <p className="mt-2 text-sm text-green-300">
-                        {language === "pl" ? `Zniżka dla ${userRole === "owner" ? "Ownera" : "administratora"}: ${discount}%` : `${userRole === "owner" ? "Owner" : "Administrator"} discount: ${discount}%`}
-                      </p>
-                    )}
-                    <p className="mt-2 text-sm text-white/60">{t.serverDollars}</p>
-                  </div>
-
-                  <div className="mt-8 rounded-xl border border-white/15 bg-black/40 p-5">
-                    <p className="mb-3 text-sm text-white/70">{t.paymentCommand}</p>
-                    <code className="break-all text-lg font-bold text-purple-300">
-                      {paymentCommand}
-                    </code>
-                    <button
-                      onClick={copyCommand}
-                      className="mt-5 w-full rounded-xl bg-purple-600 py-3 font-bold hover:bg-purple-500"
-                    >
-                      {copied ? t.copied : t.copy}
-                    </button>
-                  </div>
-
-                  <div className="mt-6 rounded-xl border border-purple-400/30 bg-purple-950/40 p-5 text-left">
-                    <h3 className="font-bold text-purple-200">{t.howToPay}</h3>
-                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-white/80">
-                      <li>{t.pay1}</li>
-                      <li>{t.pay2}</li>
-                      <li>{t.pay3}</li>
-                      <li>{t.pay4}</li>
-                    </ol>
-                  </div>
-
-                  <div className="mt-6 rounded-xl border border-white/15 bg-black/40 p-5">
-                    <p className="font-bold">{t.processing}</p>
-                    <p className="mt-2 text-sm leading-6 text-white/75">
-                      {t.processingText}
-                    </p>
-                  </div>
-
-                  {orderMessage && (
-                    <div
-                      className={`mt-6 rounded-xl border p-4 text-sm ${
-                        orderSuccess
-                          ? "border-green-400/40 bg-green-500/10 text-green-200"
-                          : "border-red-400/40 bg-red-500/10 text-red-200"
-                      }`}
-                    >
-                      {orderMessage}
-                    </div>
-                  )}
-
-                  {!orderSuccess && (
-                    <button
-                      onClick={submitOrder}
-                      disabled={submitting || !loggedIn}
-                      className="mt-7 w-full rounded-xl bg-green-600 py-4 font-bold hover:bg-green-500 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {submitting ? t.sending : t.sendOrder}
-                    </button>
-                  )}
-
-                  {!loggedIn && (
-                    <p className="mt-4 text-sm text-yellow-200">
-                      {t.loginRequired}
-                      <a href="/login" className="ml-1 underline">
-                        {t.login}
-                      </a>
-                    </p>
-                  )}
-
-                  <button
-                    onClick={() => {
-                      setSelected(null);
-                      setCopied(false);
-                      setOrderMessage("");
-                      setOrderSuccess(false);
-                    }}
-                    className="mt-7 text-sm text-white/70 underline"
-                  >
-                    {t.back}
-                  </button>
-                </div>
-              </section>
-            )}
-          </>
 
 
         {/* TRAPMASTER */}
