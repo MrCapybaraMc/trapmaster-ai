@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -24,7 +23,6 @@ const emptyTrap: TrapForm = {
 };
 
 export default function UpdateOnePage() {
-  const router = useRouter();
   const [supabase] = useState(() => typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient());
   const [traps, setTraps] = useState<Trap[]>([]);
   const [selected, setSelected] = useState<Trap | null>(null);
@@ -46,38 +44,30 @@ export default function UpdateOnePage() {
   const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0 });
   const [reviewList,setReviewList]=useState<Review[]>([]);
   const [editingTrap, setEditingTrap] = useState<string | null>(null);
-  const [comboCode,setComboCode] = useState("");
   const [userId, setUserId] = useState("");
   const [isStaff, setIsStaff] = useState(false);
   const [canAddTrap, setCanAddTrap] = useState(false);
-  const [accessChecked, setAccessChecked] = useState(false);
-  const [hasAccess, setHasAccess] = useState(false);
 
   const load = useCallback(async () => {
     const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) { setHasAccess(false); setAccessChecked(true); setMessage("Zaloguj się i uzyskaj rangę Trap Creator lub pakiet TrapMasters, aby korzystać z biblioteki."); return; }
-    setUserId(auth.user.id);
-    const { data: entitled, error: entitlementError } = await supabase.rpc("has_trapmaster_access");
-    if (entitlementError || entitled !== true) { setHasAccess(false); setAccessChecked(true); setTraps([]); setMessage("Brak dostępu. Wymagana ranga Trap Creator, zakupiony pakiet TrapMasters, HeadAdmin lub Owner."); return; }
-    setHasAccess(true);
-    setAccessChecked(true);
-    const { data: roleRows } = await supabase.from("user_roles").select("role").eq("user_id",auth.user.id);
-    const roles = (roleRows ?? []).map((row:{role:string}) => row.role);
-    setIsStaff(roles.some((role:string)=>["admin","headadmin","owner"].includes(role)));
-    setCanAddTrap(roles.some((role:string)=>["trapcreator","admin","headadmin","owner"].includes(role)));
-    const { data: preferences } = await supabase.from("tm_user_settings").select("videos_muted").eq("user_id",auth.user.id).maybeSingle();
-    setVideoMuted(preferences?.videos_muted ?? true);
-    const { data, error } = await supabase.from("traps").select("*").order("created_at", { ascending: false });
-    if (error) { setMessage("Nie udało się pobrać katalogu. Sprawdź, czy migracja Update 1.0 została wdrożona w bazie beta."); return; }
+    if (auth.user) {
+      setUserId(auth.user.id);
+      const { data: roleRows } = await supabase.from("user_roles").select("role").eq("user_id",auth.user.id);
+      const roles = (roleRows ?? []).map((row:{role:string}) => row.role);
+      setIsStaff(roles.some((role:string)=>["admin","headadmin","owner"].includes(role)));
+      setCanAddTrap(roles.some((role:string)=>["trapcreator","admin","headadmin","owner"].includes(role)));
+      const { data: preferences } = await supabase.from("tm_user_settings").select("videos_muted").eq("user_id",auth.user.id).maybeSingle();
+      setVideoMuted(preferences?.videos_muted ?? true);
+    } else {
+      setUserId(""); setIsStaff(false); setCanAddTrap(false);
+    }
+    const { data, error } = await supabase.from("traps").select("*").eq("published",true).order("created_at", { ascending: false });
+    if (error) { setMessage("Nie udało się pobrać katalogu. Sprawdź konfigurację bazy beta."); return; }
     setTraps((data ?? []) as Trap[]);
   }, [supabase]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [load]);
-
-  useEffect(() => {
-    if (accessChecked && !hasAccess) router.replace("/");
-  }, [accessChecked, hasAccess, router]);
 
   useEffect(() => {
     if (!userId || !search.trim()) return;
@@ -108,13 +98,6 @@ export default function UpdateOnePage() {
     setBusy(false);
     if (error) { setMessage(error.message); return; }
     setForm(emptyTrap); setEditingTrap(null); setShowForm(false); setMessage(editingTrap ? "Trap zaktualizowany." : "Trap dodany."); await load();
-  }
-
-  async function redeemCombo(event: React.FormEvent) {
-    event.preventDefault();
-    const { data, error } = await supabase.rpc("tm_redeem_supercombo", { p_code: comboCode.trim() });
-    setMessage(error ? error.message : `Kod wykorzystany. Nagrody: ${(data?.discount_codes ?? []).join(", ") || "dodane do konta"}.`);
-    if (!error) setComboCode("");
   }
 
   async function downloadSchematic(trap: Trap) {
@@ -186,12 +169,6 @@ export default function UpdateOnePage() {
   }
 
   const inputClass = "w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-white";
-  if (!accessChecked) {
-    return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><p className="text-lg font-bold">Sprawdzanie uprawnień…</p></main>;
-  }
-  if (!hasAccess) {
-    return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><p className="text-lg font-bold">Przekierowanie…</p></main>;
-  }
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070910] px-4 py-8 text-white sm:px-8">
       <video ref={backgroundVideoRef} key={tab} className="fixed inset-0 h-full w-full object-cover" src="/videos/ender-bg.mp4" autoPlay loop muted={videoMuted} playsInline />
@@ -208,7 +185,6 @@ export default function UpdateOnePage() {
           {!canAddTrap && <span className="self-center text-xs text-white/60">Dodawanie trapów dostępne dla Trap Creators i administracji</span>}
         </nav>
         {message && <p role="status" className="mb-4 rounded-xl border border-white/10 bg-white/5 p-3 text-sm">{message}</p>}
-        <form onSubmit={redeemCombo} className="relative z-10 mb-5 flex flex-wrap gap-2 rounded-xl border border-white/10 bg-black/40 p-3"><input value={comboCode} onChange={e=>setComboCode(e.target.value)} placeholder="Kod SuperCombo" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-white"/><button className="rounded-lg bg-purple-600 px-4 py-2 font-bold">Wykorzystaj kod</button></form>
         {showForm && <form onSubmit={saveTrap} className="mb-6 grid gap-3 rounded-2xl border border-purple-400/30 bg-white/5 p-5 md:grid-cols-2">
           <input className={inputClass} placeholder="Nazwa trapa" required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/>
           <input className={inputClass} placeholder="Krótki opis" value={form.summary} onChange={e=>setForm({...form,summary:e.target.value})}/>
