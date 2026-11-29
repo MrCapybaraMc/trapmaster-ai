@@ -57,7 +57,8 @@ REVOKE INSERT (user_id,nickname,avatar_url,points,daily_streak,last_daily_claim,
        REFERENCES (user_id,nickname,avatar_url,points,daily_streak,last_daily_claim,created_at,updated_at,last_daily_claim_at)
 ON TABLE public.profiles FROM anon, authenticated;
 GRANT SELECT ON TABLE public.profiles TO authenticated;
-GRANT UPDATE (nickname, avatar_url) ON TABLE public.profiles TO authenticated;
+-- Keep updated_at writable temporarily for compatibility with the currently deployed Beta UI.
+GRANT UPDATE (nickname, avatar_url, updated_at) ON TABLE public.profiles TO authenticated;
 
 -- Trigger-only functions are not client RPC endpoints.
 REVOKE EXECUTE ON FUNCTION public.tm_enforce_enchant_inventory_limits() FROM PUBLIC, anon, authenticated;
