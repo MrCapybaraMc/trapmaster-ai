@@ -1240,12 +1240,6 @@ export default function Home() {
                 </a>
               )}
 
-              {isAdmin && (
-                <a href="/admin" className="font-bold text-cyan-300">
-                  Zamówienia
-                </a>
-              )}
-
               {userRole === "owner" && (
                 <a href="/owner" className="font-bold text-yellow-300">
                   Panel ownera
@@ -1337,8 +1331,7 @@ export default function Home() {
                 <a href="/update-1/opinions" className="rounded-xl border border-white/20 px-7 py-4 font-bold">{language === "en" ? "Rate the website" : "Oceń stronę"}</a>
               </div>
             </section>
-
-
+          </>
 
         {/* TRAPMASTER */}
         <section
