@@ -1,0 +1,1 @@
+grant execute on function public.tm_public_stats() to anon, authenticated;
