@@ -25,6 +25,10 @@ export default function EnchantingTablePage() {
   const [userId, setUserId] = useState("");
   const [balance, setBalance] = useState(0);
   const [owned, setOwned] = useState(0);
+  const [inventory, setInventory] = useState<{enchant_code:string;level:number;quantity:number;equipped_quantity:number}[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [lastClaimAt, setLastClaimAt] = useState<string | null>(null);
+  const [clockNow, setClockNow] = useState(0);
   const [busyTier, setBusyTier] = useState<Tier | null>(null);
   const [reveal, setReveal] = useState<DrawResult | null>(null);
   const [message, setMessage] = useState("");
@@ -33,15 +37,21 @@ export default function EnchantingTablePage() {
     const { data: auth } = await db.auth.getUser();
     if (!auth.user) { setUserId(""); return; }
     setUserId(auth.user.id);
-    const [{ data: points }, { data: items }] = await Promise.all([
+    const [{ data: points, error: pointsError }, { data: items, error: itemsError }, { data: profile, error: profileError }] = await Promise.all([
       db.from("daily_points").select("balance").eq("user_id", auth.user.id).maybeSingle(),
-      db.from("tm_user_enchants").select("quantity").eq("user_id", auth.user.id),
+      db.from("tm_user_enchants").select("enchant_code,level,quantity,equipped_quantity").eq("user_id", auth.user.id).order("enchant_code"),
+      db.from("profiles").select("daily_streak,last_daily_claim_at").eq("user_id", auth.user.id).maybeSingle(),
     ]);
+    if (pointsError || itemsError || profileError) setMessage("Nie udało się wczytać wszystkich danych konta. Odśwież stronę; jeśli problem wróci, zgłoś błąd.");
     setBalance(points?.balance ?? 0);
-    setOwned((items ?? []).reduce((sum: number, item: { quantity: number }) => sum + item.quantity, 0));
+    const rows = items ?? [];
+    setInventory(rows as typeof inventory);
+    setOwned(rows.reduce((sum: number, item: { quantity: number }) => sum + item.quantity, 0));
+    setStreak(profile?.daily_streak ?? 0);
+    setLastClaimAt(profile?.last_daily_claim_at ?? null);
   }
 
-  useEffect(() => { void refresh(); }, []);
+  useEffect(() => { void refresh(); setClockNow(Date.now()); const timer = window.setInterval(() => setClockNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   async function draw(tier: typeof tiers[number]) {
     if (!userId) { setMessage("Zaloguj się, aby zaklinać enchanty."); return; }
@@ -65,6 +75,8 @@ export default function EnchantingTablePage() {
   }
 
   const roman = (level: number) => ["", "I", "II", "III", "IV", "V", "VI"][level] ?? "";
+  const cooldownMs = lastClaimAt ? Math.max(0, 24 * 60 * 60 * 1000 - (clockNow - new Date(lastClaimAt).getTime())) : 0;
+  const cooldownText = cooldownMs > 0 ? `${Math.floor(cooldownMs / 3600000)} godz. ${Math.floor((cooldownMs % 3600000) / 60000)} min` : "Nagroda może być dostępna";
   return (
     <section className="enchant-page relative w-full overflow-hidden px-4 py-8 text-white sm:px-7">
       <div className="enchant-backdrop" />
@@ -81,7 +93,9 @@ export default function EnchantingTablePage() {
           </div>
         </section>
 
+        <section className="mb-6 grid gap-3 sm:grid-cols-2"><article className="rounded-2xl border border-amber-300/20 bg-[#17150f]/90 p-4"><p className="text-xs text-white/55">Seria Daily</p><p className="mt-1 text-2xl font-black text-amber-200">{streak} dni</p><p className="mt-1 text-xs text-white/55">Status nagrody: {cooldownText}</p></article><article className="rounded-2xl border border-violet-300/20 bg-[#171321]/90 p-4"><p className="text-xs text-white/55">Założone enchanty</p><p className="mt-1 text-2xl font-black text-violet-200">{inventory.reduce((sum,item)=>sum+item.equipped_quantity,0)}/3</p><p className="mt-1 text-xs text-white/55">Maksymalnie 3 aktywne enchanty</p></article></section>
         {message && <p role="status" className="mb-5 rounded-xl border border-amber-300/20 bg-amber-500/10 p-4 text-sm text-amber-100">{message}</p>}
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#11121e] p-5"><h2 className="text-lg font-black">Twój ekwipunek enchantów</h2>{inventory.length ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{inventory.map(item=><article key={item.enchant_code+":"+item.level} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 p-3"><div><p className="font-bold">{icons[item.enchant_code]??"✨"} {enchantNames[item.enchant_code]??item.enchant_code} {item.level>0?"· "+roman(item.level):""}</p><p className="text-xs text-white/50">W ekwipunku: {item.quantity} · Założone: {item.equipped_quantity}</p></div></article>)}</div> : <p className="mt-2 text-sm text-white/50">Nie masz jeszcze enchantów.</p>}</section>
         {!userId && <p className="mb-5 rounded-xl border border-amber-300/20 bg-amber-500/10 p-4 text-sm text-amber-100">Zaloguj się, aby korzystać ze stołu zaklinania.</p>}
 
         <section className="mb-6 grid gap-4 lg:grid-cols-[.95fr_1.05fr]">
