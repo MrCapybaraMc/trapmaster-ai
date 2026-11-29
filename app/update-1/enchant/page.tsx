@@ -28,6 +28,7 @@ export default function EnchantingTablePage() {
   const [inventory, setInventory] = useState<{enchant_code:string;level:number;quantity:number;equipped_quantity:number}[]>([]);
   const [streak, setStreak] = useState(0);
   const [lastClaimAt, setLastClaimAt] = useState<string | null>(null);
+  const [inventoryBusy, setInventoryBusy] = useState<string | null>(null);
   const [clockNow, setClockNow] = useState(0);
   const [busyTier, setBusyTier] = useState<Tier | null>(null);
   const [reveal, setReveal] = useState<DrawResult | null>(null);
@@ -52,6 +53,15 @@ export default function EnchantingTablePage() {
   }
 
   useEffect(() => { void refresh(); setClockNow(Date.now()); const timer = window.setInterval(() => setClockNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
+
+  async function changeEquipment(item: {enchant_code:string;level:number}, action:"equip"|"unequip") {
+    const key = item.enchant_code + ":" + item.level;
+    setInventoryBusy(key);
+    const { error } = await db.rpc(action === "equip" ? "tm_equip_enchant" : "tm_unequip_enchant", { p_enchant_code:item.enchant_code, p_level:item.level, p_quantity:1 });
+    if (error) setMessage(error.message); else setMessage(action === "equip" ? "Enchant założony." : "Enchant zdjęty.");
+    await refresh();
+    setInventoryBusy(null);
+  }
 
   async function draw(tier: typeof tiers[number]) {
     if (!userId) { setMessage("Zaloguj się, aby zaklinać enchanty."); return; }
@@ -95,7 +105,7 @@ export default function EnchantingTablePage() {
 
         <section className="mb-6 grid gap-3 sm:grid-cols-2"><article className="rounded-2xl border border-amber-300/20 bg-[#17150f]/90 p-4"><p className="text-xs text-white/55">Seria Daily</p><p className="mt-1 text-2xl font-black text-amber-200">{streak} dni</p><p className="mt-1 text-xs text-white/55">Status nagrody: {cooldownText}</p></article><article className="rounded-2xl border border-violet-300/20 bg-[#171321]/90 p-4"><p className="text-xs text-white/55">Założone enchanty</p><p className="mt-1 text-2xl font-black text-violet-200">{inventory.reduce((sum,item)=>sum+item.equipped_quantity,0)}/3</p><p className="mt-1 text-xs text-white/55">Maksymalnie 3 aktywne enchanty</p></article></section>
         {message && <p role="status" className="mb-5 rounded-xl border border-amber-300/20 bg-amber-500/10 p-4 text-sm text-amber-100">{message}</p>}
-        <section className="mb-6 rounded-2xl border border-white/10 bg-[#11121e] p-5"><h2 className="text-lg font-black">Twój ekwipunek enchantów</h2>{inventory.length ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{inventory.map(item=><article key={item.enchant_code+":"+item.level} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 p-3"><div><p className="font-bold">{icons[item.enchant_code]??"✨"} {enchantNames[item.enchant_code]??item.enchant_code} {item.level>0?"· "+roman(item.level):""}</p><p className="text-xs text-white/50">W ekwipunku: {item.quantity} · Założone: {item.equipped_quantity}</p></div></article>)}</div> : <p className="mt-2 text-sm text-white/50">Nie masz jeszcze enchantów.</p>}</section>
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#11121e] p-5"><h2 className="text-lg font-black">Twój ekwipunek enchantów</h2>{inventory.length ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{inventory.map(item=><article key={item.enchant_code+":"+item.level} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 p-3"><div><p className="font-bold">{icons[item.enchant_code]??"✨"} {enchantNames[item.enchant_code]??item.enchant_code} {item.level>0?"· "+roman(item.level):""}</p><p className="text-xs text-white/50">W ekwipunku: {item.quantity} · Założone: {item.equipped_quantity}</p></div><div className="flex shrink-0 gap-1">{item.quantity-item.equipped_quantity>0&&<button type="button" disabled={!!inventoryBusy} onClick={()=>void changeEquipment(item,"equip")} className="rounded-lg bg-violet-400/20 px-2 py-1 text-xs font-bold text-violet-100 disabled:opacity-40">{inventoryBusy===item.enchant_code+":"+item.level?"…":"Załóż"}</button>}{item.equipped_quantity>0&&<button type="button" disabled={!!inventoryBusy} onClick={()=>void changeEquipment(item,"unequip")} className="rounded-lg bg-white/10 px-2 py-1 text-xs font-bold disabled:opacity-40">Zdejmij</button>}</div></article>)}</div> : <p className="mt-2 text-sm text-white/50">Nie masz jeszcze enchantów.</p>}</section>
         {!userId && <p className="mb-5 rounded-xl border border-amber-300/20 bg-amber-500/10 p-4 text-sm text-amber-100">Zaloguj się, aby korzystać ze stołu zaklinania.</p>}
 
         <section className="mb-6 grid gap-4 lg:grid-cols-[.95fr_1.05fr]">
