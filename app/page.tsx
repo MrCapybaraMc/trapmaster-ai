@@ -452,7 +452,7 @@ export default function Home() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [dailyMessage, setDailyMessage] = useState("");
   const [dailyBusy, setDailyBusy] = useState(false);
-  const [dailyClock, setDailyClock] = useState(Date.now());
+  const [dailyClock, setDailyClock] = useState(0);
   const [userRole, setUserRole] = useState<UserRole>("user");
   const [hasTrapperAccess, setHasTrapperAccess] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
@@ -534,7 +534,7 @@ export default function Home() {
     setProfile(data ? ({ ...data, points: dailyPoints?.balance ?? 0 } as UserProfile) : null);
   }, [supabase]);
 
-  useEffect(() => { const timer = window.setInterval(() => setDailyClock(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => { setDailyClock(Date.now()); const timer = window.setInterval(() => setDailyClock(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
