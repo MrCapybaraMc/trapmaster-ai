@@ -23,7 +23,7 @@ export default function AccountPage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [clockNow, setClockNow] = useState(Date.now());
+  const [clockNow, setClockNow] = useState(0);
 
   const refresh = useCallback(async () => {
     const { data: auth } = await supabase.auth.getUser();
@@ -43,7 +43,7 @@ export default function AccountPage() {
   }, [supabase]);
 
   useEffect(() => { refresh(); }, [refresh]);
-  useEffect(() => { const timer = window.setInterval(() => setClockNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => { setClockNow(Date.now()); const timer = window.setInterval(() => setClockNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   async function saveProfile(e) {
     e.preventDefault();
