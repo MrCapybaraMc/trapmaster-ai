@@ -25,7 +25,7 @@ export default function DailyPage() {
   if(!auth.user){setMessage("Zaloguj się, aby otworzyć Daily.");return;}
   setUserId(auth.user.id);
   const utcStart=new Date();utcStart.setUTCHours(0,0,0,0);
-  const [{data:points,error:pointsError},{data:history},{data:earned},{count:todayCount},{data:profile,error:profileError}] = await Promise.all([
+  const [{data:points,error:pointsError},{data:history},{data:earned},{count:todayCount},{data:profile}] = await Promise.all([
    db.from("daily_points").select("balance").eq("user_id",auth.user.id).maybeSingle(),
    db.from("daily_point_transfers").select("*").or(`sender_id.eq.${auth.user.id},recipient_id.eq.${auth.user.id}`).order("created_at",{ascending:false}).limit(30),
    db.from("user_achievements").select("achievement_id,earned_at,tm_achievements(title,description,points)").eq("user_id",auth.user.id),
