@@ -15,7 +15,7 @@ export default function StatsPage(){
  }
  // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{void load();},[]);
- const labels:Record<string,string>={most_downloaded:"Najwięcej pobrań",longest_streak:"Najdłuższa seria codziennych sesji",most_downloaded:"Najwięcej pobrań",most_active:"Najbardziej aktywni użytkownicy"};
+ const labels:Record<string,string>={longest_streak:"Najdłuższa seria codziennych sesji",most_downloaded:"Najwięcej pobrań schematów",most_active:"Najbardziej aktywni użytkownicy"};
  const metric=(key:string,row:Leader)=>key==="most_downloaded"?row.downloads:key==="longest_streak"?row.days:Math.floor((row.seconds??0)/60);
  const suffix=(key:string)=>key==="most_downloaded"?" pobrań":key==="longest_streak"?" dni":" min";
  return <main className="min-h-screen bg-[#080812] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-6xl">
