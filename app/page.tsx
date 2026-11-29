@@ -73,6 +73,7 @@ type RecruitmentApplication = {
   id: string;
   user_id: string;
   minecraft_nick: string;
+  discord_username: string | null;
   experience: string;
   motivation: string;
   likes_zenciaka?: boolean;
@@ -249,6 +250,7 @@ const translations = {
     motivation: "Dlaczego chcesz dołączyć?",
     motivationPlaceholder: "Napisz, dlaczego chcesz dołączyć...",
     nick: "Twój nick Minecraft",
+    discordUsername: "Twój nick Discord",
     sendApplication: "WYŚLIJ ZGŁOSZENIE",
     creatorsTitle: "TRAP CREATORS",
     creatorsFuture: "Wkrótce",
@@ -376,6 +378,7 @@ const translations = {
     motivation: "Why do you want to join?",
     motivationPlaceholder: "Tell us why you want to join...",
     nick: "Your Minecraft nickname",
+    discordUsername: "Your Discord username",
     sendApplication: "SEND APPLICATION",
     creatorsTitle: "TRAP CREATORS",
     creatorsFuture: "Coming soon",
@@ -498,6 +501,7 @@ export default function Home() {
   const [ticketMessage, setTicketMessage] = useState("");
 
   const [applicationNick, setApplicationNick] = useState("");
+  const [applicationDiscord, setApplicationDiscord] = useState("");
   const [applicationExperience, setApplicationExperience] = useState("");
   const [applicationMotivation, setApplicationMotivation] = useState("");
   const [likesZenciaka, setLikesZenciaka] = useState<boolean | null>(null);
@@ -751,7 +755,7 @@ export default function Home() {
 
       supabase
         .from("recruitment_applications")
-        .select("id,user_id,minecraft_nick,experience,motivation,likes_zenciaka,applicant_age,first_name,about,status,created_at")
+        .select("id,user_id,minecraft_nick,discord_username,experience,motivation,likes_zenciaka,applicant_age,first_name,about,status,created_at")
         .order("created_at", { ascending: false })
         .limit(100),
     ]);
@@ -902,6 +906,7 @@ export default function Home() {
 
     if (
       applicationNick.trim().length < 1 ||
+      applicationDiscord.trim().length < 2 || applicationDiscord.trim().length > 80 ||
       applicationExperience.trim().length < 10 ||
       applicationMotivation.trim().length < 10 ||
       likesZenciaka === null ||
@@ -922,6 +927,7 @@ export default function Home() {
       .insert({
         user_id: userId,
         minecraft_nick: applicationNick.trim(),
+        discord_username: applicationDiscord.trim(),
         experience: applicationExperience.trim(),
         motivation: applicationMotivation.trim(),
         likes_zenciaka: likesZenciaka,
@@ -938,6 +944,7 @@ export default function Home() {
     }
 
     setApplicationNick("");
+    setApplicationDiscord("");
     setApplicationExperience("");
     setApplicationMotivation("");
     setLikesZenciaka(null);
@@ -2012,7 +2019,11 @@ export default function Home() {
                     </label>
                     <label className="block text-sm font-bold">
                       {t.nick}
-                      <input value={applicationNick} onChange={(e) => setApplicationNick(e.target.value)} maxLength={32} className="mt-2 w-full rounded-xl border border-white/20 bg-black/70 px-4 py-4 font-normal outline-none focus:border-purple-400" />
+                      <input required value={applicationNick} onChange={(e) => setApplicationNick(e.target.value)} maxLength={32} className="mt-2 w-full rounded-xl border border-white/20 bg-black/70 px-4 py-4 font-normal outline-none focus:border-purple-400" />
+                    </label>
+                    <label className="block text-sm font-bold">
+                      {t.discordUsername}
+                      <input required value={applicationDiscord} onChange={(e) => setApplicationDiscord(e.target.value)} maxLength={80} placeholder="@username" className="mt-2 w-full rounded-xl border border-white/20 bg-black/70 px-4 py-4 font-normal outline-none focus:border-purple-400" />
                     </label>
                     <label className="block text-sm font-bold">
                       Czy masz doświadczenie?
@@ -2179,6 +2190,7 @@ export default function Home() {
                           {t.sender}: {application.user_id}
                         </p>
                         <div className="mt-4 grid gap-2 text-sm text-white/70 sm:grid-cols-2">
+                          <p><span className="font-bold text-yellow-200">Discord:</span> {application.discord_username || "—"}</p>
                           <p><span className="font-bold text-yellow-200">Imię:</span> {application.first_name || "—"}</p>
                           <p><span className="font-bold text-yellow-200">Wiek:</span> {application.applicant_age ?? "—"}</p>
                           <p><span className="font-bold text-yellow-200">Czy lubi zenciaka:</span> {application.likes_zenciaka ? "Tak" : application.likes_zenciaka === false ? "Nie" : "—"}</p>
