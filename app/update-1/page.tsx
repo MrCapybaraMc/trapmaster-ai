@@ -45,11 +45,17 @@ export default function UpdateOnePage() {
   const [reviewList,setReviewList]=useState<Review[]>([]);
   const [editingTrap, setEditingTrap] = useState<string | null>(null);
   const [userId, setUserId] = useState("");
+  const [loginRequired, setLoginRequired] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [isStaff, setIsStaff] = useState(false);
   const [canAddTrap, setCanAddTrap] = useState(false);
 
   const load = useCallback(async () => {
     const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) {
+      setUserId(""); setIsStaff(false); setCanAddTrap(false); setLoginRequired(true); setAuthChecked(true); setTraps([]); return;
+    }
+    setLoginRequired(false); setAuthChecked(true);
     if (auth.user) {
       setUserId(auth.user.id);
       const { data: roleRows } = await supabase.from("user_roles").select("role").eq("user_id",auth.user.id);
@@ -58,8 +64,6 @@ export default function UpdateOnePage() {
       setCanAddTrap(roles.some((role:string)=>["trapcreator","admin","headadmin","owner"].includes(role)));
       const { data: preferences } = await supabase.from("tm_user_settings").select("videos_muted").eq("user_id",auth.user.id).maybeSingle();
       setVideoMuted(preferences?.videos_muted ?? true);
-    } else {
-      setUserId(""); setIsStaff(false); setCanAddTrap(false);
     }
     const { data, error } = await supabase.from("traps").select("*").eq("published",true).order("created_at", { ascending: false });
     if (error) { setMessage("Nie udało się pobrać katalogu. Sprawdź konfigurację bazy beta."); return; }
@@ -169,6 +173,8 @@ export default function UpdateOnePage() {
   }
 
   const inputClass = "w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-white";
+  if (!authChecked) return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><p className="text-lg font-bold">Sprawdzanie konta…</p></main>;
+  if (loginRequired) return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-8"><h1 className="text-3xl font-black">Do korzystania z TrapMasters potrzebujesz konta</h1><p className="mt-3 text-white/65">Załóż darmowe konto lub zaloguj się, aby przeglądać i pobierać schematy oraz korzystać ze społeczności.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/login" className="rounded-xl bg-purple-600 px-6 py-3 font-bold">Zaloguj się / Załóż konto</a><a href="/update-1/stats" className="rounded-xl border border-white/20 px-6 py-3 font-bold">Statystyki strony</a></div></div></main>;
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070910] px-4 py-8 text-white sm:px-8">
       <video ref={backgroundVideoRef} key={tab} className="fixed inset-0 h-full w-full object-cover" src="/videos/ender-bg.mp4" autoPlay loop muted={videoMuted} playsInline />
