@@ -1462,6 +1462,7 @@ export default function Home() {
                   {item.label}
                 </button>
               ))}
+              <a href="/update-1/stats" className="rounded-xl border border-emerald-300/40 bg-emerald-500/10 px-5 py-3 text-sm font-bold text-emerald-200 hover:bg-emerald-500/20">Statystyki TrapMasters</a>
             </div>
 
             {/* FORUM */}
