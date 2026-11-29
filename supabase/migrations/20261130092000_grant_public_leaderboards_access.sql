@@ -1,0 +1,1 @@
+grant execute on function public.tm_public_leaderboards() to anon, authenticated;
