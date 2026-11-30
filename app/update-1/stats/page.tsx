@@ -9,14 +9,14 @@ export default function StatsPage(){
  const [boards,setBoards]=useState<Record<string,Leader[]>>({});
  const [message,setMessage]=useState("");
  async function load(){
-  const [{data:s,error:sError},{data:b,error:bError}]=await Promise.all([db.rpc("tm_public_stats"),db.rpc("tm_public_leaderboards")]);
+  const [{data:s,error:sError},{data:b,error:bError}]=await Promise.all([db.rpc("tm_public_stats", {}),db.rpc("tm_public_leaderboards")]);
   if(sError||bError)setMessage(sError?.message??bError?.message??"Nie udało się pobrać statystyk.");
   setStats((s??{}) as Record<string,unknown>);setBoards((b??{}) as Record<string,Leader[]>);
  }
  // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{void load();},[]);
- const labels:Record<string,string>={longest_streak:"Najdłuższa seria codziennych sesji",most_downloaded:"Najwięcej pobrań schematów",most_active:"Najbardziej aktywni użytkownicy",top_rated_traps:"Najwyżej oceniane trapy",top_creators:"Najaktywniejsi Trap Creators"};
- const metric=(key:string,row:Leader)=>key==="most_downloaded"?`${row.downloads??0} pobrań`:key==="longest_streak"?`${row.days??0} dni`:key==="most_active"?`${Math.floor((row.seconds??0)/60)} min`:key==="top_rated_traps"?`${Number(row.rating??0).toFixed(1)}/10 · ${row.reviews??0} ocen`:`${row.traps??0} trapów`;
+ const labels:Record<string,string>={most_downloaded:"Najwięcej pobrań schematów",most_active:"Najbardziej aktywni użytkownicy",top_rated_traps:"Najwyżej oceniane trapy",top_creators:"Najaktywniejsi Trap Creators"};
+ const metric=(key:string,row:Leader)=>key==="most_downloaded"?`${row.downloads??0} pobrań`:key==="most_active"?`${Math.floor((row.seconds??0)/60)} min`:key==="top_rated_traps"?`${Number(row.rating??0).toFixed(1)}/10 · ${row.reviews??0} ocen`:`${row.traps??0} trapów`;
  
  return <main className="min-h-screen bg-[#080812] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-6xl">
   <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-purple-300">TRAPMASTERS · STATISTICS</p><h1 className="mt-2 text-4xl font-black">Statystyki strony</h1><p className="mt-2 text-white/60">Statystyki TrapMasters dostępne publicznie dla wszystkich — bez konieczności logowania.</p></header>
