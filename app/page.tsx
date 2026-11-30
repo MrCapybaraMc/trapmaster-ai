@@ -8,7 +8,6 @@ import { createClient } from "../lib/supabase/client";
 import EnchantingTablePage from "./update-1/enchant/page";
 import EnchantTradePage from "./update-1/trade/page";
 import CommunityPage from "./update-1/community/page";
-import DailyPointsPage from "./update-1/daily/page";
 
 type Package = {
   id: "day" | "week" | "month" | "forever";
@@ -29,15 +28,13 @@ type Tab =
   | "help"
   | "recruitment"
   | "creators"
-  | "daily"
   | "enchant"
   | "trade"
   | "community"
-  | "daily-points"
   | "support-admin"
   | "recruitment-admin";
 
-type UserProfile = { nickname: string; avatar_url: string | null; points: number; daily_streak: number; last_daily_claim: string | null; last_daily_claim_at: string | null; };
+type UserProfile = { nickname: string; avatar_url: string | null; };
 
 type ForumPost = {
   id: string;
@@ -225,7 +222,6 @@ const translations = {
     trappers: "TrapMasterzy",
     recruitment: "Rekrutacja",
     creators: "Trap Creators",
-    daily: "Daily",
     settings: "Ustawienia",
     supportAdmin: "Zgłoszenia",
     recruitmentAdmin: "Zgłoszenia rekrutacyjne",
@@ -353,7 +349,6 @@ const translations = {
     trappers: "TrapMasters",
     recruitment: "Recruitment",
     creators: "Trap Creators",
-    daily: "Daily rewards",
     settings: "Settings",
     supportAdmin: "Support submissions",
     recruitmentAdmin: "Zgłoszenia rekrutacyjne",
@@ -450,9 +445,6 @@ export default function Home() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [userId, setUserId] = useState("");
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [dailyMessage, setDailyMessage] = useState("");
-  const [dailyBusy, setDailyBusy] = useState(false);
-  const [dailyClock, setDailyClock] = useState(0);
   const [userRole, setUserRole] = useState<UserRole>("user");
   const [hasTrapperAccess, setHasTrapperAccess] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
@@ -517,24 +509,13 @@ export default function Home() {
   const [adminMessage, setAdminMessage] = useState("");
 
   const t = translations[language];
-  const dailyNextAt = profile?.last_daily_claim_at ? new Date(profile.last_daily_claim_at).getTime() + 24 * 60 * 60 * 1000 : 0;
-  const dailyRemainingMs = Math.max(0, dailyNextAt - dailyClock);
-  const dailyReady = dailyRemainingMs === 0;
-  const dailyHours = Math.floor(dailyRemainingMs / 3600000);
-  const dailyMinutes = Math.floor((dailyRemainingMs % 3600000) / 60000);
-  const dailySeconds = Math.floor((dailyRemainingMs % 60000) / 1000);
   const isAdmin = userRole === "admin" || userRole === "headadmin" || userRole === "owner";
 
   const loadProfile = useCallback(async (id: string) => {
     if (!id) { setProfile(null); return; }
-    const [{ data }, { data: dailyPoints }] = await Promise.all([
-      supabase.from("profiles").select("nickname,avatar_url,daily_streak,last_daily_claim,last_daily_claim_at").eq("user_id", id).maybeSingle(),
-      supabase.from("daily_points").select("balance").eq("user_id", id).maybeSingle(),
-    ]);
-    setProfile(data ? ({ ...data, points: dailyPoints?.balance ?? 0 } as UserProfile) : null);
+    const { data } = await supabase.from("profiles").select("nickname,avatar_url").eq("user_id", id).maybeSingle();
+    setProfile(data ? (data as UserProfile) : null);
   }, [supabase]);
-
-  useEffect(() => { setDailyClock(Date.now()); const timer = window.setInterval(() => setDailyClock(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1076,38 +1057,6 @@ export default function Home() {
     );
   }
 
-  async function claimDailyReward() {
-    if (!loggedIn) { setDailyMessage("Zaloguj się, aby odbierać punkty Daily."); return; }
-    setDailyBusy(true); setDailyMessage("");
-    const { data, error } = await supabase.rpc("claim_daily_reward");
-    if (error) setDailyMessage(error.message);
-    else { const result = Array.isArray(data) ? data[0] : data; setDailyMessage(`Odebrano ${result.points_awarded} punktów! Seria: ${result.streak_days} dni.`); await loadProfile(userId); }
-    setDailyBusy(false);
-  }
-
-  async function redeemDailyAccess() {
-    if (!loggedIn) { setDailyMessage("Zaloguj się, aby wymienić punkty."); return; }
-    if (!window.confirm("Wymienić 2150 punktów na 24 godziny dostępu TrapMaster?")) return;
-    setDailyBusy(true); setDailyMessage("");
-    const { data, error } = await supabase.rpc("redeem_daily_access");
-    if (error) setDailyMessage(error.message);
-    else { setDailyMessage(`Wymieniono punkty! Dostęp do ${new Date(data.expires_at).toLocaleString("pl-PL")}.`); await loadProfile(userId); }
-    setDailyBusy(false);
-  }
-
-  async function redeemPointsShop(itemId: string) {
-    const labels: Record<string, string> = { access_24h: "24 godziny", access_7d: "7 dni", access_30d: "30 dni" };
-    if (!window.confirm("Wymienić punkty na dostęp TrapMaster: " + (labels[itemId] || itemId) + "?")) return;
-    setDailyBusy(true); setDailyMessage("");
-    const { data, error } = await supabase.rpc("redeem_points_shop", { p_item_id: itemId });
-    if (error) setDailyMessage(error.message);
-    else {
-      setDailyMessage("Zakupiono " + data.title + ". Dostęp do: " + new Date(data.expires_at).toLocaleString("pl-PL"));
-      await loadProfile(userId);
-    }
-    setDailyBusy(false);
-  }
-
   function openTab(tab: Tab) {
     if (tab === "forum") {
       router.push("/forum");
@@ -1599,52 +1548,6 @@ export default function Home() {
             {activeTab === "enchant" && <div className="overflow-hidden rounded-3xl border border-violet-300/20 bg-[#080912]"><EnchantingTablePage /></div>}
             {activeTab === "trade" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><EnchantTradePage /></div>}
             {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><CommunityPage /></div>}
-            {activeTab === "daily-points" && <div className="overflow-hidden rounded-3xl border border-amber-300/20 bg-[#100d08]"><DailyPointsPage /></div>}
-
-            {/* DAILY */}
-            {activeTab === "daily" && (
-              <div className="relative isolate overflow-hidden rounded-3xl border border-amber-300/30 bg-[#17120a] p-6 shadow-2xl md:p-10">
-                <video autoPlay muted loop playsInline className="absolute inset-0 -z-20 h-full w-full object-cover opacity-35"><source src="/videos/daily.mp4" type="video/mp4" /></video>
-                <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#100d08]/90 via-[#16100b]/85 to-purple-950/70" />
-                <div className="relative">
-                  <p className="text-xs font-black uppercase tracking-[.35em] text-amber-300">TRAPMASTERS REWARDS</p>
-                  <h3 className="mt-3 text-4xl font-black md:text-5xl">DAILY <span className="text-amber-300">REWARDS</span></h3>
-                  <p className="mt-3 max-w-2xl text-white/75">Odbieraj punkty każdego dnia, buduj serię logowań i wymieniaj punkty na czasowy dostęp do TrapMastera.</p>
-                  {loggedIn ? <>
-                    <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                      <div className="rounded-2xl border border-amber-300/20 bg-black/45 p-5"><p className="text-sm text-white/55">Twoje punkty</p><p className="mt-2 text-4xl font-black text-amber-200">{profile?.points ?? 0}</p></div>
-                      <div className="rounded-2xl border border-amber-300/20 bg-black/45 p-5"><p className="text-sm text-white/55">Seria logowań</p><p className="mt-2 text-4xl font-black">{profile?.daily_streak ?? 0} <span className="text-base font-semibold text-white/60">dni</span></p></div>
-                      <div className="rounded-2xl border border-amber-300/20 bg-black/45 p-5"><p className="text-sm text-white/55">Dzisiejsza nagroda</p><p className="mt-2 text-4xl font-black text-amber-200">{(profile?.daily_streak ?? 0) >= 13 ? 150 : (profile?.daily_streak ?? 0) >= 4 ? 100 : 50} <span className="text-base font-semibold text-white/60">pkt</span></p></div>
-                    </div>
-                    <div className="mt-7 flex flex-wrap gap-3">
-                      <button onClick={claimDailyReward} disabled={dailyBusy || !dailyReady} className="rounded-xl bg-amber-300 px-7 py-4 font-black text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40">{dailyReady ? (dailyBusy ? "CHWILA..." : "ODBIERZ DZIENNĄ NAGRODĘ") : "KOLEJNA NAGRODA ZA " + String(dailyHours).padStart(2,"0") + ":" + String(dailyMinutes).padStart(2,"0") + ":" + String(dailySeconds).padStart(2,"0")}</button>
-                      <a href="/account" className="rounded-xl border border-white/15 bg-white/5 px-6 py-4 font-bold text-white/80 hover:bg-white/10">Moje konto</a>
-                    </div>
-                  </> : <div className="mt-8 rounded-2xl border border-white/10 bg-black/40 p-6"><p className="text-white/80">Zaloguj się, aby zbierać punkty i odbierać nagrody.</p><a href="/login" className="mt-4 inline-block rounded-xl bg-amber-300 px-6 py-3 font-black text-black">ZALOGUJ SIĘ</a></div>}
-                  {loggedIn && (
-                    <section className="mt-9 rounded-2xl border border-purple-300/20 bg-black/40 p-5 md:p-7">
-                      <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[.25em] text-purple-300">PUNKTY</p><h4 className="mt-2 text-2xl font-black">SKLEP NAGRÓD</h4><p className="mt-1 text-sm text-white/55">Wymieniaj punkty na dodatkowy czas dostępu.</p></div><span className="font-bold text-amber-200">{profile?.points ?? 0} pkt</span></div>
-                      <div className="mt-5 grid gap-3 md:grid-cols-3">
-                        {[{id:"access_24h",name:"TrapMaster 24 godziny",cost:2150,detail:"1 dzień dostępu"},{id:"access_7d",name:"TrapMaster 7 dni",cost:12000,detail:"Tydzień dostępu"},{id:"access_30d",name:"TrapMaster 30 dni",cost:40000,detail:"Miesiąc dostępu"}].map((item) => (
-                          <article key={item.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
-                            <h5 className="font-bold">{item.name}</h5><p className="mt-1 text-sm text-white/50">{item.detail}</p><p className="mt-1 text-xs font-semibold text-emerald-200">Schematy dziennie: {item.id === "access_24h" ? 3 : item.id === "access_7d" ? 5 : 8}</p>
-                            <p className="mt-4 text-xl font-black text-amber-200">{item.cost.toLocaleString("pl-PL")} pkt</p>
-                            <button onClick={() => redeemPointsShop(item.id)} disabled={dailyBusy || (profile?.points ?? 0) < item.cost} className="mt-3 w-full rounded-lg bg-purple-600 px-4 py-3 font-bold disabled:opacity-40">Wymień punkty</button>
-                          </article>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-                  <div className="mt-7 grid gap-3 text-sm text-white/70 sm:grid-cols-3">
-                    <div className="rounded-xl bg-black/30 p-4">Dni 1–4 <strong className="block text-xl text-amber-200">50 pkt / dzień</strong></div>
-                    <div className="rounded-xl bg-black/30 p-4">Dni 5–13 <strong className="block text-xl text-amber-200">100 pkt / dzień</strong></div>
-                    <div className="rounded-xl bg-black/30 p-4">Od dnia 14 <strong className="block text-xl text-amber-200">150 pkt / dzień</strong></div>
-                  </div>
-                  {dailyMessage && <p className="mt-5 rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-white/90">{dailyMessage}</p>}
-                  <p className="mt-4 text-xs text-white/40">2150 punktów = 24 godziny dostępu. Przy codziennym odbieraniu nagród można uzbierać tę kwotę w 20 dni.</p>
-                </div>
-              </div>
-            )}
             {/* TRAPMASTERZY */}
             {activeTab === "trappers" && (
               <div className="rounded-3xl border border-purple-400/30 bg-black/70 p-6 backdrop-blur-md md:p-10">
