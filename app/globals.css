@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-minecraft);
+  --font-mono: var(--font-minecraft);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +19,47 @@
   }
 }
 
+/* Minecraft-inspired pixel typography across the entire Beta site. */
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-minecraft), monospace;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Rank-inspired colors for important interface text. */
+h1,
+h2,
+h3,
+h4 {
+  color: #55ff55;
+  text-shadow: 2px 2px 0 #173b25;
+}
+
+a {
+  color: #55ffff;
+}
+
+a:hover {
+  color: #ffff55;
+}
+
+button {
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 35%);
+}
+
+/* Keep form fields readable while retaining the pixel font. */
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+/* Respect users who prefer reduced motion; this theme adds no animation. */
