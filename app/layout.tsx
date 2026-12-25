@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import SiteSettings from "../components/SiteSettings";
 import AccountBanGuard from "../components/AccountBanGuard";
+import Dripstones from "../components/Dripstones";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,7 @@ const minecraftFont = Silkscreen({
 
 export const metadata: Metadata = {
   title: "TRAPMASTERS",
-  description: "TRAPMASTERS - inteligentny asystent trapowania Minecraft",
+  description: "TRAPMASTERS - darmowe trapy i schematy Minecraft",
 };
 
 export default function RootLayout({
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <AccountBanGuard>{children}</AccountBanGuard>
         <SiteSettings />
+        <Dripstones />
       </body>
     </html>
   );

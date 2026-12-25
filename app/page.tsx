@@ -5,8 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../lib/supabase/client";
-import EnchantingTablePage from "./update-1/enchant/page";
-import EnchantTradePage from "./update-1/trade/page";
 import CommunityPage from "./update-1/community/page";
 
 type Package = {
@@ -28,8 +26,6 @@ type Tab =
   | "help"
   | "recruitment"
   | "creators"
-  | "enchant"
-  | "trade"
   | "community"
   | "support-admin"
   | "recruitment-admin";
@@ -164,7 +160,7 @@ const packageTranslations = {
 };
 const translations = {
   pl: {
-    offer: "Oferta",
+    offer: "Za darmo",
     trapmaster: "TrapMaster",
     info: "Informacje",
     account: "Moje konto",
@@ -174,8 +170,8 @@ const translations = {
     heroTitle: "ZOSTAŃ",
     heroTitle2: "TRAP MASTEREM",
     heroDescription:
-      "Odkrywaj ciekawe pułapki Minecraft, poznawaj nowe pomysły i korzystaj z biblioteki TRAPMASTERS.",
-    seeOffer: "ZOBACZ OFERTĘ",
+      "Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.",
+    seeOffer: "PRZEGLĄDAJ ZA DARMO",
     myAccount: "MOJE KONTO",
     choosePlan: "WYBIERZ SWÓJ PLAN",
     ourOffer: "NASZA OFERTA",
@@ -203,14 +199,14 @@ const translations = {
     loginRequired: "Aby wysłać zamówienie, musisz się zalogować.",
     stepsTitle: "CZYM JEST",
     stepsIntro:
-      "TrapMaster pomaga dobrać odpowiednie trapy do Twojego celu i przedmiotów, które posiadasz. Wypełniasz ankietę, a program przygotowuje propozycje i instrukcje.",
-    step1: "Podajesz itemy celu poprzez wypełnienie ankiety.",
-    step2: "Wysyłasz odpowiedzi.",
+      "Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.",
+    step1: "Zakładasz darmowe konto.",
+    step2: "Wybierasz itemy, które ma Twój cel.",
     step3:
-      "Program sam dobiera do tych itemów najlepsze trapy, które przedstawia w instrukcjach i schematicu.",
+      "Strona pokazuje pasujące trapy i ich opisy.",
     step4: "Pobierasz schematic i trapujesz go!",
     stepsButton: "OTWÓRZ TRAPMASTER",
-    stepsBottom: "TY PODAJESZ ITEMY. TRAPMASTER DOBIERA TRAPY.",
+    stepsBottom: "TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.",
     infoTitle: "WAŻNA INFORMACJA",
     infoText:
       "TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.",
@@ -291,7 +287,7 @@ const translations = {
     statusUpdated: "Status został zmieniony.",
   },
   en: {
-    offer: "Offer",
+    offer: "Free",
     trapmaster: "TrapMaster",
     info: "Information",
     account: "My account",
@@ -301,8 +297,8 @@ const translations = {
     heroTitle: "BECOME A",
     heroTitle2: "TRAP MASTER",
     heroDescription:
-      "Discover Minecraft traps, explore new ideas and use the TRAPMASTERS library.",
-    seeOffer: "VIEW OFFER",
+      "Minecraft traps and schematics, completely free. You only need an account to download them.",
+    seeOffer: "BROWSE FOR FREE",
     myAccount: "MY ACCOUNT",
     choosePlan: "CHOOSE YOUR PLAN",
     ourOffer: "OUR OFFER",
@@ -330,14 +326,14 @@ const translations = {
     loginRequired: "You must log in to submit an order.",
     stepsTitle: "WHAT IS",
     stepsIntro:
-      "TrapMaster helps choose traps for your goal and available items. Complete a questionnaire and the program prepares suggestions and instructions.",
-    step1: "Enter your target's items by completing the questionnaire.",
-    step2: "Submit your answers.",
+      "Pick the items your target has and the site shows the traps and descriptions that match.",
+    step1: "Create a free account.",
+    step2: "Pick the items your target has.",
     step3:
-      "The program selects the best traps for those items and presents them in instructions and a schematic.",
+      "The site shows matching traps and their descriptions.",
     step4: "Download the schematic and build your trap!",
     stepsButton: "OPEN TRAPMASTER",
-    stepsBottom: "YOU PROVIDE THE ITEMS. TRAPMASTER SELECTS THE TRAPS.",
+    stepsBottom: "YOU PICK THE ITEMS. THE SITE SHOWS MATCHING TRAPS.",
     infoTitle: "IMPORTANT INFORMATION",
     infoText:
       "TRAPMASTERS is an independent community project. It is not an official BananaSMP.pl website and is not operated or endorsed by that server.",
@@ -530,7 +526,7 @@ export default function Home() {
     });
   }, [supabase]);
 
-  // Ustawienia jÄ™zyka i dĹşwiÄ™ku.
+  // Ustawienia języka i dźwięku.
   useEffect(() => {
     const savedMusic = localStorage.getItem(MUSIC_KEY);
     const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
@@ -584,7 +580,7 @@ export default function Home() {
     }
   }
 
-  // Konto, rola, dostÄ™p TrapMaster i ustawienia zamĂłwieĹ„.
+  // Konto, rola, dostęp TrapMaster i ustawienia zamówień.
   const loadRole = useCallback(
     async (id: string | undefined) => {
       if (!id) {
@@ -658,7 +654,7 @@ export default function Home() {
     };
   }, [supabase, loadRole, loadProfile]);
 
-  // Synchronizacja dĹşwiÄ™ku z filmem.
+  // Synchronizacja dźwięku z filmem.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -668,7 +664,7 @@ export default function Home() {
     if (musicEnabled) video.play().catch(() => {});
   }, [musicEnabled, selected]);
 
-  // Ĺadowanie forum.
+  // Ładowanie forum.
   const loadForum = useCallback(async () => {
     setForumLoading(true);
 
@@ -698,7 +694,7 @@ export default function Home() {
     setForumMessage("Post został usunięty.");
   }, [isAdmin, supabase]);
 
-  // Ĺadowanie aktywnych TrapMasterĂłw.
+  // Ładowanie aktywnych TrapMasterów.
   const loadAnnouncements = useCallback(async () => {
     setAnnouncementsLoading(true);
     const { data, error } = await supabase.from("site_announcements")
@@ -721,7 +717,7 @@ export default function Home() {
     setTrappersLoading(false);
   }, [supabase]);
 
-  // ZgĹ‚oszenia dla administratorĂłw.
+  // Zgłoszenia dla administratorów.
   const loadAdminSubmissions = useCallback(async () => {
     if (!isAdmin) return;
 
@@ -811,7 +807,7 @@ export default function Home() {
     await loadForum();
   }
 
-  // WysĹ‚anie zgĹ‚oszenia do administracji.
+  // Wysłanie zgłoszenia do administracji.
   async function submitAnnouncement() {
     if (!isAdmin || !loggedIn) return;
     if (announcementTitle.trim().length < 3 || announcementContent.trim().length < 5) {
@@ -878,7 +874,7 @@ export default function Home() {
     setTicketMessage(t.success);
   }
 
-  // WysĹ‚anie rekrutacji.
+  // Wysłanie rekrutacji.
   async function submitApplication() {
     if (!loggedIn) {
       setApplicationMessage(t.loginFirst);
@@ -935,7 +931,7 @@ export default function Home() {
     setApplicationMessage(t.success);
   }
 
-  // Zmiana statusu zgĹ‚oszenia przez administratora.
+  // Zmiana statusu zgłoszenia przez administratora.
   async function updateTicketStatus(id: string, status: string) {
     if (!isAdmin) return;
 
@@ -1099,7 +1095,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#070910] text-white">
+    <main className="min-h-screen overflow-hidden bg-[#0a0506] text-white">
       <style jsx global>{`
         @keyframes creator-scroll {
           from { transform: translateX(0); }
@@ -1146,12 +1142,12 @@ export default function Home() {
             type="video/mp4"
           />
         </video>
-        <div className="absolute inset-0 bg-[#070910]/45" />
+        <div className="absolute inset-0 bg-[#0a0506]/45" />
       </div>
 
       <div className="relative z-10">
         {/* NAWIGACJA */}
-        <header className="border-b border-white/10 bg-black/35 backdrop-blur-md">
+        <header className="relative z-50 border-b border-white/10 bg-black/35 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
             <Link href="/" className="text-2xl font-black tracking-wider">
               TRAP<span className="text-purple-500">MASTERS</span>
@@ -1172,6 +1168,7 @@ export default function Home() {
               </button>
               <button onClick={() => openTab("updates")} className="hover:text-purple-300">Aktualizacje</button>
               <button onClick={() => openTab("announcements")} className="hover:text-amber-300">Ogłoszenia</button>
+              <Link href="/update-1/creators" className="font-bold">Trap Creators</Link>
               {loggedIn && hasTrapperAccess && <Link href="/update-1" className="font-bold text-purple-300 hover:text-purple-200">Biblioteka trapów</Link>}
 
               {loggedIn && (
@@ -1230,8 +1227,8 @@ export default function Home() {
         <>
             {/* HERO */}
             <section className="mx-auto flex min-h-[650px] max-w-7xl flex-col items-center justify-center px-6 py-24 text-center">
-              <div className="mb-6 rounded-full border border-purple-400/50 bg-purple-950/40 px-5 py-2 text-sm text-purple-200">
-                {t.heroLabel}
+              <div className="tm-panel mb-6 px-8 py-4 text-2xl font-black text-red-300 md:text-4xl">
+                {language === "en" ? "100% FREE" : "100% ZA DARMO"}
               </div>
 
               <h1 className="text-5xl font-black leading-tight md:text-7xl">
@@ -1244,7 +1241,7 @@ export default function Home() {
               </p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <a href="#oferta" className="rounded-xl bg-purple-600 px-8 py-4 font-bold">
+                <a href="/update-1" className="tm-btn px-8 py-4">
                   {t.seeOffer}
                 </a>
                 <a
@@ -1285,12 +1282,12 @@ export default function Home() {
         {/* TRAPMASTER */}
         <section
           id="trapmaster"
-          className="border-y border-purple-400/20 bg-[#100b20]/90 px-6 py-24 backdrop-blur-md"
+          className="border-y border-purple-400/20 bg-[#140809]/90 px-6 py-24 backdrop-blur-md"
         >
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-3xl text-center">
               <div className="mb-5 inline-block rounded-full border border-purple-400/40 bg-purple-950/60 px-5 py-2 text-sm font-bold tracking-widest text-purple-200">
-                INTELIGENTNY ASYSTENT MINECRAFT
+                DOBÓR TRAPA
               </div>
 
               <h2 className="text-4xl font-black md:text-6xl">
@@ -1306,7 +1303,7 @@ export default function Home() {
               {[
                 { icon: "📦", step: language === "en" ? "STEP 01" : "KROK 01", description: t.step1 },
                 { icon: "📨", step: language === "en" ? "STEP 02" : "KROK 02", description: t.step2 },
-                { icon: "🤖", step: language === "en" ? "STEP 03" : "KROK 03", description: t.step3 },
+                { icon: "🔎", step: language === "en" ? "STEP 03" : "KROK 03", description: t.step3 },
                 { icon: "🗺️", step: language === "en" ? "STEP 04" : "KROK 04", description: t.step4 },
               ].map((item) => (
                 <div
@@ -1336,7 +1333,7 @@ export default function Home() {
                 </a>
               ) : (
                 <a
-                  href="#oferta"
+                  href="/update-1"
                   className="mt-8 inline-block rounded-xl border border-purple-400/50 px-9 py-4 font-black hover:bg-purple-500/20"
                 >
                   {t.seeOffer}
@@ -1356,12 +1353,6 @@ export default function Home() {
               <h3 className="text-2xl font-black">{t.infoTitle}</h3>
 
               <p className="mt-4 leading-7 text-white/85">{t.infoText}</p>
-
-              <p className="mt-4 leading-7 text-white/85">
-                {language === "pl"
-                  ? "TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany."
-                  : "TRAPMASTERS is an independent community project. It is not the official BananaSMP.pl website and is not operated or endorsed by that server."}
-              </p>
 
               <p className="mt-4 text-sm text-white/70">
                 {language === "pl" ? "Kontakt: " : "Contact: "}
@@ -1396,7 +1387,7 @@ export default function Home() {
               </h2>
             </div>
 
-            {/* Przyciski zakĹ‚adek */}
+            {/* Przyciski zakładek */}
             <div className="mb-10 flex flex-wrap justify-center gap-3">
               {tabItems.map((item) => (
                 <button
@@ -1420,7 +1411,7 @@ export default function Home() {
                 <h3 className="text-3xl font-black text-purple-200">{t.forumTitle}</h3>
                 <p className="mt-3 text-white/70">{t.forumDescription}</p>
 
-                <div className="mt-8 rounded-2xl border border-white/15 bg-[#11111c]/95 p-5">
+                <div className="mt-8 rounded-2xl border border-white/15 bg-[#140809]/95 p-5">
                   <textarea
                     value={forumContent}
                     onChange={(e) => setForumContent(e.target.value)}
@@ -1460,7 +1451,7 @@ export default function Home() {
                     forumPosts.map((post) => (
                       <article
                         key={post.id}
-                        className="rounded-2xl border border-purple-400/20 bg-[#11111c]/95 p-5"
+                        className="rounded-2xl border border-purple-400/20 bg-[#140809]/95 p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
@@ -1493,7 +1484,7 @@ export default function Home() {
                   <h3 className="text-3xl font-black">Aktualizacje</h3>
                   <span className="rounded-full border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm font-black text-green-300">Aktualna wersja: v.beta.09</span>
                 </div>
-                <article className="mt-8 rounded-2xl border border-purple-400/25 bg-[#11111c] p-6">
+                <article className="mt-8 rounded-2xl border border-purple-400/25 bg-[#140809] p-6">
                   <h4 className="text-2xl font-black text-purple-200">v.beta.09</h4>
                   <p className="mt-4 text-sm font-bold uppercase tracking-wider text-white/70">Co się zmieniło?</p>
                   <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-white/80">
@@ -1531,7 +1522,7 @@ export default function Home() {
                   {announcementsLoading ? <p className="text-white/60">{t.loading}</p> :
                    announcements.length === 0 ? <p className="rounded-xl border border-white/10 bg-black/30 p-6 text-center text-white/60">Nie ma jeszcze żadnych ogłoszeń.</p> :
                    announcements.map((announcement) => (
-                    <article key={announcement.id} className="rounded-2xl border border-amber-300/20 bg-[#11111c] p-5 md:p-6">
+                    <article key={announcement.id} className="rounded-2xl border border-amber-300/20 bg-[#140809] p-5 md:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <h4 className="text-xl font-black text-amber-100">{announcement.title}</h4>
                         <span className="text-xs text-white/45">{formatDate(announcement.created_at, language)}</span>
@@ -1545,9 +1536,7 @@ export default function Home() {
             )}
 
             {/* NOWE FUNKCJE — ZINTEGROWANE ZE STARYM INTERFEJSEM */}
-            {activeTab === "enchant" && <div className="overflow-hidden rounded-3xl border border-violet-300/20 bg-[#080912]"><EnchantingTablePage /></div>}
-            {activeTab === "trade" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><EnchantTradePage /></div>}
-            {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#080812]"><CommunityPage /></div>}
+            {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#0a0506]"><CommunityPage /></div>}
             {/* TRAPMASTERZY */}
             {activeTab === "trappers" && (
               <div className="rounded-3xl border border-purple-400/30 bg-black/70 p-6 backdrop-blur-md md:p-10">
@@ -1571,7 +1560,7 @@ export default function Home() {
                     {trappers.map((trapper, index) => (
                       <div
                         key={`${trapper.display_name}-${index}`}
-                        className="rounded-2xl border border-purple-400/25 bg-[#11111c] p-6"
+                        className="rounded-2xl border border-purple-400/25 bg-[#140809] p-6"
                       >
                         <div className="flex items-center gap-4">
                           <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-950 text-3xl">🧑‍💻</div>
@@ -1760,46 +1749,15 @@ export default function Home() {
 
             {/* TRAP CREATORS */}
             {activeTab === "creators" && (
-              <div className="overflow-hidden rounded-3xl border border-purple-400/30 bg-black/70 p-6 backdrop-blur-md md:p-10">
-                <div className="text-center">
-                  <h3 className="text-3xl font-black text-purple-200">
-                    {t.creatorsTitle}
-                  </h3>
-                  <p className="mt-3 text-white/60">{t.creatorsFuture}</p>
-                </div>
-
-                <div className="mt-10 overflow-hidden">
-                  <div className="creator-track flex gap-6">
-                    {[0, 1].map((copy) => (
-                      <div
-                        key={copy}
-                        className="flex w-[280px] flex-shrink-0 items-center gap-5 rounded-2xl border border-purple-400/30 bg-[#11111c] p-6"
-                      >
-                        <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-400/40 bg-purple-950 text-4xl">
-                          <span>🧑‍💻</span>
-                        </div>
-                        <div>
-                          <h4 className="font-black text-purple-200">
-                            MrCapybaraMc
-                          </h4>
-                          <p className="mt-1 text-sm text-white/65">{t.founder}</p>
-                          <a
-                            href="https://www.youtube.com/@MrCapybara-s"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-3 inline-block text-xs font-bold text-red-400 hover:text-red-300"
-                          >
-                            YouTube
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <div className="tm-panel p-10 text-center">
+                <h3 className="text-3xl font-black">{t.creatorsTitle}</h3>
+                <a href="/update-1/creators" className="tm-btn mt-6 inline-block">
+                  {language === "en" ? "Meet the creators" : "Zobacz Trap Creators"}
+                </a>
               </div>
             )}
 
-            {/* ADMIN: ZGĹOSZENIA */}
+            {/* ADMIN: ZGŁOSZENIA */}
             {activeTab === "support-admin" && (
               <div className="rounded-3xl border border-cyan-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
                 <h3 className="text-3xl font-black text-cyan-200">
@@ -1815,7 +1773,7 @@ export default function Home() {
                     {tickets.map((ticket) => (
                       <article
                         key={ticket.id}
-                        className="rounded-2xl border border-white/15 bg-[#11111c] p-5"
+                        className="rounded-2xl border border-white/15 bg-[#140809] p-5"
                       >
                         <div className="flex flex-wrap justify-between gap-3">
                           <h4 className="text-lg font-bold text-cyan-200">
@@ -1878,7 +1836,7 @@ export default function Home() {
                     {applications.map((application) => (
                       <article
                         key={application.id}
-                        className="rounded-2xl border border-white/15 bg-[#11111c] p-5"
+                        className="rounded-2xl border border-white/15 bg-[#140809] p-5"
                       >
                         <div className="flex flex-wrap justify-between gap-3">
                           <h4 className="text-lg font-bold text-yellow-200">

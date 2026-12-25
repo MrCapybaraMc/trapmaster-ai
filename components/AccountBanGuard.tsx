@@ -60,7 +60,7 @@ export default function AccountBanGuard({ children }: { children: React.ReactNod
 
   if (blocked) {
     return (
-      <main className="min-h-screen bg-[#080b12] text-white grid place-items-center p-6">
+      <main className="min-h-screen bg-[#0a0506] text-white grid place-items-center p-6">
         <section className="max-w-lg rounded-3xl border border-red-400/30 bg-white/5 p-8 text-center">
           <p className="text-sm font-bold tracking-widest text-red-300">TRAPMASTERS</p>
           <h1 className="mt-4 text-3xl font-black">Dostęp do konta zablokowany</h1>

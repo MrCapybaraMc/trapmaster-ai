@@ -66,25 +66,25 @@ export default function AnnouncementsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#070910] px-4 py-8 text-white md:px-8">
+    <main className="min-h-screen bg-[#0a0506] px-4 py-8 text-white md:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="text-2xl font-black tracking-wider">TRAP<span className="text-purple-400">MASTERS</span></Link>
           <nav className="flex flex-wrap gap-3 text-sm"><Link href="/forum" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Forum</Link><Link href="/aktualizacje" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Aktualizacje</Link><Link href="/" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Strona główna</Link></nav>
         </header>
-        <section className="mb-8 rounded-3xl border border-amber-400/25 bg-[#11111c] p-6 md:p-10">
+        <section className="mb-8 rounded-3xl border border-amber-400/25 bg-[#140809] p-6 md:p-10">
           <p className="text-xs font-bold tracking-[0.3em] text-amber-200">TRAPMASTERS COMMUNITY</p>
           <h1 className="mt-3 text-4xl font-black md:text-5xl">Ogłoszenia</h1>
           <p className="mt-4 text-white/70">Oficjalne komunikaty i ważne informacje od administracji.</p>
         </section>
-        {isAdmin && <section className="mb-8 rounded-2xl border border-amber-400/25 bg-[#11111c] p-6">
+        {isAdmin && <section className="mb-8 rounded-2xl border border-amber-400/25 bg-[#140809] p-6">
           <h2 className="text-xl font-black text-amber-200">Opublikuj ogłoszenie</h2>
           <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Tytuł ogłoszenia" className="mt-4 w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 outline-none focus:border-amber-300" />
           <textarea value={content} onChange={(e) => setContent(e.target.value)} maxLength={5000} rows={5} placeholder="Treść ogłoszenia..." className="mt-3 w-full rounded-xl border border-white/15 bg-black/40 p-4 outline-none focus:border-amber-300" />
           <button onClick={publish} disabled={sending} className="mt-3 rounded-xl bg-amber-500 px-6 py-3 font-bold text-black hover:bg-amber-400 disabled:opacity-50">{sending ? "Publikowanie..." : "Opublikuj"}</button>
         </section>}
         {message && <p className="mb-5 text-sm text-amber-200">{message}</p>}
-        {loading ? <p className="text-white/60">Ładowanie ogłoszeń...</p> : items.length === 0 ? <p className="rounded-2xl border border-white/10 bg-black/30 p-8 text-center text-white/60">Nie ma jeszcze żadnych ogłoszeń.</p> : <div className="space-y-4">{items.map((item) => <article key={item.id} className="rounded-2xl border border-amber-400/20 bg-[#11111c] p-6">
+        {loading ? <p className="text-white/60">Ładowanie ogłoszeń...</p> : items.length === 0 ? <p className="rounded-2xl border border-white/10 bg-black/30 p-8 text-center text-white/60">Nie ma jeszcze żadnych ogłoszeń.</p> : <div className="space-y-4">{items.map((item) => <article key={item.id} className="rounded-2xl border border-amber-400/20 bg-[#140809] p-6">
           <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-black text-amber-100">{item.title}</h2><time className="mt-2 block text-xs text-white/45">{new Date(item.created_at).toLocaleString("pl-PL")}</time></div>{isAdmin && <button onClick={() => remove(item.id)} className="rounded-lg border border-red-400/30 px-3 py-2 text-xs font-bold text-red-200 hover:bg-red-500/10">Usuń</button>}</div>
           <p className="mt-5 whitespace-pre-wrap break-words leading-7 text-white/85">{item.content}</p>
         </article>)}</div>}

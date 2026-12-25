@@ -15,8 +15,6 @@ const armorOptions = [
   "Diax zbroja 4/3",
   "Diax zbroja lub gorzej bez enchantów",
   "Netherite 4/3",
-  "Ametystowa",
-  "Szmaragdowa",
 ];
 
 const totemOptions = [
@@ -54,28 +52,12 @@ const armorColors: Record<string, {
     text: "text-zinc-200",
     dot: "bg-zinc-300",
   },
-  Ametystowa: {
-    border: "border-purple-400",
-    background: "bg-purple-500/20",
-    glow: "shadow-[0_0_35px_rgba(192,132,252,0.55)]",
-    text: "text-purple-300",
-    dot: "bg-purple-400",
-  },
-  Szmaragdowa: {
-    border: "border-emerald-400",
-    background: "bg-emerald-500/20",
-    glow: "shadow-[0_0_35px_rgba(52,211,153,0.55)]",
-    text: "text-emerald-300",
-    dot: "bg-emerald-400",
-  },
 };
 
 const armorFonts: Record<string, string> = {
   "Diax zbroja 4/3": '"Trebuchet MS", sans-serif',
-  "Diax zbroja lub gorzej bez enchantpłw": '"Comic Sans MS", cursive',
+  "Diax zbroja lub gorzej bez enchantów": '"Comic Sans MS", cursive',
   "Netherite 4/3": '"Trebuchet MS", Arial, sans-serif',
-  Ametystowa: 'Georgia, "Times New Roman", serif',
-  Szmaragdowa: '"Palatino Linotype", "Book Antiqua", serif',
 };
 
 const choiceFonts = {
@@ -136,42 +118,6 @@ function PlayerViewer({
   );
 }
 
-function MoneyRain({ burstKey }: { burstKey: number }) {
-  const symbols = Array.from({ length: 42 }, (_, index) => index);
-
-  return (
-    <div
-      key={burstKey}
-      className="money-rain pointer-events-none fixed inset-0 z-[60] overflow-hidden"
-      aria-hidden="true"
-    >
-      <div className="money-flash absolute inset-0" />
-
-      {symbols.map((index) => {
-        const left = (index * 37) % 100;
-        const delay = (index % 8) * 0.12;
-        const duration = 2.5 + (index % 5) * 0.35;
-        const size = 18 + (index % 4) * 8;
-
-        return (
-          <span
-            key={index}
-            className="money-symbol absolute -top-16 font-black text-emerald-300"
-            style={{
-              left: `${left}%`,
-              fontSize: `${size}px`,
-              animationDelay: `${delay}s`,
-              animationDuration: `${duration}s`,
-            }}
-          >
-            {index % 5 === 0 ? "âś¦" : "$"}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function TrapmasterAIPage() {
   const router = useRouter();
   // Avoid creating the browser Supabase client during Next.js server prerendering.
@@ -199,6 +145,7 @@ export default function TrapmasterAIPage() {
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("trapmasters-language");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (savedLanguage) setLanguage(savedLanguage);
 
     const handleLanguageChange = (event: Event) => {
@@ -217,8 +164,6 @@ export default function TrapmasterAIPage() {
       [armorOptions[0]]: ["Diax zbroja 4/3", "Diamond armor 4/3"],
       [armorOptions[1]]: ["Diax zbroja lub gorzej bez enchant\u00F3w", "Diamond armor or worse, without enchantments"],
       [armorOptions[2]]: ["Netherite 4/3", "Netherite 4/3"],
-      [armorOptions[3]]: ["Ametystowa", "Amethyst armor"],
-      [armorOptions[4]]: ["Szmaragdowa", "Emerald armor"],
     };
     return labels[option]?.[isEnglish ? 1 : 0] ?? option;
   };
@@ -236,12 +181,8 @@ export default function TrapmasterAIPage() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [secretPlaying, setSecretPlaying] = useState(false);
 
-  const [moneyBurst, setMoneyBurst] = useState(0);
-  const [showMoney, setShowMoney] = useState(false);
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const secretAudioRef = useRef<HTMLAudioElement>(null);
-  const moneyAudioRef = useRef<HTMLAudioElement>(null);
   const bruhAudioRef = useRef<HTMLAudioElement>(null);
   const skinClicksRef = useRef<number[]>([]);
 
@@ -271,7 +212,7 @@ export default function TrapmasterAIPage() {
 
         if (mounted) setHasAccess(true);
       } catch (error) {
-        console.error("BĹ‚Ä…d sprawdzania dostÄ™pu:", error);
+        console.error("Błąd sprawdzania dostępu:", error);
         router.replace("/");
       } finally {
         if (mounted) setCheckingAccess(false);
@@ -285,12 +226,13 @@ export default function TrapmasterAIPage() {
     };
   }, [supabase, router]);
 
-  // Odczyt wspĂłlnego ustawienia dĹşwiÄ™ku.
+  // Odczyt wspólnego ustawienia dźwięku.
   useEffect(() => {
     const saved =
       localStorage.getItem(STORAGE_KEY) ??
       localStorage.getItem(LEGACY_STORAGE_KEY);
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSoundEnabled(saved === "true");
 
     const handleMusicChange = (event: Event) => {
@@ -305,7 +247,7 @@ export default function TrapmasterAIPage() {
     };
   }, []);
 
-  // Zatrzymywanie zwykĹ‚ej muzyki i sekretnego audio po opuszczeniu strony.
+  // Zatrzymywanie zwykłej muzyki i sekretnego audio po opuszczeniu strony.
   useEffect(() => {
     return () => {
       videoRef.current?.pause();
@@ -314,8 +256,6 @@ export default function TrapmasterAIPage() {
         secretAudioRef.current.pause();
         secretAudioRef.current.currentTime = 0;
       }
-
-      moneyAudioRef.current?.pause();
       bruhAudioRef.current?.pause();
     };
   }, []);
@@ -331,18 +271,6 @@ export default function TrapmasterAIPage() {
       video.play().catch(() => {});
     }
   }, [soundEnabled, secretPlaying]);
-
-  useEffect(() => {
-    if (moneyBurst === 0) return;
-
-    setShowMoney(true);
-
-    const timeout = window.setTimeout(() => {
-      setShowMoney(false);
-    }, 10000);
-
-    return () => window.clearTimeout(timeout);
-  }, [moneyBurst]);
 
   function playEffectSound(audio: HTMLAudioElement | null) {
     if (!audio) return;
@@ -408,12 +336,12 @@ export default function TrapmasterAIPage() {
 
     image.onload = () => {
       setSkinUrl(newSkinUrl);
-      setSkinMessage("Skin zostaĹ‚ zaĹ‚adowany.");
+      setSkinMessage("Skin został załadowany.");
       setSkinLoading(false);
     };
 
     image.onerror = () => {
-      setSkinMessage("Nie udało się znaleść skina dla tego nicku.");
+      setSkinMessage("Nie udało się znaleźć skina dla tego nicku.");
       setSkinLoading(false);
     };
 
@@ -423,91 +351,40 @@ export default function TrapmasterAIPage() {
   function restoreDefaultSkin() {
     setSkinUrl(DEFAULT_SKIN);
     setNickname("ZenciaK");
-    setSkinMessage("Przywrucono domyślnego skina.");
+    setSkinMessage("Przywrócono domyślnego skina.");
   }
 
   function selectArmor(option: string) {
     setArmor(option);
 
-    if (option === "Szmaragdowa") {
-      setMoneyBurst((previous) => previous + 1);
-      playEffectSound(moneyAudioRef.current);
-    }
-
-    if (option === "Diax zbroja lub gorzej bez enchantółw") {
+    if (option === "Diax zbroja lub gorzej bez enchantów") {
       playEffectSound(bruhAudioRef.current);
     }
   }
 
-  function saveConfiguration() {
-    const configuration = {
-      armor,
-      totems,
-      puller,
-      featherFalling: totems === "Nie" ? featherFalling : null,
-      nickname,
-      skinUrl,
+  // Opens the library with the chosen items, so trap texts match them.
+  function showTraps() {
+    const fits = {
+      armor: armor === armorOptions[1] ? "Diax bez enchantów" : armor,
+      totems: totems === "Nie" ? "no" : "yes",
+      puller: puller ? "yes" : "no",
+      feather: totems === "Nie" ? (featherFalling === "Tak" ? "yes" : "no") : "any",
     };
-
-    sessionStorage.setItem(
-      "trapmasterConfiguration",
-      JSON.stringify(configuration)
-    );
-
-    alert("Konfiguracja zostaĹ‚a zapisana.");
+    router.push(`/update-1?${new URLSearchParams(fits)}`);
   }
 
   const selectedColor = armorColors[armor];
 
   if (checkingAccess || !hasAccess) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#070710] text-white">
+      <main className="flex min-h-screen items-center justify-center bg-[#0a0506] text-white">
         Sprawdzanie dostępu do TRAPMASTERS...
       </main>
     );
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070710] text-white">
-      <style jsx global>{`
-        @keyframes moneyFall {
-          0% {
-            transform: translateY(-10vh) rotate(0deg);
-            opacity: 0;
-          }
-          10% { opacity: 1; }
-          85% { opacity: 1; }
-          100% {
-            transform: translateY(115vh) rotate(540deg);
-            opacity: 0;
-          }
-        }
-
-        @keyframes moneyFlash {
-          0% { opacity: 0; }
-          12% { opacity: 0.65; }
-          35% { opacity: 0.18; }
-          55% { opacity: 0.35; }
-          100% { opacity: 0; }
-        }
-
-        .money-symbol {
-          animation-name: moneyFall;
-          animation-timing-function: linear;
-          animation-fill-mode: both;
-          text-shadow: 0 0 12px currentColor;
-        }
-
-        .money-flash {
-          background: radial-gradient(
-            ellipse at center,
-            rgba(52, 211, 153, 0.45),
-            rgba(234, 179, 8, 0.15),
-            transparent 75%
-          );
-          animation: moneyFlash 1.3s ease-out both;
-        }
-      `}</style>
+    <main className="relative min-h-screen overflow-hidden bg-[#0a0506] text-white">
 
       <video
         ref={videoRef}
@@ -519,12 +396,10 @@ export default function TrapmasterAIPage() {
         playsInline
       />
 
-      <div className="fixed inset-0 bg-[#070710]/25" />
+      <div className="fixed inset-0 bg-[#0a0506]/25" />
 
       <div className="pointer-events-none fixed -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/20 blur-[130px]" />
-      <div className="pointer-events-none fixed -right-40 bottom-10 h-96 w-96 rounded-full bg-fuchsia-600/15 blur-[130px]" />
-
-      {showMoney && <MoneyRain burstKey={moneyBurst} />}
+      <div className="pointer-events-none fixed -right-40 bottom-10 h-96 w-96 rounded-full bg-red-600/15 blur-[130px]" />
 
       <audio
         ref={secretAudioRef}
@@ -532,8 +407,6 @@ export default function TrapmasterAIPage() {
         preload="auto"
         onEnded={() => setSecretPlaying(false)}
       />
-
-      <audio ref={moneyAudioRef} src="/Songs/meney.m4a" preload="auto" />
       <audio ref={bruhAudioRef} src="/Songs/bruh.m4a" preload="auto" />
 
       <div className="relative z-10">
@@ -543,7 +416,6 @@ export default function TrapmasterAIPage() {
               onClick={() => {
                 videoRef.current?.pause();
                 secretAudioRef.current?.pause();
-                moneyAudioRef.current?.pause();
                 bruhAudioRef.current?.pause();
                 setSecretPlaying(false);
                 router.push("/");
@@ -572,7 +444,7 @@ export default function TrapmasterAIPage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-            Skonfiguruj przeciwnika, wybierz jego wyposarzenie i przygotuj projekt.
+            Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.
           </p>
         </section>
 
@@ -757,10 +629,10 @@ export default function TrapmasterAIPage() {
 
 
             <button
-              onClick={saveConfiguration}
-              className="mt-5 w-full rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 px-5 py-4 text-sm font-black tracking-wide text-white transition hover:brightness-110"
+              onClick={showTraps}
+              className="mt-5 w-full rounded-xl bg-gradient-to-r from-purple-600 to-red-600 px-5 py-4 text-sm font-black tracking-wide text-white transition hover:brightness-110"
             >
-              {isEnglish ? "SAVE CONFIGURATION" : "ZAPISZ KONFIGURACJ\u0118"}
+              {isEnglish ? "SHOW MATCHING TRAPS" : "POKAŻ PASUJĄCE TRAPY"}
             </button>
           </aside>
         </section>
@@ -768,7 +640,7 @@ export default function TrapmasterAIPage() {
         <footer className="border-t border-white/10 bg-black/20 px-6 py-6 text-center">
           <p className="text-xs tracking-wide text-white/55">Video from Lecato</p>
           <p className="mt-2 text-xs text-white/40">
-            TRAPMASTERS Â© {new Date().getFullYear()}
+            TRAPMASTERS © {new Date().getFullYear()}
           </p>
         </footer>
       </div>

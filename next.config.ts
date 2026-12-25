@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  outputFileTracingIncludes: {
+    "/api/schematics": ["./private/schematics/**/*"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

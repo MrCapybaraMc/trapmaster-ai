@@ -1,0 +1,133 @@
+"use client";
+
+import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from "react";
+import TopBar from "@/components/TopBar";
+import { createClient } from "@/lib/supabase/client";
+import { ARMORS } from "@/lib/traps";
+
+type Profile = { nickname: string; bio: string; minecraft_nick: string; accent: string; banner: string; favorite_armor: string; avatar_url: string | null };
+const EMPTY: Profile = { nickname: "", bio: "", minecraft_nick: "", accent: "red", banner: "dripstone", favorite_armor: "", avatar_url: null };
+const BANNERS: Record<string, string> = {
+  dripstone: "linear-gradient(135deg,#3b0a0a,#7f1d1d 45%,#140809)",
+  lava: "linear-gradient(135deg,#7c2d12,#dc2626 50%,#450a0a)",
+  obsidian: "linear-gradient(135deg,#000,#1c0b12 60%,#3b0764)",
+};
+const ACCENTS = [["red", "Czerwony"], ["crimson", "Karmazyn"], ["ember", "Lawa"], ["bone", "Kość"]] as const;
+type Named = { id: string; title: string };
+type Joined = { traps: Named | Named[] | null };
+const titles = (rows: unknown) => ((rows ?? []) as Joined[]).flatMap((r) => (Array.isArray(r.traps) ? r.traps : r.traps ? [r.traps] : []));
+
+export default function AccountPage() {
+  const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
+  const [user, setUser] = useState<{ id: string; email?: string } | null | undefined>(undefined);
+  const [profile, setProfile] = useState<Profile>(EMPTY);
+  const [favorites, setFavorites] = useState<Named[]>([]);
+  const [downloads, setDownloads] = useState<Named[]>([]);
+  const [usesPuller, setUsesPuller] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const load = useCallback(async () => {
+    const { data: auth } = await db.auth.getUser();
+    setUser(auth.user);
+    if (!auth.user) return;
+    const [{ data: row, error }, { data: favs }, { data: got }, { data: settings }] = await Promise.all([
+      db.from("profiles").select("nickname,bio,minecraft_nick,accent,banner,favorite_armor,avatar_url").eq("user_id", auth.user.id).maybeSingle(),
+      db.from("trap_favorites").select("traps(id,title)"),
+      db.from("tm_download_events").select("traps(id,title)").eq("user_id", auth.user.id).order("downloaded_at", { ascending: false }).limit(20),
+      db.from("tm_user_settings").select("uses_puller").eq("user_id", auth.user.id).maybeSingle(),
+    ]);
+    if (error) setMessage("Nie udało się wczytać profilu: " + error.message);
+    if (row) setProfile({ ...EMPTY, ...row, nickname: row.nickname ?? "", minecraft_nick: row.minecraft_nick ?? "" });
+    setFavorites(titles(favs));
+    setDownloads(titles(got));
+    setUsesPuller(settings?.uses_puller ?? false);
+  }, [db]);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { void load(); }, [load]);
+
+  const set = (change: Partial<Profile>) => setProfile((p) => ({ ...p, ...change }));
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    if (!user) return;
+    const { error } = await db.from("profiles").update({
+      nickname: profile.nickname.trim(), bio: profile.bio.trim(), minecraft_nick: profile.minecraft_nick.trim() || null,
+      accent: profile.accent, banner: profile.banner, favorite_armor: profile.favorite_armor,
+    }).eq("user_id", user.id);
+    if (error) { setMessage(error.message); return; }
+    localStorage.setItem("trapmasters-accent", profile.accent);
+    document.documentElement.dataset.accent = profile.accent;
+    setMessage("Zapisano.");
+  }
+
+  async function uploadAvatar(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file || !user) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) { setMessage("Wybierz PNG, JPG lub WEBP do 3 MB."); return; }
+    const target = `${user.id}/avatar.${file.type.split("/")[1]}`;
+    const { error: uploadError } = await db.storage.from("avatars").upload(target, file, { upsert: true, contentType: file.type });
+    if (uploadError) { setMessage(uploadError.message); return; }
+    const avatar_url = `${db.storage.from("avatars").getPublicUrl(target).data.publicUrl}?v=${Date.now()}`;
+    const { error } = await db.from("profiles").update({ avatar_url }).eq("user_id", user.id);
+    if (error) setMessage(error.message); else set({ avatar_url });
+  }
+
+  async function savePuller(next: boolean) {
+    setUsesPuller(next);
+    const { error } = await db.from("tm_user_settings").upsert({ user_id: user!.id, uses_puller: next }, { onConflict: "user_id" });
+    setMessage(error ? error.message : "Zapisano.");
+  }
+
+  const mc = /^[A-Za-z0-9_]{3,16}$/.test(profile.minecraft_nick) ? profile.minecraft_nick : null;
+
+  return (
+    <main className="min-h-screen px-4 py-8 text-white sm:px-8">
+      <div className="mx-auto max-w-4xl">
+        <TopBar active="/account" />
+        {user === undefined && <p>Ładowanie konta…</p>}
+        {user === null && <div className="tm-panel p-8 text-center"><h1 className="text-3xl font-black">Moje konto</h1><a href="/login" className="tm-btn mt-5 inline-block">Zaloguj się / Załóż konto</a></div>}
+        {user && <>
+          <section className="tm-panel overflow-hidden">
+            <div className="h-32" style={{ background: BANNERS[profile.banner] ?? BANNERS.dripstone }} />
+            <div className="flex flex-wrap items-end gap-4 p-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={profile.avatar_url ?? (mc ? `https://mc-heads.net/avatar/${mc}/96` : "/skins/zenek.png")} alt="" className="-mt-16 h-24 w-24 rounded-2xl border-4 border-red-600 bg-black object-cover" />
+              <div><h1 className="text-3xl font-black">{profile.nickname || "Gracz"}</h1><p className="text-sm text-white/50">{user.email}</p></div>
+              <p className="w-full whitespace-pre-wrap text-white/80">{profile.bio}</p>
+              {profile.favorite_armor && <span className="tm-chip">Ulubiona zbroja: {profile.favorite_armor}</span>}
+            </div>
+          </section>
+
+          {message && <p role="status" className="tm-panel mt-4 p-3">{message}</p>}
+
+          <form onSubmit={save} className="tm-panel mt-6 grid gap-4 p-6 md:grid-cols-2">
+            <h2 className="text-2xl font-black md:col-span-2">Personalizacja</h2>
+            <label className="text-sm">Nick<input className="tm-input mt-1" required maxLength={32} value={profile.nickname} onChange={(e) => set({ nickname: e.target.value })} /></label>
+            <label className="text-sm">Nick Minecraft<input className="tm-input mt-1" maxLength={16} pattern="[A-Za-z0-9_]{3,16}" value={profile.minecraft_nick} onChange={(e) => set({ minecraft_nick: e.target.value })} /></label>
+            <label className="text-sm md:col-span-2">O mnie<textarea className="tm-input mt-1" rows={3} maxLength={500} value={profile.bio} onChange={(e) => set({ bio: e.target.value })} /></label>
+            <label className="text-sm">Baner<select className="tm-input mt-1" value={profile.banner} onChange={(e) => set({ banner: e.target.value })}><option value="dripstone">Dripstone</option><option value="lava">Lawa</option><option value="obsidian">Obsydian</option></select></label>
+            <label className="text-sm">Ulubiona zbroja<select className="tm-input mt-1" value={profile.favorite_armor} onChange={(e) => set({ favorite_armor: e.target.value })}><option value="">—</option>{ARMORS.map((a) => <option key={a}>{a}</option>)}</select></label>
+            <div className="text-sm">Kolor nagłówków<div className="mt-2 flex flex-wrap gap-2">{ACCENTS.map(([key, label]) => <button key={key} type="button" className="tm-chip" aria-pressed={profile.accent === key} onClick={() => set({ accent: key })}>{label}</button>)}</div></div>
+            <label className="text-sm">Avatar (PNG/JPG/WEBP do 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full" onChange={uploadAvatar} /></label>
+            <label className="flex items-center gap-2 text-sm md:col-span-2"><input type="checkbox" checked={usesPuller} onChange={(e) => void savePuller(e.target.checked)} /> Korzystam z Pullera (ukryj backupy dla graczy bez Pullera)</label>
+            <div className="flex flex-wrap gap-3 md:col-span-2">
+              <button className="tm-btn">Zapisz profil</button>
+              <button type="button" className="tm-ghost" onClick={() => void db.auth.signOut().then(() => window.location.assign("/"))}>Wyloguj się</button>
+            </div>
+          </form>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {([["Ulubione trapy", favorites], ["Ostatnio pobierane", downloads]] as const).map(([label, list]) => (
+              <section key={label} className="tm-panel p-5">
+                <h2 className="mb-3 text-xl font-bold">{label}</h2>
+                {list.map((t, i) => <p key={`${t.id}-${i}`} className="border-b border-white/10 py-2">{t.title}</p>)}
+                {!list.length && <p className="text-white/50">Jeszcze pusto.</p>}
+              </section>
+            ))}
+          </div>
+        </>}
+      </div>
+    </main>
+  );
+}

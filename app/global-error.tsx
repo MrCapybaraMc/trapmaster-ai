@@ -9,7 +9,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <html lang="pl">
-      <body style={{ minHeight: "100vh", margin: 0, display: "grid", placeItems: "center", padding: 24, background: "#080b12", color: "white", fontFamily: "system-ui" }}>
+      <body style={{ minHeight: "100vh", margin: 0, display: "grid", placeItems: "center", padding: 24, background: "#0a0506", color: "white", fontFamily: "system-ui" }}>
         <main style={{ maxWidth: 520, textAlign: "center" }}>
           <p style={{ color: "#67e8f9", fontWeight: 800, letterSpacing: 3 }}>TRAPMASTERS</p>
           <h1 style={{ fontSize: 30, fontWeight: 900, marginTop: 16 }}>Błąd uruchamiania strony</h1>

@@ -1,230 +1,222 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import TopBar from "@/components/TopBar";
+import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
+import { BUILTIN_SCHEMATICS } from "@/lib/schematics";
+import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, safeUrl, trapMatches, variantTexts, type Fit, type Selection, type Trap } from "@/lib/traps";
 
-type Review = {id:string;user_id:string;rating:number;body:string;created_at:string};
-type Trap = {
-  id: string; title: string; summary: string; description: string;
-  video_url: string | null; extra_video_url: string | null; schematic_url: string | null; instructions: string;
-  armor_types: string[]; puller: boolean; totems: boolean; feather_falling: boolean;
-  servers: string[]; trap_type: string; collection: "traps" | "library" | "backup";
-  created_by: string; published: boolean;
-};
+type Review = { user_id: string; rating: number; body: string };
 
-type TrapForm = { title:string; summary:string; description:string; video_url:string; extra_video_url:string; schematic_url:string; instructions:string; armor_types:string[]; puller:boolean; totems:boolean; feather_falling:boolean; servers:string[]; trap_type:string; collection:Trap["collection"] };
+function youtubeId(url: string) {
+  return url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/)?.[1];
+}
 
-const emptyTrap: TrapForm = {
-  title: "", summary: "", description: "", video_url: "", extra_video_url: "", schematic_url: "",
-  instructions: "", armor_types: [] as string[], puller: false, totems: false,
-  feather_falling: false, servers: [] as string[], trap_type: "standard",
-  collection: "traps" as const,
-};
+function Recording({ url }: { url: string }) {
+  const id = youtubeId(url);
+  if (id) return <iframe className="aspect-video w-full rounded-xl" src={`https://www.youtube-nocookie.com/embed/${id}`} title="Nagranie" allowFullScreen />;
+  if (/\.(mp4|webm)(\?|$)/i.test(url)) return <video className="aspect-video w-full rounded-xl bg-black" src={url} controls preload="metadata" />;
+  return <a href={url} target="_blank" rel="noreferrer" className="tm-ghost inline-block">Otwórz nagranie</a>;
+}
 
-export default function UpdateOnePage() {
-  const [supabase] = useState(() => typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient());
+export default function TrapLibraryPage() {
+  const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
+  const [userId, setUserId] = useState<string | null>(null);
+  const [roles, setRoles] = useState<string[]>([]);
   const [traps, setTraps] = useState<Trap[]>([]);
-  const [selected, setSelected] = useState<Trap | null>(null);
-  const [tab, setTab] = useState<"traps" | "library" | "backup">("traps");
+  const [creators, setCreators] = useState<CreatorOption[]>([]);
+  const [selection, setSelection] = useState<Selection>(ANY_SELECTION);
+  const [collection, setCollection] = useState<Trap["collection"]>("traps");
   const [search, setSearch] = useState("");
-  const [armor, setArmor] = useState("all");
-  const [puller, setPuller] = useState("all");
-  const [totems, setTotems] = useState("all");
-  const [feather, setFeather] = useState("all");
-  const [form, setForm] = useState<TrapForm>(emptyTrap);
-  const [showForm, setShowForm] = useState(false);
+  const [server, setServer] = useState("");
+  const [type, setType] = useState("");
+  const [composer, setComposer] = useState<{ editing: Trap | null } | null>(null);
+  const [reviews, setReviews] = useState<Record<string, Review[]>>({});
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [videoMuted, setVideoMuted] = useState(true);
-  const backgroundVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [extraFilter, setExtraFilter] = useState("all");
-  const [trapTypeFilter, setTrapTypeFilter] = useState("all");
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0 });
-  const [reviewList,setReviewList]=useState<Review[]>([]);
-  const [editingTrap, setEditingTrap] = useState<string | null>(null);
-  const [userId, setUserId] = useState("");
-  const [loginRequired, setLoginRequired] = useState(false);
-  const [authChecked, setAuthChecked] = useState(false);
-  const [isStaff, setIsStaff] = useState(false);
-  const [canAddTrap, setCanAddTrap] = useState(false);
 
   const load = useCallback(async () => {
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) {
-      setUserId(""); setIsStaff(false); setCanAddTrap(false); setLoginRequired(true); setAuthChecked(true); setTraps([]); return;
-    }
-    setLoginRequired(false); setAuthChecked(true);
-    if (auth.user) {
-      setUserId(auth.user.id);
-      const { data: roleRows } = await supabase.from("user_roles").select("role").eq("user_id",auth.user.id);
-      const roles = (roleRows ?? []).map((row:{role:string}) => row.role);
-      setIsStaff(roles.some((role:string)=>["admin","headadmin","owner"].includes(role)));
-      setCanAddTrap(roles.some((role:string)=>["trapcreator","admin","headadmin","owner"].includes(role)));
-      const { data: preferences } = await supabase.from("tm_user_settings").select("videos_muted").eq("user_id",auth.user.id).maybeSingle();
-      setVideoMuted(preferences?.videos_muted ?? true);
-    }
-    const { data, error } = await supabase.from("traps").select("*").eq("published",true).order("created_at", { ascending: false });
-    if (error) { setMessage("Nie udało się pobrać katalogu. Sprawdź konfigurację bazy beta."); return; }
-    setTraps((data ?? []) as Trap[]);
-  }, [supabase]);
-
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { void load(); }, [load]);
+    const { data: auth } = await db.auth.getUser();
+    if (!auth.user) { setUserId(""); return; }
+    setUserId(auth.user.id);
+    const [{ data: roleRows }, { data: rows, error }, { data: directory }] = await Promise.all([
+      db.from("user_roles").select("role").eq("user_id", auth.user.id),
+      db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false }),
+      db.rpc("tm_creator_directory"),
+    ]);
+    setRoles((roleRows ?? []).map((row: { role: string }) => row.role));
+    if (error) setMessage("Nie udało się pobrać trapów: " + error.message);
+    setTraps((rows ?? []) as Trap[]);
+    setCreators(((directory ?? []) as { user_id: string; account_nick: string | null; minecraft_username: string | null }[])
+      .map((c) => ({ user_id: c.user_id, name: c.account_nick ?? c.minecraft_username ?? "TrapCreator" })));
+  }, [db]);
 
   useEffect(() => {
-    if (!userId || !search.trim()) return;
-    const timer = window.setTimeout(() => { void supabase.from("tm_search_events").insert({ user_id:userId, search_term:search.trim() }); }, 800);
-    return () => window.clearTimeout(timer);
-  }, [search,userId,supabase]);
+    // Filters chosen in the item picker arrive in the address.
+    const query = new URLSearchParams(window.location.search);
+    const fit = (key: string): Fit => (query.get(key) === "yes" ? "yes" : query.get(key) === "no" ? "no" : "any");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather") });
+    void load();
+  }, [load]);
 
-  const visible = useMemo(() => traps.filter((trap) => {
-    if (tab === "backup" ? trap.collection !== "backup" : trap.collection === "backup") return false;
-    if (search && !`${trap.title} ${trap.summary} ${trap.description}`.toLowerCase().includes(search.toLowerCase())) return false;
-    if (armor !== "all" && !trap.armor_types.includes(armor)) return false;
-    if (puller !== "all" && trap.puller !== (puller === "yes")) return false;
-    if (totems !== "all" && trap.totems !== (totems === "yes")) return false;
-    if (feather !== "all" && trap.feather_falling !== (feather === "yes")) return false;
-    if (extraFilter !== "all" && !trap.servers.includes(extraFilter)) return false;
-    if (trapTypeFilter !== "all" && trap.trap_type !== trapTypeFilter) return false;
-    return true;
-  }), [traps, tab, search, armor, puller, totems, feather, extraFilter, trapTypeFilter]);
+  const staff = roles.some((r) => ["admin", "headadmin", "owner"].includes(r));
+  const canAdd = staff || roles.includes("trapcreator");
 
-  async function saveTrap(event: React.FormEvent) {
-    event.preventDefault();
-    if (!canAddTrap || (!isStaff && editingTrap && !traps.some((trap) => trap.id === editingTrap && trap.created_by === userId))) { setMessage("Brak uprawnień do dodania lub edycji tego trapa."); return; }
-    setBusy(true); setMessage("");
-    const payload = { ...form, video_url: form.video_url || null, extra_video_url: form.extra_video_url || null, schematic_url: form.schematic_url || null, updated_by: userId, published: true };
-    const { error } = editingTrap
-      ? await supabase.from("traps").update(payload).eq("id", editingTrap)
-      : await supabase.from("traps").insert({ ...payload, created_by: userId });
-    setBusy(false);
+  async function save(blob: Blob, name: string) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  async function downloadBuiltin(file: string) {
+    const { data } = await db.auth.getSession();
+    const response = await fetch(`/api/schematics?file=${encodeURIComponent(file)}`, { headers: { Authorization: `Bearer ${data.session?.access_token ?? ""}` } });
+    if (!response.ok) { setMessage("Nie udało się pobrać schematu."); return; }
+    await save(await response.blob(), file.split("/")[1]);
+  }
+
+  async function downloadTrap(trap: Trap) {
+    const { error } = await db.rpc("tm_record_trap_download", { p_trap_id: trap.id });
     if (error) { setMessage(error.message); return; }
-    setForm(emptyTrap); setEditingTrap(null); setShowForm(false); setMessage(editingTrap ? "Trap zaktualizowany." : "Trap dodany."); await load();
+    if (trap.schematic_path) {
+      const { data, error: fileError } = await db.storage.from("trap-schematics").download(trap.schematic_path);
+      if (fileError || !data) { setMessage("Nie udało się pobrać pliku."); return; }
+      await save(data, trap.schematic_path.split("/").pop()!.replace(/^[0-9a-f-]{36}-/, ""));
+    } else if (safeUrl(trap.schematic_url)) {
+      window.location.assign(trap.schematic_url!);
+    }
   }
 
-  async function downloadSchematic(trap: Trap) {
-    if (!trap.schematic_url) return;
-    const { error } = await supabase.rpc("tm_record_trap_download", { p_trap_id: trap.id });
-    if (error) { setMessage(error.message); return; }
-    window.location.assign(trap.schematic_url);
+  async function showReviews(id: string) {
+    const { data } = await db.from("trap_reviews").select("user_id,rating,body").eq("trap_id", id).order("created_at", { ascending: false });
+    setReviews((all) => ({ ...all, [id]: (data ?? []) as Review[] }));
   }
 
-  async function openTrap(trap: Trap) {
-    setSelected(trap);
-    await supabase.from("trap_views").insert({ user_id: userId, trap_id: trap.id });
-    const { data } = await supabase.from("trap_reviews").select("id,user_id,rating,body,created_at").eq("trap_id", trap.id).order("created_at",{ascending:false});
-    const reviews = (data ?? []) as Review[]; setReviewList(reviews);
-    const ratings = reviews.map((item) => item.rating);
-    setReviewSummary({ count: ratings.length, average: ratings.length ? ratings.reduce((a:number,b:number)=>a+b,0)/ratings.length : 0 });
-  }
-
-  function editTrap(trap: Trap) {
-    setEditingTrap(trap.id);
-    setForm({ title:trap.title, summary:trap.summary, description:trap.description, video_url:trap.video_url??"", extra_video_url:trap.extra_video_url??"", schematic_url:trap.schematic_url??"", instructions:trap.instructions, armor_types:trap.armor_types??[], puller:trap.puller, totems:trap.totems, feather_falling:trap.feather_falling, servers:trap.servers??[], trap_type:trap.trap_type, collection:trap.collection });
-    setShowForm(true); setSelected(null);
-  }
-
-  function toggleCompare(trapId: string) {
-    setCompareIds(current => current.includes(trapId) ? current.filter(id=>id!==trapId) : current.length<3 ? [...current,trapId] : current);
-  }
-
-  async function toggleFavorite(trapId: string) {
-    const { data: existing } = await supabase.from("trap_favorites").select("trap_id").eq("trap_id", trapId).maybeSingle();
-    const result = existing
-      ? await supabase.from("trap_favorites").delete().eq("trap_id", trapId)
-      : await supabase.from("trap_favorites").insert({ trap_id: trapId, user_id: userId });
-    setMessage(result.error ? result.error.message : existing ? "Usunięto z ulubionych." : "Dodano do ulubionych.");
-  }
-
-  async function addReview(trapId: string) {
-    const raw = window.prompt("Ocena 1–10:");
-    const rating = Number(raw);
+  async function rate(id: string) {
+    const rating = Number(window.prompt("Ocena 1–10:"));
     if (!Number.isInteger(rating) || rating < 1 || rating > 10) return;
     const body = window.prompt("Krótka opinia (opcjonalnie):") ?? "";
-    const { error } = await supabase.from("trap_reviews").upsert({ trap_id: trapId, user_id: userId, rating, body }, { onConflict: "trap_id,user_id" });
+    const { error } = await db.from("trap_reviews").upsert({ trap_id: id, user_id: userId, rating, body }, { onConflict: "trap_id,user_id" });
     setMessage(error ? error.message : "Opinia zapisana.");
-    if (!error && selected) await openTrap(selected);
+    if (!error) await showReviews(id);
   }
 
-  async function deleteTrap(trapId: string) {
-    if (!isStaff || !window.confirm("Usunąć ten trap?")) return;
-    const { error } = await supabase.from("traps").delete().eq("id",trapId);
-    setMessage(error ? error.message : "Trap usunięty.");
-    if (!error) { setSelected(null); await load(); }
+  async function favorite(id: string) {
+    const { error } = await db.from("trap_favorites").upsert({ trap_id: id, user_id: userId }, { onConflict: "user_id,trap_id", ignoreDuplicates: true });
+    setMessage(error ? error.message : "Dodano do ulubionych.");
   }
 
-  async function deleteReview(trapId: string) {
-    if (!window.confirm("Usunąć swoją opinię?")) return;
-    const { error } = await supabase.from("trap_reviews").delete().eq("trap_id",trapId).eq("user_id",userId);
-    setMessage(error ? error.message : "Opinia usunięta.");
-    if (!error && selected) await openTrap(selected);
-  }
-
-  async function reportTrap(trapId: string) {
-    const categoryInput = window.prompt("Co jest nieaktualne? Wpisz: schematic, video, instructions lub other", "other");
-    if (!categoryInput) return;
-    const category = ["schematic","video","instructions","other"].includes(categoryInput.trim().toLowerCase()) ? categoryInput.trim().toLowerCase() : "other";
-    const details = window.prompt("Opisz problem:");
+  async function report(id: string) {
+    const details = window.prompt("Co jest nie tak z tym trapem?");
     if (!details?.trim()) return;
-    const { error } = await supabase.from("trap_bug_reports").insert({ trap_id: trapId, user_id: userId, category, details });
+    const { error } = await db.from("trap_bug_reports").insert({ trap_id: id, user_id: userId, category: "other", details });
     setMessage(error ? error.message : "Zgłoszenie wysłane.");
   }
 
-  const inputClass = "w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-white";
-  if (!authChecked) return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><p className="text-lg font-bold">Sprawdzanie konta…</p></main>;
-  if (loginRequired) return <main className="min-h-screen bg-[#070910] px-4 py-16 text-center text-white"><div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-8"><h1 className="text-3xl font-black">Do korzystania z TrapMasters potrzebujesz konta</h1><p className="mt-3 text-white/65">Załóż darmowe konto lub zaloguj się, aby przeglądać i pobierać schematy oraz korzystać ze społeczności.</p><div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/login" className="rounded-xl bg-purple-600 px-6 py-3 font-bold">Zaloguj się / Załóż konto</a><a href="/update-1/stats" className="rounded-xl border border-white/20 px-6 py-3 font-bold">Statystyki strony</a></div></div></main>;
+  async function remove(id: string) {
+    if (!window.confirm("Usunąć ten trap?")) return;
+    const { error } = await db.from("traps").delete().eq("id", id);
+    setMessage(error ? error.message : "Trap usunięty.");
+    if (!error) await load();
+  }
+
+  const visible = traps.filter((trap) =>
+    trap.collection === collection &&
+    trapMatches(trap, selection) &&
+    (!server || trap.servers?.includes(server)) &&
+    (!type || trap.trap_type === type) &&
+    `${trap.title} ${trap.description} ${trap.author_name}`.toLowerCase().includes(search.toLowerCase()));
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070910] px-4 py-8 text-white sm:px-8">
-      <video ref={backgroundVideoRef} key={tab} className="fixed inset-0 h-full w-full object-cover" src="/videos/ender-bg.mp4" autoPlay loop muted={videoMuted} playsInline />
-      <div className="fixed inset-0 bg-[#070910]/45" />
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-black/35 px-4 py-5 backdrop-blur-md">
-          <div><p className="text-xs font-bold tracking-[.3em] text-purple-300">TRAPMASTERS</p><h1 className="mt-2 text-4xl font-black">Biblioteka trapów</h1><p className="mt-2 text-white/60">Trapy, instrukcje i schematy społeczności</p></div>
-<nav className="flex flex-wrap gap-2"><Link href="/update-1/stats" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Statystyki</Link><Link href="/update-1/community" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Społeczność</Link><Link href="/update-1/account" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Konto</Link>{isStaff && <Link href="/update-1/admin" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Panel</Link>}<Link href="/update-1/creators" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Twórcy</Link><Link href="/update-1/opinions" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Opinie</Link><Link href="/" className="rounded-xl border border-white/15 px-3 py-2 text-sm">Powrót</Link></nav>
-        </header>
-        <nav className="mb-5 flex flex-wrap gap-2">
-          {(["traps","library","backup"] as const).map((item) => <button key={item} onClick={() => { setTab(item); setSelected(null); }} className={`rounded-xl px-4 py-2 text-sm font-bold ${tab===item?"bg-purple-600":"bg-white/10"}`}>{item==="traps"?"Trapy":item==="library"?"Biblioteka":"Backupy"}</button>)}
-          {canAddTrap && <button onClick={() => { setEditingTrap(null); setForm(emptyTrap); setShowForm((v)=>!v); }} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold">+ Dodaj trap</button>}
-          {isStaff && <span className="self-center text-xs text-purple-200">Panel moderacji</span>}
-          {!canAddTrap && <span className="self-center text-xs text-white/60">Dodawanie trapów dostępne dla Trap Creators i administracji</span>}
-        </nav>
-        {message && <p role="status" className="mb-4 rounded-xl border border-white/10 bg-white/5 p-3 text-sm">{message}</p>}
-        {showForm && <form onSubmit={saveTrap} className="mb-6 grid gap-3 rounded-2xl border border-purple-400/30 bg-white/5 p-5 md:grid-cols-2">
-          <input className={inputClass} placeholder="Nazwa trapa" required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/>
-          <input className={inputClass} placeholder="Krótki opis" value={form.summary} onChange={e=>setForm({...form,summary:e.target.value})}/>
-          <input className={inputClass} placeholder="Link do filmu" value={form.video_url} onChange={e=>setForm({...form,video_url:e.target.value})}/>
-          <input className={inputClass} placeholder="Dodatkowy film instruktażowy" value={form.extra_video_url} onChange={e=>setForm({...form,extra_video_url:e.target.value})}/>
-          <input className={inputClass} placeholder="Link do schematu" value={form.schematic_url} onChange={e=>setForm({...form,schematic_url:e.target.value})}/>
-          <textarea className={inputClass+" md:col-span-2"} placeholder="Instrukcja budowy" value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})}/>
-          <textarea className={inputClass+" md:col-span-2"} placeholder="Pełny opis" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/>
-          <select className={inputClass} value={form.collection} onChange={e=>setForm({...form,collection:e.target.value as typeof form.collection})}><option value="traps">Trapy</option><option value="library">Biblioteka</option>{isStaff && <option value="backup">Backup</option>}</select>
-          <select className={inputClass} value={form.trap_type} onChange={e=>setForm({...form,trap_type:e.target.value})}><option value="standard">Standardowy</option><option value="piston">Piston trap</option><option value="railgun">Railgun</option></select>
-          <div className="flex flex-wrap gap-4 md:col-span-2">{["Diax zbroja 4/3","Diax bez enchantów","Netherite 4/3","Ametystowa","Szmaragdowa"].map(x=><label key={x} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.armor_types.includes(x)} onChange={e=>setForm({...form,armor_types:e.target.checked?[...form.armor_types,x]:form.armor_types.filter(v=>v!==x)})}/>{x}</label>)}</div>
-          <div className="flex flex-wrap gap-5 md:col-span-2">{([["puller","Puller"],["totems","Totemy"],["feather_falling","Feather Falling"]] as const).map(([key,label])=><label key={key} className="flex items-center gap-2"><input type="checkbox" checked={form[key]} onChange={e=>setForm({...form,[key]:e.target.checked})}/>{label}</label>)}</div>
-          <div className="flex flex-wrap gap-4 md:col-span-2">{["BananaSMP","Hoplite"].map(x=><label key={x} className="flex items-center gap-2"><input type="checkbox" checked={form.servers.includes(x)} onChange={e=>setForm({...form,servers:e.target.checked?[...form.servers,x]:form.servers.filter(v=>v!==x)})}/>{x}</label>)}</div>
-          <button disabled={busy} className="rounded-xl bg-purple-600 px-5 py-3 font-bold disabled:opacity-50">{busy?"Zapisywanie…":editingTrap?"Zapisz zmiany":"Zapisz trap"}</button>
-        </form>}
-        <section className="mb-5 grid gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 md:grid-cols-5">
-          <input className={inputClass} placeholder="Szukaj trapa…" value={search} onChange={e=>setSearch(e.target.value)}/>
-          <select className={inputClass} value={armor} onChange={e=>setArmor(e.target.value)}><option value="all">Każda zbroja</option>{["Diax zbroja 4/3","Diax bez enchantów","Netherite 4/3","Ametystowa","Szmaragdowa"].map(x=><option key={x}>{x}</option>)}</select>
-          <select className={inputClass} value={puller} onChange={e=>setPuller(e.target.value)}><option value="all">Puller: dowolny</option><option value="yes">Z Pullerem</option><option value="no">Bez Pullera</option></select>
-          <select className={inputClass} value={totems} onChange={e=>setTotems(e.target.value)}><option value="all">Totemy: dowolnie</option><option value="yes">Z totemami</option><option value="no">Bez totemów</option></select>
-          <select className={inputClass} value={feather} onChange={e=>setFeather(e.target.value)}><option value="all">Feather Falling: dowolnie</option><option value="yes">Z Feather Falling</option><option value="no">Bez Feather Falling</option></select>
-          <select className={inputClass} value={extraFilter} onChange={e=>setExtraFilter(e.target.value)}><option value="all">Serwer: dowolny</option><option value="BananaSMP">BananaSMP</option><option value="Hoplite">Hoplite</option></select>
-          <select className={inputClass} value={trapTypeFilter} onChange={e=>setTrapTypeFilter(e.target.value)}><option value="all">Typ: dowolny</option><option value="piston">Piston trap</option><option value="railgun">Railgun</option></select>
-        </section>
-        {selected ? <article className="rounded-2xl border border-purple-400/30 bg-white/5 p-6">
-          <button onClick={()=>setSelected(null)} className="mb-4 text-sm text-purple-300">← Wróć do listy</button><h2 className="text-3xl font-black">{selected.title}</h2><p className="mt-2 text-white/70">{selected.summary}</p><p className="mt-4 whitespace-pre-wrap">{selected.description}</p><p className="mt-3 text-sm text-white/60">Średnia ocena: {reviewSummary.average.toFixed(1)}/10 ({reviewSummary.count} ocen)</p><section className="mt-5 rounded-xl bg-black/20 p-4"><h3 className="font-bold">Opinie użytkowników</h3><div className="mt-3 space-y-3">{reviewList.map(review=><article key={review.id} className="border-b border-white/10 pb-3"><div className="flex justify-between gap-2"><strong>{review.user_id===userId?"Twoja opinia":"Użytkownik"}</strong><span className="text-sm text-amber-200">{review.rating}/10</span></div><p className="mt-1 whitespace-pre-wrap text-sm text-white/70">{review.body}</p></article>)}{!reviewList.length&&<p className="text-sm text-white/50">Brak opinii. Możesz dodać pierwszą.</p>}</div></section><h3 className="mt-5 font-bold">Instrukcja</h3><p className="mt-2 whitespace-pre-wrap text-white/80">{selected.instructions||"Brak instrukcji."}</p>
-          <div className="mt-5 flex flex-wrap gap-3">{selected.video_url&&<a className="rounded-xl bg-red-600 px-4 py-2" href={selected.video_url} target="_blank" rel="noreferrer">Otwórz film</a>}{(selected.feather_falling||selected.totems)&&!selected.puller&&selected.extra_video_url&&<a className="rounded-xl bg-red-800 px-4 py-2" href={selected.extra_video_url} target="_blank" rel="noreferrer">Dodatkowy film</a>}{selected.schematic_url&&<button type="button" className="rounded-xl bg-blue-600 px-4 py-2" onClick={() => void downloadSchematic(selected)}>Pobierz schemat</button>}</div>
-          {(!selected.feather_falling&&!selected.totems)&&<p className="mt-5 rounded-xl bg-amber-500/10 p-3 text-amber-200">proszę po wybudowaniu trapa po funnelach 30blokow w dół i dripstone</p>}
-          {(selected.feather_falling||selected.totems)&&!selected.puller&&<p className="mt-3 text-sm text-purple-200">Dla konfiguracji z totemami lub Feather Falling bez Pullera wymagany jest dodatkowy film instruktażowy.</p>}
-          <div className="mt-5 flex flex-wrap gap-2">{(selected.created_by===userId||isStaff)&&<button onClick={()=>editTrap(selected)} className="rounded-xl border border-white/20 px-4 py-2">Edytuj trap</button>}{isStaff&&<button onClick={()=>void deleteTrap(selected.id)} className="rounded-xl border border-red-400/30 px-4 py-2 text-red-300">Usuń trap</button>}<button onClick={()=>void toggleFavorite(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">☆ Ulubione</button><button onClick={()=>void addReview(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Oceń 1–10</button><button onClick={()=>void deleteReview(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Usuń moją opinię</button><button onClick={()=>void reportTrap(selected.id)} className="rounded-xl border border-white/20 px-4 py-2">Zgłoś błąd</button></div>
-        </article> : <><div className="mb-4 rounded-2xl border border-white/10 bg-white/5 p-4"><p className="font-bold">Porównanie ({compareIds.length}/3)</p><div className="mt-3 grid gap-2 md:grid-cols-3">{compareIds.map(id=>{const item=traps.find(t=>t.id===id);return item?<article key={id} className="rounded-xl bg-black/20 p-3"><strong>{item.title}</strong><p className="mt-2 text-xs text-white/60">Zbroja: {item.armor_types.join(", ")||"—"}</p><p className="text-xs text-white/60">Puller: {item.puller?"Tak":"Nie"} · Totemy: {item.totems?"Tak":"Nie"}</p><p className="text-xs text-white/60">Feather Falling: {item.feather_falling?"Tak":"Nie"}</p><p className="text-xs text-white/60">Serwery: {item.servers.join(", ")||"—"}</p></article>:null;})}</div></div><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visible.map(trap=><article key={trap.id} className="rounded-2xl border border-white/10 bg-white/5 p-5"><div className="mb-3 flex items-center justify-between"><span className="rounded-full bg-purple-500/20 px-3 py-1 text-xs text-purple-200">{trap.collection}</span><span className="text-xs text-white/50">{trap.trap_type}</span></div><h2 className="text-xl font-bold">{trap.title}</h2><p className="mt-2 line-clamp-3 text-sm text-white/65">{trap.summary||trap.description}</p><div className="mt-4 flex flex-wrap gap-2 text-xs text-white/60">{trap.armor_types.map(a=><span key={a} className="rounded bg-white/10 px-2 py-1">{a}</span>)}{trap.puller&&<span className="rounded bg-white/10 px-2 py-1">Puller</span>}{trap.totems&&<span className="rounded bg-white/10 px-2 py-1">Totemy</span>}{trap.feather_falling&&<span className="rounded bg-white/10 px-2 py-1">Feather Falling</span>}</div><div className="mt-5 flex gap-2"><button onClick={()=>void openTrap(trap)} className="flex-1 rounded-xl bg-purple-600 px-4 py-2 font-bold">Szczegóły</button><button onClick={()=>toggleCompare(trap.id)} className="rounded-xl border border-white/15 px-3 py-2 text-xs">{compareIds.includes(trap.id)?"Usuń porównanie":"Porównaj"}</button></div></article>)}
-          {!visible.length&&<p className="rounded-xl border border-dashed border-white/20 p-8 text-center text-white/50 md:col-span-2 lg:col-span-3">Brak trapów spełniających kryteria. Po wdrożeniu migracji dodaj pierwszy wpis.</p>}
-        </div></>}
+    <main className="min-h-screen px-4 py-8 text-white sm:px-8">
+      <div className="mx-auto max-w-4xl">
+        <TopBar active="/update-1" />
+        <h1 className="text-4xl font-black">Trapy i schematy</h1>
+        <p className="mt-2 mb-6 text-white/70">Wszystko za darmo. Do pobierania potrzebne jest tylko konto.</p>
+
+        {userId === null && <p>Sprawdzanie konta…</p>}
+        {userId === "" && (
+          <div className="tm-panel p-8 text-center">
+            <h2 className="text-2xl font-black">Załóż darmowe konto</h2>
+            <p className="mt-3 text-white/70">Po zalogowaniu zobaczysz trapy i pobierzesz schematy. Nic nie płacisz.</p>
+            <a href="/login" className="tm-btn mt-6 inline-block">Zaloguj się / Załóż konto</a>
+          </div>
+        )}
+
+        {userId && <>
+          {message && <p role="status" className="tm-panel mb-4 p-3">{message}</p>}
+          <div className="mb-4 flex flex-wrap gap-2">
+            {([["traps", "Trapy"], ["library", "Biblioteka"], ["backup", "Backupy"]] as const).map(([key, label]) => (
+              <button key={key} type="button" className="tm-chip" aria-pressed={collection === key} onClick={() => setCollection(key)}>{label}</button>
+            ))}
+            {canAdd && <button type="button" className="tm-btn ml-auto" onClick={() => setComposer({ editing: null })}>+ Dodaj trap</button>}
+          </div>
+
+          {composer && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} staff={staff} editing={composer.editing}
+            onCancel={() => setComposer(null)} onDone={() => { setComposer(null); setMessage("Zapisano."); void load(); }} />}
+
+          <section className="tm-panel mb-6 grid gap-3 p-4 md:grid-cols-3">
+            <input className="tm-input" placeholder="Szukaj…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <select className="tm-input" value={selection.armor} onChange={(e) => setSelection({ ...selection, armor: e.target.value })}>
+              <option value="">Każda zbroja</option>{ARMORS.map((a) => <option key={a}>{a}</option>)}
+            </select>
+            {FIT_KEYS.map(([key, label]) => (
+              <select key={key} className="tm-input" value={selection[key]} onChange={(e) => setSelection({ ...selection, [key]: e.target.value as Fit })}>
+                <option value="any">{label}: dowolnie</option><option value="yes">{label}: tak</option><option value="no">{label}: nie</option>
+              </select>
+            ))}
+            <select className="tm-input" value={server} onChange={(e) => setServer(e.target.value)}><option value="">Każdy serwer</option>{SERVERS.map((s) => <option key={s}>{s}</option>)}</select>
+            <select className="tm-input" value={type} onChange={(e) => setType(e.target.value)}><option value="">Każdy typ</option>{TRAP_TYPES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+          </section>
+
+          <div className="grid gap-5">
+            {visible.map((trap) => (
+              <article key={trap.id} className="tm-panel p-5">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-red-800 text-lg font-black">{(trap.author_name || "?")[0].toUpperCase()}</span>
+                  <p className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
+                </div>
+                <h2 className="mt-3 text-2xl font-black">{trap.title}</h2>
+                <p className="mt-2 whitespace-pre-wrap">{trap.description || trap.summary}</p>
+                {variantTexts(trap, selection).map((text, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-xl border-l-4 border-red-500 bg-red-950/50 p-3">{text}</p>)}
+                {trap.dynamic_description && <p className="mt-2 text-xs text-white/50">Część opisu zależy od wybranych filtrów.</p>}
+                {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
+                {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.map((s) => <span key={s} className="tm-chip">{s}</span>)}</div>
+                <div className="mt-4 flex flex-wrap gap-2 text-sm">
+                  {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>⬇ Pobierz schemat</button>}
+                  {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
+                  <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>☆ Ulubione</button>
+                  <button type="button" className="tm-ghost" onClick={() => void rate(trap.id)}>Oceń</button>
+                  <button type="button" className="tm-ghost" onClick={() => void showReviews(trap.id)}>Opinie</button>
+                  <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
+                  {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
+                  {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
+                </div>
+                {reviews[trap.id] && <div className="mt-3 space-y-2 text-sm">
+                  {reviews[trap.id].map((r) => <p key={r.user_id} className="rounded-lg bg-black/40 p-2"><strong>{r.rating}/10</strong> {r.body}</p>)}
+                  {!reviews[trap.id].length && <p className="text-white/50">Brak opinii.</p>}
+                </div>}
+              </article>
+            ))}
+            {!visible.length && <p className="tm-panel p-8 text-center text-white/60">Brak trapów dla tych filtrów.</p>}
+          </div>
+
+          <section className="tm-panel mt-8 p-5">
+            <h2 className="text-2xl font-black">Schematy TrapMasters</h2>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {BUILTIN_SCHEMATICS.map((file) => (
+                <button key={file} type="button" className="tm-ghost tm-lift text-left text-sm" onClick={() => void downloadBuiltin(file)}>
+                  ⬇ {file.split("/")[1].replace(".litematic", "")}
+                  <span className="block text-xs text-white/50">{file.split("/")[0]}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </>}
       </div>
     </main>
   );

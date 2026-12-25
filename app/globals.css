@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0506;
+  --foreground: #f5eded;
+  --accent: #ef4444;
 }
+html[data-accent="crimson"] { --accent: #e11d48; }
+html[data-accent="ember"] { --accent: #f97316; }
+html[data-accent="bone"] { --accent: #e7d8c9; }
 
 @theme inline {
   --color-background: var(--background);
@@ -12,54 +16,159 @@
   --font-mono: var(--font-minecraft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Every accent colour in the site resolves to the black and red trap theme. */
+@theme {
+  --color-purple-50: #fef2f2;
+  --color-purple-100: #fee2e2;
+  --color-purple-200: #fecaca;
+  --color-purple-300: #fca5a5;
+  --color-purple-400: #f87171;
+  --color-purple-500: #ef4444;
+  --color-purple-600: #c81e1e;
+  --color-purple-700: #a31616;
+  --color-purple-800: #7f1d1d;
+  --color-purple-900: #5c1212;
+  --color-purple-950: #2b0707;
+  --color-violet-50: #fef2f2;
+  --color-violet-100: #fee2e2;
+  --color-violet-200: #fecaca;
+  --color-violet-300: #fca5a5;
+  --color-violet-400: #f87171;
+  --color-violet-500: #ef4444;
+  --color-violet-600: #c81e1e;
+  --color-violet-700: #a31616;
+  --color-violet-800: #7f1d1d;
+  --color-violet-900: #5c1212;
+  --color-violet-950: #2b0707;
+  --color-indigo-50: #fef2f2;
+  --color-indigo-100: #fee2e2;
+  --color-indigo-200: #fecaca;
+  --color-indigo-300: #fca5a5;
+  --color-indigo-400: #f87171;
+  --color-indigo-500: #ef4444;
+  --color-indigo-600: #c81e1e;
+  --color-indigo-700: #a31616;
+  --color-indigo-800: #7f1d1d;
+  --color-indigo-900: #5c1212;
+  --color-indigo-950: #2b0707;
+  --color-blue-50: #fef2f2;
+  --color-blue-100: #fee2e2;
+  --color-blue-200: #fecaca;
+  --color-blue-300: #fca5a5;
+  --color-blue-400: #f87171;
+  --color-blue-500: #ef4444;
+  --color-blue-600: #c81e1e;
+  --color-blue-700: #a31616;
+  --color-blue-800: #7f1d1d;
+  --color-blue-900: #5c1212;
+  --color-blue-950: #2b0707;
+  --color-cyan-50: #fef2f2;
+  --color-cyan-100: #fee2e2;
+  --color-cyan-200: #fecaca;
+  --color-cyan-300: #fca5a5;
+  --color-cyan-400: #f87171;
+  --color-cyan-500: #ef4444;
+  --color-cyan-600: #c81e1e;
+  --color-cyan-700: #a31616;
+  --color-cyan-800: #7f1d1d;
+  --color-cyan-900: #5c1212;
+  --color-cyan-950: #2b0707;
+  --color-sky-50: #fef2f2;
+  --color-sky-100: #fee2e2;
+  --color-sky-200: #fecaca;
+  --color-sky-300: #fca5a5;
+  --color-sky-400: #f87171;
+  --color-sky-500: #ef4444;
+  --color-sky-600: #c81e1e;
+  --color-sky-700: #a31616;
+  --color-sky-800: #7f1d1d;
+  --color-sky-900: #5c1212;
+  --color-sky-950: #2b0707;
+  --color-emerald-50: #fef2f2;
+  --color-emerald-100: #fee2e2;
+  --color-emerald-200: #fecaca;
+  --color-emerald-300: #fca5a5;
+  --color-emerald-400: #f87171;
+  --color-emerald-500: #ef4444;
+  --color-emerald-600: #c81e1e;
+  --color-emerald-700: #a31616;
+  --color-emerald-800: #7f1d1d;
+  --color-emerald-900: #5c1212;
+  --color-emerald-950: #2b0707;
+  --color-green-50: #fef2f2;
+  --color-green-100: #fee2e2;
+  --color-green-200: #fecaca;
+  --color-green-300: #fca5a5;
+  --color-green-400: #f87171;
+  --color-green-500: #ef4444;
+  --color-green-600: #c81e1e;
+  --color-green-700: #a31616;
+  --color-green-800: #7f1d1d;
+  --color-green-900: #5c1212;
+  --color-green-950: #2b0707;
+  --color-amber-50: #fef2f2;
+  --color-amber-100: #fee2e2;
+  --color-amber-200: #fecaca;
+  --color-amber-300: #fca5a5;
+  --color-amber-400: #f87171;
+  --color-amber-500: #ef4444;
+  --color-amber-600: #c81e1e;
+  --color-amber-700: #a31616;
+  --color-amber-800: #7f1d1d;
+  --color-amber-900: #5c1212;
+  --color-amber-950: #2b0707;
+  --color-yellow-50: #fef2f2;
+  --color-yellow-100: #fee2e2;
+  --color-yellow-200: #fecaca;
+  --color-yellow-300: #fca5a5;
+  --color-yellow-400: #f87171;
+  --color-yellow-500: #ef4444;
+  --color-yellow-600: #c81e1e;
+  --color-yellow-700: #a31616;
+  --color-yellow-800: #7f1d1d;
+  --color-yellow-900: #5c1212;
+  --color-yellow-950: #2b0707;
 }
 
-/* Minecraft-inspired pixel typography across the entire Beta site. */
-html,
-body,
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-minecraft), monospace;
-}
+html, body, button, input, textarea, select { font-family: var(--font-minecraft), monospace; }
+html[data-font="plain"] body, html[data-font="plain"] :is(button, input, textarea, select) { font-family: system-ui, sans-serif; }
+html[data-text="large"] { font-size: 18px; }
 
+html { background-color: var(--background); }
 body {
-  background: var(--background);
+  background: radial-gradient(ellipse at 50% 0%, #2a0a0d 0%, var(--background) 55%) fixed;
   color: var(--foreground);
+  color-scheme: dark;
 }
+select option { background: #140809; color: #fff; }
 
-/* Rank-inspired colors for important interface text. */
-h1,
-h2,
-h3,
-h4 {
-  color: #55ff55;
-  text-shadow: 2px 2px 0 #173b25;
+h1, h2, h3, h4 { color: var(--accent); text-shadow: 3px 3px 0 #2b0707; }
+a { color: #fca5a5; }
+a:hover { color: #fff; }
+button { text-shadow: 1px 1px 0 rgb(0 0 0 / 45%); }
+input, textarea, select { color: inherit; }
+
+.dripstones { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.dripstone { position: absolute; width: clamp(56px, 11vw, 170px); height: auto; opacity: 0.8; filter: drop-shadow(0 0 10px rgb(239 68 68 / 35%)); }
+.dripstone-tl { top: 0; left: 0; opacity: 0.5 !important; }
+.dripstone-tr { top: 0; right: 0; transform: scaleX(-1); opacity: 0.5 !important; }
+.dripstone-bl { bottom: 0; left: 0; transform: scaleY(-1); opacity: 0.55; }
+.dripstone-br { bottom: 0; right: 0; transform: scale(-1); opacity: 0.55; }
+html[data-effects="off"] .dripstones { display: none; }
+
+/* Shared panels and controls */
+.tm-panel { border: 1px solid rgb(239 68 68 / 28%); border-radius: 18px; background: linear-gradient(160deg, rgb(32 10 12 / 94%), rgb(9 4 5 / 96%)); box-shadow: 0 18px 50px rgb(0 0 0 / 45%); }
+.tm-input { width: 100%; border: 1px solid rgb(239 68 68 / 30%); border-radius: 10px; background: rgb(0 0 0 / 55%); padding: 0.65rem 0.85rem; color: #fff; }
+.tm-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(239 68 68 / 25%); }
+.tm-btn { border-radius: 10px; background: linear-gradient(180deg, #dc2626, #8f1111); border: 1px solid #f87171; padding: 0.65rem 1.1rem; font-weight: 700; color: #fff; }
+.tm-btn:hover { filter: brightness(1.15); color: #fff; }
+.tm-btn:disabled { opacity: 0.45; }
+.tm-ghost { border-radius: 10px; border: 1px solid rgb(255 255 255 / 18%); background: rgb(0 0 0 / 35%); padding: 0.5rem 0.85rem; color: #fff; }
+.tm-ghost:hover { border-color: var(--accent); }
+.tm-chip { border-radius: 999px; border: 1px solid rgb(255 255 255 / 18%); background: rgb(0 0 0 / 40%); padding: 0.35rem 0.8rem; font-size: 0.8rem; color: #fff; }
+.tm-chip[aria-pressed="true"] { border-color: #f87171; background: #a31616; box-shadow: 0 0 14px rgb(239 68 68 / 45%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm-lift { transition: transform 0.2s, box-shadow 0.2s; }
+  .tm-lift:hover { transform: translateY(-4px); box-shadow: 0 22px 55px rgb(239 68 68 / 22%); }
 }
-
-a {
-  color: #55ffff;
-}
-
-a:hover {
-  color: #ffff55;
-}
-
-button {
-  text-shadow: 1px 1px 0 rgb(0 0 0 / 35%);
-}
-
-/* Keep form fields readable while retaining the pixel font. */
-input,
-textarea,
-select {
-  color: inherit;
-}
-
-/* Respect users who prefer reduced motion; this theme adds no animation. */
