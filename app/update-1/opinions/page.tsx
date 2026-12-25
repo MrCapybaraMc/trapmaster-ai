@@ -37,7 +37,7 @@ export default function OpinionsPage(){
   setBusy(false);setMessage(result.error?result.error.message:"Dziękujemy za ocenę TrapMasters!");if(!result.error)await load();
  }
  const average=siteReviews.length?siteReviews.reduce((sum,item)=>sum+item.rating,0)/siteReviews.length:0;
- return <main className="min-h-screen bg-[#0a0506] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-4xl">
+ return <main className="min-h-screen bg-background px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-4xl">
   <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-purple-300">TRAPMASTERS · COMMUNITY</p><h1 className="mt-2 text-4xl font-black">Opinie i oceny</h1><p className="mt-2 text-white/60">Podziel się opinią o stronie i pomóż rozwijać społeczność.</p></header>
   {message&&<p role="status" className="mb-4 rounded-xl bg-white/10 p-3">{message}</p>}
   <section className="mb-7 rounded-2xl border border-purple-300/20 bg-white/5 p-5">

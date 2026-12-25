@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Cinzel, Geist, Geist_Mono, Nunito, Pixelify_Sans, Press_Start_2P, VT323 } from "next/font/google";
 import SiteText from "../components/SiteText";
+import Footer from "../components/Footer";
+import Helper from "../components/Helper";
+import QuickSearch from "../components/QuickSearch";
 import { Suspense } from "react";
 import "./globals.css";
 import SiteSettings from "../components/SiteSettings";
@@ -13,6 +16,7 @@ const geistSans = Geist({
 });
 
 const geistMono = Geist_Mono({
+  preload: false,
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
@@ -48,7 +52,10 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AccountBanGuard>{children}</AccountBanGuard>
+        <Footer />
         <SiteSettings />
+        <Helper />
+        <QuickSearch />
         <Suspense fallback={null}><SiteText /></Suspense>
         <Dripstones />
       </body>

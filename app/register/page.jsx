@@ -84,8 +84,8 @@ export default function RegisterPage({ initialMode = "register" }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0506] text-white flex items-center justify-center p-5">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#140809] p-8 shadow-2xl">
+    <main className="min-h-screen bg-background text-white flex items-center justify-center p-5">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-panel p-8 shadow-2xl">
         <Link href="/" className="text-sm text-gray-400 hover:text-white">← Powrót do TrapMasters</Link>
         <h1 className="mt-6 text-3xl font-black">TRAP<span className="text-purple-400">MASTERS</span></h1>
         <p className="mt-2 text-gray-400">{recovery ? "Ustaw nowe hasło." : mode === "register" ? "Utwórz osobne konto beta." : "Zaloguj się na konto beta."}</p>

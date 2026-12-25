@@ -87,7 +87,7 @@ export default function CommunityPage() {
   }
 
   const field = "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white";
-  return <section className="w-full bg-[#0a0506] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl">
+  return <section className="w-full bg-background px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl">
     <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-purple-300">TRAPMASTERS · COMMUNITY</p><h1 className="mt-2 text-4xl font-black">Społeczność</h1><p className="mt-2 text-white/60">Propozycje, współpraca, wiadomości i powiadomienia.</p></header>
     {message&&<p role="status" className="mb-4 rounded-xl bg-white/10 p-3">{message}</p>}
     <nav className="mb-6 flex flex-wrap gap-2">{[["trap","Propozycja trapa"],["site","Propozycja strony"],["collab","Współpraca"],["review","Propozycje do sprawdzenia"],["notices","Powiadomienia"],["opinions","Opinie"]].map(([key,label])=><button key={key} onClick={()=>setTab(key)} className={`rounded-xl px-4 py-2 text-sm font-bold ${tab===key?"bg-purple-600":"bg-white/10"}`}>{label}</button>)}</nav>

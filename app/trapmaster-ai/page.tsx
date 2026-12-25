@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -378,14 +378,14 @@ export default function TrapmasterAIPage() {
 
   if (checkingAccess || !hasAccess) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0a0506] text-white">
+      <main className="flex min-h-screen items-center justify-center bg-background text-white">
         Sprawdzanie dostępu do TRAPMASTERS...
       </main>
     );
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0a0506] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-background text-white">
 
       <video
         ref={videoRef}
@@ -397,7 +397,7 @@ export default function TrapmasterAIPage() {
         playsInline
       />
 
-      <div className="fixed inset-0 bg-[#0a0506]/25" />
+      <div className="fixed inset-0 bg-background/25" />
 
       <div className="pointer-events-none fixed -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/20 blur-[130px]" />
       <div className="pointer-events-none fixed -right-40 bottom-10 h-96 w-96 rounded-full bg-red-600/15 blur-[130px]" />

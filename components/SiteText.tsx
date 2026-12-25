@@ -113,7 +113,7 @@ export default function SiteText() {
 
   if (!owner) return null;
   return (
-    <div data-sitetext className="fixed bottom-5 left-5 z-[100] max-w-xs text-sm text-white">
+    <div data-sitetext className="fixed bottom-24 left-5 z-[100] max-w-xs text-sm text-white">
       {editing && <p role="status" className="tm-panel mb-2 p-3">{message || "Kliknij dowolny napis, żeby go zmienić."}</p>}
       <button type="button" className="tm-btn" aria-pressed={editing} onClick={() => { setEditing(!editing); setMessage(""); }}>
         {editing ? "✓ Zakończ edycję" : "✏️ Edytuj stronę"}

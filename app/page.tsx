@@ -1095,7 +1095,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0a0506] text-white">
+    <main className="min-h-screen overflow-hidden bg-background text-white">
       <style jsx global>{`
         @keyframes creator-scroll {
           from { transform: translateX(0); }
@@ -1142,7 +1142,7 @@ export default function Home() {
             type="video/mp4"
           />
         </video>
-        <div className="absolute inset-0 bg-[#0a0506]/45" />
+        <div className="absolute inset-0 bg-background/45" />
       </div>
 
       <div className="relative z-10">
@@ -1169,6 +1169,7 @@ export default function Home() {
               <button onClick={() => openTab("updates")} className="hover:text-purple-300">Aktualizacje</button>
               <button onClick={() => openTab("announcements")} className="hover:text-amber-300">Ogłoszenia</button>
               <Link href="/update-1/creators" className="font-bold">Trap Creators</Link>
+              <Link href="/capybarasmp" className="font-bold">CapybarasSMP</Link>
               {loggedIn && hasTrapperAccess && <Link href="/update-1" className="font-bold text-purple-300 hover:text-purple-200">Biblioteka trapów</Link>}
 
               {loggedIn && (
@@ -1282,7 +1283,7 @@ export default function Home() {
         {/* TRAPMASTER */}
         <section
           id="trapmaster"
-          className="border-y border-purple-400/20 bg-[#140809]/90 px-6 py-24 backdrop-blur-md"
+          className="border-y border-purple-400/20 bg-panel/90 px-6 py-24 backdrop-blur-md"
         >
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-3xl text-center">
@@ -1411,7 +1412,7 @@ export default function Home() {
                 <h3 className="text-3xl font-black text-purple-200">{t.forumTitle}</h3>
                 <p className="mt-3 text-white/70">{t.forumDescription}</p>
 
-                <div className="mt-8 rounded-2xl border border-white/15 bg-[#140809]/95 p-5">
+                <div className="mt-8 rounded-2xl border border-white/15 bg-panel/95 p-5">
                   <textarea
                     value={forumContent}
                     onChange={(e) => setForumContent(e.target.value)}
@@ -1451,7 +1452,7 @@ export default function Home() {
                     forumPosts.map((post) => (
                       <article
                         key={post.id}
-                        className="rounded-2xl border border-purple-400/20 bg-[#140809]/95 p-5"
+                        className="rounded-2xl border border-purple-400/20 bg-panel/95 p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
@@ -1484,7 +1485,7 @@ export default function Home() {
                   <h3 className="text-3xl font-black">Aktualizacje</h3>
                   <span className="rounded-full border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm font-black text-green-300">Aktualna wersja: v.beta.09</span>
                 </div>
-                <article className="mt-8 rounded-2xl border border-purple-400/25 bg-[#140809] p-6">
+                <article className="mt-8 rounded-2xl border border-purple-400/25 bg-panel p-6">
                   <h4 className="text-2xl font-black text-purple-200">v.beta.09</h4>
                   <p className="mt-4 text-sm font-bold uppercase tracking-wider text-white/70">Co się zmieniło?</p>
                   <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-white/80">
@@ -1522,7 +1523,7 @@ export default function Home() {
                   {announcementsLoading ? <p className="text-white/60">{t.loading}</p> :
                    announcements.length === 0 ? <p className="rounded-xl border border-white/10 bg-black/30 p-6 text-center text-white/60">Nie ma jeszcze żadnych ogłoszeń.</p> :
                    announcements.map((announcement) => (
-                    <article key={announcement.id} className="rounded-2xl border border-amber-300/20 bg-[#140809] p-5 md:p-6">
+                    <article key={announcement.id} className="rounded-2xl border border-amber-300/20 bg-panel p-5 md:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <h4 className="text-xl font-black text-amber-100">{announcement.title}</h4>
                         <span className="text-xs text-white/45">{formatDate(announcement.created_at, language)}</span>
@@ -1536,7 +1537,7 @@ export default function Home() {
             )}
 
             {/* NOWE FUNKCJE — ZINTEGROWANE ZE STARYM INTERFEJSEM */}
-            {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-[#0a0506]"><CommunityPage /></div>}
+            {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-background"><CommunityPage /></div>}
             {/* TRAPMASTERZY */}
             {activeTab === "trappers" && (
               <div className="rounded-3xl border border-purple-400/30 bg-black/70 p-6 backdrop-blur-md md:p-10">
@@ -1560,7 +1561,7 @@ export default function Home() {
                     {trappers.map((trapper, index) => (
                       <div
                         key={`${trapper.display_name}-${index}`}
-                        className="rounded-2xl border border-purple-400/25 bg-[#140809] p-6"
+                        className="rounded-2xl border border-purple-400/25 bg-panel p-6"
                       >
                         <div className="flex items-center gap-4">
                           <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-950 text-3xl">🧑‍💻</div>
@@ -1773,7 +1774,7 @@ export default function Home() {
                     {tickets.map((ticket) => (
                       <article
                         key={ticket.id}
-                        className="rounded-2xl border border-white/15 bg-[#140809] p-5"
+                        className="rounded-2xl border border-white/15 bg-panel p-5"
                       >
                         <div className="flex flex-wrap justify-between gap-3">
                           <h4 className="text-lg font-bold text-cyan-200">
@@ -1836,7 +1837,7 @@ export default function Home() {
                     {applications.map((application) => (
                       <article
                         key={application.id}
-                        className="rounded-2xl border border-white/15 bg-[#140809] p-5"
+                        className="rounded-2xl border border-white/15 bg-panel p-5"
                       >
                         <div className="flex flex-wrap justify-between gap-3">
                           <h4 className="text-lg font-bold text-yellow-200">

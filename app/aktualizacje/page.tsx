@@ -10,13 +10,13 @@ const changes = [
 
 export default function UpdatesPage() {
   return (
-    <main className="min-h-screen bg-[#0a0506] px-4 py-8 text-white md:px-8">
+    <main className="min-h-screen bg-background px-4 py-8 text-white md:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="text-2xl font-black tracking-wider">TRAP<span className="text-purple-400">MASTERS</span></Link>
           <nav className="flex flex-wrap gap-3 text-sm"><Link href="/forum" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Forum</Link><Link href="/ogloszenia" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Ogłoszenia</Link><Link href="/" className="rounded-lg border border-white/15 px-4 py-2 hover:bg-white/10">Strona główna</Link></nav>
         </header>
-        <section className="rounded-3xl border border-purple-400/30 bg-[#140809] p-6 md:p-10">
+        <section className="rounded-3xl border border-purple-400/30 bg-panel p-6 md:p-10">
           <p className="text-xs font-bold tracking-[0.3em] text-purple-300">CENTRUM INFORMACJI</p>
           <h1 className="mt-3 text-4xl font-black md:text-5xl">Aktualizacje</h1>
           <p className="mt-4 text-white/70">Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.</p>

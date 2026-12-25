@@ -1,5 +1,7 @@
 // Interface strings, keyed by the Polish text that the pages render.
 // Text written by users (traps, chat, bios) is never translated.
+import { MORE } from "./translationsMore";
+
 export const LANGUAGES = [
   ["pl", "Polski"], ["en", "English"], ["de", "Deutsch"], ["es", "Español"], ["fr", "Français"], ["uk", "Українська"],
 ] as const;
@@ -67,8 +69,9 @@ const INDEX = { en: 1, de: 2, es: 3, fr: 4, uk: 5 } as const;
 export function dictionary(language: string): Map<string, string> {
   const column = INDEX[language as keyof typeof INDEX];
   if (!column) return new Map();
-  const map = new Map(ROWS.map((row) => [row[0], row[column]]));
+  const all = [...MORE, ...ROWS];
+  const map = new Map(all.map((row) => [row[0], row[column]]));
   // Pages that already switch to English themselves render these instead of Polish.
-  if (language !== "en") ROWS.forEach((row) => map.set(row[1], row[column]));
+  if (language !== "en") all.forEach((row) => { if (!map.has(row[1])) map.set(row[1], row[column]); });
   return map;
 }

@@ -9,6 +9,7 @@ const LINKS = [
   ["/update-1/creators", "Trap Creators"],
   ["/trapmaster", "Dobierz trap"],
   ["/update-1/community", "Społeczność"],
+  ["/capybarasmp", "CapybarasSMP"],
   ["/account", "Konto"],
 ] as const;
 
