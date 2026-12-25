@@ -531,7 +531,7 @@ export default function Home() {
     });
   }, [supabase]);
 
-  // Ustawienia jÄ™zyka i dĹşwiÄ™ku.
+  // Ustawienia języka i dźwięku.
   useEffect(() => {
     const savedMusic = localStorage.getItem(MUSIC_KEY);
     const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
@@ -585,7 +585,7 @@ export default function Home() {
     }
   }
 
-  // Konto, rola, dostÄ™p TrapMaster i ustawienia zamĂłwieĹ„.
+  // Konto, rola, dostęp TrapMaster i ustawienia zamówień.
   const loadRole = useCallback(
     async (id: string | undefined) => {
       if (!id) {
@@ -674,7 +674,7 @@ export default function Home() {
     };
   }, [supabase, loadRole, loadProfile]);
 
-  // Synchronizacja dĹşwiÄ™ku z filmem.
+  // Synchronizacja dźwięku z filmem.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -684,7 +684,7 @@ export default function Home() {
     if (musicEnabled) video.play().catch(() => {});
   }, [musicEnabled, selected]);
 
-  // Ĺadowanie forum.
+  // Ładowanie forum.
   const loadForum = useCallback(async () => {
     setForumLoading(true);
 
@@ -714,7 +714,7 @@ export default function Home() {
     setForumMessage("Post został usunięty.");
   }, [isAdmin, supabase]);
 
-  // Ĺadowanie aktywnych TrapMasterĂłw.
+  // Ładowanie aktywnych TrapMasterów.
   const loadAnnouncements = useCallback(async () => {
     setAnnouncementsLoading(true);
     const { data, error } = await supabase.from("site_announcements")
@@ -737,7 +737,7 @@ export default function Home() {
     setTrappersLoading(false);
   }, [supabase]);
 
-  // ZgĹ‚oszenia dla administratorĂłw.
+  // Zgłoszenia dla administratorów.
   const loadAdminSubmissions = useCallback(async () => {
     if (!isAdmin) return;
 
@@ -827,7 +827,7 @@ export default function Home() {
     await loadForum();
   }
 
-  // WysĹ‚anie zgĹ‚oszenia do administracji.
+  // Wysłanie zgłoszenia do administracji.
   async function submitAnnouncement() {
     if (!isAdmin || !loggedIn) return;
     if (announcementTitle.trim().length < 3 || announcementContent.trim().length < 5) {
@@ -894,7 +894,7 @@ export default function Home() {
     setTicketMessage(t.success);
   }
 
-  // WysĹ‚anie rekrutacji.
+  // Wysłanie rekrutacji.
   async function submitApplication() {
     if (!loggedIn) {
       setApplicationMessage(t.loginFirst);
@@ -948,7 +948,7 @@ export default function Home() {
     setApplicationMessage(t.success);
   }
 
-  // Zmiana statusu zgĹ‚oszenia przez administratora.
+  // Zmiana statusu zgłoszenia przez administratora.
   async function updateTicketStatus(id: string, status: string) {
     if (!isAdmin) return;
 
@@ -1422,7 +1422,7 @@ export default function Home() {
 </p>
             </section>
 
-            {/* PĹATNOĹšÄ† */}
+            {/* PŁATNOŚĆ */}
             {selected && (
               <section id="payment" className="mx-auto max-w-3xl px-6 py-20">
                 <div className="rounded-3xl border border-purple-400/50 bg-[#100d20]/95 p-8 text-center backdrop-blur-sm md:p-12">
@@ -1659,7 +1659,7 @@ export default function Home() {
               </h2>
             </div>
 
-            {/* Przyciski zakĹ‚adek */}
+            {/* Przyciski zakładek */}
             <div className="mb-10 flex flex-wrap justify-center gap-3">
               {tabItems.map((item) => (
                 <button
@@ -2097,7 +2097,7 @@ export default function Home() {
               </div>
             )}
 
-            {/* ADMIN: ZGĹOSZENIA */}
+            {/* ADMIN: ZGŁOSZENIA */}
             {activeTab === "support-admin" && (
               <div className="rounded-3xl border border-cyan-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
                 <h3 className="text-3xl font-black text-cyan-200">
