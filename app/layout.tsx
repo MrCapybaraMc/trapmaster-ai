@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pixelify_Sans } from "next/font/google";
+import { Cinzel, Geist, Geist_Mono, Nunito, Pixelify_Sans, Press_Start_2P, VT323 } from "next/font/google";
+import SiteText from "../components/SiteText";
+import { Suspense } from "react";
 import "./globals.css";
 import SiteSettings from "../components/SiteSettings";
 import AccountBanGuard from "../components/AccountBanGuard";
@@ -23,6 +25,12 @@ const minecraftFont = Pixelify_Sans({
   display: "swap",
 });
 
+// Optional faces from Settings; downloaded only when somebody picks one.
+const retro = Press_Start_2P({ variable: "--font-retro", subsets: ["latin", "latin-ext"], weight: "400", preload: false });
+const terminal = VT323({ variable: "--font-terminal", subsets: ["latin", "latin-ext"], weight: "400", preload: false });
+const round = Nunito({ variable: "--font-round", subsets: ["latin", "latin-ext", "cyrillic"], preload: false });
+const gothic = Cinzel({ variable: "--font-gothic", subsets: ["latin", "latin-ext"], preload: false });
+
 export const metadata: Metadata = {
   title: "TRAPMASTERS",
   description: "TRAPMASTERS - darmowe trapy i schematy Minecraft",
@@ -36,11 +44,12 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} ${retro.variable} ${terminal.variable} ${round.variable} ${gothic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <AccountBanGuard>{children}</AccountBanGuard>
         <SiteSettings />
+        <Suspense fallback={null}><SiteText /></Suspense>
         <Dripstones />
       </body>
     </html>

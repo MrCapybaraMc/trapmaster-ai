@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "../lib/supabase/client";
+import { LANGUAGES } from "../lib/translations";
 
 type Prefs = { language: string; sound: string; font: string; text: string; effects: string; accent: string };
 const KEYS: Record<keyof Prefs, string> = {
@@ -15,10 +16,10 @@ const KEYS: Record<keyof Prefs, string> = {
 const DEFAULTS: Prefs = { language: "pl", sound: "false", font: "pixel", text: "normal", effects: "on", accent: "red" };
 
 const GROUPS: [keyof Prefs, string, [string, string][]][] = [
-  ["language", "Język / Language", [["pl", "Polski"], ["en", "English"]]],
+  ["language", "Język / Language", LANGUAGES.map(([value, text]) => [value, text])],
   ["sound", "Muzyka", [["true", "Włączona"], ["false", "Wyłączona"]]],
   ["accent", "Kolor nagłówków", [["red", "Czerwony"], ["crimson", "Karmazyn"], ["ember", "Lawa"], ["bone", "Kość"]]],
-  ["font", "Czcionka", [["pixel", "Pikselowa"], ["plain", "Zwykła"]]],
+  ["font", "Czcionka", [["pixel", "Pikselowa"], ["retro", "Retro 8-bit"], ["terminal", "Terminal"], ["round", "Zaokrąglona"], ["gothic", "Gotycka"], ["code", "Kod"], ["plain", "Zwykła"]]],
   ["text", "Rozmiar tekstu", [["normal", "Normalny"], ["large", "Duży"]]],
   ["effects", "Dripstone w rogach", [["on", "Pokaż"], ["off", "Ukryj"]]],
 ];

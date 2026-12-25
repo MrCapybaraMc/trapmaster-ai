@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
 import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
 
-export type CreatorOption = { user_id: string; name: string };
+export type CreatorOption = { user_id: string; name: string; mc?: string | null };
 
 const FIT_LABELS: [Fit, string][] = [["any", "obojętnie"], ["yes", "tak"], ["no", "nie"]];
 const emptyVariant: Variant = { armor: [], puller: "any", totems: "any", feather: "any", text: "" };

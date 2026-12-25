@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import TopBar from "@/components/TopBar";
 import { createClient } from "@/lib/supabase/client";
 import { useSessionGuard } from "@/components/useSessionGuard";
+import { skinHead } from "@/lib/socials";
 
 type Message = { id: number; user_id: string; account_nick: string | null; body: string; created_at: string };
 
@@ -16,6 +17,13 @@ export default function CreatorChatPage() {
   const [error, setError] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
   const lastId = messages.at(-1)?.id;
+  const [faces, setFaces] = useState<Record<string, string | null>>({});
+
+  useEffect(() => {
+    void db?.rpc("tm_creator_directory").then(({ data }) => {
+      setFaces(Object.fromEntries(((data ?? []) as { user_id: string; minecraft_username: string | null }[]).map((c) => [c.user_id, c.minecraft_username])));
+    });
+  }, [db]);
 
   const load = useCallback(async () => {
     const { data, error: failed } = await db.rpc("tm_creator_chat_history", { p_limit: 200 });
@@ -70,8 +78,14 @@ export default function CreatorChatPage() {
             <div className="h-[55vh] space-y-2 overflow-y-auto pr-2">
               {messages.map((m) => (
                 <article key={m.id} className={`w-fit max-w-[85%] rounded-xl p-3 ${m.user_id === userId ? "ml-auto bg-red-800/70" : "bg-black/50"}`}>
-                  <p className="text-xs text-red-200">{m.user_id === userId ? "Ty" : m.account_nick ?? "TrapCreator"} · {new Date(m.created_at).toLocaleString("pl-PL")}</p>
-                  <p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>
+                  <p data-noedit className="flex items-center gap-2 text-xs text-red-200">
+                    {skinHead(faces[m.user_id]) && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={skinHead(faces[m.user_id])!} alt="" className="tm-face h-6 w-6" />
+                    )}
+                    {m.user_id === userId ? "Ty" : m.account_nick ?? "TrapCreator"} · {new Date(m.created_at).toLocaleString("pl-PL")}
+                  </p>
+                  <p data-noedit className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>
                 </article>
               ))}
               {!messages.length && <p className="text-white/50">Brak wiadomości.</p>}

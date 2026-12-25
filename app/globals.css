@@ -134,6 +134,41 @@ html[data-accent="bone"] { --accent: #e7d8c9; }
 body, input, textarea, select { font-family: var(--font-geist-sans), system-ui, sans-serif; }
 h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip { font-family: var(--font-minecraft), monospace; }
 html[data-font="plain"] body, html[data-font="plain"] :is(h1, h2, h3, h4, button, input, textarea, select, nav a, .tm-btn, .tm-chip) { font-family: system-ui, sans-serif; }
+html[data-font="retro"] :is(h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip) { font-family: var(--font-retro), monospace; }
+html[data-font="retro"] :is(h1, h2) { font-size: 1.4rem; line-height: 1.5; }
+html[data-font="retro"] :is(button, nav a, .tm-btn, .tm-chip) { font-size: 0.65rem; }
+html[data-font="terminal"] body, html[data-font="terminal"] :is(h1, h2, h3, h4, button, input, textarea, select, nav a, .tm-btn, .tm-chip) { font-family: var(--font-terminal), monospace; letter-spacing: 0.02em; }
+html[data-font="round"] body, html[data-font="round"] :is(h1, h2, h3, h4, button, input, textarea, select, nav a, .tm-btn, .tm-chip) { font-family: var(--font-round), system-ui, sans-serif; }
+html[data-font="gothic"] :is(h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip) { font-family: var(--font-gothic), serif; }
+html[data-font="code"] body, html[data-font="code"] :is(h1, h2, h3, h4, button, input, textarea, select, nav a, .tm-btn, .tm-chip) { font-family: var(--font-geist-mono), monospace; }
+
+/* Owner edit mode */
+html[data-editing="on"] body *:not([data-sitetext], [data-sitetext] *):hover { outline: 1px dashed #f87171; cursor: text; }
+
+/* Trap Creators: the showpiece style */
+@property --tm-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.tm-legend { position: relative; border: 2px solid transparent; border-radius: 24px; background:
+    linear-gradient(165deg, #22080b, #070304 70%) padding-box,
+    conic-gradient(from var(--tm-angle), #450a0a, #ef4444, #fbbf77, #ef4444, #450a0a, #991b1b, #450a0a) border-box;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 60%), 0 20px 60px rgb(127 29 29 / 40%); }
+.tm-legend-hero { overflow: hidden; }
+.tm-legend-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.7;
+  background-image: radial-gradient(2px 2px at 20% 80%, #fdba74, transparent), radial-gradient(2px 2px at 70% 60%, #f87171, transparent), radial-gradient(3px 3px at 45% 90%, #ef4444, transparent), radial-gradient(1.5px 1.5px at 85% 85%, #fed7aa, transparent), radial-gradient(2px 2px at 8% 40%, #fca5a5, transparent);
+  background-size: 100% 220px; }
+.tm-legend-title { background: linear-gradient(100deg, #fff 0%, #fca5a5 25%, #ef4444 50%, #fbbf77 75%, #fff 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; text-shadow: none !important; filter: drop-shadow(3px 3px 0 #2b0707); }
+.tm-legend-stage { border-radius: 22px 22px 0 0; background: radial-gradient(ellipse at 50% 100%, rgb(239 68 68 / 55%), transparent 65%), repeating-linear-gradient(90deg, transparent 0 22px, rgb(255 255 255 / 3%) 22px 23px); }
+.tm-face { border-radius: 10px; image-rendering: pixelated; filter: drop-shadow(0 6px 14px rgb(239 68 68 / 60%)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm-legend { animation: tm-spin 6s linear infinite; }
+  .tm-legend-title { animation: tm-shine 5s linear infinite; }
+  .tm-legend-hero::after { animation: tm-embers 7s linear infinite; }
+  .tm-float { animation: tm-float 4s ease-in-out infinite; filter: drop-shadow(0 12px 22px rgb(239 68 68 / 55%)); }
+}
+@keyframes tm-spin { to { --tm-angle: 360deg; } }
+@keyframes tm-shine { to { background-position: -250% 0; } }
+@keyframes tm-embers { from { background-position: 0 0; } to { background-position: 0 -220px; } }
+@keyframes tm-float { 50% { translate: 0 -9px; } }
 html[data-text="large"] { font-size: 18px; }
 
 html { background-color: var(--background); }

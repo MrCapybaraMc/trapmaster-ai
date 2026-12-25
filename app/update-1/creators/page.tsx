@@ -3,12 +3,12 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import TopBar from "@/components/TopBar";
 import { createClient } from "@/lib/supabase/client";
+import { SOCIALS, skinBody, skinFile, skinHead, socialUrl } from "@/lib/socials";
 
 type Creator = { id: string; user_id: string; account_nick: string | null; minecraft_username: string | null; bio: string; socials: Record<string, string>; avatar_url: string | null };
 type Found = { user_id: string; nickname: string | null; email: string; created_at: string; roles: string[] };
 
 const RANKS = [["trapcreator", "Trap Creator"], ["trapmasters", "TrapMaster"], ["admin", "Admin"], ["headadmin", "HeadAdmin"]] as const;
-const head = (name: string | null) => (name && /^[A-Za-z0-9_]{3,16}$/.test(name) ? `https://mc-heads.net/body/${name}/220` : null);
 
 export default function CreatorsPage() {
   const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
@@ -19,7 +19,7 @@ export default function CreatorsPage() {
   const [mc, setMc] = useState("");
   const [bio, setBio] = useState("");
   const [discord, setDiscord] = useState("");
-  const [youtube, setYoutube] = useState("");
+  const [links, setLinks] = useState<Record<string, string>>({});
   const [identifier, setIdentifier] = useState("");
   const [rank, setRank] = useState("trapcreator");
   const [found, setFound] = useState<Found[]>([]);
@@ -41,7 +41,7 @@ export default function CreatorsPage() {
     (traps ?? []).forEach((t: { author_user_id: string | null }) => { if (t.author_user_id) total[t.author_user_id] = (total[t.author_user_id] ?? 0) + 1; });
     setCounts(total);
     const mine = all.find((c) => c.user_id === auth.user.id);
-    if (mine) { setMc(mine.minecraft_username ?? ""); setBio(mine.bio ?? ""); setDiscord(mine.socials?.discord ?? ""); setYoutube(mine.socials?.youtube ?? ""); }
+    if (mine) { setMc(mine.minecraft_username ?? ""); setBio(mine.bio ?? ""); setDiscord(mine.socials?.discord ?? ""); setLinks(mine.socials ?? {}); }
   }, [db]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -54,7 +54,13 @@ export default function CreatorsPage() {
 
   async function saveMine(event: FormEvent) {
     event.preventDefault();
-    const { error } = await db.rpc("tm_save_my_creator_profile", { p_minecraft_username: mc.trim(), p_bio: bio.trim(), p_socials: { discord: discord.trim(), youtube: youtube.trim() } });
+    const socials: Record<string, string> = { discord: discord.trim() };
+    for (const s of SOCIALS) {
+      const value = (links[s.key] ?? "").trim();
+      if (value && !socialUrl(value, s.hosts)) { setMessage(`${s.label}: wklej pełny link zaczynający się od https://`); return; }
+      socials[s.key] = value;
+    }
+    const { error } = await db.rpc("tm_save_my_creator_profile", { p_minecraft_username: mc.trim(), p_bio: bio.trim(), p_socials: socials });
     setMessage(error ? error.message : "Twoja karta została zapisana.");
     if (!error) await load();
   }
@@ -83,9 +89,9 @@ export default function CreatorsPage() {
     <main className="min-h-screen px-4 py-8 text-white sm:px-8">
       <div className="mx-auto max-w-6xl">
         <TopBar active="/update-1/creators" />
-        <header className="tm-panel relative mb-10 overflow-hidden px-6 py-14 text-center">
-          <p className="text-sm font-bold tracking-[.4em] text-red-300">TRAPMASTERS</p>
-          <h1 className="mt-3 text-5xl font-black md:text-7xl">TRAP CREATORS</h1>
+        <header className="tm-legend tm-legend-hero mb-10 px-6 py-16 text-center">
+          <p className="text-sm font-bold tracking-[.4em] text-red-300">✦ TRAPMASTERS ✦</p>
+          <h1 className="tm-legend-title mt-3 text-5xl font-black md:text-7xl">TRAP CREATORS</h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/70">Ludzie, którzy budują trapy, które potem łapią wszystkich innych.</p>
         </header>
 
@@ -93,21 +99,31 @@ export default function CreatorsPage() {
 
         <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {creators.map((c) => {
-            const skin = head(c.minecraft_username);
+            const body = skinBody(c.minecraft_username);
+            const face = skinHead(c.minecraft_username);
+            const file = skinFile(c.minecraft_username);
             return (
-              <article key={c.id} className="tm-panel tm-lift overflow-hidden text-center">
-                <div className="flex h-60 items-end justify-center bg-gradient-to-b from-red-900/70 to-transparent pt-4">
+              <article key={c.id} className="tm-legend tm-lift text-center">
+                <div className="tm-legend-stage flex h-64 items-end justify-center pt-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {skin ? <img src={skin} alt="" className="h-52 drop-shadow-[0_10px_20px_rgba(239,68,68,.55)]" /> : <span className="pb-16 text-7xl">🕸️</span>}
+                  {body ? <img src={body} alt="" loading="lazy" className="tm-float h-52" /> : <span className="pb-16 text-7xl">🕸️</span>}
                 </div>
-                <div className="p-5">
-                  <h2 className="text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
-                  {c.minecraft_username && <p className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
-                  <p className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>
+                <div className="relative p-5">
+                  {face && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={face} alt={`Główka skina ${c.minecraft_username}`} className="tm-face mx-auto -mt-14 mb-3 h-20 w-20" />
+                  )}
+                  <h2 data-noedit className="tm-legend-title text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
+                  {c.minecraft_username && <p data-noedit className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
+                  <p data-noedit className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>
                   <p className="mt-3 text-sm font-bold text-red-300">Trapów: {counts[c.user_id] ?? 0}</p>
                   <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">
-                    {c.socials?.discord && <span className="tm-chip">Discord: {c.socials.discord}</span>}
-                    {/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(c.socials?.youtube ?? "") && <a className="tm-chip" href={c.socials.youtube} target="_blank" rel="noreferrer">YouTube</a>}
+                    {c.socials?.discord && <span data-noedit className="tm-chip">Discord: {c.socials.discord}</span>}
+                    {SOCIALS.map((s) => {
+                      const url = socialUrl(c.socials?.[s.key], s.hosts);
+                      return url && <a key={s.key} className="tm-chip" href={url} target="_blank" rel="noreferrer nofollow">{s.icon} {s.label}</a>;
+                    })}
+                    {file && <a className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
                   </div>
                 </div>
               </article>
@@ -121,7 +137,10 @@ export default function CreatorsPage() {
             <h2 className="text-2xl font-black md:col-span-2">{creators.some((c) => c.user_id === userId) ? "Twoja karta" : "Dodaj siebie"}</h2>
             <input className="tm-input" maxLength={16} placeholder="Nick Minecraft" value={mc} onChange={(e) => setMc(e.target.value)} />
             <input className="tm-input" maxLength={60} placeholder="Discord" value={discord} onChange={(e) => setDiscord(e.target.value)} />
-            <input className="tm-input md:col-span-2" type="url" placeholder="Link do kanału YouTube" value={youtube} onChange={(e) => setYoutube(e.target.value)} />
+            {SOCIALS.map((s) => (
+              <input key={s.key} className="tm-input" type="url" pattern="https://.*" maxLength={200} placeholder={`${s.icon} ${s.label} (https://…)`}
+                value={links[s.key] ?? ""} onChange={(e) => setLinks({ ...links, [s.key]: e.target.value })} />
+            ))}
             <textarea className="tm-input md:col-span-2" rows={4} maxLength={500} placeholder="Kilka słów o sobie" value={bio} onChange={(e) => setBio(e.target.value)} />
             <button className="tm-btn justify-self-start">Zapisz</button>
           </form>

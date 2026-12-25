@@ -5,9 +5,15 @@ import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
 import { BUILTIN_SCHEMATICS } from "@/lib/schematics";
+import { skinHead } from "@/lib/socials";
 import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
 
 type Review = { user_id: string; rating: number; body: string };
+
+function toCreators(rows: unknown) {
+  return ((rows ?? []) as { user_id: string; account_nick: string | null; minecraft_username: string | null }[])
+    .map((c) => ({ user_id: c.user_id, name: c.account_nick ?? c.minecraft_username ?? "TrapCreator", mc: c.minecraft_username }));
+}
 
 function youtubeId(url: string) {
   return url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/)?.[1];
@@ -42,6 +48,8 @@ export default function TrapLibraryPage() {
       const { data: open, error: openError } = await db.rpc("tm_public_traps");
       if (openError) setMessage("Nie udało się pobrać trapów: " + openError.message);
       setTraps((open ?? []) as Trap[]);
+      const { data: directory } = await db.rpc("tm_creator_directory");
+      setCreators(toCreators(directory));
       return;
     }
     setUserId(auth.user.id);
@@ -53,8 +61,7 @@ export default function TrapLibraryPage() {
     setRoles((roleRows ?? []).map((row: { role: string }) => row.role));
     if (error) setMessage("Nie udało się pobrać trapów: " + error.message);
     setTraps((rows ?? []) as Trap[]);
-    setCreators(((directory ?? []) as { user_id: string; account_nick: string | null; minecraft_username: string | null }[])
-      .map((c) => ({ user_id: c.user_id, name: c.account_nick ?? c.minecraft_username ?? "TrapCreator" })));
+    setCreators(toCreators(directory));
   }, [db]);
 
   useEffect(() => {
@@ -189,11 +196,17 @@ export default function TrapLibraryPage() {
             {visible.map((trap) => (
               <article key={trap.id} className="tm-panel p-5">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-red-800 text-lg font-black">{(trap.author_name || "?")[0].toUpperCase()}</span>
-                  <p className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
+                  {(() => {
+                    const face = skinHead(creators.find((c) => c.user_id === trap.author_user_id || c.name === trap.author_name)?.mc);
+                    return face
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={face} alt="" className="tm-face h-11 w-11" />
+                      : <span className="grid h-11 w-11 place-items-center rounded-full bg-red-800 text-lg font-black">{(trap.author_name || "?")[0].toUpperCase()}</span>;
+                  })()}
+                  <p data-noedit className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
                 </div>
-                <h2 className="mt-3 text-2xl font-black">{trap.title}</h2>
-                <p className="mt-2 whitespace-pre-wrap">{trap.description || trap.summary}</p>
+                <h2 data-noedit className="mt-3 text-2xl font-black">{trap.title}</h2>
+                <p data-noedit className="mt-2 whitespace-pre-wrap">{trap.description || trap.summary}</p>
                 {variantTexts(trap, selection).map((text, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-xl border-l-4 border-red-500 bg-red-950/50 p-3">{text}</p>)}
                 {trap.dynamic_description && <p className="mt-2 text-xs text-white/50">Część opisu zależy od wybranych filtrów.</p>}
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
