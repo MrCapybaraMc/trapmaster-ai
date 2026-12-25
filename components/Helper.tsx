@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "../lib/supabase/client";
 import { say, type HelperKey, type Lang } from "../lib/helperTexts";
 import { BUILTIN_SCHEMATICS } from "../lib/schematics";
+import { dictionary } from "../lib/translations";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
@@ -150,7 +151,7 @@ export default function Helper() {
   return (
     <div data-noedit className="fixed bottom-5 left-5 z-[101] text-sm text-white">
       {open && (
-        <section className="tm-panel mb-3 flex h-[60vh] w-80 max-w-[90vw] flex-col p-3" aria-label={say(lang, "title")}>
+        <section className="tm-panel mb-3 flex h-[72vh] w-80 max-w-[90vw] flex-col p-3" aria-label={say(lang, "title")}>
           <header className="mb-2 flex items-center justify-between">
             <h2 className="font-bold">{say(lang, "title")}</h2>
             <button type="button" className="tm-ghost" aria-label="✕" onClick={() => setOpen(false)}>✕</button>
@@ -160,7 +161,7 @@ export default function Helper() {
               <div key={i} className={`w-fit max-w-[92%] whitespace-pre-wrap break-words rounded-xl p-2 ${line.mine ? "ml-auto bg-red-800/70" : "bg-black/50"}`}>
                 {line.key ? say(lang, line.key) : line.text}
                 {line.links?.map(([href, label]) => (
-                  <a key={href} href={href} className="tm-chip mr-1 mt-1 inline-block" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{say(lang, "open")}: {label}</a>
+                  <a key={href} href={href} className="tm-chip mr-1 mt-1 inline-block" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{say(lang, "open")}: {dictionary(lang).get(label) ?? label}</a>
                 ))}
               </div>
             ))}
@@ -174,9 +175,9 @@ export default function Helper() {
             )}
             <div ref={end} />
           </div>
-          <div className="my-2 flex flex-wrap gap-1">
+          <div className="my-2 flex shrink-0 gap-1 overflow-x-auto pb-1">
             {(["chipWhere", "chipTrap", "chipStrategy", "chipGame"] as const).map((key) => (
-              <button key={key} type="button" className="tm-chip !text-[11px]" onClick={() => ask(say(lang, key))}>{say(lang, key)}</button>
+              <button key={key} type="button" className="tm-chip shrink-0 !text-[11px]" onClick={() => ask(say(lang, key))}>{say(lang, key)}</button>
             ))}
           </div>
           <form className="flex gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(input); }}>
