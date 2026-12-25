@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useSessionGuard } from "@/components/useSessionGuard";
 
 type Staff = {user_id:string;email:string;role:string;granted_at:string};
 type Row = {id:string;title?:string;name?:string;description?:string;body?:string;reason?:string;details?:string;category?:string;youtube_url?:string|null;starts_at?:string;created_at:string;status?:string;contact_email?:string;applicant_type?:string};
@@ -64,6 +65,10 @@ export default function UpdateAdminPage(){
  }
  // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{void load();},[]);
+ useSessionGuard(db,["admin","headadmin","owner"],authorized===true,(reason)=>{
+  setRoles([]);setStaff([]);setStaffActivity([]);setSecurityAudit([]);setSupportTickets([]);setApplications([]);
+  setMessage(reason==="signed-out"?"Sesja wygasła. Zaloguj się ponownie.":"Twoja ranga została odebrana.");setAuthorized(false);
+ });
  async function run(action:()=>PromiseLike<{error:{message:string}|null}>){
   setBusy(true);const result=await action();setBusy(false);setMessage(result.error?.message??"Zapisano.");if(!result.error)await load();
  }

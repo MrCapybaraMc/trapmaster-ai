@@ -104,11 +104,11 @@ export default function RegisterPage({ initialMode = "register" }) {
           </div>
           <div>
             <label className="mb-2 block text-sm text-gray-300">Hasło</label>
-            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder="Minimum 6 znaków" />
+            <input type="password" required minLength={mode === "register" || recovery ? 8 : 6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder={mode === "register" || recovery ? "Minimum 8 znaków" : "Twoje hasło"} />
           </div>
           {mode === "register" && <div>
             <label className="mb-2 block text-sm text-gray-300">Powtórz hasło</label>
-            <input type="password" required minLength={6} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder="Wpisz hasło ponownie" />
+            <input type="password" required minLength={8} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder="Wpisz hasło ponownie" />
           </div>}
           <button type="submit" disabled={loading} className="w-full rounded-xl bg-purple-600 p-3 font-bold transition hover:bg-purple-500 disabled:opacity-50">{loading ? "Chwilka..." : mode === "register" ? "Utwórz konto" : "Zaloguj się"}</button>
         </form>

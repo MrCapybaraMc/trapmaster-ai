@@ -20,7 +20,16 @@ export const ANY_SELECTION: Selection = { armor: "", puller: "any", totems: "any
 // Extra text that is shown only for matching items.
 export type Variant = { armor: string[]; puller: Fit; totems: Fit; feather: Fit; text: string };
 
+export type Attachment = { path: string; name: string; size: number };
+export const MAX_FILES = 10;
+export const MAX_FILE_BYTES = 20 * 1024 * 1024;
+export const fileSize = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
 export type Trap = {
+  attachments?: Attachment[];
+  // Set only for visitors without an account, who never receive file paths.
+  has_files?: boolean;
   id: string;
   title: string;
   description: string;

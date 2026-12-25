@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
-import { ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, type Fit, type Trap, type Variant } from "../lib/traps";
+import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
 
 export type CreatorOption = { user_id: string; name: string };
 
@@ -49,6 +49,9 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   const [extraVideoUrl, setExtraVideoUrl] = useState(editing?.extra_video_url ?? "");
   const [video, setVideo] = useState<File | null>(null);
   const [schematic, setSchematic] = useState<File | null>(null);
+  const [kept, setKept] = useState<Attachment[]>(editing?.attachments ?? []);
+  const [added, setAdded] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [armor, setArmor] = useState<string[]>(editing?.armor_types ?? []);
   const [fits, setFits] = useState({ puller: editing?.puller_fit ?? "any", totems: editing?.totems_fit ?? "any", feather: editing?.feather_fit ?? "any" } as Record<"puller" | "totems" | "feather", Fit>);
   const [servers, setServers] = useState<string[]>(editing?.servers ?? []);
@@ -69,6 +72,17 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
     return target;
   }
 
+  function addFiles(list: FileList | null) {
+    // Copy now: the input is cleared right after this call.
+    const next = [...added];
+    for (const file of Array.from(list ?? [])) {
+      if (file.size > MAX_FILE_BYTES) { setMessage(`${file.name}: maksymalnie ${fileSize(MAX_FILE_BYTES)} na plik.`); continue; }
+      if (kept.length + next.length >= MAX_FILES) { setMessage(`Maksymalnie ${MAX_FILES} plików na trap.`); break; }
+      next.push(file);
+    }
+    setAdded(next);
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     const author = creators.find((c) => c.user_id === authorId)?.name ?? authorName.trim();
@@ -81,7 +95,10 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
       let recording = videoUrl.trim() || null;
       if (video) recording = db.storage.from("trap-videos").getPublicUrl(await upload("trap-videos", video)).data.publicUrl;
       const schematicPath = schematic ? await upload("trap-schematics", schematic) : editing?.schematic_path ?? null;
+      const attachments = [...kept];
+      for (const file of added) attachments.push({ path: await upload("trap-files", file), name: file.name.slice(0, 120), size: file.size });
       const payload = {
+        attachments,
         title: title.trim(), description: description.trim(), summary: description.trim().slice(0, 160),
         instructions: instructions.trim(), video_url: recording, extra_video_url: extraVideoUrl.trim() || null,
         schematic_path: schematicPath, armor_types: armor,
@@ -124,6 +141,33 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         <label className="text-sm">Dodatkowy film (link, opcjonalnie)
           <input type="url" className="tm-input mt-2" value={extraVideoUrl} onChange={(e) => setExtraVideoUrl(e.target.value)} />
         </label>
+      </div>
+
+      <div
+        className={`rounded-xl border-2 border-dashed p-5 text-center transition ${dragging ? "border-red-400 bg-red-950/50" : "border-red-400/30 bg-black/30"}`}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
+      >
+        <p className="font-bold">📎 Pliki do trapa</p>
+        <p className="mt-1 text-xs text-white/50">Przeciągnij tutaj albo wybierz. Do {MAX_FILES} plików, każdy do {fileSize(MAX_FILE_BYTES)} (np. zip, schematy, zdjęcia, instrukcje).</p>
+        <label className="tm-ghost mt-3 inline-block cursor-pointer">Wybierz pliki
+          <input type="file" multiple className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+        </label>
+        <ul className="mt-3 grid gap-2 text-left text-sm">
+          {kept.map((file) => (
+            <li key={file.path} className="flex items-center justify-between gap-3 rounded-lg bg-black/40 px-3 py-2">
+              <span className="min-w-0 truncate">{file.name} <span className="text-white/40">{fileSize(file.size)}</span></span>
+              <button type="button" className="tm-ghost" onClick={() => setKept(kept.filter((f) => f.path !== file.path))}>Usuń</button>
+            </li>
+          ))}
+          {added.map((file, index) => (
+            <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg bg-red-950/40 px-3 py-2">
+              <span className="min-w-0 truncate">{file.name} <span className="text-white/40">{fileSize(file.size)} · nowy</span></span>
+              <button type="button" className="tm-ghost" onClick={() => setAdded(added.filter((_, i) => i !== index))}>Usuń</button>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <fieldset className="grid gap-3">

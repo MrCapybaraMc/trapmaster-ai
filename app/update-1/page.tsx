@@ -5,7 +5,7 @@ import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
 import { BUILTIN_SCHEMATICS } from "@/lib/schematics";
-import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, safeUrl, trapMatches, variantTexts, type Fit, type Selection, type Trap } from "@/lib/traps";
+import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
 
 type Review = { user_id: string; rating: number; body: string };
 
@@ -37,7 +37,13 @@ export default function TrapLibraryPage() {
 
   const load = useCallback(async () => {
     const { data: auth } = await db.auth.getUser();
-    if (!auth.user) { setUserId(""); return; }
+    if (!auth.user) {
+      setUserId("");
+      const { data: open, error: openError } = await db.rpc("tm_public_traps");
+      if (openError) setMessage("Nie udało się pobrać trapów: " + openError.message);
+      setTraps((open ?? []) as Trap[]);
+      return;
+    }
     setUserId(auth.user.id);
     const [{ data: roleRows }, { data: rows, error }, { data: directory }] = await Promise.all([
       db.from("user_roles").select("role").eq("user_id", auth.user.id),
@@ -90,6 +96,14 @@ export default function TrapLibraryPage() {
     }
   }
 
+  async function downloadFile(trap: Trap, file: Attachment) {
+    const { error } = await db.rpc("tm_record_trap_download", { p_trap_id: trap.id });
+    if (error) { setMessage(error.message); return; }
+    const { data, error: fileError } = await db.storage.from("trap-files").download(file.path);
+    if (fileError || !data) { setMessage("Nie udało się pobrać pliku."); return; }
+    await save(data, file.name);
+  }
+
   async function showReviews(id: string) {
     const { data } = await db.from("trap_reviews").select("user_id,rating,body").eq("trap_id", id).order("created_at", { ascending: false });
     setReviews((all) => ({ ...all, [id]: (data ?? []) as Review[] }));
@@ -139,14 +153,13 @@ export default function TrapLibraryPage() {
 
         {userId === null && <p>Sprawdzanie konta…</p>}
         {userId === "" && (
-          <div className="tm-panel p-8 text-center">
-            <h2 className="text-2xl font-black">Załóż darmowe konto</h2>
-            <p className="mt-3 text-white/70">Po zalogowaniu zobaczysz trapy i pobierzesz schematy. Nic nie płacisz.</p>
-            <a href="/login" className="tm-btn mt-6 inline-block">Zaloguj się / Załóż konto</a>
+          <div className="tm-panel mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
+            <p><strong className="block">Przeglądasz jako gość</strong><span className="text-sm text-white/60">Do pobierania plików i schematów załóż darmowe konto.</span></p>
+            <a href="/login" className="tm-btn">Zaloguj się / Załóż konto</a>
           </div>
         )}
 
-        {userId && <>
+        {userId !== null && <>
           {message && <p role="status" className="tm-panel mb-4 p-3">{message}</p>}
           <div className="mb-4 flex flex-wrap gap-2">
             {([["traps", "Trapy"], ["library", "Biblioteka"], ["backup", "Backupy"]] as const).map(([key, label]) => (
@@ -155,7 +168,7 @@ export default function TrapLibraryPage() {
             {canAdd && <button type="button" className="tm-btn ml-auto" onClick={() => setComposer({ editing: null })}>+ Dodaj trap</button>}
           </div>
 
-          {composer && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} staff={staff} editing={composer.editing}
+          {composer && userId && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} staff={staff} editing={composer.editing}
             onCancel={() => setComposer(null)} onDone={() => { setComposer(null); setMessage("Zapisano."); void load(); }} />}
 
           <section className="tm-panel mb-6 grid gap-3 p-4 md:grid-cols-3">
@@ -186,7 +199,19 @@ export default function TrapLibraryPage() {
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
                 {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.map((s) => <span key={s} className="tm-chip">{s}</span>)}</div>
-                <div className="mt-4 flex flex-wrap gap-2 text-sm">
+                {!userId && trap.has_files && <a href="/login" className="tm-ghost mt-4 inline-block">🔒 Zaloguj się, aby pobrać pliki</a>}
+                {userId && !!trap.attachments?.length && (
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {trap.attachments.map((file) => (
+                      <li key={file.path}>
+                        <button type="button" className="tm-ghost tm-lift w-full truncate text-left text-sm" onClick={() => void downloadFile(trap, file)}>
+                          📎 {file.name} <span className="text-white/40">{fileSize(file.size)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {userId && <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>⬇ Pobierz schemat</button>}
                   {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
                   <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>☆ Ulubione</button>
@@ -195,7 +220,7 @@ export default function TrapLibraryPage() {
                   <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
                   {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
                   {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
-                </div>
+                </div>}
                 {reviews[trap.id] && <div className="mt-3 space-y-2 text-sm">
                   {reviews[trap.id].map((r) => <p key={r.user_id} className="rounded-lg bg-black/40 p-2"><strong>{r.rating}/10</strong> {r.body}</p>)}
                   {!reviews[trap.id].length && <p className="text-white/50">Brak opinii.</p>}
@@ -205,7 +230,7 @@ export default function TrapLibraryPage() {
             {!visible.length && <p className="tm-panel p-8 text-center text-white/60">Brak trapów dla tych filtrów.</p>}
           </div>
 
-          <section className="tm-panel mt-8 p-5">
+          {userId && <section className="tm-panel mt-8 p-5">
             <h2 className="text-2xl font-black">Schematy TrapMasters</h2>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {BUILTIN_SCHEMATICS.map((file) => (
@@ -215,7 +240,7 @@ export default function TrapLibraryPage() {
                 </button>
               ))}
             </div>
-          </section>
+          </section>}
         </>}
       </div>
     </main>

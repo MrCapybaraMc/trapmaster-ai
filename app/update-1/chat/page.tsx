@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import TopBar from "@/components/TopBar";
 import { createClient } from "@/lib/supabase/client";
+import { useSessionGuard } from "@/components/useSessionGuard";
 
 type Message = { id: number; user_id: string; account_nick: string | null; body: string; created_at: string };
 
@@ -43,6 +44,8 @@ export default function CreatorChatPage() {
   }, [allowed, load]);
 
   useEffect(() => { bottom.current?.scrollIntoView({ block: "nearest" }); }, [lastId]);
+
+  useSessionGuard(db, ["trapcreator", "owner"], allowed, () => { setAllowed(false); setMessages([]); });
 
   async function send(event: FormEvent) {
     event.preventDefault();

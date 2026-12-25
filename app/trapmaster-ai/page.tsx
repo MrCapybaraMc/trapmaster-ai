@@ -197,7 +197,8 @@ export default function TrapmasterAIPage() {
         const user = sessionData.session?.user;
 
         if (sessionError || !user) {
-          router.replace("/register");
+          // Visitors can use the item picker; only downloads need an account.
+          if (mounted) setHasAccess(true);
           return;
         }
 
