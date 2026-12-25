@@ -72,7 +72,7 @@ const armorColors: Record<string, {
 
 const armorFonts: Record<string, string> = {
   "Diax zbroja 4/3": '"Trebuchet MS", sans-serif',
-  "Diax zbroja lub gorzej bez enchantpłw": '"Comic Sans MS", cursive',
+  "Diax zbroja lub gorzej bez enchantów": '"Comic Sans MS", cursive',
   "Netherite 4/3": '"Trebuchet MS", Arial, sans-serif',
   Ametystowa: 'Georgia, "Times New Roman", serif',
   Szmaragdowa: '"Palatino Linotype", "Book Antiqua", serif',
@@ -164,7 +164,7 @@ function MoneyRain({ burstKey }: { burstKey: number }) {
               animationDuration: `${duration}s`,
             }}
           >
-            {index % 5 === 0 ? "âś¦" : "$"}
+            {index % 5 === 0 ? "✦" : "$"}
           </span>
         );
       })}
@@ -276,7 +276,7 @@ export default function TrapmasterAIPage() {
 
         if (mounted) setHasAccess(true);
       } catch (error) {
-        console.error("BĹ‚Ä…d sprawdzania dostÄ™pu:", error);
+        console.error("Błąd sprawdzania dostępu:", error);
         router.replace("/");
       } finally {
         if (mounted) setCheckingAccess(false);
@@ -290,7 +290,7 @@ export default function TrapmasterAIPage() {
     };
   }, [supabase, router]);
 
-  // Odczyt wspĂłlnego ustawienia dĹşwiÄ™ku.
+  // Odczyt wspólnego ustawienia dźwięku.
   useEffect(() => {
     const saved =
       localStorage.getItem(STORAGE_KEY) ??
@@ -313,7 +313,7 @@ export default function TrapmasterAIPage() {
     };
   }, []);
 
-  // Zatrzymywanie zwykĹ‚ej muzyki i sekretnego audio po opuszczeniu strony.
+  // Zatrzymywanie zwykłej muzyki i sekretnego audio po opuszczeniu strony.
   useEffect(() => {
     return () => {
       videoRef.current?.pause();
@@ -414,7 +414,7 @@ export default function TrapmasterAIPage() {
 
     image.onload = () => {
       setSkinUrl(newSkinUrl);
-      setSkinMessage("Skin zostaĹ‚ zaĹ‚adowany.");
+      setSkinMessage("Skin został załadowany.");
       setSkinLoading(false);
     };
 
@@ -441,7 +441,7 @@ export default function TrapmasterAIPage() {
       playEffectSound(moneyAudioRef.current);
     }
 
-    if (option === "Diax zbroja lub gorzej bez enchantółw") {
+    if (option === "Diax zbroja lub gorzej bez enchantów") {
       playEffectSound(bruhAudioRef.current);
     }
   }
@@ -461,7 +461,7 @@ export default function TrapmasterAIPage() {
       JSON.stringify(configuration)
     );
 
-    alert("Konfiguracja zostaĹ‚a zapisana.");
+    alert("Konfiguracja została zapisana.");
   }
 
   const selectedColor = armorColors[armor];
@@ -775,7 +775,7 @@ export default function TrapmasterAIPage() {
         <footer className="border-t border-white/10 bg-black/20 px-6 py-6 text-center">
           <p className="text-xs tracking-wide text-white/55">Video from Lecato</p>
           <p className="mt-2 text-xs text-white/40">
-            TRAPMASTERS Â© {new Date().getFullYear()}
+            TRAPMASTERS © {new Date().getFullYear()}
           </p>
         </footer>
       </div>

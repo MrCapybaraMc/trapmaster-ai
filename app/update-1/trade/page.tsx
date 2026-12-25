@@ -37,6 +37,7 @@ export default function EnchantTradePage(){
   ]);
   setInventory((items??[]) as Enchant[]);setOffers((list??[]) as Offer[]);setBalance(points?.balance??0);
  }
+ // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
  useEffect(()=>{void load();},[]);
  async function changeEquip(item:Enchant,action:"equip"|"unequip"){
   setBusy(true);setMessage("");
