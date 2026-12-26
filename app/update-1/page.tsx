@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
 import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
 import { BUILTIN_SCHEMATICS } from "@/lib/schematics";
 import { skinHead } from "@/lib/socials";
-import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
+import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, WHERE, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
 
-type Review = { user_id: string; rating: number; body: string };
+const SORTS = [["new", "Najnowsze"], ["best", "Najlepiej oceniane"], ["rated", "Najczęściej oceniane"], ["downloads", "Najczęściej pobierane"]] as const;
+const MIN_SCORES = [0, 5, 7, 8, 9];
 
 function toCreators(rows: unknown) {
   return ((rows ?? []) as { user_id: string; account_nick: string | null; minecraft_username: string | null }[])
@@ -38,7 +40,10 @@ export default function TrapLibraryPage() {
   const [server, setServer] = useState("");
   const [type, setType] = useState("");
   const [composer, setComposer] = useState<{ editing: Trap | null } | null>(null);
-  const [reviews, setReviews] = useState<Record<string, Review[]>>({});
+  const [scores, refreshScores] = useScores(db);
+  const [opened, setOpened] = useState("");
+  const [sort, setSort] = useState<(typeof SORTS)[number][0]>("new");
+  const [minScore, setMinScore] = useState(0);
   const [message, setMessage] = useState("");
 
   const load = useCallback(async () => {
@@ -69,7 +74,7 @@ export default function TrapLibraryPage() {
     const query = new URLSearchParams(window.location.search);
     const fit = (key: string): Fit => (query.get(key) === "yes" ? "yes" : query.get(key) === "no" ? "no" : "any");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather") });
+    setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather"), biome: query.get("biome") ?? "", terrain: query.get("terrain") ?? "", place: query.get("place") ?? "" });
     void load();
   }, [load]);
 
@@ -111,20 +116,6 @@ export default function TrapLibraryPage() {
     await save(data, file.name);
   }
 
-  async function showReviews(id: string) {
-    const { data } = await db.from("trap_reviews").select("user_id,rating,body").eq("trap_id", id).order("created_at", { ascending: false });
-    setReviews((all) => ({ ...all, [id]: (data ?? []) as Review[] }));
-  }
-
-  async function rate(id: string) {
-    const rating = Number(window.prompt("Ocena 1–10:"));
-    if (!Number.isInteger(rating) || rating < 1 || rating > 10) return;
-    const body = window.prompt("Krótka opinia (opcjonalnie):") ?? "";
-    const { error } = await db.from("trap_reviews").upsert({ trap_id: id, user_id: userId, rating, body }, { onConflict: "trap_id,user_id" });
-    setMessage(error ? error.message : "Opinia zapisana.");
-    if (!error) await showReviews(id);
-  }
-
   async function favorite(id: string) {
     const { error } = await db.from("trap_favorites").upsert({ trap_id: id, user_id: userId }, { onConflict: "user_id,trap_id", ignoreDuplicates: true });
     setMessage(error ? error.message : "Dodano do ulubionych.");
@@ -149,7 +140,21 @@ export default function TrapLibraryPage() {
     trapMatches(trap, selection) &&
     (!server || trap.servers?.includes(server)) &&
     (!type || trap.trap_type === type) &&
-    `${trap.title} ${trap.description} ${trap.author_name}`.toLowerCase().includes(search.toLowerCase()));
+    (!minScore || (scores.traps[trap.id]?.avg ?? 0) >= minScore) &&
+    `${trap.title} ${trap.description} ${trap.author_name}`.toLowerCase().includes(search.trim().toLowerCase()));
+  // A few missing votes count as average, the same way the rankings do it.
+  const weighted = (id: string) => { const s = scores.traps[id]; return s?.n ? (s.avg * s.n + 5.5 * 3) / (s.n + 3) : 0; };
+  if (sort === "best") visible.sort((a, b) => weighted(b.id) - weighted(a.id));
+  if (sort === "rated") visible.sort((a, b) => (scores.traps[b.id]?.n ?? 0) - (scores.traps[a.id]?.n ?? 0));
+  if (sort === "downloads") visible.sort((a, b) => (scores.traps[b.id]?.downloads ?? 0) - (scores.traps[a.id]?.downloads ?? 0));
+
+  // Traps found by typing feed the "most searched" ranking.
+  const foundIds = search.trim().length >= 3 ? visible.slice(0, 5).map((trap) => trap.id).join(",") : "";
+  useEffect(() => {
+    if (!userId || !foundIds) return;
+    const timer = window.setTimeout(() => void db.rpc("tm_log_trap_search", { p_traps: foundIds.split(",") }).then(() => {}), 1500);
+    return () => window.clearTimeout(timer);
+  }, [db, userId, foundIds]);
 
   return (
     <main className="min-h-screen px-4 py-8 text-white sm:px-8">
@@ -190,6 +195,13 @@ export default function TrapLibraryPage() {
             ))}
             <select className="tm-input" value={server} onChange={(e) => setServer(e.target.value)}><option value="">Każdy serwer</option>{SERVERS.map((s) => <option key={s}>{s}</option>)}</select>
             <select className="tm-input" value={type} onChange={(e) => setType(e.target.value)}><option value="">Każdy typ</option>{TRAP_TYPES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+            {WHERE.map(([key, , , any, options]) => (
+              <select key={key} className="tm-input" value={selection[key]} onChange={(e) => setSelection({ ...selection, [key]: e.target.value })}>
+                <option value="">{any}</option>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+              </select>
+            ))}
+            <select className="tm-input" aria-label="Kolejność" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>{SORTS.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+            <select className="tm-input" aria-label="Minimalna ocena" value={minScore} onChange={(e) => setMinScore(Number(e.target.value))}>{MIN_SCORES.map((n) => n ? <option key={n} value={n}>★ {n}+</option> : <option key={n} value={0}>Każda ocena</option>)}</select>
           </section>
 
           <div className="grid gap-5">
@@ -206,12 +218,13 @@ export default function TrapLibraryPage() {
                   <p data-noedit className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
                 </div>
                 <h2 data-noedit className="mt-3 text-2xl font-black">{trap.title}</h2>
-                <p data-noedit className="mt-2 whitespace-pre-wrap">{trap.description || trap.summary}</p>
+                <div className="mt-2"><ScoreLine score={scores.traps[trap.id]} /></div>
+                <p data-noedit className="mt-3 whitespace-pre-wrap">{trap.description || trap.summary}</p>
                 {variantTexts(trap, selection).map((text, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-xl border-l-4 border-red-500 bg-red-950/50 p-3">{text}</p>)}
                 {trap.dynamic_description && <p className="mt-2 text-xs text-white/50">Część opisu zależy od wybranych filtrów.</p>}
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
                 {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
-                <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.map((s) => <span key={s} className="tm-chip">{s}</span>)}</div>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.map((s) => <span key={s} className="tm-chip">{s}</span>)}{WHERE.flatMap(([key, column, , , options]) => (trap[column] ?? []).map((v) => <span key={key + v} className="tm-chip">{options.find(([o]) => o === v)?.[1] ?? v}</span>))}</div>
                 {!userId && trap.has_files && <a href="/login" className="tm-ghost mt-4 inline-block">🔒 Zaloguj się, aby pobrać pliki</a>}
                 {userId && !!trap.attachments?.length && (
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -228,16 +241,12 @@ export default function TrapLibraryPage() {
                   {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>⬇ Pobierz schemat</button>}
                   {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
                   <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>☆ Ulubione</button>
-                  <button type="button" className="tm-ghost" onClick={() => void rate(trap.id)}>Oceń</button>
-                  <button type="button" className="tm-ghost" onClick={() => void showReviews(trap.id)}>Opinie</button>
                   <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
                   {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
                   {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
                 </div>}
-                {reviews[trap.id] && <div className="mt-3 space-y-2 text-sm">
-                  {reviews[trap.id].map((r) => <p key={r.user_id} className="rounded-lg bg-black/40 p-2"><strong>{r.rating}/10</strong> {r.body}</p>)}
-                  {!reviews[trap.id].length && <p className="text-white/50">Brak opinii.</p>}
-                </div>}
+                <button type="button" className="tm-ghost mt-3 text-sm" aria-expanded={opened === trap.id} onClick={() => setOpened(opened === trap.id ? "" : trap.id)}>Oceny i opinie</button>
+                {opened === trap.id && <div className="mt-3"><Reviews db={db} kind="trap" target={trap.id} signedIn={!!userId} staff={staff} own={!!userId && (trap.author_user_id ?? trap.created_by) === userId} onChange={() => void refreshScores()} /></div>}
               </article>
             ))}
             {!visible.length && <p className="tm-panel p-8 text-center text-white/60">Brak trapów dla tych filtrów.</p>}

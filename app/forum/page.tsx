@@ -70,7 +70,7 @@ export default function ForumPage() {
           <h1 className="mt-3 text-4xl font-black md:text-5xl">Forum społeczności</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/70">Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.</p>
         </section>
-        <section className="rounded-3xl border border-white/10 bg-[#0d111b] p-5 md:p-8">
+        <section className="rounded-3xl border border-white/10 bg-panel p-5 md:p-8">
           <h2 className="text-xl font-black text-purple-200">Dodaj post</h2>
           <textarea value={content} onChange={(e) => setContent(e.target.value)} maxLength={2000} rows={4} placeholder="Napisz coś do społeczności..." className="mt-4 w-full resize-y rounded-xl border border-white/15 bg-black/40 p-4 outline-none focus:border-purple-400" />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><span className="text-xs text-white/45">{content.length}/2000</span><button onClick={submitPost} disabled={sending || !loggedIn} className="rounded-xl bg-purple-600 px-7 py-3 font-bold hover:bg-purple-500 disabled:opacity-50">{sending ? "Wysyłanie..." : "Opublikuj post"}</button></div>

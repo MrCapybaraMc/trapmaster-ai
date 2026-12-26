@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
-import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
+import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, WHERE, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
 
 export type CreatorOption = { user_id: string; name: string; mc?: string | null };
 
@@ -54,6 +54,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   const [dragging, setDragging] = useState(false);
   const [armor, setArmor] = useState<string[]>(editing?.armor_types ?? []);
   const [fits, setFits] = useState({ puller: editing?.puller_fit ?? "any", totems: editing?.totems_fit ?? "any", feather: editing?.feather_fit ?? "any" } as Record<"puller" | "totems" | "feather", Fit>);
+  const [where, setWhere] = useState<Record<string, string[]>>({ biomes: editing?.biomes ?? [], terrains: editing?.terrains ?? [], places: editing?.places ?? [] });
   const [servers, setServers] = useState<string[]>(editing?.servers ?? []);
   const [type, setType] = useState(editing?.trap_type ?? "standard");
   const [collection, setCollection] = useState<Trap["collection"]>(editing?.collection ?? "traps");
@@ -104,6 +105,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         schematic_path: schematicPath, armor_types: armor,
         puller_fit: fits.puller, totems_fit: fits.totems, feather_fit: fits.feather,
         puller: fits.puller === "yes", totems: fits.totems === "yes", feather_falling: fits.feather === "yes",
+        biomes: where.biomes, terrains: where.terrains, places: where.places,
         servers, trap_type: type, collection, author_user_id: authorId || null, author_name: author,
         dynamic_description: dynamic, variants: dynamic ? variants.filter((v) => v.text.trim()) : [],
         updated_by: userId, published: true,
@@ -175,6 +177,18 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         <Chips options={ARMORS} value={armor} onToggle={setArmor} />
         <p className="text-xs text-white/50">Brak zaznaczonej zbroi = pasuje do każdej.</p>
         {FIT_KEYS.map(([key, label]) => <FitPicker key={key} label={label} value={fits[key]} onPick={(v) => setFits({ ...fits, [key]: v })} />)}
+        {WHERE.map(([, column, label, , options]) => (
+          <div key={column}>
+            <p className="mb-2 text-sm text-white/60">{label}</p>
+            <div className="flex flex-wrap gap-2">
+              {options.map(([value, text]) => (
+                <button key={value} type="button" className="tm-chip" aria-pressed={where[column].includes(value)}
+                  onClick={() => setWhere({ ...where, [column]: where[column].includes(value) ? where[column].filter((v) => v !== value) : [...where[column], value] })}>{text}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="text-xs text-white/50">Nic nie zaznaczono = pasuje wszędzie.</p>
         <Chips options={SERVERS} value={servers} onToggle={setServers} />
         <div className="grid gap-3 md:grid-cols-2">
           <select className="tm-input" value={type} onChange={(e) => setType(e.target.value)}>{TRAP_TYPES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>

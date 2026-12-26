@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|Despre mine
+Baner|Banner
+Lawa|Lavă
+Obsydian|Obsidian
+Ulubiona zbroja|Armura preferată
+Jeszcze pusto.|Încă gol.
+Ulubione trapy|Capcane preferate
+Ostatnio pobierane|Descărcate recent
+CENTRUM INFORMACJI|CENTRU DE INFORMAȚII
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Aici găsești noutățile și schimbările.
+AKTUALNA WERSJA|VERSIUNEA CURENTĂ
+Co nowego?|Ce e nou?
+Polski serwer Minecraft Lifesteal SMP|Server polonez Lifesteal SMP
+Najnowsze posty|Ultimele postări
+Zaloguj się, aby dodać wpis.|Conectează-te ca să postezi.
+Wysłano pomyślnie!|Trimis!
+Inne|Altele
+Za darmo|Gratuit
+Pobierasz schematic i trapujesz go!|Descarcă schema și prinde-l!
+Hasła nie są identyczne.|Parolele nu coincid.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Cont creat! Confirmă din e-mail.
+KONFIGURATOR TRAPA|PLANIFICATOR DE CAPCANE
+KROK|PAS
+KROK 01|PAS 01
+KROK 02|PAS 02
+KROK 03|PAS 03
+KROK 04|PAS 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Trage pentru rotire, rotița pentru zoom.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un prieten stă la perlă. Când închide trapa, perla teleportează ținta.
+← Zmień itemy|← Schimbă itemele
+DALEJ: BIOM I TEREN|MAI DEPARTE: BIOM ȘI TEREN
+Teraz wybierz, gdzie ma stać trap.|Alege acum unde va sta capcana.
+Diax zbroja 4/3|Armură de diamant 4/3
+Diax bez enchantów|Diamant fără farmece
+Diax zbroja lub gorzej bez enchantów|Diamant sau mai slab, fără farmece
+Tak, tylko jeden|Da, doar unul
+Tak, kilka|Da, câteva
+Tak, cały ekwipunek|Da, inventar plin
+Czy przeciwnik ma Feather Falling IV na butach?|Are adversarul Feather Falling IV?
+Opcja pullera|Opțiune puller
+Wczytaj skin|Încarcă skin
+Skin został załadowany.|Skin încărcat.
+Nie udało się znaleźć skina dla tego nicku.|Niciun skin pentru acest nick.
+Projekt|Proiect
+Oznacz przeczytane|Marchează citite
+Propozycja trapa|Propunere de capcană
+Propozycja strony|Propunere pentru site
+naszym Discordzie|Discordul nostru
+Oceny i opinie|Note și păreri
+Opinie o TrapMasters|Păreri despre TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Dă între 1 și 10 stele și spune ce crezi.
+Starsze opinie|Păreri mai vechi
+Oceń Trap Creators|Notează Trap Creators
+Oceń trapy|Notează capcanele
+Każda ocena|Orice notă
+Instrukcja budowy|Ghid de construcție
+Dodatkowy film|Video în plus
+Najnowsze|Cele mai noi
+Najlepiej oceniane|Cele mai bine notate
+Najczęściej oceniane|Cele mai des notate
+Najczęściej pobierane|Cele mai descărcate
+Najczęściej wyszukiwane|Cele mai căutate
+Partnerstwa|Parteneri
+Rankingi|Clasamente
+Gracze|Jucători
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Cine prinde cel mai mult, ce prinde cel mai bine și cine a construit.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Nimeni încă. Primul loc e liber.
+Najwięcej pobranych trapów|Cele mai multe descărcări
+Najwięcej czasu na stronie|Cel mai mult timp pe site
+Najwięcej wiadomości do Zapadka|Cele mai multe mesaje către Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Cele mai multe victorii la X și 0
+Najwięcej wstawionych trapów|Cele mai multe capcane postate
+Najwięcej pobrań|Cele mai multe descărcări
+Najlepsze opinie o twórcy|Cele mai bune păreri despre creator
+Najlepiej oceniane trapy twórcy|Creatorul cu cele mai bune capcane
+Liczba kont|Conturi
+Brak ocen|Fără note
+Liczba ocen:|Note:
+Zaloguj się, aby ocenić|Conectează-te ca să notezi
+Świetnie|Excelent
+Dobrze|Bine
+Średnio|Mediu
+Słabo|Slab
+Źle|Rău
+Wybierz od 1 do 10 gwiazdek.|Alege între 1 și 10 stele.
+Opinia zapisana.|Părere salvată.
+Opinia usunięta.|Părere ștearsă.
+Napisz opinię (opcjonalnie)|Scrie o părere (opțional)
+Style|Stiluri
+Styl strony|Stilul site-ului
+Tylko dla Trap Creators|Doar pentru Trap Creators
+Kolory mojego skina|Culorile skinului meu
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Șase stiluri și unul din culorile skinului pentru Trap Creators.
+Kursor|Cursor
+Kursor działa tylko na tej stronie.|Cursorul merge doar pe acest site.
+Zwykły kursor|Cursor normal
+Dla każdego|Pentru toți
+Tylko dla:|Doar pentru:
+Główka mojego skina|Capul skinului meu
+Diaxowy miecz|Sabie de diamant
+Diaxowy kilof|Târnăcop de diamant
+Perła endu|Perlă Ender
+Pochodnia redstone|Torță redstone
+Złoty miecz|Sabie de aur
+Pajęcza łapa|Gheară de pânză
+Słaby komputer|Calculator slab
+Pełny wygląd|Aspect complet
+Najprostszy, bez lagów|Simplu, fără lag
+Rodzaj dripstone|Tip de stalactită
+Układ dripstone|Aranjare
+Zwykły|Normal
+Sople lodu|Țurțuri
+Kwarc|Cuarț
+Cały sufit|Tot tavanul
+Filary|Stâlpi
+Standardowy|Standard
+Puller: dowolnie|Puller: oricum
+Puller: tak|Puller: da
+Puller: nie|Puller: nu
+Totemy: dowolnie|Toteme: oricum
+Totemy: tak|Toteme: da
+Totemy: nie|Toteme: nu
+Feather Falling: dowolnie|Feather Falling: oricum
+Feather Falling: tak|Feather Falling: da
+Feather Falling: nie|Feather Falling: nu
+Biom|Biom
+Każdy biom|Orice biom
+Teren|Teren
+Każdy teren|Orice teren
+Miejsce|Loc
+Każde miejsce|Orice loc
+Równiny|Câmpie
+Las|Pădure
+Tajga|Taiga
+Śnieg|Zăpadă
+Pustynia|Deșert
+Sawanna|Savană
+Dżungla|Junglă
+Bagno|Mlaștină
+Wiśniowy gaj|Livadă de cireși
+Ocean|Ocean
+Jaskinie|Peșteri
+Płaski|Plat
+Pagórki|Dealuri
+Strome zbocze|Pantă abruptă
+Pod ziemią|Sub pământ
+Na wodzie|Pe apă
+W powietrzu|În aer
+W strukturze|Într-o structură
+Autorska budowla|Construcție proprie
+Fake baza|Bază falsă
+Otwarty teren|Teren deschis
+Szkarłatny las|Pădure stacojie
+Wypaczony las|Pădure deformată
+Łupek|Ardezie
+Szmaragd|Smarald
+Ametyst|Ametist
+Miedź|Cupru
+Miód|Miere
+Lód|Gheață
+Namorzyny|Mangrove
+Piaskowiec|Gresie
+Zachód słońca|Apus
+Trucizna|Otravă
+Ogień dusz|Focul sufletelor
+Legenda|Legendă
+Pustka|Vidul
+Obwód redstone|Circuit redstone
+Smok Endu|Dragonul Ender
+Trapy|Capcane
+Dobierz trap|Alege o capcană
+Społeczność|Comunitate
+Konto|Cont
+Moje konto|Contul meu
+Czat twórców|Chat creatori
+Zaloguj się|Conectare
+Zaloguj się / Załóż konto|Conectare / Înregistrare
+Trapy i schematy|Capcane și scheme
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Totul e gratuit. Pentru descărcare ai nevoie doar de cont.
+Przeglądasz jako gość|Navighezi ca vizitator
+Do pobierania plików i schematów załóż darmowe konto.|Creează un cont gratuit ca să descarci.
++ Dodaj trap|+ Adaugă capcană
+Biblioteka|Bibliotecă
+Backupy|Copii de rezervă
+Szukaj…|Caută…
+Każda zbroja|Orice armură
+Każdy serwer|Orice server
+Każdy typ|Orice tip
+Brak trapów dla tych filtrów.|Nicio capcană pentru aceste filtre.
+Schematy TrapMasters|Scheme TrapMasters
+⬇ Pobierz schemat|⬇ Descarcă schema
+☆ Ulubione|☆ Favorite
+Opinie|Păreri
+Zgłoś błąd|Raportează o eroare
+Edytuj|Editează
+Usuń|Șterge
+Wyślij|Trimite
+Zapisz|Salvează
+Anuluj|Anulează
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Cei ale căror capcane îi prind pe toți ceilalți.
+⬇ Pobierz skina|⬇ Descarcă skinul
+Jeszcze nikogo tu nie ma.|Nimeni încă.
+Personalizacja|Personalizare
+Zapisz profil|Salvează profilul
+Wyloguj się|Deconectare
+Ustawienia|Setări
+Muzyka|Muzică
+Włączona|Pornită
+Wyłączona|Oprită
+Kolor nagłówków|Culoarea titlurilor
+Czcionka|Font
+Rozmiar tekstu|Mărimea textului
+Personalizuj konto|Personalizează contul
+Wszystko jest darmowe|Totul e gratuit
+Przeglądaj trapy|Vezi capcanele
+Forum|Forum
+Aktualizacje|Actualizări
+Ogłoszenia|Anunțuri
+Informacje|Informații
+100% ZA DARMO|100% GRATUIT
+Strona główna|Acasă
+Włącz dymki|Activează notificările
+Brak powiadomień.|Nicio notificare.
+Gracz|Jucător
+Ładowanie konta…|Se încarcă contul…
+Ładowanie...|Se încarcă...
+Wysyłanie…|Se trimite…
+Sprawdzanie konta…|Se verifică contul…
+Co się zmieniło?|Ce s-a schimbat?
+Oficjalne komunikaty i ważne informacje od administracji.|Anunțuri oficiale de la echipă.
+Nie ma jeszcze żadnych ogłoszeń.|Niciun anunț încă.
+Forum społeczności|Forumul comunității
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Vorbește cu alți jucători și împarte idei.
+Dodaj post|Adaugă postare
+Napisz coś do społeczności...|Scrie ceva comunității...
+Opublikuj post|Publică postarea
+Opublikuj|Publică
+Zaloguj się, aby publikować posty.|Conectează-te ca să postezi.
+Zaloguj / zarejestruj|Conectare / înregistrare
+ZALOGUJ / ZAREJESTRUJ|CONECTARE / ÎNREGISTRARE
+Odśwież|Reîncarcă
+Ładowanie postów...|Se încarcă postările...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Nicio postare. Scrie-o pe prima!
+Powrót na stronę|Înapoi la site
+404 — wpadłeś w trapa|404: ai căzut în capcană
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Pagina nu există. Întoarce-te până nu se închide ieșirea.
+Zobacz trapy|Vezi capcanele
+Spróbuj ponownie|Încearcă din nou
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TU DAI ITEMELE. SITE-UL ARATĂ CAPCANELE.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Alege itemele țintei și vezi capcanele potrivite.
+Zakładasz darmowe konto.|Creează un cont gratuit.
+Wybierasz itemy, które ma Twój cel.|Alege itemele țintei.
+Strona pokazuje pasujące trapy i ich opisy.|Site-ul arată capcanele și descrierile.
+OTWÓRZ TRAPMASTER|DESCHIDE TRAPMASTER
+Otwórz TrapMaster|Deschide TrapMaster
+PRZEGLĄDAJ ZA DARMO|VEZI GRATUIT
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Capcane și scheme Minecraft gratuite. Ai nevoie doar de cont.
+WAŻNA INFORMACJA|IMPORTANT
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Probleme cu accesul sau contul? Scrie echipei.
+Temat zgłoszenia|Subiect
+Wiadomość|Mesaj
+USTAWIENIA STRONY|SETĂRI
+DOŁĄCZ NA DISCORDA|INTRĂ PE DISCORD
+Wszelkie prawa zastrzeżone.|Toate drepturile rezervate.
+Biblioteka trapów|Biblioteca de capcane
+FORUM|FORUM
+AKTUALIZACJE|ACTUALIZĂRI
+OGŁOSZENIA|ANUNȚURI
+SPOŁECZNOŚĆ|COMUNITATE
+DOBÓR TRAPA|ALEGEREA CAPCANEI
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Toate schemele gratuit. Fără Premium sau coduri.
+Rankingi społeczności|Clasamente
+Oceń stronę|Notează site-ul
+Statystyki TrapMasters|Statistici TrapMasters
+Zobacz Trap Creators|Vezi Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Configurează adversarul și vezi capcanele potrivite.
+Wyposażenie przeciwnika|Echipamentul adversarului
+Totemy nieśmiertelności|Toteme de nemurire
+Zbroja|Armură
+Totemy|Toteme
+Tak|Da
+Nie|Nu
+tak|da
+nie|nu
+obojętnie|oricum
+brak|niciunul
+Opcja włączona|Opțiune activă
+Opcja wyłączona|Opțiune oprită
+Wybór skina Minecraft|Alege un skin
+Przywróć domyślnego skina ZenciaK|Revino la skinul ZenciaK
+PODGLĄD POSTACI|PREVIZUALIZARE
+Przeciągnij, aby obrócić postać.|Trage pentru rotire.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Clic de 3 ori rapid pentru muzica secretă.
+POKAŻ PASUJĄCE TRAPY|ARATĂ CAPCANELE
+Rejestracja|Înregistrare
+Logowanie|Conectare
+E-mail|E-mail
+Hasło|Parolă
+Minimum 8 znaków|Minimum 8 caractere
+Twoje hasło|Parola ta
+Powtórz hasło|Repetă parola
+Utwórz konto|Creează cont
+← Powrót do TrapMasters|← Înapoi la TrapMasters
+Opis|Descriere
+Zamknij|Închide
+Otwórz|Deschide
+Twórca|Creator
+Użytkownik|Utilizator
+Brak opinii.|Nicio părere.
+Część opisu zależy od wybranych filtrów.|O parte din descriere depinde de filtre.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Conectează-te ca să descarci
+Otwórz nagranie|Deschide video
+Zapisz opinię|Salvează părerea
+Trapów:|Capcane:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Vrei să fii Trap Creator? Deschide un ticket pe
+Twoja ocena|Nota ta
+Zaloguj się, aby korzystać ze społeczności.|Conectează-te pentru comunitate.
+Propozycje, współpraca, wiadomości i powiadomienia.|Propuneri, colaborări, mesaje și notificări.
+Współpraca|Colaborare
+Wyślij propozycję|Trimite propunerea
+Otwórz opinie|Deschide părerile
+Brak wiadomości.|Niciun mesaj.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Servere, proiecte și creatori parteneri.
+Łączna liczba odwiedzin|Total vizite
+Łączna liczba pobrań schematów|Total descărcări
+Opublikowane trapy|Capcane publicate
+kopiuj IP|copiază IP
+Skopiowano!|Copiat!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Proiect independent, fără legătură cu Mojang sau Microsoft.
+Darmowe trapy i schematy Minecraft.|Capcane și scheme Minecraft gratuite.
+Ctrl + K — szybkie szukanie|Ctrl + K: căutare rapidă
+Szukaj strony…|Caută pagina…
+Motyw kolorów|Temă de culori
+Czarno-czerwony|Negru și roșu
+Czarno-zielony|Negru și verde
+Czarno-fioletowy|Negru și violet
+Czarno-niebieski|Negru și albastru
+Czarno-złoty|Negru și auriu
+Czarno-różowy|Negru și roz
+Czarno-biały|Negru și alb
+Jak motyw|Ca tema
+Kość|Os
+Złoty|Auriu
+Biały|Alb
+Styl okienek|Stilul panourilor
+Pełne|Pline
+Szkło|Sticlă
+Kamień|Piatră
+Rogi|Colțuri
+Zaokrąglone|Rotunjite
+Kwadratowe|Drepte
+Pikselowa|Pixel
+Zaokrąglona|Rotunjit
+Gotycka|Gotic
+Kod|Cod
+Zwykła|Simplu
+Normalny|Normal
+Duży|Mare
+Wygląd|Aspect
+Ozdoby|Decorații
+Dźwięk i język|Sunet și limbă
+Pajęczyny|Pânze de păianjen
+Pochodnie|Torțe
+Kapiąca lawa|Lavă care picură
+Iskry|Scântei
+Animacje|Animații
+Pokaż|Arată
+Ukryj|Ascunde
+Włączone|Pornite
+Wyłączone|Oprite
+Dźwięki kliknięć|Sunete la clic
+Głośność|Volum
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, vânător. Stau sub trapa asta. Spune ce poartă ținta sau ce cauți. Te plictisești? Jucăm X și 0.",
+  "input": "Scrie o întrebare…",
+  "send": "Trimite",
+  "open": "Deschide",
+  "here": "Găsești aici:",
+  "recommend": "Se potrivesc capcanele:",
+  "none": "Încă nu există capcană pentru asta. Vezi schemele la Capcane.",
+  "unknown": "Nu e în notițele mele. Întreabă de capcane, iteme, tactică, site sau CapybarasSMP.",
+  "totems": "Țintă cu toteme: ai nevoie de două lovituri la rând. După totem adaugă imediat altă sursă de daune (pistoane + stalactită).",
+  "netherite": "Netherite reduce reculul. Mai bine închide ținta cu pistoane și pânze.",
+  "feather": "Feather Falling reduce mult dauna, o simplă groapă nu ajunge.",
+  "strategy": "Strategie: 1) verifică armura și totemele, 2) blochează perlele, 3) încetinește cu pânze, 4) momeală naturală, 5) testează întâi.",
+  "capybara": "CapybarasSMP e un server Lifesteal polonez (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "Jucăm! Tu ești X.",
+  "win": "M-ai prins. Punct pentru tine.",
+  "lose": "Trapa închisă. Câștig eu.",
+  "draw": "Egalitate.",
+  "again": "Încă o dată",
+  "chipWhere": "Unde sunt schemele?",
+  "chipTrap": "Capcană pentru netherite cu totem?",
+  "chipStrategy": "Strategie",
+  "chipGame": "X și 0 (tic tac toe)",
+  "ranked": "Victoriile contează în clasament.",
+  "guest": "Conectează-te ca victoriile să conteze."
+};

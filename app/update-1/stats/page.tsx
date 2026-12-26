@@ -1,28 +1,81 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TopBar from "@/components/TopBar";
+import { skinHead } from "@/lib/socials";
 import { createClient } from "@/lib/supabase/client";
-type Leader={account_name:string;downloads?:number;days?:number;seconds?:number;rating?:number;reviews?:number;traps?:number};
-export default function StatsPage(){
- const [db]=useState(()=>typeof window==="undefined"?null as unknown as ReturnType<typeof createClient>:createClient());
- const [stats,setStats]=useState<Record<string,unknown>>({});
- const [boards,setBoards]=useState<Record<string,Leader[]>>({});
- const [message,setMessage]=useState("");
- async function load(){
-  const [{data:s,error:sError},{data:b,error:bError}]=await Promise.all([db.rpc("tm_public_stats", {}),db.rpc("tm_public_leaderboards")]);
-  if(sError||bError)setMessage(sError?.message??bError?.message??"Nie udało się pobrać statystyk.");
-  setStats((s??{}) as Record<string,unknown>);setBoards((b??{}) as Record<string,Leader[]>);
- }
- // eslint-disable-next-line react-hooks/set-state-in-effect
- useEffect(()=>{void load();},[]);
- const labels:Record<string,string>={most_downloaded:"Najwięcej pobrań schematów",most_active:"Najbardziej aktywni użytkownicy",top_rated_traps:"Najwyżej oceniane trapy",top_creators:"Najaktywniejsi Trap Creators"};
- const metric=(key:string,row:Leader)=>key==="most_downloaded"?`${row.downloads??0} pobrań`:key==="most_active"?`${Math.floor((row.seconds??0)/60)} min`:key==="top_rated_traps"?`${Number(row.rating??0).toFixed(1)}/10 · ${row.reviews??0} ocen`:`${row.traps??0} trapów`;
- 
- return <main className="min-h-screen bg-background px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-6xl">
-  <header className="mb-8"><p className="text-xs font-bold tracking-[.3em] text-purple-300">TRAPMASTERS · STATISTICS</p><h1 className="mt-2 text-4xl font-black">Statystyki strony</h1><p className="mt-2 text-white/60">Statystyki TrapMasters dostępne publicznie dla wszystkich — bez konieczności logowania.</p></header>
-  {message&&<p role="status" className="mb-4 rounded-xl bg-white/10 p-3">{message}</p>}
-  <section className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[["total_accounts","Liczba kont"],["site_visits","Łączna liczba odwiedzin"],["page_views","Wyświetlenia stron"],["total_downloads","Łączna liczba pobrań schematów"],["active_users_30d","Aktywni użytkownicy (30 dni)"],["traps","Opublikowane trapy"],["admins","Administracja"],["headadmins","HeadAdmin"],["trapcreators","Trap Creators"]].map(([key,label])=><article key={key} className="rounded-2xl border border-white/10 bg-white/5 p-5"><p className="text-sm text-white/50">{label}</p><p className="mt-2 text-3xl font-black">{String(stats[key]??"—")}</p></article>)}</section>
-  <p className="mb-6 text-sm text-white/50">Start strony: {stats.site_started_at?new Date(String(stats.site_started_at)).toLocaleDateString("pl-PL"):"—"}</p>
-  <section className="grid gap-5 md:grid-cols-2">{Object.entries(labels).map(([key,label])=><article key={key} className="rounded-2xl border border-white/10 bg-white/5 p-5"><h2 className="mb-4 text-lg font-bold">{label}</h2><ol className="space-y-2">{(boards[key]??[]).map((row,i)=><li key={row.account_name} className="flex items-center justify-between gap-3 rounded-lg bg-black/20 px-3 py-2"><span>{i+1}. {row.account_name}</span><strong>{metric(key,row)}</strong></li>)}</ol>{!(boards[key]??[]).length&&<p className="text-sm text-white/50">Brak danych.</p>}</article>)}</section>
- </div></main>;
+
+type Row = { name: string; mc: string | null; value: number; n: number | null };
+type Unit = "count" | "time" | "score" | "wins";
+const GROUPS: [string, [string, string, Unit][]][] = [
+  ["Gracze", [["p_downloads", "Najwięcej pobranych trapów", "count"], ["p_time", "Najwięcej czasu na stronie", "time"], ["p_bot", "Najwięcej wiadomości do Zapadka", "count"], ["p_ttt", "Najwięcej wygranych w kółko i krzyżyk", "wins"]]],
+  ["Trapy", [["t_best", "Najlepiej oceniane", "score"], ["t_rated", "Najczęściej oceniane", "count"], ["t_downloads", "Najczęściej pobierane", "count"], ["t_searched", "Najczęściej wyszukiwane", "count"]]],
+  ["Trap Creators", [["c_traps", "Najwięcej wstawionych trapów", "count"], ["c_downloads", "Najwięcej pobrań", "count"], ["c_best", "Najlepsze opinie o twórcy", "score"], ["c_trap_best", "Najlepiej oceniane trapy twórcy", "score"]]],
+];
+const TOTALS = [["total_accounts", "Liczba kont"], ["site_visits", "Łączna liczba odwiedzin"], ["total_downloads", "Łączna liczba pobrań schematów"], ["traps", "Opublikowane trapy"]];
+
+function show(row: Row, unit: Unit) {
+  if (unit === "time") { const minutes = Math.floor(row.value / 60); return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`; }
+  if (unit === "score") return `${Number(row.value).toFixed(1)}/10 (${row.n})`;
+  if (unit === "wins") return `${row.value} / ${row.n}`;
+  return String(row.value);
+}
+
+export default function RankingsPage() {
+  const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
+  const [boards, setBoards] = useState<Record<string, Row[]> | null>(null);
+  const [totals, setTotals] = useState<Record<string, unknown>>({});
+  const [group, setGroup] = useState(0);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    void Promise.all([db.rpc("tm_rankings"), db.rpc("tm_public_stats", {})]).then(([ranks, stats]) => {
+      if (ranks.error) setMessage(ranks.error.message);
+      setBoards((ranks.data ?? {}) as Record<string, Row[]>);
+      setTotals((stats.data ?? {}) as Record<string, unknown>);
+    });
+  }, [db]);
+
+  return (
+    <main className="min-h-screen px-4 py-8 text-white sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <TopBar active="/update-1/stats" />
+        <h1 className="text-4xl font-black">Rankingi</h1>
+        <p className="mb-6 mt-2 text-white/70">Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.</p>
+        {message && <p role="alert" className="tm-panel mb-4 p-3">{message}</p>}
+        <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {TOTALS.map(([key, label]) => <article key={key} className="tm-panel p-4"><p className="text-sm text-white/60">{label}</p><p className="mt-1 text-3xl font-black">{String(totals[key] ?? "–")}</p></article>)}
+        </section>
+        <div className="mb-5 flex flex-wrap gap-2">
+          {GROUPS.map(([name], i) => <button key={name} type="button" className="tm-chip" aria-pressed={group === i} onClick={() => setGroup(i)}>{name}</button>)}
+        </div>
+        <section className="grid gap-5 md:grid-cols-2">
+          {GROUPS[group][1].map(([key, label, unit]) => {
+            const rows = boards?.[key] ?? [];
+            return (
+              <article key={key} className="tm-panel p-5">
+                <h2 className="mb-4 text-lg font-bold">{label}</h2>
+                <ol className="grid gap-2">
+                  {rows.map((row, i) => {
+                    const face = skinHead(row.mc, 48);
+                    return (
+                      <li key={i} className={`flex items-center gap-3 rounded-lg px-3 py-2 ${i === 0 ? "bg-red-800/40" : "bg-black/30"}`}>
+                        <strong className="w-6 text-right tabular-nums">{i + 1}</strong>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {face ? <img src={face} alt="" loading="lazy" className="h-7 w-7 [image-rendering:pixelated]" /> : <span className="h-7 w-7 rounded-sm bg-red-900" />}
+                        <span data-noedit className="min-w-0 flex-1 truncate">{row.name}</span>
+                        <strong data-noedit className="tabular-nums">{show(row, unit)}</strong>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {boards && !rows.length && <p className="text-sm text-white/60">Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.</p>}
+              </article>
+            );
+          })}
+        </section>
+        <p className="mt-6 text-sm text-white/60">Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk widać wygrane i wszystkie gry. Czas liczy się tylko, gdy karta jest otwarta na ekranie.</p>
+      </div>
+    </main>
+  );
 }

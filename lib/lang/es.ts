@@ -1,0 +1,526 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+// One line per interface string: pl|es
+Strona główna|Inicio
+Statystyki|Estadísticas
+Włącz dymki|Activar avisos
+Brak powiadomień.|Sin notificaciones.
+Gracz|Jugador
+Nick|Nick
+Nickname|Apodo
+Nick Minecraft|Nick de Minecraft
+Nick konta|Nick de la cuenta
+Ładowanie konta…|Cargando cuenta…
+Ładowanie...|Cargando...
+Wysyłanie...|Enviando...
+Wysyłanie…|Enviando…
+Publikowanie...|Publicando...
+Sprawdzanie konta…|Comprobando cuenta…
+Sprawdzanie dostępu…|Comprobando acceso…
+Sprawdzanie uprawnień…|Comprobando permisos…
+Sprawdzanie dostępu do TRAPMASTERS...|Comprobando acceso a TRAPMASTERS...
+Sprawdzanie dostępności strony...|Comprobando el sitio...
+Dodano osobną stronę Aktualizacje z historią wersji.|Nueva página de novedades con historial de versiones.
+Dodano osobną stronę Ogłoszenia społeczności.|Nueva página de anuncios.
+Dodano osobne Forum społeczności z publikowaniem postów.|Nuevo foro con publicaciones.
+Usprawniono nawigację pomiędzy stronami TRAPMASTERS.|Navegación mejorada entre páginas.
+Dodano zakładkę „Aktualizacje” z historią wersji i opisem zmian.|Añadida la pestaña «Novedades» con el historial.
+Dodano zakładkę „Ogłoszenia” widoczną dla wszystkich odwiedzających.|Añadida la pestaña «Anuncios» para todos.
+Dodano zabezpieczenia bazy danych, aby zarządzanie ogłoszeniami było dostępne wyłącznie dla administratorów.|Protección: solo los administradores gestionan anuncios.
+Co się zmieniło?|¿Qué cambió?
+Administratorzy mogą publikować i usuwać ogłoszenia.|Los administradores publican y eliminan anuncios.
+Oficjalne komunikaty i ważne informacje od administracji.|Comunicados oficiales de la administración.
+Opublikuj ogłoszenie|Publicar anuncio
+Tytuł ogłoszenia|Título del anuncio
+Treść ogłoszenia|Texto del anuncio
+Treść ogłoszenia...|Texto del anuncio...
+Ładowanie ogłoszeń...|Cargando anuncios...
+Nie ma jeszcze żadnych ogłoszeń.|Aún no hay anuncios.
+Usuń ogłoszenie|Eliminar anuncio
+Panel publikowania ogłoszeń|Panel de anuncios
+Wpisz tytuł...|Escribe un título...
+Napisz ogłoszenie dla społeczności...|Escribe un anuncio...
+Forum społeczności|Foro de la comunidad
+FORUM SPOŁECZNOŚCI|FORO DE LA COMUNIDAD
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Habla con otros jugadores y comparte ideas.
+Dodaj post|Añadir publicación
+Napisz coś do społeczności...|Escribe algo a la comunidad...
+Opublikuj post|Publicar
+Opublikuj|Publicar
+Zaloguj się, aby publikować posty.|Inicia sesión para publicar.
+Zaloguj / zarejestruj|Entrar / registrarse
+ZALOGUJ / ZAREJESTRUJ|ENTRAR / REGISTRARSE
+Odśwież|Actualizar
+Ładowanie postów...|Cargando publicaciones...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Aún no hay publicaciones. ¡Escribe la primera!
+Usuń post|Eliminar publicación
+Powrót na stronę|Volver al sitio
+404 — wpadłeś w trapa|404 — caíste en una trampa
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Esta página no existe. Vuelve antes de que se cierre la salida.
+Zobacz trapy|Ver trampas
+Nie udało się załadować tej części strony|No se pudo cargar esta parte
+Spróbuj ponownie|Reintentar
+Błąd uruchamiania strony|Error al iniciar el sitio
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TÚ PONES LOS OBJETOS. LA WEB MUESTRA LAS TRAMPAS.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Elige los objetos del objetivo y verás las trampas adecuadas.
+Zakładasz darmowe konto.|Crea una cuenta gratis.
+Wybierasz itemy, które ma Twój cel.|Elige los objetos del objetivo.
+Strona pokazuje pasujące trapy i ich opisy.|La web muestra las trampas y sus descripciones.
+OTWÓRZ TRAPMASTER|ABRIR TRAPMASTER
+Otwórz TrapMaster|Abrir TrapMaster
+PRZEGLĄDAJ ZA DARMO|VER GRATIS
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Trampas y esquemas de Minecraft totalmente gratis. Solo necesitas cuenta para descargar.
+WAŻNA INFORMACJA|IMPORTANTE
+TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS es un proyecto independiente, no la web oficial de BananaSMP.pl.
+TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS no está afiliado a BananaSMP.pl. Minecraft es marca de Mojang Studios.
+KONTA ADMINISTRATORÓW|CUENTAS DE ADMINISTRADOR
+Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Algunas cuentas pueden ser administradoras y ayudan a gestionar el sitio.
+Zgłoszenia|Tickets
+Zgłoszenia rekrutacyjne|Solicitudes
+WYŚLIJ|ENVIAR
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|¿Problema con el acceso o la cuenta? Escribe a la administración.
+Temat zgłoszenia|Asunto
+Wiadomość|Mensaje
+Opisz swój problem...|Describe tu problema...
+DOŁĄCZ DO ADMINISTRACJI|ÚNETE AL EQUIPO
+Chcesz pomagać w rozwijaniu TRAPMASTERS? Wyślij zgłoszenie rekrutacyjne.|¿Quieres ayudar en TRAPMASTERS? Envía una solicitud.
+Twoje doświadczenie|Tu experiencia
+Opisz swoje doświadczenie...|Describe tu experiencia...
+Dlaczego chcesz dołączyć?|¿Por qué quieres unirte?
+Napisz, dlaczego chcesz dołączyć...|Cuéntanos por qué...
+Twój nick Minecraft|Tu nick de Minecraft
+Twój nick Discord|Tu nick de Discord
+WYŚLIJ ZGŁOSZENIE|ENVIAR SOLICITUD
+Wyślij zgłoszenie|Enviar solicitud
+Wkrótce|Pronto
+Założyciel strony|Fundador
+USTAWIENIA STRONY|AJUSTES DEL SITIO
+Język strony|Idioma
+Dźwięk strony|Sonido
+WŁĄCZONY|ACTIVADO
+WYŁĄCZONY|DESACTIVADO
+Włączony|Activado
+Wyłączony|Desactivado
+DOŁĄCZ NA DISCORDA|ÚNETE A DISCORD
+Wszelkie prawa zastrzeżone.|Todos los derechos reservados.
+Biblioteka trapów|Biblioteca de trampas
+FORUM|FORO
+AKTUALIZACJE|NOVEDADES
+OGŁOSZENIA|ANUNCIOS
+SPOŁECZNOŚĆ|COMUNIDAD
+DOBÓR TRAPA|SELECTOR DE TRAMPAS
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Mira y descarga todos los esquemas gratis. Sin pagos ni Premium.
+Rankingi społeczności|Clasificaciones
+Oceń stronę|Valora la web
+Statystyki TrapMasters|Estadísticas de TrapMasters
+Zobacz Trap Creators|Ver Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Configura al rival y mira las trampas adecuadas.
+Wyposażenie przeciwnika|Equipo del rival
+Totemy nieśmiertelności|Tótems de inmortalidad
+Zbroja|Armadura
+Totemy|Tótems
+Tak|Sí
+Nie|No
+tak|sí
+nie|no
+obojętnie|cualquiera
+brak|ninguno
+Diax zbroja lub gorzej bez enchantów|Diamante o peor, sin encantar
+Tak, cały ekwipunek|Sí, inventario lleno
+Opcja włączona|Opción activada
+Opcja wyłączona|Opción desactivada
+Wybór skina Minecraft|Elegir skin
+Przywróć domyślnego skina ZenciaK|Restaurar el skin por defecto
+PODGLĄD POSTACI|VISTA DEL PERSONAJE
+Przeciągnij, aby obrócić postać.|Arrastra para girar.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Haz 3 clics rápidos para la música secreta.
+POKAŻ PASUJĄCE TRAPY|MOSTRAR TRAMPAS
+Rejestracja|Registro
+Logowanie|Acceso
+Nickname konta|Apodo de la cuenta
+Twój nickname|Tu apodo
+E-mail|Correo
+Hasło|Contraseña
+Minimum 8 znaków|Mínimo 8 caracteres
+Twoje hasło|Tu contraseña
+Powtórz hasło|Repite la contraseña
+Wpisz hasło ponownie|Vuelve a escribirla
+Utwórz konto|Crear cuenta
+← Powrót do TrapMasters|← Volver a TrapMasters
+Zaloguj się na konto beta.|Entra en tu cuenta beta.
+Utwórz osobne konto beta.|Crea una cuenta beta.
+Nie pamiętasz hasła? Wyślij link resetujący|¿Olvidaste la contraseña? Envía un enlace
+Resetowanie haseł wyłączone|Restablecimiento desactivado
+Wróć na stronę główną|Volver al inicio
+Na TrapMasters nie można obecnie zresetować hasła przez tę stronę. Jeśli nie możesz zalogować się na konto, skontaktuj się z administracją przez support.|Ahora no se puede restablecer aquí. Contacta con soporte.
+Nazwa|Nombre
+Opis|Descripción
+Tytuł|Título
+Dodaj|Añadir
+Odrzuć|Rechazar
+Zamknij|Cerrar
+Otwórz|Abrir
+Twórca|Creador
+Użytkownik|Usuario
+Administracja|Administración
+Brak danych.|Sin datos.
+Brak opinii.|Sin opiniones.
+Część opisu zależy od wybranych filtrów.|Parte de la descripción depende de los filtros.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Inicia sesión para descargar
+Otwórz nagranie|Abrir vídeo
+Edytuj opinię|Editar opinión
+Zapisz opinię|Guardar opinión
+Edytuj trap|Editar trampa
+Przeciągnij tutaj albo wybierz. Do|Arrastra o elige. Hasta
+plików, każdy do|archivos, cada uno hasta
+(np. zip, schematy, zdjęcia, instrukcje).|(p. ej. zip, esquemas, fotos, guías).
+Wybierz pliki|Elegir archivos
+Do jakich filtrów pasuje?|¿Con qué filtros encaja?
+Brak zaznaczonej zbroi = pasuje do każdej.|Sin armadura marcada = vale para todas.
+Opis ma się zmieniać przy innych filtrach|Cambiar la descripción según filtros
+…to pokaż ten tekst|…muestra este texto
+Usuń wariant|Quitar variante
+Zapisz zmiany|Guardar cambios
+Twoja karta|Tu ficha
+Dodaj siebie|Añádete
+Kilka słów o sobie|Unas palabras sobre ti
+Trapów:|Trampas:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|¿Quieres ser Trap Creator? Abre un ticket en
+E-mail lub nick konta|Correo o nick
+Szukaj konta|Buscar cuenta
+Nadaj rangę|Dar rango
+Odbierz rangę|Quitar rango
+Opinie i oceny|Opiniones y valoraciones
+Podziel się opinią o stronie i pomóż rozwijać społeczność.|Comparte tu opinión y ayuda a la comunidad.
+Ocena całego TrapMasters|Valoración de TrapMasters
+Średnia społeczności:|Media:
+ocen|votos
+Twoja ocena|Tu nota
+Co podoba Ci się na stronie? Co warto poprawić?|¿Qué te gusta? ¿Qué mejorar?
+Wyślij ocenę strony|Enviar valoración
+Zaloguj się, aby ocenić stronę.|Inicia sesión para valorar.
+Twoja opinia|Tu opinión
+Opinia o TrapMasters|Opinión sobre TrapMasters
+Zaloguj się, aby dodać opinię.|Inicia sesión para opinar.
+Zaloguj się, aby korzystać ze społeczności.|Inicia sesión para usar la comunidad.
+Propozycje, współpraca, wiadomości i powiadomienia.|Propuestas, colaboraciones y mensajes.
+Współpraca|Colaboración
+Współprace|Colaboraciones
+Złóż propozycję trapa|Proponer una trampa
+Możesz podać film YouTube lub opisać pomysł.|Pon un vídeo o describe la idea.
+Opisz trap lub swój pomysł|Describe la trampa
+Wyślij propozycję|Enviar propuesta
+Tytuł pomysłu|Título de la idea
+Co warto dodać lub zmienić?|¿Qué añadir o cambiar?
+Chcesz współpracę?|¿Quieres colaborar?
+Dlaczego chcesz współpracować?|¿Por qué colaborar?
+Obserwujący / subskrybenci|Seguidores / suscriptores
+Propozycje trapów od użytkowników|Propuestas de usuarios
+Brak nowych propozycji.|No hay propuestas nuevas.
+Otwórz film|Abrir vídeo
+Otwórz opinie|Abrir opiniones
+Przejdź do strony opinii, aby ocenić serwis lub przeczytać komentarze.|Ve a opiniones para valorar o leer.
+Czat Trap Creators|Chat de Trap Creators
+Brak wiadomości.|Sin mensajes.
+Napisz wiadomość…|Escribe un mensaje…
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Servidores, proyectos y creadores asociados.
+Odwiedź|Visitar
+Partnerstwa pojawią się tutaj.|Las colaboraciones aparecerán aquí.
+Statystyki strony|Estadísticas del sitio
+Statystyki TrapMasters dostępne publicznie dla wszystkich — bez konieczności logowania.|Estadísticas públicas, sin iniciar sesión.
+Łączna liczba odwiedzin|Visitas totales
+Wyświetlenia stron|Páginas vistas
+Łączna liczba pobrań schematów|Descargas totales
+Aktywni użytkownicy (30 dni)|Usuarios activos (30 días)
+Opublikowane trapy|Trampas publicadas
+Najwięcej pobrań schematów|Esquemas más descargados
+Najbardziej aktywni użytkownicy|Usuarios más activos
+Najwyżej oceniane trapy|Trampas mejor valoradas
+Dostęp do konta zablokowany|Cuenta bloqueada
+Wyloguj|Salir
+kopiuj IP|copiar IP
+Skopiowano!|¡Copiado!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Proyecto independiente, sin relación con Mojang ni Microsoft.
+Darmowe trapy i schematy Minecraft.|Trampas y esquemas de Minecraft gratis.
+Ctrl + K — szybkie szukanie|Ctrl + K — búsqueda rápida
+Szukaj strony…|Buscar página…
+Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|SMP Lifesteal polaco. Matas, robas el corazón y descansas con un capibara.
+Java 1.21.x · konto nie musi być premium|Java 1.21.x · no hace falta premium
+Discord serwera|Discord del servidor
+Strona CapybarasSMP|Web de CapybarasSMP
+Za zabójstwo dostajesz serce przeciwnika. Stracisz wszystkie i odpadasz, aż ktoś użyje Księgi odrodzenia.|Al matar ganas un corazón. Sin corazones quedas fuera hasta que usen el Libro de resurrección.
+Oswajaj kapibary, które walczą u twojego boku.|Domestica capibaras que luchan contigo.
+Kapibary|Capibaras
+Zrzuty|Suministros
+Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Al abrir, todos salen despedidos y el más rápido gana.
+Karnet|Pase
+150 poziomów i 750 zadań z nagrodami.|150 niveles y 750 misiones con premios.
+Kosmetyki|Cosméticos
+100 aur, śladów, skrzydeł i koron, większość za darmo.|100 auras, estelas, alas y coronas, casi todo gratis.
+KING tygodnia|REY de la semana
+Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|El jugador más activo. No se puede comprar.
+Aktualne rankingi, sklep i regulamin są na stronie serwera.|Clasificaciones, tienda y normas en la web del servidor.
+Motyw kolorów|Tema de color
+Czarno-czerwony|Negro y rojo
+Czarno-zielony|Negro y verde
+Czarno-fioletowy|Negro y morado
+Czarno-niebieski|Negro y azul
+Czarno-złoty|Negro y dorado
+Czarno-różowy|Negro y rosa
+Czarno-biały|Blanco y negro
+Jak motyw|Como el tema
+Kość|Hueso
+Złoty|Dorado
+Biały|Blanco
+Styl okienek|Estilo de paneles
+Pełne|Sólidos
+Szkło|Cristal
+Kamień|Piedra
+Rogi|Esquinas
+Zaokrąglone|Redondeadas
+Kwadratowe|Cuadradas
+Pikselowa|Pixel
+Retro 8-bit|Retro 8 bits
+Terminal|Terminal
+Zaokrąglona|Redondeada
+Gotycka|Gótica
+Kod|Código
+Zwykła|Normal
+Normalny|Normal
+Duży|Grande
+Wygląd|Aspecto
+Ozdoby|Adornos
+Dźwięk i język|Sonido e idioma
+Dripstone w rogach|Estalactitas en esquinas
+Pajęczyny|Telarañas
+Pochodnie|Antorchas
+Kapiąca lawa|Lava goteando
+Iskry|Chispas
+Animacje|Animaciones
+Pokaż|Mostrar
+Ukryj|Ocultar
+Włączone|Activadas
+Wyłączone|Desactivadas
+Dźwięki kliknięć|Sonidos de clic
+Głośność|Volumen
+Czarny|Negro
+Trapy|Trampas
+Dobierz trap|Elegir trampa
+Społeczność|Comunidad
+Konto|Cuenta
+Moje konto|Mi cuenta
+Czat twórców|Chat de creadores
+Zaloguj się|Iniciar sesión
+Zaloguj się / Załóż konto|Entrar / Registrarse
+Trapy i schematy|Trampas y esquemas
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Todo gratis. Solo necesitas una cuenta para descargar.
+Przeglądasz jako gość|Navegas como invitado
+Do pobierania plików i schematów załóż darmowe konto.|Crea una cuenta gratis para descargar archivos.
++ Dodaj trap|+ Añadir trampa
+Biblioteka|Biblioteca
+Backupy|Copias
+Szukaj…|Buscar…
+Każda zbroja|Cualquier armadura
+Każdy serwer|Cualquier servidor
+Każdy typ|Cualquier tipo
+Brak trapów dla tych filtrów.|No hay trampas con estos filtros.
+Schematy TrapMasters|Esquemas TrapMasters
+⬇ Pobierz schemat|⬇ Descargar esquema
+☆ Ulubione|☆ Favorito
+Oceń|Valorar
+Opinie|Opiniones
+Zgłoś błąd|Reportar error
+Edytuj|Editar
+Usuń|Eliminar
+Wyślij|Enviar
+Zapisz|Guardar
+Anuluj|Cancelar
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Quienes construyen las trampas que atrapan a todos.
+⬇ Pobierz skina|⬇ Descargar skin
+Jeszcze nikogo tu nie ma.|Aún no hay nadie.
+Personalizacja|Personalización
+Zapisz profil|Guardar perfil
+Wyloguj się|Cerrar sesión
+Ustawienia|Ajustes
+Muzyka|Música
+Włączona|Activada
+Wyłączona|Desactivada
+Kolor nagłówków|Color de títulos
+Czcionka|Fuente
+Rozmiar tekstu|Tamaño del texto
+Personalizuj konto|Personalizar cuenta
+100% ZA DARMO|100% GRATIS
+Wszystko jest darmowe|Todo es gratis
+Przeglądaj trapy|Ver trampas
+Forum|Foro
+Aktualizacje|Novedades
+Ogłoszenia|Anuncios
+Informacje|Información
+O mnie|Sobre mí
+Baner|Banner
+Lawa|Lava
+Obsydian|Obsidiana
+Ulubiona zbroja|Armadura favorita
+Jeszcze pusto.|Aún vacío.
+Ulubione trapy|Trampas favoritas
+Ostatnio pobierane|Descargas recientes
+CENTRUM INFORMACJI|CENTRO DE INFORMACIÓN
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Aquí verás las novedades y los cambios de la web.
+AKTUALNA WERSJA|VERSIÓN ACTUAL
+Co nowego?|¿Qué hay de nuevo?
+Polski serwer Minecraft Lifesteal SMP|Servidor polaco Lifesteal SMP
+Najnowsze posty|Últimas publicaciones
+Zaloguj się, aby dodać wpis.|Inicia sesión para publicar.
+Wysłano pomyślnie!|¡Enviado!
+Inne|Otro
+Za darmo|Gratis
+Pobierasz schematic i trapujesz go!|¡Descarga el esquema y a atrapar!
+Hasła nie są identyczne.|Las contraseñas no coinciden.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|¡Cuenta creada! Confírmala en tu correo.
+KONFIGURATOR TRAPA|PLANIFICADOR DE TRAMPAS
+KROK|PASO
+KROK 01|PASO 01
+KROK 02|PASO 02
+KROK 03|PASO 03
+KROK 04|PASO 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Arrastra para girar, rueda para acercar.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un amigo está junto a la perla. Al cerrar la trampilla, la perla saca al objetivo.
+← Zmień itemy|← Cambiar objetos
+DALEJ: BIOM I TEREN|SIGUIENTE: BIOMA Y TERRENO
+Teraz wybierz, gdzie ma stać trap.|Ahora elige dónde irá la trampa.
+Diax zbroja 4/3|Armadura de diamante 4/3
+Diax bez enchantów|Diamante sin encantar
+Tak, tylko jeden|Sí, solo uno
+Tak, kilka|Sí, varios
+Czy przeciwnik ma Feather Falling IV na butach?|¿El rival tiene Caída de pluma IV?
+Opcja pullera|Opción puller
+Wczytaj skin|Cargar skin
+Skin został załadowany.|Skin cargado.
+Nie udało się znaleźć skina dla tego nicku.|No hay skin para ese nick.
+Projekt|Proyecto
+Oznacz przeczytane|Marcar leído
+Propozycja trapa|Propuesta de trampa
+Propozycja strony|Propuesta para la web
+naszym Discordzie|nuestro Discord
+Oceny i opinie|Notas y opiniones
+Opinie o TrapMasters|Opiniones sobre TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Puntúa la web de 1 a 10 estrellas y opina.
+Starsze opinie|Opiniones anteriores
+Oceń Trap Creators|Valorar Trap Creators
+Oceń trapy|Valorar trampas
+Każda ocena|Cualquier nota
+Instrukcja budowy|Guía de construcción
+Dodatkowy film|Vídeo extra
+Najnowsze|Más nuevas
+Najlepiej oceniane|Mejor valoradas
+Najczęściej oceniane|Más valoradas
+Najczęściej pobierane|Más descargadas
+Najczęściej wyszukiwane|Más buscadas
+Partnerstwa|Socios
+Rankingi|Clasificación
+Gracze|Jugadores
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Quién atrapa más, qué atrapa mejor y quién lo construyó.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Aún no hay nadie. El primer puesto está libre.
+Najwięcej pobranych trapów|Más trampas descargadas
+Najwięcej czasu na stronie|Más tiempo en la web
+Najwięcej wiadomości do Zapadka|Más mensajes a Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Más victorias al tres en raya
+Najwięcej wstawionych trapów|Más trampas publicadas
+Najwięcej pobrań|Más descargas
+Najlepsze opinie o twórcy|Mejores opiniones del creador
+Najlepiej oceniane trapy twórcy|Creador con mejores trampas
+Liczba kont|Cuentas
+Brak ocen|Sin notas
+Liczba ocen:|Notas:
+Zaloguj się, aby ocenić|Inicia sesión para valorar
+Świetnie|Excelente
+Dobrze|Bien
+Średnio|Regular
+Słabo|Flojo
+Źle|Mal
+Wybierz od 1 do 10 gwiazdek.|Elige de 1 a 10 estrellas.
+Opinia zapisana.|Opinión guardada.
+Opinia usunięta.|Opinión eliminada.
+Napisz opinię (opcjonalnie)|Escribe una opinión (opcional)
+Style|Estilos
+Styl strony|Estilo de la web
+Tylko dla Trap Creators|Solo Trap Creators
+Kolory mojego skina|Colores de mi skin
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Seis estilos y uno con los colores del skin para Trap Creators.
+Kursor|Cursor
+Kursor działa tylko na tej stronie.|El cursor solo funciona en esta web.
+Zwykły kursor|Cursor normal
+Dla każdego|Para todos
+Tylko dla:|Solo para:
+Główka mojego skina|Cabeza de mi skin
+Diaxowy miecz|Espada de diamante
+Diaxowy kilof|Pico de diamante
+Perła endu|Perla de ender
+Pochodnia redstone|Antorcha de redstone
+Złoty miecz|Espada de oro
+Pajęcza łapa|Garra de telaraña
+Słaby komputer|Ordenador lento
+Pełny wygląd|Aspecto completo
+Najprostszy, bez lagów|Simple, sin lag
+Rodzaj dripstone|Tipo de estalactita
+Układ dripstone|Disposición
+Zwykły|Normal
+Sople lodu|Carámbanos
+Kwarc|Cuarzo
+Cały sufit|Todo el techo
+Filary|Pilares
+Standardowy|Estándar
+Puller: dowolnie|Puller: cualquiera
+Puller: tak|Puller: sí
+Puller: nie|Puller: no
+Totemy: dowolnie|Tótems: cualquiera
+Totemy: tak|Tótems: sí
+Totemy: nie|Tótems: no
+Feather Falling: dowolnie|Caída de pluma: cualquiera
+Feather Falling: tak|Caída de pluma: sí
+Feather Falling: nie|Caída de pluma: no
+Biom|Bioma
+Każdy biom|Cualquier bioma
+Teren|Terreno
+Każdy teren|Cualquier terreno
+Miejsce|Lugar
+Każde miejsce|Cualquier lugar
+Równiny|Llanura
+Las|Bosque
+Tajga|Taiga
+Śnieg|Nieve
+Pustynia|Desierto
+Sawanna|Sabana
+Dżungla|Jungla
+Bagno|Pantano
+Wiśniowy gaj|Cerezal
+Ocean|Océano
+Jaskinie|Cuevas
+Płaski|Plano
+Pagórki|Colinas
+Strome zbocze|Ladera
+Pod ziemią|Bajo tierra
+Na wodzie|Sobre el agua
+W powietrzu|En el aire
+W strukturze|En una estructura
+Autorska budowla|Construcción propia
+Fake baza|Base falsa
+Otwarty teren|Campo abierto
+Szkarłatny las|Bosque carmesí
+Wypaczony las|Bosque distorsionado
+Łupek|Pizarra
+Szmaragd|Esmeralda
+Ametyst|Amatista
+Miedź|Cobre
+Miód|Miel
+Lód|Hielo
+Namorzyny|Manglar
+Piaskowiec|Arenisca
+Zachód słońca|Atardecer
+Trucizna|Veneno
+Ogień dusz|Fuego de almas
+Legenda|Leyenda
+Pustka|Vacío
+Obwód redstone|Circuito de redstone
+Smok Endu|Dragón del End
+`;

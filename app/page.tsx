@@ -1,6 +1,7 @@
 
 "use client";
 
+import BgVideo from "../components/BgVideo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -446,7 +447,7 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
 
   const [musicEnabled, setMusicEnabled] = useState(false);
-  const [language, setLanguage] = useState<Language>("pl");
+  const [language, setLanguage] = useState<Language>("en");
   const [selectedTab, setSelectedTab] = useState<Tab>("forum");
   const activeTab: Tab =
     pathname === "/aktualizacje"
@@ -532,9 +533,7 @@ export default function Home() {
     const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
     const frame = window.requestAnimationFrame(() => {
       setMusicEnabled(savedMusic === "true");
-      if (savedLanguage === "pl" || savedLanguage === "en") {
-        setLanguage(savedLanguage);
-      }
+      if (savedLanguage) setLanguage(savedLanguage === "en" ? "en" : "pl");
     });
 
     function handleMusicChange(event: Event) {
@@ -1128,20 +1127,13 @@ export default function Home() {
       `}</style>
 
       <div className="fixed inset-0 z-0">
-        <video
+        <BgVideo
           ref={videoRef}
           key={selected ? "offer" : "background"}
-          autoPlay
+          src={selected ? "/videos/oferta.mp4" : "/videos/ender-bg.mp4"}
           muted={!musicEnabled}
-          loop
-          playsInline
           className="h-full w-full object-cover opacity-60"
-        >
-          <source
-            src={selected ? "/videos/oferta.mp4" : "/videos/ender-bg.mp4"}
-            type="video/mp4"
-          />
-        </video>
+        />
         <div className="absolute inset-0 bg-background/45" />
       </div>
 
@@ -1373,7 +1365,7 @@ export default function Home() {
 
         <section
           id="community"
-          className="relative overflow-hidden border-y border-purple-400/20 bg-[#090914]/95 px-6 py-20 backdrop-blur-md"
+          className="relative overflow-hidden border-y border-purple-400/20 bg-panel/95 px-6 py-20 backdrop-blur-md"
         >
         
 
@@ -1504,7 +1496,7 @@ export default function Home() {
                 <h3 className="mt-3 text-3xl font-black text-amber-100">Ogłoszenia</h3>
                 <p className="mt-2 text-white/65">Najnowsze informacje od administracji TRAPMASTERS.</p>
                 {isAdmin && (
-                  <div className="mt-8 rounded-2xl border border-amber-300/25 bg-[#17130c] p-5">
+                  <div className="mt-8 rounded-2xl border border-amber-300/25 bg-panel p-5">
                     <h4 className="text-xl font-black text-amber-200">Panel publikowania ogłoszeń</h4>
                     <label className="mt-5 block text-sm font-bold">Tytuł ogłoszenia
                       <input value={announcementTitle} onChange={(e) => setAnnouncementTitle(e.target.value)} maxLength={120} placeholder="Wpisz tytuł..." className="mt-2 w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 outline-none focus:border-amber-300" />
@@ -1587,16 +1579,8 @@ export default function Home() {
             {/* POMOC */}
             {activeTab === "help" && (
               <div className="relative overflow-hidden rounded-3xl border border-purple-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="absolute inset-0 h-full w-full object-cover opacity-35"
-                >
-                  <source src="/videos/for.mp4" type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-[#080811]/65" />
+                <BgVideo src="/videos/for.mp4" muted className="absolute inset-0 h-full w-full object-cover opacity-35" />
+                <div className="absolute inset-0 bg-background/65" />
 
                 <div className="relative z-10 mx-auto max-w-2xl">
                   <h3 className="text-3xl font-black text-purple-200">
@@ -1669,16 +1653,8 @@ export default function Home() {
             {/* REKRUTACJA */}
             {activeTab === "recruitment" && (
               <div className="relative overflow-hidden rounded-3xl border border-purple-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="absolute inset-0 h-full w-full object-cover opacity-35"
-                >
-                  <source src="/videos/for.mp4" type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-[#080811]/70" />
+                <BgVideo src="/videos/for.mp4" muted className="absolute inset-0 h-full w-full object-cover opacity-35" />
+                <div className="absolute inset-0 bg-background/70" />
 
                 <div className="relative z-10 mx-auto max-w-2xl">
                   <h3 className="text-3xl font-black text-purple-200">

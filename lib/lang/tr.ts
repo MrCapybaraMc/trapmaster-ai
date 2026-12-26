@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|Hakkımda
+Baner|Afiş
+Lawa|Lav
+Obsydian|Obsidyen
+Ulubiona zbroja|Favori zırh
+Jeszcze pusto.|Henüz boş.
+Ulubione trapy|Favori tuzaklar
+Ostatnio pobierane|Son indirilenler
+CENTRUM INFORMACJI|BİLGİ MERKEZİ
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Yenilikler ve değişiklikler burada.
+AKTUALNA WERSJA|GÜNCEL SÜRÜM
+Co nowego?|Yenilikler
+Polski serwer Minecraft Lifesteal SMP|Polonya Lifesteal SMP sunucusu
+Najnowsze posty|Son gönderiler
+Zaloguj się, aby dodać wpis.|Yazmak için giriş yap.
+Wysłano pomyślnie!|Gönderildi!
+Inne|Diğer
+Za darmo|Ücretsiz
+Pobierasz schematic i trapujesz go!|Şemayı indir ve tuzağını kur!
+Hasła nie są identyczne.|Şifreler uyuşmuyor.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Hesap oluşturuldu! E-postanı onayla.
+KONFIGURATOR TRAPA|TUZAK PLANLAYICI
+KROK|ADIM
+KROK 01|ADIM 01
+KROK 02|ADIM 02
+KROK 03|ADIM 03
+KROK 04|ADIM 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Döndürmek için sürükle, yakınlaştırmak için kaydır.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Bir arkadaş incinin yanında. Kapağı kapatınca inci hedefi ışınlar.
+← Zmień itemy|← Eşyaları değiştir
+DALEJ: BIOM I TEREN|İLERİ: BİYOM VE ARAZİ
+Teraz wybierz, gdzie ma stać trap.|Şimdi tuzağın yerini seç.
+Diax zbroja 4/3|Elmas zırh 4/3
+Diax bez enchantów|Büyüsüz elmas
+Diax zbroja lub gorzej bez enchantów|Büyüsüz elmas veya daha kötüsü
+Tak, tylko jeden|Evet, sadece bir
+Tak, kilka|Evet, birkaç
+Tak, cały ekwipunek|Evet, tüm envanter
+Czy przeciwnik ma Feather Falling IV na butach?|Rakibin botlarında Feather Falling IV var mı?
+Opcja pullera|Puller seçeneği
+Wczytaj skin|Skin yükle
+Skin został załadowany.|Skin yüklendi.
+Nie udało się znaleźć skina dla tego nicku.|Bu nick için skin bulunamadı.
+Projekt|Proje
+Oznacz przeczytane|Okundu işaretle
+Propozycja trapa|Tuzak önerisi
+Propozycja strony|Site önerisi
+naszym Discordzie|Discord sunucumuz
+Oceny i opinie|Puanlar ve yorumlar
+Opinie o TrapMasters|TrapMasters yorumları
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Siteye 1-10 yıldız ver ve fikrini yaz.
+Starsze opinie|Eski yorumlar
+Oceń Trap Creators|Trap Creators puanla
+Oceń trapy|Tuzakları puanla
+Każda ocena|Tüm puanlar
+Instrukcja budowy|Yapım rehberi
+Dodatkowy film|Ek video
+Najnowsze|En yeni
+Najlepiej oceniane|En yüksek puanlı
+Najczęściej oceniane|En çok puanlanan
+Najczęściej pobierane|En çok indirilen
+Najczęściej wyszukiwane|En çok aranan
+Partnerstwa|Ortaklar
+Rankingi|Sıralamalar
+Gracze|Oyuncular
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|En çok kim yakalıyor, en iyi ne yakalıyor ve kim yaptı.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Henüz kimse yok. Birincilik boş.
+Najwięcej pobranych trapów|En çok tuzak indiren
+Najwięcej czasu na stronie|Sitede en çok vakit geçiren
+Najwięcej wiadomości do Zapadka|Zapadek'e en çok yazan
+Najwięcej wygranych w kółko i krzyżyk|En çok XOX kazanan
+Najwięcej wstawionych trapów|En çok tuzak paylaşan
+Najwięcej pobrań|En çok indirme
+Najlepsze opinie o twórcy|En iyi yapımcı yorumları
+Najlepiej oceniane trapy twórcy|En iyi tuzakların yapımcısı
+Liczba kont|Hesaplar
+Brak ocen|Puan yok
+Liczba ocen:|Puan sayısı:
+Zaloguj się, aby ocenić|Puanlamak için giriş yap
+Świetnie|Harika
+Dobrze|İyi
+Średnio|Orta
+Słabo|Zayıf
+Źle|Kötü
+Wybierz od 1 do 10 gwiazdek.|1-10 yıldız seç.
+Opinia zapisana.|Yorum kaydedildi.
+Opinia usunięta.|Yorum silindi.
+Napisz opinię (opcjonalnie)|Yorum yaz (isteğe bağlı)
+Style|Stiller
+Styl strony|Site stili
+Tylko dla Trap Creators|Sadece Trap Creators
+Kolory mojego skina|Skinimin renkleri
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Trap Creators için altı stil ve skin renklerinden bir stil.
+Kursor|İmleç
+Kursor działa tylko na tej stronie.|İmleç yalnızca bu sitede çalışır.
+Zwykły kursor|Normal imleç
+Dla każdego|Herkes için
+Tylko dla:|Sadece:
+Główka mojego skina|Skinimin kafası
+Diaxowy miecz|Elmas kılıç
+Diaxowy kilof|Elmas kazma
+Perła endu|Ender incisi
+Pochodnia redstone|Kızıltaş meşalesi
+Złoty miecz|Altın kılıç
+Pajęcza łapa|Ağ pençesi
+Słaby komputer|Zayıf bilgisayar
+Pełny wygląd|Tam görünüm
+Najprostszy, bez lagów|En basit, takılmaz
+Rodzaj dripstone|Sarkıt türü
+Układ dripstone|Sarkıt düzeni
+Zwykły|Normal
+Sople lodu|Buz sarkıtı
+Kwarc|Kuvars
+Cały sufit|Tüm tavan
+Filary|Sütunlar
+Standardowy|Standart
+Puller: dowolnie|Puller: fark etmez
+Puller: tak|Puller: evet
+Puller: nie|Puller: hayır
+Totemy: dowolnie|Totem: fark etmez
+Totemy: tak|Totem: evet
+Totemy: nie|Totem: hayır
+Feather Falling: dowolnie|Feather Falling: fark etmez
+Feather Falling: tak|Feather Falling: evet
+Feather Falling: nie|Feather Falling: hayır
+Biom|Biyom
+Każdy biom|Her biyom
+Teren|Arazi
+Każdy teren|Her arazi
+Miejsce|Yer
+Każde miejsce|Her yer
+Równiny|Ova
+Las|Orman
+Tajga|Tayga
+Śnieg|Kar
+Pustynia|Çöl
+Sawanna|Savan
+Dżungla|Cangıl
+Bagno|Bataklık
+Wiśniowy gaj|Kiraz korusu
+Ocean|Okyanus
+Jaskinie|Mağaralar
+Płaski|Düz
+Pagórki|Tepeler
+Strome zbocze|Dik yamaç
+Pod ziemią|Yer altı
+Na wodzie|Su üstü
+W powietrzu|Havada
+W strukturze|Yapının içinde
+Autorska budowla|Kendi yapın
+Fake baza|Sahte üs
+Otwarty teren|Açık alan
+Szkarłatny las|Kızıl orman
+Wypaczony las|Çarpık orman
+Łupek|Derin arduvaz
+Szmaragd|Zümrüt
+Ametyst|Ametist
+Miedź|Bakır
+Miód|Bal
+Lód|Buz
+Namorzyny|Mangrov
+Piaskowiec|Kumtaşı
+Zachód słońca|Gün batımı
+Trucizna|Zehir
+Ogień dusz|Ruh ateşi
+Legenda|Efsane
+Pustka|Boşluk
+Obwód redstone|Kızıltaş devresi
+Smok Endu|Ender ejderhası
+Trapy|Tuzaklar
+Dobierz trap|Tuzak seç
+Społeczność|Topluluk
+Konto|Hesap
+Moje konto|Hesabım
+Czat twórców|Yapımcı sohbeti
+Zaloguj się|Giriş yap
+Zaloguj się / Załóż konto|Giriş yap / Kaydol
+Trapy i schematy|Tuzaklar ve şemalar
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Her şey ücretsiz. İndirmek için sadece hesap gerekir.
+Przeglądasz jako gość|Misafir olarak geziyorsun
+Do pobierania plików i schematów załóż darmowe konto.|Dosya indirmek için ücretsiz hesap aç.
++ Dodaj trap|+ Tuzak ekle
+Biblioteka|Kütüphane
+Backupy|Yedekler
+Szukaj…|Ara…
+Każda zbroja|Her zırh
+Każdy serwer|Her sunucu
+Każdy typ|Her tür
+Brak trapów dla tych filtrów.|Bu filtrelere uyan tuzak yok.
+Schematy TrapMasters|TrapMasters şemaları
+⬇ Pobierz schemat|⬇ Şemayı indir
+☆ Ulubione|☆ Favori
+Opinie|Yorumlar
+Zgłoś błąd|Hata bildir
+Edytuj|Düzenle
+Usuń|Sil
+Wyślij|Gönder
+Zapisz|Kaydet
+Anuluj|İptal
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Herkesi yakalayan tuzakları kuran insanlar.
+⬇ Pobierz skina|⬇ Skini indir
+Jeszcze nikogo tu nie ma.|Henüz kimse yok.
+Personalizacja|Kişiselleştirme
+Zapisz profil|Profili kaydet
+Wyloguj się|Çıkış yap
+Ustawienia|Ayarlar
+Muzyka|Müzik
+Włączona|Açık
+Wyłączona|Kapalı
+Kolor nagłówków|Başlık rengi
+Czcionka|Yazı tipi
+Rozmiar tekstu|Metin boyutu
+Personalizuj konto|Hesabı özelleştir
+Wszystko jest darmowe|Her şey ücretsiz
+Przeglądaj trapy|Tuzaklara göz at
+Forum|Forum
+Aktualizacje|Güncellemeler
+Ogłoszenia|Duyurular
+Informacje|Bilgi
+100% ZA DARMO|%100 ÜCRETSİZ
+Strona główna|Ana sayfa
+Włącz dymki|Bildirimleri aç
+Brak powiadomień.|Bildirim yok.
+Gracz|Oyuncu
+Ładowanie konta…|Hesap yükleniyor…
+Ładowanie...|Yükleniyor...
+Wysyłanie…|Gönderiliyor…
+Sprawdzanie konta…|Hesap kontrol ediliyor…
+Co się zmieniło?|Ne değişti?
+Oficjalne komunikaty i ważne informacje od administracji.|Ekipten resmi duyurular.
+Nie ma jeszcze żadnych ogłoszeń.|Henüz duyuru yok.
+Forum społeczności|Topluluk forumu
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Diğer oyuncularla konuş ve fikir paylaş.
+Dodaj post|Gönderi ekle
+Napisz coś do społeczności...|Topluluğa bir şey yaz...
+Opublikuj post|Gönderiyi yayınla
+Opublikuj|Yayınla
+Zaloguj się, aby publikować posty.|Paylaşmak için giriş yap.
+Zaloguj / zarejestruj|Giriş / kayıt
+ZALOGUJ / ZAREJESTRUJ|GİRİŞ / KAYIT
+Odśwież|Yenile
+Ładowanie postów...|Gönderiler yükleniyor...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Henüz gönderi yok. İlkini yaz!
+Powrót na stronę|Siteye dön
+404 — wpadłeś w trapa|404: tuzağa düştün
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Böyle bir sayfa yok. Çıkış kapanmadan geri dön.
+Zobacz trapy|Tuzakları gör
+Spróbuj ponownie|Tekrar dene
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|SEN EŞYALARI SEÇ. SİTE TUZAKLARI GÖSTERSİN.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Hedefinin eşyalarını seç, uygun tuzakları gör.
+Zakładasz darmowe konto.|Ücretsiz hesap aç.
+Wybierasz itemy, które ma Twój cel.|Hedefinin eşyalarını seç.
+Strona pokazuje pasujące trapy i ich opisy.|Site tuzakları açıklamalarıyla gösterir.
+OTWÓRZ TRAPMASTER|TRAPMASTER'I AÇ
+Otwórz TrapMaster|TrapMaster'ı aç
+PRZEGLĄDAJ ZA DARMO|ÜCRETSİZ GÖZ AT
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft tuzakları ve şemaları tamamen ücretsiz. İndirmek için sadece hesap gerekir.
+WAŻNA INFORMACJA|ÖNEMLİ
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Erişim veya hesap sorunu mu var? Ekibe yaz.
+Temat zgłoszenia|Konu
+Wiadomość|Mesaj
+USTAWIENIA STRONY|AYARLAR
+DOŁĄCZ NA DISCORDA|DISCORD'A KATIL
+Wszelkie prawa zastrzeżone.|Tüm hakları saklıdır.
+Biblioteka trapów|Tuzak kütüphanesi
+FORUM|FORUM
+AKTUALIZACJE|GÜNCELLEMELER
+OGŁOSZENIA|DUYURULAR
+SPOŁECZNOŚĆ|TOPLULUK
+DOBÓR TRAPA|TUZAK SEÇİMİ
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Tüm şemalar ücretsiz. Premium veya kod yok.
+Rankingi społeczności|Topluluk sıralamaları
+Oceń stronę|Siteyi puanla
+Statystyki TrapMasters|TrapMasters istatistikleri
+Zobacz Trap Creators|Trap Creators ile tanış
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Rakibini ayarla, eşyalarını seç, uygun tuzakları gör.
+Wyposażenie przeciwnika|Rakibin ekipmanı
+Totemy nieśmiertelności|Ölümsüzlük totemleri
+Zbroja|Zırh
+Totemy|Totemler
+Tak|Evet
+Nie|Hayır
+tak|evet
+nie|hayır
+obojętnie|fark etmez
+brak|yok
+Opcja włączona|Seçenek açık
+Opcja wyłączona|Seçenek kapalı
+Wybór skina Minecraft|Skin seçimi
+Przywróć domyślnego skina ZenciaK|Varsayılan ZenciaK skinine dön
+PODGLĄD POSTACI|KARAKTER ÖNİZLEME
+Przeciągnij, aby obrócić postać.|Döndürmek için sürükle.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Gizli müzik için 3 kez hızlı tıkla.
+POKAŻ PASUJĄCE TRAPY|UYGUN TUZAKLARI GÖSTER
+Rejestracja|Kayıt
+Logowanie|Giriş
+E-mail|E-posta
+Hasło|Şifre
+Minimum 8 znaków|En az 8 karakter
+Twoje hasło|Şifren
+Powtórz hasło|Şifreyi tekrarla
+Utwórz konto|Hesap oluştur
+← Powrót do TrapMasters|← TrapMasters'a dön
+Opis|Açıklama
+Zamknij|Kapat
+Otwórz|Aç
+Twórca|Yapımcı
+Użytkownik|Kullanıcı
+Brak opinii.|Yorum yok.
+Część opisu zależy od wybranych filtrów.|Açıklamanın bir kısmı filtrelere bağlı.
+🔒 Zaloguj się, aby pobrać pliki|🔒 İndirmek için giriş yap
+Otwórz nagranie|Videoyu aç
+Zapisz opinię|Yorumu kaydet
+Trapów:|Tuzak:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Trap Creator olmak ister misin? Ticket aç:
+Twoja ocena|Puanın
+Zaloguj się, aby korzystać ze społeczności.|Topluluk için giriş yap.
+Propozycje, współpraca, wiadomości i powiadomienia.|Öneriler, ortaklık, mesajlar ve bildirimler.
+Współpraca|Ortaklık
+Wyślij propozycję|Öneriyi gönder
+Otwórz opinie|Yorumları aç
+Brak wiadomości.|Mesaj yok.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|TrapMasters ile çalışan sunucular, projeler ve yapımcılar.
+Łączna liczba odwiedzin|Toplam ziyaret
+Łączna liczba pobrań schematów|Toplam indirme
+Opublikowane trapy|Yayınlanan tuzaklar
+kopiuj IP|IP'yi kopyala
+Skopiowano!|Kopyalandı!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Bağımsız proje, Mojang veya Microsoft ile ilgisi yok.
+Darmowe trapy i schematy Minecraft.|Ücretsiz Minecraft tuzakları ve şemaları.
+Ctrl + K — szybkie szukanie|Ctrl + K: hızlı arama
+Szukaj strony…|Sayfa ara…
+Motyw kolorów|Renk teması
+Czarno-czerwony|Siyah-kırmızı
+Czarno-zielony|Siyah-yeşil
+Czarno-fioletowy|Siyah-mor
+Czarno-niebieski|Siyah-mavi
+Czarno-złoty|Siyah-altın
+Czarno-różowy|Siyah-pembe
+Czarno-biały|Siyah-beyaz
+Jak motyw|Temaya göre
+Kość|Kemik
+Złoty|Altın
+Biały|Beyaz
+Styl okienek|Panel stili
+Pełne|Dolu
+Szkło|Cam
+Kamień|Taş
+Rogi|Köşeler
+Zaokrąglone|Yuvarlak
+Kwadratowe|Kare
+Pikselowa|Piksel
+Zaokrąglona|Yuvarlak
+Gotycka|Gotik
+Kod|Kod
+Zwykła|Sade
+Normalny|Normal
+Duży|Büyük
+Wygląd|Görünüm
+Ozdoby|Süsler
+Dźwięk i język|Ses ve dil
+Pajęczyny|Örümcek ağları
+Pochodnie|Meşaleler
+Kapiąca lawa|Damlayan lav
+Iskry|Kıvılcımlar
+Animacje|Animasyonlar
+Pokaż|Göster
+Ukryj|Gizle
+Włączone|Açık
+Wyłączone|Kapalı
+Dźwięki kliknięć|Tıklama sesleri
+Głośność|Ses düzeyi
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, tuzakçı. Bu kapağın altında yaşıyorum. Hedefin ne giydiğini ya da ne aradığını söyle. Sıkıldın mı? XOX oynarız.",
+  "input": "Bir soru yaz…",
+  "send": "Gönder",
+  "open": "Aç",
+  "here": "Burada bulursun:",
+  "recommend": "Bu tuzaklar uygun:",
+  "none": "Bunun için henüz tuzak yok. Tuzaklar sayfasındaki şemalara bak.",
+  "unknown": "Notlarımda yok. Tuzak, eşya, taktik, site veya CapybarasSMP hakkında sor.",
+  "totems": "Totemli hedef: art arda iki vuruş gerekir. Totem kırılınca hemen ikinci bir hasar ekle (piston + sarkıt).",
+  "netherite": "Netherite geri tepmeyi azaltır. Hedefi piston ve ağlarla kapat.",
+  "feather": "Feather Falling düşme hasarını çok azaltır, sadece çukur yetmez.",
+  "strategy": "Strateji: 1) zırh ve totemlere bak, 2) inciyle kaçışı engelle, 3) ağla yavaşlat, 4) doğal yem kullan, 5) önce dene.",
+  "capybara": "CapybarasSMP bir Polonya Lifesteal sunucusudur (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "Oynuyoruz! Sen X'sin.",
+  "win": "Beni yakaladın. Puan senin.",
+  "lose": "Kapak kapandı. Ben kazandım.",
+  "draw": "Berabere.",
+  "again": "Tekrar",
+  "chipWhere": "Şemalar nerede? schematic",
+  "chipTrap": "Netherite ve totem için tuzak?",
+  "chipStrategy": "Strateji",
+  "chipGame": "XOX (tic tac toe)",
+  "ranked": "Galibiyetler sıralamaya sayılır.",
+  "guest": "Galibiyetlerin sayılması için giriş yap."
+};

@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|Over mij
+Baner|Banner
+Lawa|Lava
+Obsydian|Obsidiaan
+Ulubiona zbroja|Favoriet harnas
+Jeszcze pusto.|Nog leeg.
+Ulubione trapy|Favoriete vallen
+Ostatnio pobierane|Recent gedownload
+CENTRUM INFORMACJI|INFORMATIECENTRUM
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Hier vind je nieuwe functies en wijzigingen.
+AKTUALNA WERSJA|HUIDIGE VERSIE
+Co nowego?|Wat is er nieuw?
+Polski serwer Minecraft Lifesteal SMP|Poolse Lifesteal SMP-server
+Najnowsze posty|Nieuwste berichten
+Zaloguj się, aby dodać wpis.|Log in om te plaatsen.
+Wysłano pomyślnie!|Verzonden!
+Inne|Overig
+Za darmo|Gratis
+Pobierasz schematic i trapujesz go!|Download de schematic en vang ze!
+Hasła nie są identyczne.|Wachtwoorden komen niet overeen.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account gemaakt! Bevestig via e-mail.
+KONFIGURATOR TRAPA|VALPLANNER
+KROK|STAP
+KROK 01|STAP 01
+KROK 02|STAP 02
+KROK 03|STAP 03
+KROK 04|STAP 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Sleep om te draaien, scroll om te zoomen.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Een vriend staat bij de parel. Sluit hij het luik, dan teleporteert het doel weg.
+← Zmień itemy|← Items wijzigen
+DALEJ: BIOM I TEREN|VERDER: BIOOM EN TERREIN
+Teraz wybierz, gdzie ma stać trap.|Kies nu waar de val komt.
+Diax zbroja 4/3|Diamanten harnas 4/3
+Diax bez enchantów|Diamant zonder betovering
+Diax zbroja lub gorzej bez enchantów|Diamant of slechter, zonder betovering
+Tak, tylko jeden|Ja, maar één
+Tak, kilka|Ja, meerdere
+Tak, cały ekwipunek|Ja, volle inventaris
+Czy przeciwnik ma Feather Falling IV na butach?|Heeft de tegenstander Feather Falling IV?
+Opcja pullera|Puller-optie
+Wczytaj skin|Skin laden
+Skin został załadowany.|Skin geladen.
+Nie udało się znaleźć skina dla tego nicku.|Geen skin voor deze naam.
+Projekt|Project
+Oznacz przeczytane|Als gelezen markeren
+Propozycja trapa|Valsuggestie
+Propozycja strony|Sitesuggestie
+naszym Discordzie|onze Discord
+Oceny i opinie|Beoordelingen
+Opinie o TrapMasters|Meningen over TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Geef 1 tot 10 sterren en je mening.
+Starsze opinie|Oudere meningen
+Oceń Trap Creators|Beoordeel Trap Creators
+Oceń trapy|Beoordeel vallen
+Każda ocena|Elke score
+Instrukcja budowy|Bouwhandleiding
+Dodatkowy film|Extra video
+Najnowsze|Nieuwste
+Najlepiej oceniane|Best beoordeeld
+Najczęściej oceniane|Vaakst beoordeeld
+Najczęściej pobierane|Meest gedownload
+Najczęściej wyszukiwane|Meest gezocht
+Partnerstwa|Partners
+Rankingi|Ranglijsten
+Gracze|Spelers
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Wie het meest vangt, wat het best vangt en wie het bouwde.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Nog niemand. De eerste plaats is vrij.
+Najwięcej pobranych trapów|Meeste vallen gedownload
+Najwięcej czasu na stronie|Meeste tijd op de site
+Najwięcej wiadomości do Zapadka|Meeste berichten aan Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Meeste winst bij boter-kaas-en-eieren
+Najwięcej wstawionych trapów|Meeste vallen geplaatst
+Najwięcej pobrań|Meeste downloads
+Najlepsze opinie o twórcy|Beste beoordelingen maker
+Najlepiej oceniane trapy twórcy|Maker met de beste vallen
+Liczba kont|Accounts
+Brak ocen|Geen scores
+Liczba ocen:|Scores:
+Zaloguj się, aby ocenić|Log in om te beoordelen
+Świetnie|Uitstekend
+Dobrze|Goed
+Średnio|Gemiddeld
+Słabo|Zwak
+Źle|Slecht
+Wybierz od 1 do 10 gwiazdek.|Kies 1 tot 10 sterren.
+Opinia zapisana.|Beoordeling opgeslagen.
+Opinia usunięta.|Beoordeling verwijderd.
+Napisz opinię (opcjonalnie)|Schrijf een mening (optioneel)
+Style|Stijlen
+Styl strony|Stijl van de site
+Tylko dla Trap Creators|Alleen voor Trap Creators
+Kolory mojego skina|Kleuren van mijn skin
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Zes stijlen en één van skinkleuren voor Trap Creators.
+Kursor|Cursor
+Kursor działa tylko na tej stronie.|De cursor werkt alleen op deze site.
+Zwykły kursor|Gewone cursor
+Dla każdego|Voor iedereen
+Tylko dla:|Alleen voor:
+Główka mojego skina|Hoofd van mijn skin
+Diaxowy miecz|Diamanten zwaard
+Diaxowy kilof|Diamanten houweel
+Perła endu|Enderparel
+Pochodnia redstone|Redstone-fakkel
+Złoty miecz|Gouden zwaard
+Pajęcza łapa|Spinnenwebklauw
+Słaby komputer|Trage computer
+Pełny wygląd|Volledig uiterlijk
+Najprostszy, bez lagów|Simpel, zonder lag
+Rodzaj dripstone|Soort druipsteen
+Układ dripstone|Indeling
+Zwykły|Gewoon
+Sople lodu|IJspegels
+Kwarc|Kwarts
+Cały sufit|Heel plafond
+Filary|Pilaren
+Standardowy|Standaard
+Puller: dowolnie|Puller: maakt niet uit
+Puller: tak|Puller: ja
+Puller: nie|Puller: nee
+Totemy: dowolnie|Totems: maakt niet uit
+Totemy: tak|Totems: ja
+Totemy: nie|Totems: nee
+Feather Falling: dowolnie|Feather Falling: maakt niet uit
+Feather Falling: tak|Feather Falling: ja
+Feather Falling: nie|Feather Falling: nee
+Biom|Bioom
+Każdy biom|Elk bioom
+Teren|Terrein
+Każdy teren|Elk terrein
+Miejsce|Plaats
+Każde miejsce|Elke plaats
+Równiny|Vlakte
+Las|Bos
+Tajga|Taiga
+Śnieg|Sneeuw
+Pustynia|Woestijn
+Sawanna|Savanne
+Dżungla|Jungle
+Bagno|Moeras
+Wiśniowy gaj|Kersenbos
+Ocean|Oceaan
+Jaskinie|Grotten
+Płaski|Vlak
+Pagórki|Heuvels
+Strome zbocze|Steile helling
+Pod ziemią|Ondergronds
+Na wodzie|Op water
+W powietrzu|In de lucht
+W strukturze|In een structuur
+Autorska budowla|Eigen bouwwerk
+Fake baza|Nepbasis
+Otwarty teren|Open veld
+Szkarłatny las|Karmozijn bos
+Wypaczony las|Kronkelbos
+Łupek|Diepleisteen
+Szmaragd|Smaragd
+Ametyst|Amethist
+Miedź|Koper
+Miód|Honing
+Lód|IJs
+Namorzyny|Mangrove
+Piaskowiec|Zandsteen
+Zachód słońca|Zonsondergang
+Trucizna|Gif
+Ogień dusz|Zielenvuur
+Legenda|Legende
+Pustka|Leegte
+Obwód redstone|Redstonecircuit
+Smok Endu|Enderdraak
+Trapy|Vallen
+Dobierz trap|Kies een val
+Społeczność|Community
+Konto|Account
+Moje konto|Mijn account
+Czat twórców|Makerschat
+Zaloguj się|Inloggen
+Zaloguj się / Załóż konto|Inloggen / Registreren
+Trapy i schematy|Vallen en schematics
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Alles gratis. Je hebt alleen een account nodig.
+Przeglądasz jako gość|Je kijkt als gast
+Do pobierania plików i schematów załóż darmowe konto.|Maak een gratis account om te downloaden.
++ Dodaj trap|+ Val toevoegen
+Biblioteka|Bibliotheek
+Backupy|Back-ups
+Szukaj…|Zoeken…
+Każda zbroja|Elk harnas
+Każdy serwer|Elke server
+Każdy typ|Elk type
+Brak trapów dla tych filtrów.|Geen vallen voor deze filters.
+Schematy TrapMasters|TrapMasters-schematics
+⬇ Pobierz schemat|⬇ Schematic downloaden
+☆ Ulubione|☆ Favoriet
+Opinie|Meningen
+Zgłoś błąd|Fout melden
+Edytuj|Bewerken
+Usuń|Verwijderen
+Wyślij|Versturen
+Zapisz|Opslaan
+Anuluj|Annuleren
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|De bouwers van vallen die alle anderen vangen.
+⬇ Pobierz skina|⬇ Skin downloaden
+Jeszcze nikogo tu nie ma.|Nog niemand hier.
+Personalizacja|Personalisatie
+Zapisz profil|Profiel opslaan
+Wyloguj się|Uitloggen
+Ustawienia|Instellingen
+Muzyka|Muziek
+Włączona|Aan
+Wyłączona|Uit
+Kolor nagłówków|Kleur van koppen
+Czcionka|Lettertype
+Rozmiar tekstu|Tekstgrootte
+Personalizuj konto|Account aanpassen
+Wszystko jest darmowe|Alles is gratis
+Przeglądaj trapy|Bekijk vallen
+Forum|Forum
+Aktualizacje|Updates
+Ogłoszenia|Aankondigingen
+Informacje|Informatie
+100% ZA DARMO|100% GRATIS
+Strona główna|Home
+Włącz dymki|Meldingen aanzetten
+Brak powiadomień.|Geen meldingen.
+Gracz|Speler
+Ładowanie konta…|Account laden…
+Ładowanie...|Laden...
+Wysyłanie…|Versturen…
+Sprawdzanie konta…|Account controleren…
+Co się zmieniło?|Wat is er veranderd?
+Oficjalne komunikaty i ważne informacje od administracji.|Officiële berichten van het team.
+Nie ma jeszcze żadnych ogłoszeń.|Nog geen aankondigingen.
+Forum społeczności|Communityforum
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Praat met spelers en deel ideeën.
+Dodaj post|Bericht plaatsen
+Napisz coś do społeczności...|Schrijf iets aan de community...
+Opublikuj post|Bericht plaatsen
+Opublikuj|Publiceren
+Zaloguj się, aby publikować posty.|Log in om te plaatsen.
+Zaloguj / zarejestruj|Inloggen / registreren
+ZALOGUJ / ZAREJESTRUJ|INLOGGEN / REGISTREREN
+Odśwież|Vernieuwen
+Ładowanie postów...|Berichten laden...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Nog geen berichten. Schrijf het eerste!
+Powrót na stronę|Terug naar de site
+404 — wpadłeś w trapa|404: je zit in de val
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Deze pagina bestaat niet. Ga terug voor de uitgang sluit.
+Zobacz trapy|Bekijk vallen
+Spróbuj ponownie|Opnieuw proberen
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|JIJ GEEFT ITEMS. DE SITE TOONT VALLEN.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Kies de items van je doel en zie passende vallen.
+Zakładasz darmowe konto.|Maak een gratis account.
+Wybierasz itemy, które ma Twój cel.|Kies de items van je doel.
+Strona pokazuje pasujące trapy i ich opisy.|De site toont vallen met uitleg.
+OTWÓRZ TRAPMASTER|OPEN TRAPMASTER
+Otwórz TrapMaster|Open TrapMaster
+PRZEGLĄDAJ ZA DARMO|GRATIS BEKIJKEN
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft-vallen en schematics, helemaal gratis. Je hebt alleen een account nodig.
+WAŻNA INFORMACJA|BELANGRIJK
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Probleem met toegang of account? Schrijf het team.
+Temat zgłoszenia|Onderwerp
+Wiadomość|Bericht
+USTAWIENIA STRONY|INSTELLINGEN
+DOŁĄCZ NA DISCORDA|WORD LID VAN DISCORD
+Wszelkie prawa zastrzeżone.|Alle rechten voorbehouden.
+Biblioteka trapów|Valbibliotheek
+FORUM|FORUM
+AKTUALIZACJE|UPDATES
+OGŁOSZENIA|AANKONDIGINGEN
+SPOŁECZNOŚĆ|COMMUNITY
+DOBÓR TRAPA|VALKIEZER
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Bekijk en download alle schematics gratis. Geen Premium.
+Rankingi społeczności|Ranglijsten
+Oceń stronę|Beoordeel de site
+Statystyki TrapMasters|TrapMasters-statistieken
+Zobacz Trap Creators|Bekijk de Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Stel je tegenstander in en zie passende vallen.
+Wyposażenie przeciwnika|Uitrusting tegenstander
+Totemy nieśmiertelności|Totems van onsterfelijkheid
+Zbroja|Harnas
+Totemy|Totems
+Tak|Ja
+Nie|Nee
+tak|ja
+nie|nee
+obojętnie|maakt niet uit
+brak|geen
+Opcja włączona|Optie aan
+Opcja wyłączona|Optie uit
+Wybór skina Minecraft|Kies een skin
+Przywróć domyślnego skina ZenciaK|Standaardskin ZenciaK herstellen
+PODGLĄD POSTACI|VOORBEELD
+Przeciągnij, aby obrócić postać.|Sleep om te draaien.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Klik 3 keer snel voor geheime muziek.
+POKAŻ PASUJĄCE TRAPY|TOON PASSENDE VALLEN
+Rejestracja|Registreren
+Logowanie|Inloggen
+E-mail|E-mail
+Hasło|Wachtwoord
+Minimum 8 znaków|Minstens 8 tekens
+Twoje hasło|Je wachtwoord
+Powtórz hasło|Herhaal wachtwoord
+Utwórz konto|Account maken
+← Powrót do TrapMasters|← Terug naar TrapMasters
+Opis|Beschrijving
+Zamknij|Sluiten
+Otwórz|Openen
+Twórca|Maker
+Użytkownik|Gebruiker
+Brak opinii.|Geen meningen.
+Część opisu zależy od wybranych filtrów.|Een deel van de tekst hangt af van de filters.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Log in om te downloaden
+Otwórz nagranie|Video openen
+Zapisz opinię|Mening opslaan
+Trapów:|Vallen:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Trap Creator worden? Open een ticket op
+Twoja ocena|Jouw score
+Zaloguj się, aby korzystać ze społeczności.|Log in voor de community.
+Propozycje, współpraca, wiadomości i powiadomienia.|Suggesties, samenwerking, berichten en meldingen.
+Współpraca|Samenwerking
+Wyślij propozycję|Suggestie sturen
+Otwórz opinie|Meningen openen
+Brak wiadomości.|Geen berichten.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Servers, projecten en makers die samenwerken met TrapMasters.
+Łączna liczba odwiedzin|Totaal bezoeken
+Łączna liczba pobrań schematów|Totaal downloads
+Opublikowane trapy|Geplaatste vallen
+kopiuj IP|IP kopiëren
+Skopiowano!|Gekopieerd!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Onafhankelijk project, niet verbonden aan Mojang of Microsoft.
+Darmowe trapy i schematy Minecraft.|Gratis Minecraft-vallen en schematics.
+Ctrl + K — szybkie szukanie|Ctrl + K: snel zoeken
+Szukaj strony…|Pagina zoeken…
+Motyw kolorów|Kleurthema
+Czarno-czerwony|Zwart-rood
+Czarno-zielony|Zwart-groen
+Czarno-fioletowy|Zwart-paars
+Czarno-niebieski|Zwart-blauw
+Czarno-złoty|Zwart-goud
+Czarno-różowy|Zwart-roze
+Czarno-biały|Zwart-wit
+Jak motyw|Zoals thema
+Kość|Bot
+Złoty|Goud
+Biały|Wit
+Styl okienek|Paneelstijl
+Pełne|Vol
+Szkło|Glas
+Kamień|Steen
+Rogi|Hoeken
+Zaokrąglone|Rond
+Kwadratowe|Vierkant
+Pikselowa|Pixel
+Zaokrąglona|Rond
+Gotycka|Gotisch
+Kod|Code
+Zwykła|Gewoon
+Normalny|Normaal
+Duży|Groot
+Wygląd|Uiterlijk
+Ozdoby|Versiering
+Dźwięk i język|Geluid en taal
+Pajęczyny|Spinnenwebben
+Pochodnie|Fakkels
+Kapiąca lawa|Druppelende lava
+Iskry|Vonken
+Animacje|Animaties
+Pokaż|Tonen
+Ukryj|Verbergen
+Włączone|Aan
+Wyłączone|Uit
+Dźwięki kliknięć|Klikgeluiden
+Głośność|Volume
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, vallenzetter. Ik woon onder dit luik. Zeg wat je doel draagt of wat je zoekt. Verveeld? Boter-kaas-en-eieren.",
+  "input": "Typ een vraag…",
+  "send": "Stuur",
+  "open": "Open",
+  "here": "Dat vind je hier:",
+  "recommend": "Deze vallen passen:",
+  "none": "Daar is nog geen val voor. Bekijk de schematics bij Vallen.",
+  "unknown": "Staat niet in mijn notities. Vraag naar vallen, items, tactiek, de site of CapybarasSMP.",
+  "totems": "Doel met totems: je hebt twee treffers achter elkaar nodig. Voeg na het totem direct een tweede schadebron toe (zuigers + druipsteen).",
+  "netherite": "Netheriet vermindert terugslag. Sluit het doel liever in met zuigers en webben.",
+  "feather": "Feather Falling verlaagt valschade flink, een simpele put is niet genoeg.",
+  "strategy": "Strategie: 1) check harnas en totems, 2) blokkeer parels, 3) vertraag met webben, 4) natuurlijk aas, 5) test eerst.",
+  "capybara": "CapybarasSMP is een Poolse Lifesteal-server (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "We spelen! Jij bent X.",
+  "win": "Je hebt me. Punt voor jou.",
+  "lose": "Luik dicht. Ik win.",
+  "draw": "Gelijkspel.",
+  "again": "Nog een keer",
+  "chipWhere": "Waar zijn de schematics?",
+  "chipTrap": "Val tegen netherite met totem?",
+  "chipStrategy": "Strategie",
+  "chipGame": "Tic tac toe",
+  "ranked": "Winst telt mee voor de ranglijst.",
+  "guest": "Log in om winst te laten meetellen."
+};

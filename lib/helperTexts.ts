@@ -1,16 +1,9 @@
 // What the helper says, in every site language.
-export type Lang = "pl" | "en" | "de" | "es" | "fr" | "uk";
+export type Lang = string;
 
 const T = {
-  title: ["Pomocnik TrapMasters", "TrapMasters Helper", "TrapMasters-Helfer", "Ayudante TrapMasters", "Assistant TrapMasters", "Помічник TrapMasters"],
-  hello: [
-    "Cześć! Spytaj, gdzie coś jest, jaki trap zbudować albo napisz „kółko i krzyżyk”.",
-    "Hi! Ask where something is, which trap to build, or type “tic tac toe”.",
-    "Hi! Frag, wo etwas ist, welche Falle du bauen sollst, oder schreib „tic tac toe“.",
-    "¡Hola! Pregunta dónde está algo, qué trampa construir o escribe «tres en raya».",
-    "Salut ! Demande où trouver quelque chose, quel piège construire, ou écris « morpion ».",
-    "Привіт! Спитай, де що знаходиться, яку пастку збудувати, або напиши «хрестики-нулики».",
-  ],
+  title: ["Zapadek","Zapadek","Zapadek","Zapadek","Zapadek","Zapadek"],
+  hello: ["Zapadek, traper. Siedzę pod klapą i pilnuję trapów. Powiedz, co ma na sobie cel, albo gdzie czegoś szukasz. Jak się nudzisz, gramy w kółko i krzyżyk.","Zapadek, trapper. I live under this trapdoor and look after the traps. Tell me what your target wears, or what you are looking for. Bored? We can play tic tac toe.","Zapadek, Fallensteller. Ich wohne unter dieser Falltür. Sag mir, was dein Ziel trägt oder was du suchst. Langweilig? Wir spielen Tic Tac Toe.","Zapadek, trampero. Vivo bajo esta trampilla. Dime qué lleva tu objetivo o qué buscas. ¿Te aburres? Jugamos al tres en raya.","Zapadek, trappeur. J'habite sous cette trappe. Dis-moi ce que porte ta cible ou ce que tu cherches. Tu t'ennuies ? On joue au morpion.","Западек, трапер. Живу під цим люком. Скажи, що на цілі або що шукаєш. Нудно? Зіграємо в хрестики-нулики."],
   input: ["Napisz pytanie…", "Type a question…", "Frage eingeben…", "Escribe una pregunta…", "Écris une question…", "Напишіть запитання…"],
   send: ["Wyślij", "Send", "Senden", "Enviar", "Envoyer", "Надіслати"],
   open: ["Otwórz", "Open", "Öffnen", "Abrir", "Ouvrir", "Відкрити"],
@@ -24,14 +17,7 @@ const T = {
     "Pas encore de piège pour ça. Regarde les schémas dans Pièges.",
     "Для цього ще немає пастки. Перегляньте схеми на сторінці пасток.",
   ],
-  unknown: [
-    "Tego nie wiem. Spytaj o trapy, strategię, stronę albo CapybarasSMP.",
-    "I don't know that one. Ask about traps, strategy, the site or CapybarasSMP.",
-    "Das weiß ich nicht. Frag nach Fallen, Strategie, der Seite oder CapybarasSMP.",
-    "Eso no lo sé. Pregunta por trampas, estrategia, la web o CapybarasSMP.",
-    "Je ne sais pas. Demande à propos des pièges, de la stratégie, du site ou de CapybarasSMP.",
-    "Цього я не знаю. Спитайте про пастки, стратегію, сайт або CapybarasSMP.",
-  ],
+  unknown: ["Tego nie mam w notatkach. Pytaj o trapy, itemy celu, taktykę, stronę albo CapybarasSMP.","Not in my notes. Ask about traps, the target's items, tactics, the site or CapybarasSMP.","Steht nicht in meinen Notizen. Frag nach Fallen, Items, Taktik, der Seite oder CapybarasSMP.","No está en mis notas. Pregunta por trampas, objetos, táctica, la web o CapybarasSMP.","Pas dans mes notes. Demande les pièges, les objets, la tactique, le site ou CapybarasSMP.","Цього немає в моїх нотатках. Питай про пастки, предмети, тактику, сайт або CapybarasSMP."],
   totems: [
     "Cel z totemami: potrzebujesz dwóch uderzeń pod rząd. Po wybiciu totemu od razu dołóż drugie źródło obrażeń (np. piston + spadający dripstone).",
     "Target with totems: you need two hits in a row. Right after the pop, add a second damage source (e.g. pistons + falling dripstone).",
@@ -73,16 +59,21 @@ const T = {
     "CapybarasSMP — польський Lifesteal-сервер (Java 1.21.x). IP: CapybarasSmp.pl.",
   ],
   play: ["Gramy! Ty jesteś X.", "Let's play! You are X.", "Los geht's! Du bist X.", "¡A jugar! Eres X.", "C'est parti ! Tu es X.", "Граємо! Ти — X."],
-  win: ["Wygrywasz! 🎉", "You win! 🎉", "Du gewinnst! 🎉", "¡Ganas! 🎉", "Tu gagnes ! 🎉", "Ти переміг! 🎉"],
-  lose: ["Wygrywam! 🦫", "I win! 🦫", "Ich gewinne! 🦫", "¡Gano yo! 🦫", "J'ai gagné ! 🦫", "Я переміг! 🦫"],
+  win: ["Dałem się złapać. Punkt dla ciebie.","You caught me. Your point.","Du hast mich erwischt. Punkt für dich.","Me has pillado. Punto para ti.","Tu m'as eu. Un point pour toi.","Ти мене спіймав. Твій бал."],
+  lose: ["Klapa zamknięta. Wygrywam.","Trapdoor shut. I win.","Klappe zu. Ich gewinne.","Trampilla cerrada. Gano yo.","Trappe fermée. Je gagne.","Люк зачинено. Я виграв."],
   draw: ["Remis.", "It's a draw.", "Unentschieden.", "Empate.", "Match nul.", "Нічия."],
   again: ["Jeszcze raz", "Play again", "Nochmal", "Otra vez", "Rejouer", "Ще раз"],
   chipWhere: ["Gdzie są schematy?", "Where are schematics?", "Wo sind Schematics?", "¿Dónde están los esquemas?", "Où sont les schémas ?", "Де схеми?"],
   chipTrap: ["Jaki trap na netherite z totemami?", "Which trap vs netherite with totems?", "Falle gegen Netherit mit Totems?", "¿Trampa contra netherita con tótems?", "Piège contre netherite avec totems ?", "Пастка проти незериту з тотемами?"],
   chipStrategy: ["Strategia", "Strategy", "Strategie", "Estrategia", "Stratégie", "Стратегія"],
   chipGame: ["Kółko i krzyżyk", "Tic tac toe", "Tic Tac Toe", "Tres en raya", "Morpion", "Хрестики-нулики"],
+  ranked: ["Wygrane liczą się do rankingu.", "Wins count for the ranking.", "Siege zählen für die Rangliste.", "Las victorias cuentan para la clasificación.", "Les victoires comptent au classement.", "Перемоги йдуть у рейтинг."],
+  guest: ["Zaloguj się, żeby wygrane liczyły się do rankingu.", "Log in to make your wins count for the ranking.", "Melde dich an, damit Siege zählen.", "Inicia sesión para que tus victorias cuenten.", "Connecte-toi pour que tes victoires comptent.", "Увійди, щоб перемоги йшли в рейтинг."],
 } satisfies Record<string, [string, string, string, string, string, string]>;
 
-const ORDER: Lang[] = ["pl", "en", "de", "es", "fr", "uk"];
+const ORDER = ["pl", "en", "de", "es", "fr", "uk"];
 export type HelperKey = keyof typeof T;
-export const say = (lang: Lang, key: HelperKey) => T[key][Math.max(0, ORDER.indexOf(lang))];
+// Languages downloaded later bring their own lines; anything missing is English.
+const extra: Record<string, Partial<Record<HelperKey, string>>> = {};
+export const addHelperTexts = (lang: string, lines: Partial<Record<HelperKey, string>>) => { extra[lang] = lines; };
+export const say = (lang: Lang, key: HelperKey) => extra[lang]?.[key] ?? T[key][ORDER.includes(lang) ? ORDER.indexOf(lang) : 1];

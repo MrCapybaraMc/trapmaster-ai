@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const PLACES = [
   ["/", "Strona główna"], ["/update-1", "Trapy i schematy"], ["/trapmaster", "Dobierz trap"], ["/update-1/creators", "Trap Creators"],
   ["/capybarasmp", "CapybarasSMP"], ["/account", "Moje konto"], ["/update-1/community", "Społeczność"], ["/update-1/opinions", "Opinie"],
-  ["/update-1/stats", "Statystyki"], ["/ogloszenia", "Ogłoszenia"], ["/aktualizacje", "Aktualizacje"], ["/forum", "Forum"],
+  ["/update-1/stats", "Rankingi"], ["/ogloszenia", "Ogłoszenia"], ["/aktualizacje", "Aktualizacje"], ["/forum", "Forum"],
 ];
 
 // Ctrl+K (or Cmd+K) jumps to any page.

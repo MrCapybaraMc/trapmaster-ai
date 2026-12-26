@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|Su di me
+Baner|Banner
+Lawa|Lava
+Obsydian|Ossidiana
+Ulubiona zbroja|Armatura preferita
+Jeszcze pusto.|Ancora vuoto.
+Ulubione trapy|Trappole preferite
+Ostatnio pobierane|Scaricati di recente
+CENTRUM INFORMACJI|CENTRO INFORMAZIONI
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Qui trovi novità e modifiche del sito.
+AKTUALNA WERSJA|VERSIONE ATTUALE
+Co nowego?|Novità
+Polski serwer Minecraft Lifesteal SMP|Server polacco Lifesteal SMP
+Najnowsze posty|Ultimi post
+Zaloguj się, aby dodać wpis.|Accedi per scrivere.
+Wysłano pomyślnie!|Inviato!
+Inne|Altro
+Za darmo|Gratis
+Pobierasz schematic i trapujesz go!|Scarica lo schema e intrappola!
+Hasła nie są identyczne.|Le password non coincidono.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account creato! Conferma dall'e-mail.
+KONFIGURATOR TRAPA|PIANIFICATORE
+KROK|PASSO
+KROK 01|PASSO 01
+KROK 02|PASSO 02
+KROK 03|PASSO 03
+KROK 04|PASSO 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Trascina per ruotare, rotella per lo zoom.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un amico sta alla perla. Se chiude la botola, la perla teletrasporta il bersaglio.
+← Zmień itemy|← Cambia oggetti
+DALEJ: BIOM I TEREN|AVANTI: BIOMA E TERRENO
+Teraz wybierz, gdzie ma stać trap.|Ora scegli dove mettere la trappola.
+Diax zbroja 4/3|Armatura di diamante 4/3
+Diax bez enchantów|Diamante senza incantesimi
+Diax zbroja lub gorzej bez enchantów|Diamante o peggio, senza incantesimi
+Tak, tylko jeden|Sì, solo uno
+Tak, kilka|Sì, diversi
+Tak, cały ekwipunek|Sì, inventario pieno
+Czy przeciwnik ma Feather Falling IV na butach?|Il rivale ha Caduta piuma IV?
+Opcja pullera|Opzione puller
+Wczytaj skin|Carica skin
+Skin został załadowany.|Skin caricata.
+Nie udało się znaleźć skina dla tego nicku.|Nessuna skin per questo nick.
+Projekt|Progetto
+Oznacz przeczytane|Segna come letti
+Propozycja trapa|Proposta di trappola
+Propozycja strony|Proposta per il sito
+naszym Discordzie|nostro Discord
+Oceny i opinie|Voti e recensioni
+Opinie o TrapMasters|Recensioni di TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Vota il sito da 1 a 10 stelle e scrivi cosa ne pensi.
+Starsze opinie|Opinioni precedenti
+Oceń Trap Creators|Vota i Trap Creators
+Oceń trapy|Vota le trappole
+Każda ocena|Qualsiasi voto
+Instrukcja budowy|Guida alla costruzione
+Dodatkowy film|Video extra
+Najnowsze|Più recenti
+Najlepiej oceniane|Più votate
+Najczęściej oceniane|Con più voti
+Najczęściej pobierane|Più scaricate
+Najczęściej wyszukiwane|Più cercate
+Partnerstwa|Partner
+Rankingi|Classifiche
+Gracze|Giocatori
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Chi cattura di più, cosa cattura meglio e chi l'ha costruito.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Ancora nessuno. Il primo posto è libero.
+Najwięcej pobranych trapów|Più trappole scaricate
+Najwięcej czasu na stronie|Più tempo sul sito
+Najwięcej wiadomości do Zapadka|Più messaggi a Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Più vittorie a tris
+Najwięcej wstawionych trapów|Più trappole pubblicate
+Najwięcej pobrań|Più download
+Najlepsze opinie o twórcy|Migliori recensioni al creatore
+Najlepiej oceniane trapy twórcy|Creatore con le trappole migliori
+Liczba kont|Account
+Brak ocen|Nessun voto
+Liczba ocen:|Voti:
+Zaloguj się, aby ocenić|Accedi per votare
+Świetnie|Ottimo
+Dobrze|Buono
+Średnio|Medio
+Słabo|Scarso
+Źle|Male
+Wybierz od 1 do 10 gwiazdek.|Scegli da 1 a 10 stelle.
+Opinia zapisana.|Recensione salvata.
+Opinia usunięta.|Recensione eliminata.
+Napisz opinię (opcjonalnie)|Scrivi una recensione (facoltativo)
+Style|Stili
+Styl strony|Stile del sito
+Tylko dla Trap Creators|Solo per Trap Creators
+Kolory mojego skina|Colori della mia skin
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Sei stili e uno dai colori della skin per i Trap Creators.
+Kursor|Cursore
+Kursor działa tylko na tej stronie.|Il cursore vale solo su questo sito.
+Zwykły kursor|Cursore normale
+Dla każdego|Per tutti
+Tylko dla:|Solo per:
+Główka mojego skina|Testa della mia skin
+Diaxowy miecz|Spada di diamante
+Diaxowy kilof|Piccone di diamante
+Perła endu|Perla di Ender
+Pochodnia redstone|Torcia di redstone
+Złoty miecz|Spada d'oro
+Pajęcza łapa|Artiglio di ragnatela
+Słaby komputer|Computer lento
+Pełny wygląd|Aspetto completo
+Najprostszy, bez lagów|Semplice, senza lag
+Rodzaj dripstone|Tipo di stalattite
+Układ dripstone|Disposizione
+Zwykły|Normale
+Sople lodu|Ghiaccioli
+Kwarc|Quarzo
+Cały sufit|Tutto il soffitto
+Filary|Pilastri
+Standardowy|Standard
+Puller: dowolnie|Puller: qualsiasi
+Puller: tak|Puller: sì
+Puller: nie|Puller: no
+Totemy: dowolnie|Totem: qualsiasi
+Totemy: tak|Totem: sì
+Totemy: nie|Totem: no
+Feather Falling: dowolnie|Caduta piuma: qualsiasi
+Feather Falling: tak|Caduta piuma: sì
+Feather Falling: nie|Caduta piuma: no
+Biom|Bioma
+Każdy biom|Qualsiasi bioma
+Teren|Terreno
+Każdy teren|Qualsiasi terreno
+Miejsce|Posto
+Każde miejsce|Qualsiasi posto
+Równiny|Pianura
+Las|Foresta
+Tajga|Taiga
+Śnieg|Neve
+Pustynia|Deserto
+Sawanna|Savana
+Dżungla|Giungla
+Bagno|Palude
+Wiśniowy gaj|Ciliegeto
+Ocean|Oceano
+Jaskinie|Grotte
+Płaski|Piatto
+Pagórki|Colline
+Strome zbocze|Pendio ripido
+Pod ziemią|Sottoterra
+Na wodzie|Sull'acqua
+W powietrzu|In aria
+W strukturze|In una struttura
+Autorska budowla|Costruzione propria
+Fake baza|Base finta
+Otwarty teren|Campo aperto
+Szkarłatny las|Foresta cremisi
+Wypaczony las|Foresta distorta
+Łupek|Ardesia
+Szmaragd|Smeraldo
+Ametyst|Ametista
+Miedź|Rame
+Miód|Miele
+Lód|Ghiaccio
+Namorzyny|Mangrovie
+Piaskowiec|Arenaria
+Zachód słońca|Tramonto
+Trucizna|Veleno
+Ogień dusz|Fuoco delle anime
+Legenda|Leggenda
+Pustka|Vuoto
+Obwód redstone|Circuito di redstone
+Smok Endu|Drago dell'End
+Trapy|Trappole
+Dobierz trap|Scegli trappola
+Społeczność|Comunità
+Konto|Account
+Moje konto|Il mio account
+Czat twórców|Chat creatori
+Zaloguj się|Accedi
+Zaloguj się / Załóż konto|Accedi / Registrati
+Trapy i schematy|Trappole e schemi
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Tutto gratis. Per scaricare serve solo un account.
+Przeglądasz jako gość|Stai navigando come ospite
+Do pobierania plików i schematów załóż darmowe konto.|Crea un account gratuito per scaricare i file.
++ Dodaj trap|+ Aggiungi trappola
+Biblioteka|Libreria
+Backupy|Backup
+Szukaj…|Cerca…
+Każda zbroja|Qualsiasi armatura
+Każdy serwer|Qualsiasi server
+Każdy typ|Qualsiasi tipo
+Brak trapów dla tych filtrów.|Nessuna trappola con questi filtri.
+Schematy TrapMasters|Schemi TrapMasters
+⬇ Pobierz schemat|⬇ Scarica schema
+☆ Ulubione|☆ Preferita
+Opinie|Recensioni
+Zgłoś błąd|Segnala errore
+Edytuj|Modifica
+Usuń|Elimina
+Wyślij|Invia
+Zapisz|Salva
+Anuluj|Annulla
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Chi costruisce le trappole che catturano tutti gli altri.
+⬇ Pobierz skina|⬇ Scarica skin
+Jeszcze nikogo tu nie ma.|Ancora nessuno.
+Personalizacja|Personalizzazione
+Zapisz profil|Salva profilo
+Wyloguj się|Esci
+Ustawienia|Impostazioni
+Muzyka|Musica
+Włączona|Attiva
+Wyłączona|Spenta
+Kolor nagłówków|Colore dei titoli
+Czcionka|Carattere
+Rozmiar tekstu|Dimensione testo
+Personalizuj konto|Personalizza account
+Wszystko jest darmowe|È tutto gratis
+Przeglądaj trapy|Sfoglia le trappole
+Forum|Forum
+Aktualizacje|Aggiornamenti
+Ogłoszenia|Annunci
+Informacje|Informazioni
+100% ZA DARMO|100% GRATIS
+Strona główna|Home
+Włącz dymki|Attiva avvisi
+Brak powiadomień.|Nessuna notifica.
+Gracz|Giocatore
+Ładowanie konta…|Caricamento account…
+Ładowanie...|Caricamento...
+Wysyłanie…|Invio…
+Sprawdzanie konta…|Verifica account…
+Co się zmieniło?|Cosa è cambiato?
+Oficjalne komunikaty i ważne informacje od administracji.|Comunicazioni ufficiali dello staff.
+Nie ma jeszcze żadnych ogłoszeń.|Ancora nessun annuncio.
+Forum społeczności|Forum della comunità
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Parla con altri giocatori e condividi idee.
+Dodaj post|Aggiungi post
+Napisz coś do społeczności...|Scrivi qualcosa alla comunità...
+Opublikuj post|Pubblica post
+Opublikuj|Pubblica
+Zaloguj się, aby publikować posty.|Accedi per pubblicare.
+Zaloguj / zarejestruj|Accedi / registrati
+ZALOGUJ / ZAREJESTRUJ|ACCEDI / REGISTRATI
+Odśwież|Aggiorna
+Ładowanie postów...|Caricamento post...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Ancora nessun post. Scrivi il primo!
+Powrót na stronę|Torna al sito
+404 — wpadłeś w trapa|404: sei caduto in trappola
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Questa pagina non esiste. Torna indietro prima che l'uscita si chiuda.
+Zobacz trapy|Vedi trappole
+Spróbuj ponownie|Riprova
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TU DAI GLI OGGETTI. IL SITO MOSTRA LE TRAPPOLE.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Scegli gli oggetti del bersaglio e il sito mostra le trappole adatte.
+Zakładasz darmowe konto.|Crea un account gratuito.
+Wybierasz itemy, które ma Twój cel.|Scegli gli oggetti del bersaglio.
+Strona pokazuje pasujące trapy i ich opisy.|Il sito mostra le trappole con le descrizioni.
+OTWÓRZ TRAPMASTER|APRI TRAPMASTER
+Otwórz TrapMaster|Apri TrapMaster
+PRZEGLĄDAJ ZA DARMO|SFOGLIA GRATIS
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Trappole e schemi Minecraft gratis. Serve solo un account per scaricare.
+WAŻNA INFORMACJA|IMPORTANTE
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problemi con l'accesso o l'account? Scrivi allo staff.
+Temat zgłoszenia|Oggetto
+Wiadomość|Messaggio
+USTAWIENIA STRONY|IMPOSTAZIONI
+DOŁĄCZ NA DISCORDA|ENTRA SU DISCORD
+Wszelkie prawa zastrzeżone.|Tutti i diritti riservati.
+Biblioteka trapów|Libreria di trappole
+FORUM|FORUM
+AKTUALIZACJE|AGGIORNAMENTI
+OGŁOSZENIA|ANNUNCI
+SPOŁECZNOŚĆ|COMUNITÀ
+DOBÓR TRAPA|SCELTA TRAPPOLA
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Sfoglia e scarica tutti gli schemi gratis. Niente Premium né codici.
+Rankingi społeczności|Classifiche
+Oceń stronę|Vota il sito
+Statystyki TrapMasters|Statistiche TrapMasters
+Zobacz Trap Creators|Scopri i Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Imposta l'avversario, scegli il suo equipaggiamento e vedi le trappole.
+Wyposażenie przeciwnika|Equipaggiamento avversario
+Totemy nieśmiertelności|Totem dell'immortalità
+Zbroja|Armatura
+Totemy|Totem
+Tak|Sì
+Nie|No
+tak|sì
+nie|no
+obojętnie|qualsiasi
+brak|nessuno
+Opcja włączona|Opzione attiva
+Opcja wyłączona|Opzione spenta
+Wybór skina Minecraft|Scegli una skin
+Przywróć domyślnego skina ZenciaK|Ripristina la skin ZenciaK
+PODGLĄD POSTACI|ANTEPRIMA
+Przeciągnij, aby obrócić postać.|Trascina per ruotare.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Clicca 3 volte veloce per la musica segreta.
+POKAŻ PASUJĄCE TRAPY|MOSTRA LE TRAPPOLE
+Rejestracja|Registrazione
+Logowanie|Accesso
+E-mail|E-mail
+Hasło|Password
+Minimum 8 znaków|Minimo 8 caratteri
+Twoje hasło|La tua password
+Powtórz hasło|Ripeti password
+Utwórz konto|Crea account
+← Powrót do TrapMasters|← Torna a TrapMasters
+Opis|Descrizione
+Zamknij|Chiudi
+Otwórz|Apri
+Twórca|Creatore
+Użytkownik|Utente
+Brak opinii.|Nessuna recensione.
+Część opisu zależy od wybranych filtrów.|Parte della descrizione dipende dai filtri.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Accedi per scaricare
+Otwórz nagranie|Apri video
+Zapisz opinię|Salva recensione
+Trapów:|Trappole:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Vuoi diventare Trap Creator? Apri un ticket sul
+Twoja ocena|Il tuo voto
+Zaloguj się, aby korzystać ze społeczności.|Accedi per usare la comunità.
+Propozycje, współpraca, wiadomości i powiadomienia.|Proposte, collaborazioni, messaggi e notifiche.
+Współpraca|Collaborazione
+Wyślij propozycję|Invia proposta
+Otwórz opinie|Apri recensioni
+Brak wiadomości.|Nessun messaggio.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Server, progetti e creatori partner di TrapMasters.
+Łączna liczba odwiedzin|Visite totali
+Łączna liczba pobrań schematów|Download totali
+Opublikowane trapy|Trappole pubblicate
+kopiuj IP|copia IP
+Skopiowano!|Copiato!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Progetto indipendente, non legato a Mojang o Microsoft.
+Darmowe trapy i schematy Minecraft.|Trappole e schemi Minecraft gratis.
+Ctrl + K — szybkie szukanie|Ctrl + K: ricerca rapida
+Szukaj strony…|Cerca pagina…
+Motyw kolorów|Tema colori
+Czarno-czerwony|Nero e rosso
+Czarno-zielony|Nero e verde
+Czarno-fioletowy|Nero e viola
+Czarno-niebieski|Nero e blu
+Czarno-złoty|Nero e oro
+Czarno-różowy|Nero e rosa
+Czarno-biały|Nero e bianco
+Jak motyw|Come il tema
+Kość|Osso
+Złoty|Oro
+Biały|Bianco
+Styl okienek|Stile pannelli
+Pełne|Pieni
+Szkło|Vetro
+Kamień|Pietra
+Rogi|Angoli
+Zaokrąglone|Arrotondati
+Kwadratowe|Squadrati
+Pikselowa|Pixel
+Zaokrąglona|Arrotondato
+Gotycka|Gotico
+Kod|Codice
+Zwykła|Semplice
+Normalny|Normale
+Duży|Grande
+Wygląd|Aspetto
+Ozdoby|Decorazioni
+Dźwięk i język|Suono e lingua
+Pajęczyny|Ragnatele
+Pochodnie|Torce
+Kapiąca lawa|Lava che gocciola
+Iskry|Scintille
+Animacje|Animazioni
+Pokaż|Mostra
+Ukryj|Nascondi
+Włączone|Attive
+Wyłączone|Spente
+Dźwięki kliknięć|Suoni dei clic
+Głośność|Volume
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, trapper. Vivo sotto questa botola. Dimmi cosa indossa il bersaglio o cosa cerchi. Ti annoi? Giochiamo a tris.",
+  "input": "Scrivi una domanda…",
+  "send": "Invia",
+  "open": "Apri",
+  "here": "Lo trovi qui:",
+  "recommend": "Queste trappole vanno bene:",
+  "none": "Ancora nessuna trappola per questo. Guarda gli schemi in Trappole.",
+  "unknown": "Non è nei miei appunti. Chiedi di trappole, oggetti, tattica, sito o CapybarasSMP.",
+  "totems": "Bersaglio con totem: servono due colpi di fila. Dopo il totem aggiungi subito un'altra fonte di danno (pistoni + stalattite).",
+  "netherite": "La netherite riduce il contraccolpo. Meglio chiudere il bersaglio con pistoni e ragnatele.",
+  "feather": "Caduta piuma riduce molto i danni, una semplice buca non basta.",
+  "strategy": "Strategia: 1) controlla armatura e totem, 2) blocca la fuga con perle, 3) rallenta con ragnatele, 4) esca naturale, 5) prova prima.",
+  "capybara": "CapybarasSMP è un server Lifesteal polacco (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "Si gioca! Tu sei X.",
+  "win": "Mi hai preso. Punto per te.",
+  "lose": "Botola chiusa. Vinco io.",
+  "draw": "Pareggio.",
+  "again": "Ancora",
+  "chipWhere": "Dove sono gli schemi?",
+  "chipTrap": "Trappola contro netherite con totem?",
+  "chipStrategy": "Strategia",
+  "chipGame": "Tris (tic tac toe)",
+  "ranked": "Le vittorie contano per la classifica.",
+  "guest": "Accedi per far contare le vittorie."
+};

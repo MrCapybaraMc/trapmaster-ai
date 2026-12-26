@@ -1,9 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "../lib/supabase/client";
-import { dictionary } from "../lib/translations";
+import { loadLanguage } from "../lib/translations";
 
 // Applies translations and the Owner's text changes to whatever is on screen.
 // Only text is ever written (never HTML), and the database lets only the Owner
@@ -12,24 +12,29 @@ const SKIP = "script,style,textarea,[data-noedit],[data-sitetext]";
 const state = new WeakMap<Text, { original: string; written: string }>();
 const hints = new WeakMap<Element, { original: string; written: string }>();
 
+// The browser's own confirm, kept before it is replaced by a translating one.
+const ask = typeof window === "undefined" ? () => false : window.confirm.bind(window);
+
 export default function SiteText() {
   const path = usePathname() ?? "/";
   const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
-  const [language, setLanguage] = useState("pl");
+  const [language, setLanguage] = useState("");
   const [owner, setOwner] = useState(false);
   const [editing, setEditing] = useState(false);
   const [changes, setChanges] = useState<Map<string, string>>(new Map());
   const [message, setMessage] = useState("");
-  const words = useRef<Map<string, string>>(new Map());
+
+  const [base, setBase] = useState<{ language: string; map: Map<string, string> } | null>(null);
 
   const load = useCallback(async () => {
+    if (!language) return;
     const { data } = await db.from("site_texts").select("original,replacement").eq("path", path).eq("lang", language);
     setChanges(new Map(((data ?? []) as { original: string; replacement: string }[]).map((r) => [r.original, r.replacement])));
   }, [db, path, language]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLanguage(localStorage.getItem("trapmasters-language") ?? "pl");
+    setLanguage(localStorage.getItem("trapmasters-language") ?? "en");
     const onLanguage = (event: Event) => setLanguage((event as CustomEvent<string>).detail);
     window.addEventListener("trapmasters-language-change", onLanguage);
     void db.auth.getSession().then(async ({ data }) => {
@@ -44,10 +49,23 @@ export default function SiteText() {
   useEffect(() => { void load(); }, [load]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    const map = dictionary(language);
+    if (!language) return;
+    let stopped = false;
+    void loadLanguage(language).then((map) => {
+      if (stopped) return;
+      setBase({ language, map });
+      window.dispatchEvent(new Event("trapmasters-language-ready"));
+      // Browser questions are not part of the page, so they are translated here.
+      window.confirm = (question) => ask(map.get(question ?? "") ?? question);
+    }).catch(() => { delete document.documentElement.dataset.wait; });
+    return () => { stopped = true; };
+  }, [language]);
+
+  useEffect(() => {
+    if (!base) return;
+    document.documentElement.lang = base.language;
+    const map = new Map(base.map);
     changes.forEach((value, key) => map.set(key, value));
-    words.current = map;
 
     function translate(current: string, memory: { original: string; written: string } | undefined) {
       // If the page itself changed the text, that is the new original.
@@ -60,6 +78,7 @@ export default function SiteText() {
     let frame = 0;
     function run() {
       frame = 0;
+      delete document.documentElement.dataset.wait;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode as Text;
@@ -81,7 +100,7 @@ export default function SiteText() {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     schedule();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [language, changes, path]);
+  }, [base, changes, path]);
 
   useEffect(() => {
     if (!editing) return;
@@ -113,7 +132,7 @@ export default function SiteText() {
 
   if (!owner) return null;
   return (
-    <div data-sitetext className="fixed bottom-24 left-5 z-[100] max-w-xs text-sm text-white">
+    <div data-sitetext className="fixed bottom-28 left-5 z-[100] max-w-xs text-sm text-white">
       {editing && <p role="status" className="tm-panel mb-2 p-3">{message || "Kliknij dowolny napis, żeby go zmienić."}</p>}
       <button type="button" className="tm-btn" aria-pressed={editing} onClick={() => { setEditing(!editing); setMessage(""); }}>
         {editing ? "✓ Zakończ edycję" : "✏️ Edytuj stronę"}

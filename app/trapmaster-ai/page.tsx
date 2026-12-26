@@ -2,9 +2,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { SkinViewer, IdleAnimation } from "skinview3d";
+import BgVideo from "@/components/BgVideo";
 import { createClient } from "@/lib/supabase/client";
+import { WHERE } from "@/lib/traps";
+
+// The 3D engine is downloaded only for the second screen.
+const TargetScene = dynamic(() => import("@/components/TargetScene"), { ssr: false });
 
 const DEFAULT_SKIN = "/skins/zenek.png";
 const STORAGE_KEY = "trapmasters_music_enabled";
@@ -141,7 +147,9 @@ export default function TrapmasterAIPage() {
   const [skinLoading, setSkinLoading] = useState(false);
   const [skinMessage, setSkinMessage] = useState("");
 
-  const [language, setLanguage] = useState("pl");
+  const [language, setLanguage] = useState("en");
+  const [step, setStep] = useState(1);
+  const [where, setWhere] = useState({ biome: "", terrain: "", place: "" });
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("trapmasters-language");
@@ -323,7 +331,7 @@ export default function TrapmasterAIPage() {
     const cleanNick = nickname.trim();
 
     if (!/^[a-zA-Z0-9_]{3,16}$/.test(cleanNick)) {
-      setSkinMessage("Wpisz poprawny nick Minecraft (od 3 do 13 znaków).");
+      setSkinMessage("Wpisz poprawny nick Minecraft (od 3 do 16 znaków).");
       return;
     }
 
@@ -370,6 +378,7 @@ export default function TrapmasterAIPage() {
       totems: totems === "Nie" ? "no" : "yes",
       puller: puller ? "yes" : "no",
       feather: totems === "Nie" ? (featherFalling === "Tak" ? "yes" : "no") : "any",
+      ...where,
     };
     router.push(`/update-1?${new URLSearchParams(fits)}`);
   }
@@ -387,14 +396,11 @@ export default function TrapmasterAIPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-white">
 
-      <video
+      <BgVideo
         ref={videoRef}
         className="fixed inset-0 h-full w-full object-cover opacity-65"
         src="/videos/trap.mp4"
-        autoPlay
-        loop
         muted={!soundEnabled || secretPlaying}
-        playsInline
       />
 
       <div className="fixed inset-0 bg-background/25" />
@@ -445,13 +451,45 @@ export default function TrapmasterAIPage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-            Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.
+            {step === 1 ? "Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy." : "Teraz wybierz, gdzie ma stać trap."}
           </p>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_420px]">
+        {step === 2 && (
+          <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_1.15fr]">
+            <div className="space-y-6">
+              {WHERE.map(([key, , label, any, options], index) => (
+                <div key={key} className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
+                  <p className="text-xs font-bold tracking-[0.25em] text-purple-400"><span>KROK</span> <span>0{index + 5}</span></p>
+                  <h2 className="mt-2 text-2xl font-bold">{label}</h2>
+                  <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {[["", any] as const, ...options].map(([value, text]) => (
+                      <button key={value} type="button" aria-pressed={where[key] === value} onClick={() => setWhere({ ...where, [key]: value })}
+                        className={`min-h-12 rounded-xl border px-3 py-2 text-left text-sm font-semibold transition ${where[key] === value ? "border-purple-400 bg-purple-500/25" : "border-white/10 bg-white/[0.03] hover:border-purple-400/40"}`}>
+                        {text}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <aside className="h-fit rounded-3xl border border-purple-400/25 bg-panel/80 p-5 backdrop-blur-md lg:sticky lg:top-6">
+              <h2 data-noedit className="mb-3 text-center text-2xl font-bold">{nickname}</h2>
+              <TargetScene skin={skinUrl} armor={armor === armorOptions[2] ? "netherite" : armor === armorOptions[1] ? "plain" : "diamond"}
+                totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={puller} {...where} />
+              <p className="mt-3 text-center text-xs text-white/60">Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.</p>
+              {puller && <p className="mt-2 text-center text-xs text-white/60">Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.</p>}
+              <div className="mt-5 grid gap-3 sm:grid-cols-[auto_1fr]">
+                <button type="button" onClick={() => setStep(1)} className="tm-ghost px-5 py-4 text-sm">← Zmień itemy</button>
+                <button type="button" onClick={showTraps} className="tm-btn px-5 py-4 text-sm font-black tracking-wide">{isEnglish ? "SHOW MATCHING TRAPS" : "POKAŻ PASUJĄCE TRAPY"}</button>
+              </div>
+            </aside>
+          </section>
+        )}
+
+        {step === 1 && <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_420px]">
           <div className="space-y-6">
-            <div className="rounded-3xl border border-purple-400/20 bg-[#10101d]/75 p-6 backdrop-blur-md">
+            <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
               <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 01</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Enemy equipment" : "Wyposa\u017Cenie przeciwnika"}</h2>
 
@@ -475,7 +513,7 @@ export default function TrapmasterAIPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-purple-400/20 bg-[#10101d]/75 p-6 backdrop-blur-md">
+            <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
               <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 02</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Totems of undying" : "Totemy nie\u015Bmiertelno\u015Bci"}</h2>
 
@@ -507,7 +545,7 @@ export default function TrapmasterAIPage() {
                         style={{ fontFamily: choiceFonts.feather }}
                         className={`rounded-xl border px-4 py-3 font-semibold transition ${featherFalling === option ? "border-amber-300 bg-amber-400/25 text-amber-100 shadow-[0_0_18px_rgba(251,191,36,0.25)]" : "border-white/15 bg-black/20 hover:border-amber-300/50"}`}
                       >
-                        {option}
+                        {isEnglish ? (option === "Tak" ? "Yes" : "No") : option}
                       </button>
                     ))}
                   </div>
@@ -515,7 +553,7 @@ export default function TrapmasterAIPage() {
               )}
             </div>
 
-            <div className="rounded-3xl border border-purple-400/20 bg-[#10101d]/75 p-6 backdrop-blur-md">
+            <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
               <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 03</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Puller option" : "Opcja pullera"}</h2>
 
@@ -535,7 +573,7 @@ export default function TrapmasterAIPage() {
               </button>
             </div>
 
-            <div className="rounded-3xl border border-purple-400/20 bg-[#10101d]/75 p-6 backdrop-blur-md">
+            <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
               <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 04</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Minecraft skin selection" : "Wyb\u00F3r skina Minecraft"}</h2>
 
@@ -571,7 +609,7 @@ export default function TrapmasterAIPage() {
             </div>
           </div>
 
-          <aside className="h-fit rounded-3xl border border-purple-400/25 bg-[#10101d]/75 p-6 backdrop-blur-md lg:sticky lg:top-6">
+          <aside className="h-fit rounded-3xl border border-purple-400/25 bg-panel/80 p-6 backdrop-blur-md lg:sticky lg:top-6">
             <div className="text-center">
               <p className="text-xs font-bold tracking-[0.25em] text-purple-400">{isEnglish ? "CHARACTER PREVIEW" : "PODGL\u0104D POSTACI"}</p>
               <h2 className="mt-2 text-2xl font-bold">{nickname}</h2>
@@ -629,14 +667,9 @@ export default function TrapmasterAIPage() {
             </div>
 
 
-            <button
-              onClick={showTraps}
-              className="mt-5 w-full rounded-xl bg-gradient-to-r from-purple-600 to-red-600 px-5 py-4 text-sm font-black tracking-wide text-white transition hover:brightness-110"
-            >
-              {isEnglish ? "SHOW MATCHING TRAPS" : "POKAŻ PASUJĄCE TRAPY"}
-            </button>
+            <button type="button" onClick={() => { setStep(2); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="tm-btn mt-5 w-full px-5 py-4 text-sm font-black tracking-wide">DALEJ: BIOM I TEREN</button>
           </aside>
-        </section>
+        </section>}
 
         <footer className="border-t border-white/10 bg-black/20 px-6 py-6 text-center">
           <p className="text-xs tracking-wide text-white/55">Video from Lecato</p>

@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|Sobre mim
+Baner|Banner
+Lawa|Lava
+Obsydian|Obsidiana
+Ulubiona zbroja|Armadura favorita
+Jeszcze pusto.|Ainda vazio.
+Ulubione trapy|Armadilhas favoritas
+Ostatnio pobierane|Baixados recentemente
+CENTRUM INFORMACJI|CENTRO DE INFORMAÇÃO
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Aqui estão as novidades e mudanças do site.
+AKTUALNA WERSJA|VERSÃO ATUAL
+Co nowego?|O que há de novo?
+Polski serwer Minecraft Lifesteal SMP|Servidor polonês Lifesteal SMP
+Najnowsze posty|Últimas publicações
+Zaloguj się, aby dodać wpis.|Entre para publicar.
+Wysłano pomyślnie!|Enviado!
+Inne|Outro
+Za darmo|Grátis
+Pobierasz schematic i trapujesz go!|Baixe o esquema e arme a armadilha!
+Hasła nie są identyczne.|As senhas não coincidem.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Conta criada! Confirme no e-mail.
+KONFIGURATOR TRAPA|PLANEJADOR DE ARMADILHAS
+KROK|PASSO
+KROK 01|PASSO 01
+KROK 02|PASSO 02
+KROK 03|PASSO 03
+KROK 04|PASSO 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Arraste para girar, role para aproximar.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Um amigo fica na pérola. Ao fechar o alçapão, ela teleporta o alvo.
+← Zmień itemy|← Mudar itens
+DALEJ: BIOM I TEREN|PRÓXIMO: BIOMA E TERRENO
+Teraz wybierz, gdzie ma stać trap.|Agora escolha onde ficará a armadilha.
+Diax zbroja 4/3|Armadura de diamante 4/3
+Diax bez enchantów|Diamante sem encantos
+Diax zbroja lub gorzej bez enchantów|Diamante ou pior, sem encantos
+Tak, tylko jeden|Sim, só um
+Tak, kilka|Sim, vários
+Tak, cały ekwipunek|Sim, inventário cheio
+Czy przeciwnik ma Feather Falling IV na butach?|O rival tem Peso pena IV?
+Opcja pullera|Opção puller
+Wczytaj skin|Carregar skin
+Skin został załadowany.|Skin carregada.
+Nie udało się znaleźć skina dla tego nicku.|Nenhuma skin para esse nick.
+Projekt|Projeto
+Oznacz przeczytane|Marcar como lidas
+Propozycja trapa|Sugestão de armadilha
+Propozycja strony|Sugestão para o site
+naszym Discordzie|nosso Discord
+Oceny i opinie|Notas e avaliações
+Opinie o TrapMasters|Avaliações do TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Dê de 1 a 10 estrelas e diga o que acha.
+Starsze opinie|Opiniões antigas
+Oceń Trap Creators|Avaliar Trap Creators
+Oceń trapy|Avaliar armadilhas
+Każda ocena|Qualquer nota
+Instrukcja budowy|Guia de construção
+Dodatkowy film|Vídeo extra
+Najnowsze|Mais novas
+Najlepiej oceniane|Mais bem avaliadas
+Najczęściej oceniane|Mais avaliadas
+Najczęściej pobierane|Mais baixadas
+Najczęściej wyszukiwane|Mais procuradas
+Partnerstwa|Parceiros
+Rankingi|Rankings
+Gracze|Jogadores
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Quem prende mais, o que prende melhor e quem construiu.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Ninguém ainda. O primeiro lugar está livre.
+Najwięcej pobranych trapów|Mais armadilhas baixadas
+Najwięcej czasu na stronie|Mais tempo no site
+Najwięcej wiadomości do Zapadka|Mais mensagens ao Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Mais vitórias no jogo da velha
+Najwięcej wstawionych trapów|Mais armadilhas publicadas
+Najwięcej pobrań|Mais downloads
+Najlepsze opinie o twórcy|Melhores avaliações do criador
+Najlepiej oceniane trapy twórcy|Criador com melhores armadilhas
+Liczba kont|Contas
+Brak ocen|Sem notas
+Liczba ocen:|Notas:
+Zaloguj się, aby ocenić|Entre para avaliar
+Świetnie|Excelente
+Dobrze|Bom
+Średnio|Médio
+Słabo|Fraco
+Źle|Ruim
+Wybierz od 1 do 10 gwiazdek.|Escolha de 1 a 10 estrelas.
+Opinia zapisana.|Avaliação salva.
+Opinia usunięta.|Avaliação excluída.
+Napisz opinię (opcjonalnie)|Escreva uma opinião (opcional)
+Style|Estilos
+Styl strony|Estilo do site
+Tylko dla Trap Creators|Só para Trap Creators
+Kolory mojego skina|Cores da minha skin
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Seis estilos e um com as cores da skin para Trap Creators.
+Kursor|Cursor
+Kursor działa tylko na tej stronie.|O cursor funciona só neste site.
+Zwykły kursor|Cursor normal
+Dla każdego|Para todos
+Tylko dla:|Só para:
+Główka mojego skina|Cabeça da minha skin
+Diaxowy miecz|Espada de diamante
+Diaxowy kilof|Picareta de diamante
+Perła endu|Pérola do Ender
+Pochodnia redstone|Tocha de redstone
+Złoty miecz|Espada de ouro
+Pajęcza łapa|Garra de teia
+Słaby komputer|Computador fraco
+Pełny wygląd|Visual completo
+Najprostszy, bez lagów|Simples, sem lag
+Rodzaj dripstone|Tipo de estalactite
+Układ dripstone|Disposição
+Zwykły|Normal
+Sople lodu|Gelo
+Kwarc|Quartzo
+Cały sufit|Teto inteiro
+Filary|Pilares
+Standardowy|Padrão
+Puller: dowolnie|Puller: qualquer
+Puller: tak|Puller: sim
+Puller: nie|Puller: não
+Totemy: dowolnie|Totens: qualquer
+Totemy: tak|Totens: sim
+Totemy: nie|Totens: não
+Feather Falling: dowolnie|Peso pena: qualquer
+Feather Falling: tak|Peso pena: sim
+Feather Falling: nie|Peso pena: não
+Biom|Bioma
+Każdy biom|Qualquer bioma
+Teren|Terreno
+Każdy teren|Qualquer terreno
+Miejsce|Lugar
+Każde miejsce|Qualquer lugar
+Równiny|Planície
+Las|Floresta
+Tajga|Taiga
+Śnieg|Neve
+Pustynia|Deserto
+Sawanna|Savana
+Dżungla|Selva
+Bagno|Pântano
+Wiśniowy gaj|Cerejal
+Ocean|Oceano
+Jaskinie|Cavernas
+Płaski|Plano
+Pagórki|Colinas
+Strome zbocze|Encosta
+Pod ziemią|Subterrâneo
+Na wodzie|Na água
+W powietrzu|No ar
+W strukturze|Em uma estrutura
+Autorska budowla|Construção própria
+Fake baza|Base falsa
+Otwarty teren|Campo aberto
+Szkarłatny las|Floresta carmesim
+Wypaczony las|Floresta distorcida
+Łupek|Ardósia
+Szmaragd|Esmeralda
+Ametyst|Ametista
+Miedź|Cobre
+Miód|Mel
+Lód|Gelo
+Namorzyny|Mangue
+Piaskowiec|Arenito
+Zachód słońca|Pôr do sol
+Trucizna|Veneno
+Ogień dusz|Fogo das almas
+Legenda|Lenda
+Pustka|Vazio
+Obwód redstone|Circuito de redstone
+Smok Endu|Dragão do Ender
+Trapy|Armadilhas
+Dobierz trap|Escolher armadilha
+Społeczność|Comunidade
+Konto|Conta
+Moje konto|Minha conta
+Czat twórców|Chat de criadores
+Zaloguj się|Entrar
+Zaloguj się / Załóż konto|Entrar / Criar conta
+Trapy i schematy|Armadilhas e esquemas
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Tudo grátis. Para baixar só precisa de uma conta.
+Przeglądasz jako gość|Você está como visitante
+Do pobierania plików i schematów załóż darmowe konto.|Crie uma conta grátis para baixar arquivos.
++ Dodaj trap|+ Adicionar armadilha
+Biblioteka|Biblioteca
+Backupy|Backups
+Szukaj…|Buscar…
+Każda zbroja|Qualquer armadura
+Każdy serwer|Qualquer servidor
+Każdy typ|Qualquer tipo
+Brak trapów dla tych filtrów.|Nenhuma armadilha com esses filtros.
+Schematy TrapMasters|Esquemas TrapMasters
+⬇ Pobierz schemat|⬇ Baixar esquema
+☆ Ulubione|☆ Favorita
+Opinie|Avaliações
+Zgłoś błąd|Relatar erro
+Edytuj|Editar
+Usuń|Excluir
+Wyślij|Enviar
+Zapisz|Salvar
+Anuluj|Cancelar
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Quem constrói as armadilhas que pegam todos os outros.
+⬇ Pobierz skina|⬇ Baixar skin
+Jeszcze nikogo tu nie ma.|Ninguém aqui ainda.
+Personalizacja|Personalização
+Zapisz profil|Salvar perfil
+Wyloguj się|Sair
+Ustawienia|Configurações
+Muzyka|Música
+Włączona|Ligada
+Wyłączona|Desligada
+Kolor nagłówków|Cor dos títulos
+Czcionka|Fonte
+Rozmiar tekstu|Tamanho do texto
+Personalizuj konto|Personalizar conta
+Wszystko jest darmowe|Tudo é grátis
+Przeglądaj trapy|Ver armadilhas
+Forum|Fórum
+Aktualizacje|Atualizações
+Ogłoszenia|Anúncios
+Informacje|Informações
+100% ZA DARMO|100% GRÁTIS
+Strona główna|Início
+Włącz dymki|Ativar avisos
+Brak powiadomień.|Sem notificações.
+Gracz|Jogador
+Ładowanie konta…|Carregando conta…
+Ładowanie...|Carregando...
+Wysyłanie…|Enviando…
+Sprawdzanie konta…|Verificando conta…
+Co się zmieniło?|O que mudou?
+Oficjalne komunikaty i ważne informacje od administracji.|Avisos oficiais da equipe.
+Nie ma jeszcze żadnych ogłoszeń.|Nenhum anúncio ainda.
+Forum społeczności|Fórum da comunidade
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Fale com outros jogadores e compartilhe ideias.
+Dodaj post|Adicionar post
+Napisz coś do społeczności...|Escreva algo para a comunidade...
+Opublikuj post|Publicar post
+Opublikuj|Publicar
+Zaloguj się, aby publikować posty.|Entre para publicar.
+Zaloguj / zarejestruj|Entrar / registrar
+ZALOGUJ / ZAREJESTRUJ|ENTRAR / REGISTRAR
+Odśwież|Atualizar
+Ładowanie postów...|Carregando posts...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Nenhum post ainda. Escreva o primeiro!
+Powrót na stronę|Voltar ao site
+404 — wpadłeś w trapa|404: você caiu na armadilha
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Esta página não existe. Volte antes que a saída feche.
+Zobacz trapy|Ver armadilhas
+Spróbuj ponownie|Tentar de novo
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|VOCÊ DÁ OS ITENS. O SITE MOSTRA AS ARMADILHAS.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Escolha os itens do alvo e o site mostra as armadilhas certas.
+Zakładasz darmowe konto.|Crie uma conta grátis.
+Wybierasz itemy, które ma Twój cel.|Escolha os itens do alvo.
+Strona pokazuje pasujące trapy i ich opisy.|O site mostra as armadilhas e descrições.
+OTWÓRZ TRAPMASTER|ABRIR TRAPMASTER
+Otwórz TrapMaster|Abrir TrapMaster
+PRZEGLĄDAJ ZA DARMO|VER GRÁTIS
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Armadilhas e esquemas de Minecraft grátis. Só precisa de conta para baixar.
+WAŻNA INFORMACJA|IMPORTANTE
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problema com acesso ou conta? Escreva à equipe.
+Temat zgłoszenia|Assunto
+Wiadomość|Mensagem
+USTAWIENIA STRONY|CONFIGURAÇÕES
+DOŁĄCZ NA DISCORDA|ENTRE NO DISCORD
+Wszelkie prawa zastrzeżone.|Todos os direitos reservados.
+Biblioteka trapów|Biblioteca de armadilhas
+FORUM|FÓRUM
+AKTUALIZACJE|ATUALIZAÇÕES
+OGŁOSZENIA|ANÚNCIOS
+SPOŁECZNOŚĆ|COMUNIDADE
+DOBÓR TRAPA|ESCOLHA DA ARMADILHA
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Veja e baixe todos os esquemas grátis. Sem Premium.
+Rankingi społeczności|Rankings da comunidade
+Oceń stronę|Avaliar o site
+Statystyki TrapMasters|Estatísticas TrapMasters
+Zobacz Trap Creators|Ver Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Configure o rival, escolha o equipamento e veja as armadilhas.
+Wyposażenie przeciwnika|Equipamento do rival
+Totemy nieśmiertelności|Totens da imortalidade
+Zbroja|Armadura
+Totemy|Totens
+Tak|Sim
+Nie|Não
+tak|sim
+nie|não
+obojętnie|qualquer
+brak|nenhum
+Opcja włączona|Opção ativada
+Opcja wyłączona|Opção desativada
+Wybór skina Minecraft|Escolher skin
+Przywróć domyślnego skina ZenciaK|Restaurar skin ZenciaK
+PODGLĄD POSTACI|PRÉVIA DO PERSONAGEM
+Przeciągnij, aby obrócić postać.|Arraste para girar.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Clique 3 vezes rápido para a música secreta.
+POKAŻ PASUJĄCE TRAPY|MOSTRAR ARMADILHAS
+Rejestracja|Cadastro
+Logowanie|Login
+E-mail|E-mail
+Hasło|Senha
+Minimum 8 znaków|Mínimo de 8 caracteres
+Twoje hasło|Sua senha
+Powtórz hasło|Repetir senha
+Utwórz konto|Criar conta
+← Powrót do TrapMasters|← Voltar ao TrapMasters
+Opis|Descrição
+Zamknij|Fechar
+Otwórz|Abrir
+Twórca|Criador
+Użytkownik|Usuário
+Brak opinii.|Sem opiniões.
+Część opisu zależy od wybranych filtrów.|Parte da descrição depende dos filtros.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Entre para baixar
+Otwórz nagranie|Abrir vídeo
+Zapisz opinię|Salvar avaliação
+Trapów:|Armadilhas:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Quer ser Trap Creator? Abra um ticket no
+Twoja ocena|Sua nota
+Zaloguj się, aby korzystać ze społeczności.|Entre para usar a comunidade.
+Propozycje, współpraca, wiadomości i powiadomienia.|Sugestões, parcerias, mensagens e avisos.
+Współpraca|Parceria
+Wyślij propozycję|Enviar sugestão
+Otwórz opinie|Abrir avaliações
+Brak wiadomości.|Sem mensagens.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Servidores, projetos e criadores parceiros.
+Łączna liczba odwiedzin|Visitas totais
+Łączna liczba pobrań schematów|Downloads totais
+Opublikowane trapy|Armadilhas publicadas
+kopiuj IP|copiar IP
+Skopiowano!|Copiado!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Projeto independente, sem ligação com Mojang ou Microsoft.
+Darmowe trapy i schematy Minecraft.|Armadilhas e esquemas de Minecraft grátis.
+Ctrl + K — szybkie szukanie|Ctrl + K: busca rápida
+Szukaj strony…|Buscar página…
+Motyw kolorów|Tema de cores
+Czarno-czerwony|Preto e vermelho
+Czarno-zielony|Preto e verde
+Czarno-fioletowy|Preto e roxo
+Czarno-niebieski|Preto e azul
+Czarno-złoty|Preto e dourado
+Czarno-różowy|Preto e rosa
+Czarno-biały|Preto e branco
+Jak motyw|Como o tema
+Kość|Osso
+Złoty|Dourado
+Biały|Branco
+Styl okienek|Estilo dos painéis
+Pełne|Sólidos
+Szkło|Vidro
+Kamień|Pedra
+Rogi|Cantos
+Zaokrąglone|Arredondados
+Kwadratowe|Quadrados
+Pikselowa|Pixel
+Zaokrąglona|Arredondada
+Gotycka|Gótica
+Kod|Código
+Zwykła|Simples
+Normalny|Normal
+Duży|Grande
+Wygląd|Aparência
+Ozdoby|Enfeites
+Dźwięk i język|Som e idioma
+Pajęczyny|Teias
+Pochodnie|Tochas
+Kapiąca lawa|Lava pingando
+Iskry|Faíscas
+Animacje|Animações
+Pokaż|Mostrar
+Ukryj|Ocultar
+Włączone|Ligadas
+Wyłączone|Desligadas
+Dźwięki kliknięć|Sons de clique
+Głośność|Volume
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, caçador. Moro debaixo deste alçapão. Diga o que o alvo usa ou o que procura. Entediado? Jogamos da velha.",
+  "input": "Escreva uma pergunta…",
+  "send": "Enviar",
+  "open": "Abrir",
+  "here": "Você encontra aqui:",
+  "recommend": "Estas armadilhas servem:",
+  "none": "Ainda não há armadilha para isso. Veja os esquemas em Armadilhas.",
+  "unknown": "Não está nas minhas notas. Pergunte sobre armadilhas, itens, tática, site ou CapybarasSMP.",
+  "totems": "Alvo com totens: precisa de dois golpes seguidos. Depois do totem, use logo outra fonte de dano (pistões + estalactite).",
+  "netherite": "A netherita reduz o recuo. Melhor prender o alvo com pistões e teias.",
+  "feather": "Peso pena reduz muito o dano, só um buraco não basta.",
+  "strategy": "Estratégia: 1) veja armadura e totens, 2) bloqueie a fuga com pérolas, 3) use teias, 4) isca natural, 5) teste antes.",
+  "capybara": "CapybarasSMP é um servidor Lifesteal polonês (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "Vamos jogar! Você é X.",
+  "win": "Você me pegou. Ponto para você.",
+  "lose": "Alçapão fechado. Eu ganho.",
+  "draw": "Empate.",
+  "again": "De novo",
+  "chipWhere": "Onde estão os esquemas?",
+  "chipTrap": "Armadilha contra netherita com totem?",
+  "chipStrategy": "Estratégia",
+  "chipGame": "Jogo da velha (tic tac toe)",
+  "ranked": "As vitórias contam para o ranking.",
+  "guest": "Entre para suas vitórias contarem."
+};

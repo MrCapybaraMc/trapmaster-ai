@@ -1,0 +1,526 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+// One line per interface string: pl|de
+Strona główna|Startseite
+Statystyki|Statistiken
+Włącz dymki|Benachrichtigungen aktivieren
+Brak powiadomień.|Keine Benachrichtigungen.
+Gracz|Spieler
+Nick|Nick
+Nickname|Nickname
+Nick Minecraft|Minecraft-Name
+Nick konta|Kontoname
+Ładowanie konta…|Konto wird geladen…
+Ładowanie...|Wird geladen...
+Wysyłanie...|Wird gesendet...
+Wysyłanie…|Wird gesendet…
+Publikowanie...|Wird veröffentlicht...
+Sprawdzanie konta…|Konto wird geprüft…
+Sprawdzanie dostępu…|Zugriff wird geprüft…
+Sprawdzanie uprawnień…|Rechte werden geprüft…
+Sprawdzanie dostępu do TRAPMASTERS...|Zugriff auf TRAPMASTERS wird geprüft...
+Sprawdzanie dostępności strony...|Seite wird geprüft...
+Dodano osobną stronę Aktualizacje z historią wersji.|Eigene Update-Seite mit Versionsverlauf hinzugefügt.
+Dodano osobną stronę Ogłoszenia społeczności.|Eigene Ankündigungsseite hinzugefügt.
+Dodano osobne Forum społeczności z publikowaniem postów.|Community-Forum mit Beiträgen hinzugefügt.
+Usprawniono nawigację pomiędzy stronami TRAPMASTERS.|Navigation zwischen den Seiten verbessert.
+Dodano zakładkę „Aktualizacje” z historią wersji i opisem zmian.|Tab „Updates“ mit Versionsverlauf hinzugefügt.
+Dodano zakładkę „Ogłoszenia” widoczną dla wszystkich odwiedzających.|Tab „Ankündigungen“ für alle hinzugefügt.
+Dodano zabezpieczenia bazy danych, aby zarządzanie ogłoszeniami było dostępne wyłącznie dla administratorów.|Datenbankschutz: nur Admins verwalten Ankündigungen.
+Co się zmieniło?|Was ist neu?
+Administratorzy mogą publikować i usuwać ogłoszenia.|Admins können Ankündigungen veröffentlichen und löschen.
+Oficjalne komunikaty i ważne informacje od administracji.|Offizielle Mitteilungen der Administration.
+Opublikuj ogłoszenie|Ankündigung veröffentlichen
+Tytuł ogłoszenia|Titel der Ankündigung
+Treść ogłoszenia|Text der Ankündigung
+Treść ogłoszenia...|Text der Ankündigung...
+Ładowanie ogłoszeń...|Ankündigungen werden geladen...
+Nie ma jeszcze żadnych ogłoszeń.|Noch keine Ankündigungen.
+Usuń ogłoszenie|Ankündigung löschen
+Panel publikowania ogłoszeń|Ankündigungen veröffentlichen
+Wpisz tytuł...|Titel eingeben...
+Napisz ogłoszenie dla społeczności...|Ankündigung schreiben...
+Forum społeczności|Community-Forum
+FORUM SPOŁECZNOŚCI|COMMUNITY-FORUM
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Sprich mit anderen Spielern und teile Ideen.
+Dodaj post|Beitrag erstellen
+Napisz coś do społeczności...|Schreib etwas an die Community...
+Opublikuj post|Beitrag veröffentlichen
+Opublikuj|Veröffentlichen
+Zaloguj się, aby publikować posty.|Zum Posten anmelden.
+Zaloguj / zarejestruj|Anmelden / Registrieren
+ZALOGUJ / ZAREJESTRUJ|ANMELDEN / REGISTRIEREN
+Odśwież|Aktualisieren
+Ładowanie postów...|Beiträge werden geladen...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Noch keine Beiträge. Schreib den ersten!
+Usuń post|Beitrag löschen
+Powrót na stronę|Zurück zur Seite
+404 — wpadłeś w trapa|404 — du bist in die Falle getappt
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Diese Seite gibt es nicht. Zurück, bevor sich der Ausgang schließt.
+Zobacz trapy|Fallen ansehen
+Nie udało się załadować tej części strony|Dieser Teil konnte nicht geladen werden
+Spróbuj ponownie|Erneut versuchen
+Błąd uruchamiania strony|Fehler beim Starten
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|DU GIBST ITEMS AN. DIE SEITE ZEIGT PASSENDE FALLEN.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Wähle die Items deines Ziels und die Seite zeigt passende Fallen.
+Zakładasz darmowe konto.|Erstelle ein kostenloses Konto.
+Wybierasz itemy, które ma Twój cel.|Wähle die Items deines Ziels.
+Strona pokazuje pasujące trapy i ich opisy.|Die Seite zeigt passende Fallen mit Beschreibung.
+OTWÓRZ TRAPMASTER|TRAPMASTER ÖFFNEN
+Otwórz TrapMaster|TrapMaster öffnen
+PRZEGLĄDAJ ZA DARMO|KOSTENLOS ANSEHEN
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft-Fallen und Schematics, komplett kostenlos. Zum Laden brauchst du ein Konto.
+WAŻNA INFORMACJA|WICHTIG
+TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS ist ein unabhängiges Community-Projekt und keine offizielle Seite von BananaSMP.pl.
+TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS ist nicht mit BananaSMP.pl verbunden. Minecraft ist eine Marke von Mojang Studios.
+KONTA ADMINISTRATORÓW|ADMIN-KONTEN
+Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Ausgewählte Konten können Adminrechte bekommen und helfen bei Verwaltung und Tickets.
+Zgłoszenia|Tickets
+Zgłoszenia rekrutacyjne|Bewerbungen
+WYŚLIJ|SENDEN
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problem mit Zugang oder Konto? Schreib der Administration.
+Temat zgłoszenia|Betreff
+Wiadomość|Nachricht
+Opisz swój problem...|Beschreibe dein Problem...
+DOŁĄCZ DO ADMINISTRACJI|WERDE TEIL DES TEAMS
+Chcesz pomagać w rozwijaniu TRAPMASTERS? Wyślij zgłoszenie rekrutacyjne.|Willst du TRAPMASTERS mitgestalten? Bewirb dich.
+Twoje doświadczenie|Deine Erfahrung
+Opisz swoje doświadczenie...|Beschreibe deine Erfahrung...
+Dlaczego chcesz dołączyć?|Warum willst du mitmachen?
+Napisz, dlaczego chcesz dołączyć...|Schreib, warum du mitmachen willst...
+Twój nick Minecraft|Dein Minecraft-Name
+Twój nick Discord|Dein Discord-Name
+WYŚLIJ ZGŁOSZENIE|BEWERBUNG SENDEN
+Wyślij zgłoszenie|Anfrage senden
+Wkrótce|Bald
+Założyciel strony|Gründer
+USTAWIENIA STRONY|SEITENEINSTELLUNGEN
+Język strony|Sprache
+Dźwięk strony|Ton
+WŁĄCZONY|AN
+WYŁĄCZONY|AUS
+Włączony|An
+Wyłączony|Aus
+DOŁĄCZ NA DISCORDA|DISCORD BEITRETEN
+Wszelkie prawa zastrzeżone.|Alle Rechte vorbehalten.
+Biblioteka trapów|Fallenbibliothek
+FORUM|FORUM
+AKTUALIZACJE|UPDATES
+OGŁOSZENIA|ANKÜNDIGUNGEN
+SPOŁECZNOŚĆ|COMMUNITY
+DOBÓR TRAPA|FALLENWAHL
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Alle Schematics kostenlos ansehen und laden. Kein Premium, keine Codes.
+Rankingi społeczności|Community-Ranglisten
+Oceń stronę|Seite bewerten
+Statystyki TrapMasters|TrapMasters-Statistiken
+Zobacz Trap Creators|Trap Creators ansehen
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Stelle den Gegner ein und sieh passende Fallen.
+Wyposażenie przeciwnika|Ausrüstung des Gegners
+Totemy nieśmiertelności|Totems der Unsterblichkeit
+Zbroja|Rüstung
+Totemy|Totems
+Tak|Ja
+Nie|Nein
+tak|ja
+nie|nein
+obojętnie|egal
+brak|keine
+Diax zbroja lub gorzej bez enchantów|Diamant oder schlechter, ohne Verzauberung
+Tak, cały ekwipunek|Ja, volles Inventar
+Opcja włączona|Option an
+Opcja wyłączona|Option aus
+Wybór skina Minecraft|Minecraft-Skin wählen
+Przywróć domyślnego skina ZenciaK|Standard-Skin wiederherstellen
+PODGLĄD POSTACI|VORSCHAU
+Przeciągnij, aby obrócić postać.|Ziehen zum Drehen.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Klicke 3-mal schnell für geheime Musik.
+POKAŻ PASUJĄCE TRAPY|PASSENDE FALLEN ZEIGEN
+Rejestracja|Registrieren
+Logowanie|Anmeldung
+Nickname konta|Kontoname
+Twój nickname|Dein Nickname
+E-mail|E-Mail
+Hasło|Passwort
+Minimum 8 znaków|Mindestens 8 Zeichen
+Twoje hasło|Dein Passwort
+Powtórz hasło|Passwort wiederholen
+Wpisz hasło ponownie|Passwort erneut eingeben
+Utwórz konto|Konto erstellen
+← Powrót do TrapMasters|← Zurück zu TrapMasters
+Zaloguj się na konto beta.|Melde dich beim Beta-Konto an.
+Utwórz osobne konto beta.|Erstelle ein Beta-Konto.
+Nie pamiętasz hasła? Wyślij link resetujący|Passwort vergessen? Link senden
+Resetowanie haseł wyłączone|Passwort-Reset deaktiviert
+Wróć na stronę główną|Zur Startseite
+Na TrapMasters nie można obecnie zresetować hasła przez tę stronę. Jeśli nie możesz zalogować się na konto, skontaktuj się z administracją przez support.|Ein Passwort-Reset ist hier derzeit nicht möglich. Wende dich an den Support.
+Nazwa|Name
+Opis|Beschreibung
+Tytuł|Titel
+Dodaj|Hinzufügen
+Odrzuć|Ablehnen
+Zamknij|Schließen
+Otwórz|Öffnen
+Twórca|Ersteller
+Użytkownik|Benutzer
+Administracja|Administration
+Brak danych.|Keine Daten.
+Brak opinii.|Keine Bewertungen.
+Część opisu zależy od wybranych filtrów.|Ein Teil der Beschreibung hängt von den Filtern ab.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Zum Herunterladen anmelden
+Otwórz nagranie|Video öffnen
+Edytuj opinię|Bewertung bearbeiten
+Zapisz opinię|Bewertung speichern
+Edytuj trap|Falle bearbeiten
+Przeciągnij tutaj albo wybierz. Do|Hierher ziehen oder wählen. Bis zu
+plików, każdy do|Dateien, je bis
+(np. zip, schematy, zdjęcia, instrukcje).|(z. B. Zip, Schematics, Bilder, Anleitungen).
+Wybierz pliki|Dateien wählen
+Do jakich filtrów pasuje?|Zu welchen Filtern passt sie?
+Brak zaznaczonej zbroi = pasuje do każdej.|Keine Rüstung gewählt = passt zu jeder.
+Opis ma się zmieniać przy innych filtrach|Beschreibung je nach Filter ändern
+…to pokaż ten tekst|…dann diesen Text zeigen
+Usuń wariant|Variante löschen
+Zapisz zmiany|Änderungen speichern
+Twoja karta|Deine Karte
+Dodaj siebie|Füge dich hinzu
+Kilka słów o sobie|Ein paar Worte über dich
+Trapów:|Fallen:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Willst du Trap Creator werden? Öffne ein Ticket auf
+E-mail lub nick konta|E-Mail oder Kontoname
+Szukaj konta|Konto suchen
+Nadaj rangę|Rang vergeben
+Odbierz rangę|Rang entziehen
+Opinie i oceny|Bewertungen
+Podziel się opinią o stronie i pomóż rozwijać społeczność.|Sag deine Meinung und hilf der Community.
+Ocena całego TrapMasters|Gesamtbewertung
+Średnia społeczności:|Durchschnitt:
+ocen|Bewertungen
+Twoja ocena|Deine Bewertung
+Co podoba Ci się na stronie? Co warto poprawić?|Was gefällt dir? Was fehlt?
+Wyślij ocenę strony|Bewertung senden
+Zaloguj się, aby ocenić stronę.|Zum Bewerten anmelden.
+Twoja opinia|Deine Meinung
+Opinia o TrapMasters|Meinung zu TrapMasters
+Zaloguj się, aby dodać opinię.|Zum Bewerten anmelden.
+Zaloguj się, aby korzystać ze społeczności.|Zum Nutzen anmelden.
+Propozycje, współpraca, wiadomości i powiadomienia.|Vorschläge, Kooperationen, Nachrichten.
+Współpraca|Kooperation
+Współprace|Kooperationen
+Złóż propozycję trapa|Falle vorschlagen
+Możesz podać film YouTube lub opisać pomysł.|Füge ein Video hinzu oder beschreibe die Idee.
+Opisz trap lub swój pomysł|Beschreibe die Falle
+Wyślij propozycję|Vorschlag senden
+Tytuł pomysłu|Titel der Idee
+Co warto dodać lub zmienić?|Was sollte geändert werden?
+Chcesz współpracę?|Kooperation gewünscht?
+Dlaczego chcesz współpracować?|Warum kooperieren?
+Obserwujący / subskrybenci|Follower / Abonnenten
+Propozycje trapów od użytkowników|Fallenvorschläge
+Brak nowych propozycji.|Keine neuen Vorschläge.
+Otwórz film|Video öffnen
+Otwórz opinie|Bewertungen öffnen
+Przejdź do strony opinii, aby ocenić serwis lub przeczytać komentarze.|Zu den Bewertungen: bewerten oder lesen.
+Czat Trap Creators|Trap-Creators-Chat
+Brak wiadomości.|Keine Nachrichten.
+Napisz wiadomość…|Nachricht schreiben…
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Server, Projekte und Ersteller als Partner.
+Odwiedź|Besuchen
+Partnerstwa pojawią się tutaj.|Partner erscheinen hier.
+Statystyki strony|Seitenstatistik
+Statystyki TrapMasters dostępne publicznie dla wszystkich — bez konieczności logowania.|Öffentliche Statistiken, ohne Anmeldung.
+Łączna liczba odwiedzin|Besuche gesamt
+Wyświetlenia stron|Seitenaufrufe
+Łączna liczba pobrań schematów|Downloads gesamt
+Aktywni użytkownicy (30 dni)|Aktive Nutzer (30 Tage)
+Opublikowane trapy|Veröffentlichte Fallen
+Najwięcej pobrań schematów|Meist geladene Schematics
+Najbardziej aktywni użytkownicy|Aktivste Nutzer
+Najwyżej oceniane trapy|Bestbewertete Fallen
+Dostęp do konta zablokowany|Kontozugriff gesperrt
+Wyloguj|Abmelden
+kopiuj IP|IP kopieren
+Skopiowano!|Kopiert!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Unabhängiges Projekt, nicht mit Mojang oder Microsoft verbunden.
+Darmowe trapy i schematy Minecraft.|Kostenlose Minecraft-Fallen und Schematics.
+Ctrl + K — szybkie szukanie|Ctrl + K — Schnellsuche
+Szukaj strony…|Seite suchen…
+Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|Polnischer Lifesteal-SMP. Töte, nimm das Herz und entspann mit einem Capybara.
+Java 1.21.x · konto nie musi być premium|Java 1.21.x · kein Premium-Konto nötig
+Discord serwera|Server-Discord
+Strona CapybarasSMP|CapybarasSMP-Webseite
+Za zabójstwo dostajesz serce przeciwnika. Stracisz wszystkie i odpadasz, aż ktoś użyje Księgi odrodzenia.|Ein Kill gibt dir ein Herz. Ohne Herzen bist du raus, bis jemand das Wiederbelebungsbuch nutzt.
+Oswajaj kapibary, które walczą u twojego boku.|Zähme Capybaras, die mit dir kämpfen.
+Kapibary|Capybaras
+Zrzuty|Abwürfe
+Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Beim Öffnen fliegen alle zurück, der Schnellste nimmt die Kiste.
+Karnet|Pass
+150 poziomów i 750 zadań z nagrodami.|150 Stufen und 750 Aufgaben mit Belohnungen.
+Kosmetyki|Kosmetik
+100 aur, śladów, skrzydeł i koron, większość za darmo.|100 Auren, Spuren, Flügel und Kronen, meist gratis.
+KING tygodnia|KING der Woche
+Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|Der aktivste Spieler der Woche. Nicht käuflich.
+Aktualne rankingi, sklep i regulamin są na stronie serwera.|Ranglisten, Shop und Regeln auf der Serverseite.
+Motyw kolorów|Farbschema
+Czarno-czerwony|Schwarz-Rot
+Czarno-zielony|Schwarz-Grün
+Czarno-fioletowy|Schwarz-Violett
+Czarno-niebieski|Schwarz-Blau
+Czarno-złoty|Schwarz-Gold
+Czarno-różowy|Schwarz-Pink
+Czarno-biały|Schwarz-Weiß
+Jak motyw|Wie Schema
+Kość|Knochen
+Złoty|Gold
+Biały|Weiß
+Styl okienek|Fensterstil
+Pełne|Voll
+Szkło|Glas
+Kamień|Stein
+Rogi|Ecken
+Zaokrąglone|Rund
+Kwadratowe|Eckig
+Pikselowa|Pixel
+Retro 8-bit|Retro 8-Bit
+Terminal|Terminal
+Zaokrąglona|Rund
+Gotycka|Gotisch
+Kod|Code
+Zwykła|Einfach
+Normalny|Normal
+Duży|Groß
+Wygląd|Aussehen
+Ozdoby|Dekoration
+Dźwięk i język|Ton und Sprache
+Dripstone w rogach|Tropfsteine in Ecken
+Pajęczyny|Spinnweben
+Pochodnie|Fackeln
+Kapiąca lawa|Tropfende Lava
+Iskry|Funken
+Animacje|Animationen
+Pokaż|Zeigen
+Ukryj|Ausblenden
+Włączone|An
+Wyłączone|Aus
+Dźwięki kliknięć|Klickgeräusche
+Głośność|Lautstärke
+Czarny|Schwarz
+Trapy|Fallen
+Dobierz trap|Falle wählen
+Społeczność|Community
+Konto|Konto
+Moje konto|Mein Konto
+Czat twórców|Creator-Chat
+Zaloguj się|Anmelden
+Zaloguj się / Załóż konto|Anmelden / Registrieren
+Trapy i schematy|Fallen und Schematics
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Alles kostenlos. Zum Herunterladen brauchst du nur ein Konto.
+Przeglądasz jako gość|Du surfst als Gast
+Do pobierania plików i schematów załóż darmowe konto.|Erstelle ein kostenloses Konto, um Dateien herunterzuladen.
++ Dodaj trap|+ Falle hinzufügen
+Biblioteka|Bibliothek
+Backupy|Backups
+Szukaj…|Suchen…
+Każda zbroja|Jede Rüstung
+Każdy serwer|Jeder Server
+Każdy typ|Jeder Typ
+Brak trapów dla tych filtrów.|Keine Fallen für diese Filter.
+Schematy TrapMasters|TrapMasters-Schematics
+⬇ Pobierz schemat|⬇ Schematic laden
+☆ Ulubione|☆ Favorit
+Oceń|Bewerten
+Opinie|Bewertungen
+Zgłoś błąd|Fehler melden
+Edytuj|Bearbeiten
+Usuń|Löschen
+Wyślij|Senden
+Zapisz|Speichern
+Anuluj|Abbrechen
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Die Leute, deren Fallen alle anderen erwischen.
+⬇ Pobierz skina|⬇ Skin laden
+Jeszcze nikogo tu nie ma.|Noch niemand hier.
+Personalizacja|Anpassung
+Zapisz profil|Profil speichern
+Wyloguj się|Abmelden
+Ustawienia|Einstellungen
+Muzyka|Musik
+Włączona|An
+Wyłączona|Aus
+Kolor nagłówków|Überschriftenfarbe
+Czcionka|Schriftart
+Rozmiar tekstu|Textgröße
+Personalizuj konto|Konto anpassen
+100% ZA DARMO|100% KOSTENLOS
+Wszystko jest darmowe|Alles ist kostenlos
+Przeglądaj trapy|Fallen ansehen
+Forum|Forum
+Aktualizacje|Updates
+Ogłoszenia|Ankündigungen
+Informacje|Infos
+O mnie|Über mich
+Baner|Banner
+Lawa|Lava
+Obsydian|Obsidian
+Ulubiona zbroja|Lieblingsrüstung
+Jeszcze pusto.|Noch leer.
+Ulubione trapy|Lieblingsfallen
+Ostatnio pobierane|Zuletzt geladen
+CENTRUM INFORMACJI|INFOZENTRUM
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Hier stehen neue Funktionen und Änderungen.
+AKTUALNA WERSJA|AKTUELLE VERSION
+Co nowego?|Was ist neu?
+Polski serwer Minecraft Lifesteal SMP|Polnischer Lifesteal-SMP-Server
+Najnowsze posty|Neueste Beiträge
+Zaloguj się, aby dodać wpis.|Zum Posten anmelden.
+Wysłano pomyślnie!|Gesendet!
+Inne|Andere
+Za darmo|Kostenlos
+Pobierasz schematic i trapujesz go!|Schematic laden und Falle bauen!
+Hasła nie są identyczne.|Die Passwörter stimmen nicht überein.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Konto erstellt! Bestätige es per E-Mail.
+KONFIGURATOR TRAPA|FALLENPLANER
+KROK|SCHRITT
+KROK 01|SCHRITT 01
+KROK 02|SCHRITT 02
+KROK 03|SCHRITT 03
+KROK 04|SCHRITT 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Ziehen zum Drehen, Mausrad zum Zoomen.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Ein Freund steht an der Perle. Schließt er die Falltür, teleportiert sie das Ziel aus der Falle.
+← Zmień itemy|← Items ändern
+DALEJ: BIOM I TEREN|WEITER: BIOM UND GELÄNDE
+Teraz wybierz, gdzie ma stać trap.|Wähle jetzt, wo die Falle steht.
+Diax zbroja 4/3|Diamantrüstung 4/3
+Diax bez enchantów|Diamant ohne Verzauberung
+Tak, tylko jeden|Ja, nur eins
+Tak, kilka|Ja, mehrere
+Czy przeciwnik ma Feather Falling IV na butach?|Hat der Gegner Federfall IV auf den Stiefeln?
+Opcja pullera|Puller-Option
+Wczytaj skin|Skin laden
+Skin został załadowany.|Skin geladen.
+Nie udało się znaleźć skina dla tego nicku.|Kein Skin für diesen Namen gefunden.
+Projekt|Projekt
+Oznacz przeczytane|Als gelesen markieren
+Propozycja trapa|Fallenvorschlag
+Propozycja strony|Seitenvorschlag
+naszym Discordzie|unserem Discord
+Oceny i opinie|Bewertungen und Meinungen
+Opinie o TrapMasters|Meinungen zu TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Gib 1 bis 10 Sterne und schreib deine Meinung.
+Starsze opinie|Ältere Meinungen
+Oceń Trap Creators|Trap Creators bewerten
+Oceń trapy|Fallen bewerten
+Każda ocena|Jede Bewertung
+Instrukcja budowy|Bauanleitung
+Dodatkowy film|Weiteres Video
+Najnowsze|Neueste
+Najlepiej oceniane|Bestbewertet
+Najczęściej oceniane|Am häufigsten bewertet
+Najczęściej pobierane|Am häufigsten geladen
+Najczęściej wyszukiwane|Am häufigsten gesucht
+Partnerstwa|Partner
+Rankingi|Ranglisten
+Gracze|Spieler
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Wer am meisten fängt, was am besten fängt und wer es gebaut hat.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Noch niemand hier. Platz eins ist frei.
+Najwięcej pobranych trapów|Meiste Downloads
+Najwięcej czasu na stronie|Meiste Zeit auf der Seite
+Najwięcej wiadomości do Zapadka|Meiste Nachrichten an Zapadek
+Najwięcej wygranych w kółko i krzyżyk|Meiste Tic-Tac-Toe-Siege
+Najwięcej wstawionych trapów|Meiste Fallen veröffentlicht
+Najwięcej pobrań|Meiste Downloads
+Najlepsze opinie o twórcy|Beste Creator-Bewertungen
+Najlepiej oceniane trapy twórcy|Bestbewertete Fallen eines Creators
+Liczba kont|Konten
+Brak ocen|Keine Bewertungen
+Liczba ocen:|Bewertungen:
+Zaloguj się, aby ocenić|Zum Bewerten anmelden
+Świetnie|Super
+Dobrze|Gut
+Średnio|Mittel
+Słabo|Schwach
+Źle|Schlecht
+Wybierz od 1 do 10 gwiazdek.|Wähle 1 bis 10 Sterne.
+Opinia zapisana.|Bewertung gespeichert.
+Opinia usunięta.|Bewertung gelöscht.
+Napisz opinię (opcjonalnie)|Meinung schreiben (optional)
+Style|Stile
+Styl strony|Seitenstil
+Tylko dla Trap Creators|Nur für Trap Creators
+Kolory mojego skina|Farben meines Skins
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Sechs Stile und einer aus Skinfarben warten auf Trap Creators.
+Kursor|Cursor
+Kursor działa tylko na tej stronie.|Der Cursor gilt nur auf dieser Seite.
+Zwykły kursor|Normaler Cursor
+Dla każdego|Für alle
+Tylko dla:|Nur für:
+Główka mojego skina|Kopf meines Skins
+Diaxowy miecz|Diamantschwert
+Diaxowy kilof|Diamantspitzhacke
+Perła endu|Enderperle
+Pochodnia redstone|Redstone-Fackel
+Złoty miecz|Goldschwert
+Pajęcza łapa|Spinnwebenklaue
+Słaby komputer|Schwacher Computer
+Pełny wygląd|Volles Aussehen
+Najprostszy, bez lagów|Einfach, ohne Ruckeln
+Rodzaj dripstone|Tropfsteinart
+Układ dripstone|Anordnung
+Zwykły|Normal
+Sople lodu|Eiszapfen
+Kwarc|Quarz
+Cały sufit|Ganze Decke
+Filary|Säulen
+Standardowy|Standard
+Puller: dowolnie|Puller: egal
+Puller: tak|Puller: ja
+Puller: nie|Puller: nein
+Totemy: dowolnie|Totems: egal
+Totemy: tak|Totems: ja
+Totemy: nie|Totems: nein
+Feather Falling: dowolnie|Federfall: egal
+Feather Falling: tak|Federfall: ja
+Feather Falling: nie|Federfall: nein
+Biom|Biom
+Każdy biom|Jedes Biom
+Teren|Gelände
+Każdy teren|Jedes Gelände
+Miejsce|Ort
+Każde miejsce|Jeder Ort
+Równiny|Ebene
+Las|Wald
+Tajga|Taiga
+Śnieg|Schnee
+Pustynia|Wüste
+Sawanna|Savanne
+Dżungla|Dschungel
+Bagno|Sumpf
+Wiśniowy gaj|Kirschhain
+Ocean|Ozean
+Jaskinie|Höhlen
+Płaski|Flach
+Pagórki|Hügel
+Strome zbocze|Steilhang
+Pod ziemią|Unter der Erde
+Na wodzie|Auf dem Wasser
+W powietrzu|In der Luft
+W strukturze|In einer Struktur
+Autorska budowla|Eigener Bau
+Fake baza|Falsche Basis
+Otwarty teren|Offenes Gelände
+Szkarłatny las|Karmesinwald
+Wypaczony las|Wirrwald
+Łupek|Tiefenschiefer
+Szmaragd|Smaragd
+Ametyst|Amethyst
+Miedź|Kupfer
+Miód|Honig
+Lód|Eis
+Namorzyny|Mangroven
+Piaskowiec|Sandstein
+Zachód słońca|Sonnenuntergang
+Trucizna|Gift
+Ogień dusz|Seelenfeuer
+Legenda|Legende
+Pustka|Leere
+Obwód redstone|Redstone-Schaltkreis
+Smok Endu|Enderdrache
+`;

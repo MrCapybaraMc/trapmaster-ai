@@ -1,0 +1,403 @@
+// One interface string per line: Polish original|translation.
+export const text = `
+O mnie|O mně
+Baner|Banner
+Lawa|Láva
+Obsydian|Obsidián
+Ulubiona zbroja|Oblíbená zbroj
+Jeszcze pusto.|Zatím prázdné.
+Ulubione trapy|Oblíbené pasti
+Ostatnio pobierane|Naposledy stažené
+CENTRUM INFORMACJI|INFOCENTRUM
+Tutaj znajdziesz informacje o nowych funkcjach i zmianach na stronie.|Tady najdeš novinky a změny na webu.
+AKTUALNA WERSJA|AKTUÁLNÍ VERZE
+Co nowego?|Co je nového?
+Polski serwer Minecraft Lifesteal SMP|Polský Lifesteal SMP server
+Najnowsze posty|Nejnovější příspěvky
+Zaloguj się, aby dodać wpis.|Pro přidání se přihlas.
+Wysłano pomyślnie!|Odesláno!
+Inne|Jiné
+Za darmo|Zdarma
+Pobierasz schematic i trapujesz go!|Stáhni schematic a chytej!
+Hasła nie są identyczne.|Hesla se neshodují.
+Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Účet vytvořen! Potvrď e-mail.
+KONFIGURATOR TRAPA|PLÁNOVAČ PASTÍ
+KROK|KROK
+KROK 01|KROK 01
+KROK 02|KROK 02
+KROK 03|KROK 03
+KROK 04|KROK 04
+Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Tažením otočíš, kolečkem přiblížíš.
+Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Kamarád stojí u perly. Když zavře poklop, perla cíl teleportuje pryč.
+← Zmień itemy|← Změnit itemy
+DALEJ: BIOM I TEREN|DÁLE: BIOM A TERÉN
+Teraz wybierz, gdzie ma stać trap.|Teď vyber, kde past bude stát.
+Diax zbroja 4/3|Diamantová zbroj 4/3
+Diax bez enchantów|Diamant bez enchantů
+Diax zbroja lub gorzej bez enchantów|Diamant nebo horší, bez enchantů
+Tak, tylko jeden|Ano, jen jeden
+Tak, kilka|Ano, několik
+Tak, cały ekwipunek|Ano, plný inventář
+Czy przeciwnik ma Feather Falling IV na butach?|Má soupeř Feather Falling IV na botách?
+Opcja pullera|Možnost pulleru
+Wczytaj skin|Načíst skin
+Skin został załadowany.|Skin načten.
+Nie udało się znaleźć skina dla tego nicku.|Skin pro tento nick nenalezen.
+Projekt|Projekt
+Oznacz przeczytane|Označit přečtené
+Propozycja trapa|Návrh pasti
+Propozycja strony|Návrh pro web
+naszym Discordzie|našem Discordu
+Oceny i opinie|Hodnocení a názory
+Opinie o TrapMasters|Názory na TrapMasters
+Oceń stronę od 1 do 10 gwiazdek i napisz, co o niej myślisz.|Ohodnoť web 1 až 10 hvězdami a napiš názor.
+Starsze opinie|Starší názory
+Oceń Trap Creators|Ohodnoť Trap Creators
+Oceń trapy|Ohodnoť pasti
+Każda ocena|Jakékoli hodnocení
+Instrukcja budowy|Návod na stavbu
+Dodatkowy film|Další video
+Najnowsze|Nejnovější
+Najlepiej oceniane|Nejlépe hodnocené
+Najczęściej oceniane|Nejčastěji hodnocené
+Najczęściej pobierane|Nejstahovanější
+Najczęściej wyszukiwane|Nejhledanější
+Partnerstwa|Partneři
+Rankingi|Žebříčky
+Gracze|Hráči
+Kto łapie najwięcej, co łapie najlepiej i kto to zbudował.|Kdo chytá nejvíc, co chytá nejlíp a kdo to postavil.
+Nikogo tu jeszcze nie ma. Pierwsze miejsce czeka.|Zatím nikdo. První místo čeká.
+Najwięcej pobranych trapów|Nejvíc stažených pastí
+Najwięcej czasu na stronie|Nejvíc času na webu
+Najwięcej wiadomości do Zapadka|Nejvíc zpráv Zapadkovi
+Najwięcej wygranych w kółko i krzyżyk|Nejvíc výher v piškvorkách
+Najwięcej wstawionych trapów|Nejvíc přidaných pastí
+Najwięcej pobrań|Nejvíc stažení
+Najlepsze opinie o twórcy|Nejlepší názory na tvůrce
+Najlepiej oceniane trapy twórcy|Tvůrce s nejlepšími pastmi
+Liczba kont|Účty
+Brak ocen|Bez hodnocení
+Liczba ocen:|Hodnocení:
+Zaloguj się, aby ocenić|Pro hodnocení se přihlas
+Świetnie|Skvělé
+Dobrze|Dobré
+Średnio|Průměr
+Słabo|Slabé
+Źle|Špatné
+Wybierz od 1 do 10 gwiazdek.|Vyber 1 až 10 hvězd.
+Opinia zapisana.|Názor uložen.
+Opinia usunięta.|Názor smazán.
+Napisz opinię (opcjonalnie)|Napiš názor (nepovinné)
+Style|Styly
+Styl strony|Styl webu
+Tylko dla Trap Creators|Jen pro Trap Creators
+Kolory mojego skina|Barvy mého skinu
+6 stylów i styl z kolorów skina czekają na Trap Creators.|Šest stylů a jeden z barev skinu čeká na Trap Creators.
+Kursor|Kurzor
+Kursor działa tylko na tej stronie.|Kurzor funguje jen na tomto webu.
+Zwykły kursor|Běžný kurzor
+Dla każdego|Pro každého
+Tylko dla:|Jen pro:
+Główka mojego skina|Hlava mého skinu
+Diaxowy miecz|Diamantový meč
+Diaxowy kilof|Diamantový krumpáč
+Perła endu|Enderperla
+Pochodnia redstone|Redstone pochodeň
+Złoty miecz|Zlatý meč
+Pajęcza łapa|Pavoučí dráp
+Słaby komputer|Slabý počítač
+Pełny wygląd|Plný vzhled
+Najprostszy, bez lagów|Nejjednodušší, bez lagů
+Rodzaj dripstone|Druh krápníků
+Układ dripstone|Rozložení
+Zwykły|Běžný
+Sople lodu|Rampouchy
+Kwarc|Křemen
+Cały sufit|Celý strop
+Filary|Sloupy
+Standardowy|Standardní
+Puller: dowolnie|Puller: jedno
+Puller: tak|Puller: ano
+Puller: nie|Puller: ne
+Totemy: dowolnie|Totemy: jedno
+Totemy: tak|Totemy: ano
+Totemy: nie|Totemy: ne
+Feather Falling: dowolnie|Feather Falling: jedno
+Feather Falling: tak|Feather Falling: ano
+Feather Falling: nie|Feather Falling: ne
+Biom|Biom
+Każdy biom|Jakýkoli biom
+Teren|Terén
+Każdy teren|Jakýkoli terén
+Miejsce|Místo
+Każde miejsce|Jakékoli místo
+Równiny|Pláně
+Las|Les
+Tajga|Tajga
+Śnieg|Sníh
+Pustynia|Poušť
+Sawanna|Savana
+Dżungla|Džungle
+Bagno|Bažina
+Wiśniowy gaj|Třešňový háj
+Ocean|Oceán
+Jaskinie|Jeskyně
+Płaski|Rovný
+Pagórki|Kopce
+Strome zbocze|Strmý svah
+Pod ziemią|Pod zemí
+Na wodzie|Na vodě
+W powietrzu|Ve vzduchu
+W strukturze|Ve struktuře
+Autorska budowla|Vlastní stavba
+Fake baza|Falešná základna
+Otwarty teren|Otevřený terén
+Szkarłatny las|Karmínový les
+Wypaczony las|Pokroucený les
+Łupek|Břidlice
+Szmaragd|Smaragd
+Ametyst|Ametyst
+Miedź|Měď
+Miód|Med
+Lód|Led
+Namorzyny|Mangrovy
+Piaskowiec|Pískovec
+Zachód słońca|Západ slunce
+Trucizna|Jed
+Ogień dusz|Oheň duší
+Legenda|Legenda
+Pustka|Prázdnota
+Obwód redstone|Redstone obvod
+Smok Endu|Enderdrak
+Trapy|Pasti
+Dobierz trap|Vybrat past
+Społeczność|Komunita
+Konto|Účet
+Moje konto|Můj účet
+Czat twórców|Chat tvůrců
+Zaloguj się|Přihlásit se
+Zaloguj się / Załóż konto|Přihlášení / Registrace
+Trapy i schematy|Pasti a schémata
+Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Všechno zdarma. Ke stažení stačí účet.
+Przeglądasz jako gość|Prohlížíš jako host
+Do pobierania plików i schematów załóż darmowe konto.|Pro stahování si založ účet zdarma.
++ Dodaj trap|+ Přidat past
+Biblioteka|Knihovna
+Backupy|Zálohy
+Szukaj…|Hledat…
+Każda zbroja|Jakákoli zbroj
+Każdy serwer|Jakýkoli server
+Każdy typ|Jakýkoli typ
+Brak trapów dla tych filtrów.|Žádné pasti pro tyto filtry.
+Schematy TrapMasters|Schémata TrapMasters
+⬇ Pobierz schemat|⬇ Stáhnout schéma
+☆ Ulubione|☆ Oblíbené
+Opinie|Názory
+Zgłoś błąd|Nahlásit chybu
+Edytuj|Upravit
+Usuń|Smazat
+Wyślij|Odeslat
+Zapisz|Uložit
+Anuluj|Zrušit
+Ludzie, którzy budują trapy, które potem łapią wszystkich innych.|Lidé, jejichž pasti chytají všechny ostatní.
+⬇ Pobierz skina|⬇ Stáhnout skin
+Jeszcze nikogo tu nie ma.|Zatím tu nikdo není.
+Personalizacja|Přizpůsobení
+Zapisz profil|Uložit profil
+Wyloguj się|Odhlásit se
+Ustawienia|Nastavení
+Muzyka|Hudba
+Włączona|Zapnutá
+Wyłączona|Vypnutá
+Kolor nagłówków|Barva nadpisů
+Czcionka|Písmo
+Rozmiar tekstu|Velikost textu
+Personalizuj konto|Přizpůsobit účet
+Wszystko jest darmowe|Všechno je zdarma
+Przeglądaj trapy|Procházet pasti
+Forum|Fórum
+Aktualizacje|Aktualizace
+Ogłoszenia|Oznámení
+Informacje|Informace
+100% ZA DARMO|100% ZDARMA
+Strona główna|Domů
+Włącz dymki|Zapnout upozornění
+Brak powiadomień.|Žádná oznámení.
+Gracz|Hráč
+Ładowanie konta…|Načítání účtu…
+Ładowanie...|Načítání...
+Wysyłanie…|Odesílání…
+Sprawdzanie konta…|Ověřování účtu…
+Co się zmieniło?|Co se změnilo?
+Oficjalne komunikaty i ważne informacje od administracji.|Oficiální zprávy od vedení.
+Nie ma jeszcze żadnych ogłoszeń.|Zatím žádná oznámení.
+Forum społeczności|Fórum komunity
+Rozmawiaj z innymi graczami, dziel się pomysłami i poznawaj społeczność TRAPMASTERS.|Bav se s hráči a sdílej nápady.
+Dodaj post|Přidat příspěvek
+Napisz coś do społeczności...|Napiš něco komunitě...
+Opublikuj post|Zveřejnit příspěvek
+Opublikuj|Zveřejnit
+Zaloguj się, aby publikować posty.|Pro přidávání se přihlas.
+Zaloguj / zarejestruj|Přihlášení / registrace
+ZALOGUJ / ZAREJESTRUJ|PŘIHLÁŠENÍ / REGISTRACE
+Odśwież|Obnovit
+Ładowanie postów...|Načítání příspěvků...
+Nie ma jeszcze żadnych postów. Napisz pierwszy!|Zatím žádné příspěvky. Napiš první!
+Powrót na stronę|Zpět na web
+404 — wpadłeś w trapa|404: spadl jsi do pasti
+Takiej strony nie ma. Wróć, zanim zamknie się wyjście.|Taková stránka není. Vrať se, než se východ zavře.
+Zobacz trapy|Zobrazit pasti
+Spróbuj ponownie|Zkusit znovu
+TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TY ZADÁŠ ITEMY. WEB UKÁŽE PASTI.
+Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Vyber itemy cíle a web ukáže vhodné pasti.
+Zakładasz darmowe konto.|Založ si účet zdarma.
+Wybierasz itemy, które ma Twój cel.|Vyber itemy svého cíle.
+Strona pokazuje pasujące trapy i ich opisy.|Web ukáže pasti s popisem.
+OTWÓRZ TRAPMASTER|OTEVŘÍT TRAPMASTER
+Otwórz TrapMaster|Otevřít TrapMaster
+PRZEGLĄDAJ ZA DARMO|PROCHÁZET ZDARMA
+Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft pasti a schémata úplně zdarma. Ke stažení stačí účet.
+WAŻNA INFORMACJA|DŮLEŽITÉ
+Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problém s přístupem nebo účtem? Napiš vedení.
+Temat zgłoszenia|Předmět
+Wiadomość|Zpráva
+USTAWIENIA STRONY|NASTAVENÍ
+DOŁĄCZ NA DISCORDA|PŘIDEJ SE NA DISCORD
+Wszelkie prawa zastrzeżone.|Všechna práva vyhrazena.
+Biblioteka trapów|Knihovna pastí
+FORUM|FÓRUM
+AKTUALIZACJE|AKTUALIZACE
+OGŁOSZENIA|OZNÁMENÍ
+SPOŁECZNOŚĆ|KOMUNITA
+DOBÓR TRAPA|VÝBĚR PASTI
+Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Všechna schémata zdarma. Žádné Premium ani kódy.
+Rankingi społeczności|Žebříčky komunity
+Oceń stronę|Ohodnoť web
+Statystyki TrapMasters|Statistiky TrapMasters
+Zobacz Trap Creators|Poznej Trap Creators
+Skonfiguruj przeciwnika, wybierz jego wyposażenie i zobacz pasujące trapy.|Nastav soupeře, vyber výbavu a uvidíš pasti.
+Wyposażenie przeciwnika|Výbava soupeře
+Totemy nieśmiertelności|Totemy nesmrtelnosti
+Zbroja|Zbroj
+Totemy|Totemy
+Tak|Ano
+Nie|Ne
+tak|ano
+nie|ne
+obojętnie|jedno
+brak|žádné
+Opcja włączona|Zapnuto
+Opcja wyłączona|Vypnuto
+Wybór skina Minecraft|Výběr skinu
+Przywróć domyślnego skina ZenciaK|Obnovit výchozí skin ZenciaK
+PODGLĄD POSTACI|NÁHLED POSTAVY
+Przeciągnij, aby obrócić postać.|Tažením otočíš.
+Kliknij postać 3 razy szybko, aby przełączyć sekretną muzykę.|Klikni 3× rychle pro tajnou hudbu.
+POKAŻ PASUJĄCE TRAPY|ZOBRAZIT PASTI
+Rejestracja|Registrace
+Logowanie|Přihlášení
+E-mail|E-mail
+Hasło|Heslo
+Minimum 8 znaków|Alespoň 8 znaků
+Twoje hasło|Tvé heslo
+Powtórz hasło|Zopakuj heslo
+Utwórz konto|Vytvořit účet
+← Powrót do TrapMasters|← Zpět na TrapMasters
+Opis|Popis
+Zamknij|Zavřít
+Otwórz|Otevřít
+Twórca|Tvůrce
+Użytkownik|Uživatel
+Brak opinii.|Žádné názory.
+Część opisu zależy od wybranych filtrów.|Část popisu závisí na filtrech.
+🔒 Zaloguj się, aby pobrać pliki|🔒 Pro stažení se přihlas
+Otwórz nagranie|Otevřít video
+Zapisz opinię|Uložit názor
+Trapów:|Pastí:
+Chcesz zostać Trap Creatorem? Otwórz ticket na|Chceš být Trap Creator? Otevři ticket na
+Twoja ocena|Tvé hodnocení
+Zaloguj się, aby korzystać ze społeczności.|Pro komunitu se přihlas.
+Propozycje, współpraca, wiadomości i powiadomienia.|Návrhy, spolupráce, zprávy a oznámení.
+Współpraca|Spolupráce
+Wyślij propozycję|Odeslat návrh
+Otwórz opinie|Otevřít názory
+Brak wiadomości.|Žádné zprávy.
+Serwery, projekty i twórcy współpracujący z TrapMasters.|Servery, projekty a tvůrci spolupracující s TrapMasters.
+Łączna liczba odwiedzin|Celkem návštěv
+Łączna liczba pobrań schematów|Celkem stažení
+Opublikowane trapy|Zveřejněné pasti
+kopiuj IP|kopírovat IP
+Skopiowano!|Zkopírováno!
+Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Nezávislý projekt, nespojený s Mojang ani Microsoft.
+Darmowe trapy i schematy Minecraft.|Minecraft pasti a schémata zdarma.
+Ctrl + K — szybkie szukanie|Ctrl + K: rychlé hledání
+Szukaj strony…|Hledat stránku…
+Motyw kolorów|Barevný motiv
+Czarno-czerwony|Černo-červený
+Czarno-zielony|Černo-zelený
+Czarno-fioletowy|Černo-fialový
+Czarno-niebieski|Černo-modrý
+Czarno-złoty|Černo-zlatý
+Czarno-różowy|Černo-růžový
+Czarno-biały|Černo-bílý
+Jak motyw|Podle motivu
+Kość|Kost
+Złoty|Zlatá
+Biały|Bílá
+Styl okienek|Styl oken
+Pełne|Plná
+Szkło|Sklo
+Kamień|Kámen
+Rogi|Rohy
+Zaokrąglone|Zaoblené
+Kwadratowe|Hranaté
+Pikselowa|Pixelové
+Zaokrąglona|Zaoblené
+Gotycka|Gotické
+Kod|Kód
+Zwykła|Obyčejné
+Normalny|Normální
+Duży|Velká
+Wygląd|Vzhled
+Ozdoby|Ozdoby
+Dźwięk i język|Zvuk a jazyk
+Pajęczyny|Pavučiny
+Pochodnie|Pochodně
+Kapiąca lawa|Kapající láva
+Iskry|Jiskry
+Animacje|Animace
+Pokaż|Zobrazit
+Ukryj|Skrýt
+Włączone|Zapnuté
+Wyłączone|Vypnuté
+Dźwięki kliknięć|Zvuky kliknutí
+Głośność|Hlasitost
+`;
+
+export const helper = {
+  "title": "Zapadek",
+  "hello": "Zapadek, trapper. Bydlím pod tímhle poklopem. Řekni, co má cíl na sobě, nebo co hledáš. Nuda? Zahrajeme piškvorky.",
+  "input": "Napiš otázku…",
+  "send": "Odeslat",
+  "open": "Otevřít",
+  "here": "Najdeš to tady:",
+  "recommend": "Tyhle pasti sedí:",
+  "none": "Na tohle ještě past není. Podívej se na schémata v Pastech.",
+  "unknown": "To v poznámkách nemám. Ptej se na pasti, itemy, taktiku, web nebo CapybarasSMP.",
+  "totems": "Cíl s totemy: potřebuješ dva zásahy za sebou. Po totemu hned přidej další poškození (písty + krápník).",
+  "netherite": "Netherit snižuje odhození. Lepší je zavřít cíl písty a pavučinami.",
+  "feather": "Feather Falling hodně snižuje poškození pádem, samotná díra nestačí.",
+  "strategy": "Strategie: 1) zjisti zbroj a totemy, 2) zablokuj únik perlou, 3) zpomal pavučinou, 4) přirozená návnada, 5) nejdřív otestuj.",
+  "capybara": "CapybarasSMP je polský Lifesteal server (Java 1.21.x). IP: CapybarasSmp.pl.",
+  "play": "Hrajeme! Ty jsi X.",
+  "win": "Dostal jsi mě. Bod pro tebe.",
+  "lose": "Poklop zavřený. Vyhrávám.",
+  "draw": "Remíza.",
+  "again": "Znovu",
+  "chipWhere": "Kde jsou schémata?",
+  "chipTrap": "Past na netherit s totem?",
+  "chipStrategy": "Strategie",
+  "chipGame": "Piškvorky (tic tac toe)",
+  "ranked": "Výhry se počítají do žebříčku.",
+  "guest": "Přihlas se, ať se výhry počítají."
+};

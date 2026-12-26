@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
 import TopBar from "@/components/TopBar";
 import { createClient } from "@/lib/supabase/client";
 import { SOCIALS, skinBody, skinFile, skinHead, socialUrl } from "@/lib/socials";
@@ -13,6 +14,8 @@ const RANKS = [["trapcreator", "Trap Creator"], ["trapmasters", "TrapMaster"], [
 export default function CreatorsPage() {
   const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
   const [creators, setCreators] = useState<Creator[]>([]);
+  const [scores, refreshScores] = useScores(db);
+  const [opened, setOpened] = useState("");
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [userId, setUserId] = useState("");
   const [roles, setRoles] = useState<string[]>([]);
@@ -30,7 +33,14 @@ export default function CreatorsPage() {
     const all = (list ?? []) as Creator[];
     setCreators(all);
     const { data: auth } = await db.auth.getUser();
-    if (!auth.user) return;
+    if (!auth.user) {
+      const { data: open } = await db.rpc("tm_public_traps");
+      const seen: Record<string, number> = {};
+      // Guests do not receive account ids, so traps are matched by author name.
+      for (const c of all) seen[c.user_id] = ((open ?? []) as { author_name: string }[]).filter((t) => t.author_name === (c.account_nick ?? c.minecraft_username)).length;
+      setCounts(seen);
+      return;
+    }
     setUserId(auth.user.id);
     const [{ data: roleRows }, { data: traps }] = await Promise.all([
       db.from("user_roles").select("role").eq("user_id", auth.user.id),
@@ -116,6 +126,7 @@ export default function CreatorsPage() {
                   <h2 data-noedit className="tm-legend-title text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
                   {c.minecraft_username && <p data-noedit className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
                   <p data-noedit className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>
+                  <div className="mt-3 flex justify-center"><ScoreLine score={scores.creators[c.user_id]} /></div>
                   <p className="mt-3 text-sm font-bold text-red-300">Trapów: {counts[c.user_id] ?? 0}</p>
                   <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">
                     {c.socials?.discord && <span data-noedit className="tm-chip">Discord: {c.socials.discord}</span>}
@@ -125,6 +136,8 @@ export default function CreatorsPage() {
                     })}
                     {file && <a className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
                   </div>
+                  <button type="button" className="tm-ghost mt-4 text-sm" aria-expanded={opened === c.user_id} onClick={() => setOpened(opened === c.user_id ? "" : c.user_id)}>Oceny i opinie</button>
+                  {opened === c.user_id && <div className="mt-3"><Reviews db={db} kind="creator" target={c.user_id} signedIn={!!userId} staff={roles.some((r) => ["admin", "headadmin", "owner"].includes(r))} own={c.user_id === userId} onChange={() => void refreshScores()} /></div>}
                 </div>
               </article>
             );

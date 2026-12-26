@@ -9,6 +9,10 @@ import "./globals.css";
 import SiteSettings from "../components/SiteSettings";
 import AccountBanGuard from "../components/AccountBanGuard";
 import Dripstones from "../components/Dripstones";
+import Tracker from "../components/Tracker";
+
+// Applies the saved look before the first paint, so the page never flashes red.
+const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,15 +52,17 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} ${retro.variable} ${terminal.variable} ${round.variable} ${gothic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <AccountBanGuard>{children}</AccountBanGuard>
         <Footer />
         <SiteSettings />
         <Helper />
         <QuickSearch />
-        <Suspense fallback={null}><SiteText /></Suspense>
+        <Suspense fallback={null}><SiteText /><Tracker /></Suspense>
         <Dripstones />
       </body>
     </html>

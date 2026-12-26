@@ -6,6 +6,20 @@ export const TRAP_TYPES = [
   ["railgun", "Railgun"],
 ] as const;
 
+// Where the trap stands. The keys are also the block sets of the 3D preview.
+export const BIOMES = [
+  ["plains", "Równiny"], ["forest", "Las"], ["taiga", "Tajga"], ["snow", "Śnieg"], ["desert", "Pustynia"], ["savanna", "Sawanna"], ["jungle", "Dżungla"],
+  ["swamp", "Bagno"], ["badlands", "Badlands"], ["cherry", "Wiśniowy gaj"], ["ocean", "Ocean"], ["caves", "Jaskinie"], ["nether", "Nether"], ["end", "End"],
+] as const;
+export const TERRAINS = [["flat", "Płaski"], ["hills", "Pagórki"], ["slope", "Strome zbocze"], ["underground", "Pod ziemią"], ["water", "Na wodzie"], ["sky", "W powietrzu"]] as const;
+export const PLACES = [["structure", "W strukturze"], ["build", "Autorska budowla"], ["fakebase", "Fake baza"], ["open", "Otwarty teren"]] as const;
+// [selection key, column on the trap, label, "any" label, options]
+export const WHERE = [
+  ["biome", "biomes", "Biom", "Każdy biom", BIOMES],
+  ["terrain", "terrains", "Teren", "Każdy teren", TERRAINS],
+  ["place", "places", "Miejsce", "Każde miejsce", PLACES],
+] as const;
+
 export type Fit = "any" | "yes" | "no";
 export const FIT_KEYS = [
   ["puller", "Puller"],
@@ -14,8 +28,8 @@ export const FIT_KEYS = [
 ] as const;
 export type FitKey = (typeof FIT_KEYS)[number][0];
 
-export type Selection = { armor: string; puller: Fit; totems: Fit; feather: Fit };
-export const ANY_SELECTION: Selection = { armor: "", puller: "any", totems: "any", feather: "any" };
+export type Selection = { armor: string; puller: Fit; totems: Fit; feather: Fit; biome: string; terrain: string; place: string };
+export const ANY_SELECTION: Selection = { armor: "", puller: "any", totems: "any", feather: "any", biome: "", terrain: "", place: "" };
 
 // Extra text that is shown only for matching items.
 export type Variant = { armor: string[]; puller: Fit; totems: Fit; feather: Fit; text: string };
@@ -44,6 +58,9 @@ export type Trap = {
   totems_fit: Fit;
   feather_fit: Fit;
   servers: string[];
+  biomes?: string[];
+  terrains?: string[];
+  places?: string[];
   trap_type: string;
   collection: "traps" | "library" | "backup";
   author_name: string;
@@ -61,7 +78,8 @@ export function trapMatches(trap: Trap, chosen: Selection) {
     (!chosen.armor || !trap.armor_types?.length || trap.armor_types.includes(chosen.armor)) &&
     fitOk(trap.puller_fit, chosen.puller) &&
     fitOk(trap.totems_fit, chosen.totems) &&
-    fitOk(trap.feather_fit, chosen.feather)
+    fitOk(trap.feather_fit, chosen.feather) &&
+    WHERE.every(([key, column]) => !chosen[key] || !trap[column]?.length || trap[column].includes(chosen[key]))
   );
 }
 
