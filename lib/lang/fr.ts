@@ -217,8 +217,8 @@ Powtórz hasło|Répète le mot de passe
 Wpisz hasło ponownie|Saisis-le à nouveau
 Utwórz konto|Créer un compte
 ← Powrót do TrapMasters|← Retour à TrapMasters
-Zaloguj się na konto beta.|Connecte-toi au compte bêta.
-Utwórz osobne konto beta.|Crée un compte bêta.
+Zaloguj się na swoje konto.|Connecte-toi à ton compte.
+Załóż konto TrapMasters.|Crée un compte TrapMasters.
 Nie pamiętasz hasła? Wyślij link resetujący|Mot de passe oublié ? Envoyer un lien
 Resetowanie haseł wyłączone|Réinitialisation désactivée
 Wróć na stronę główną|Retour à l'accueil

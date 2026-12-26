@@ -217,8 +217,8 @@ Powtórz hasło|Повторіть пароль
 Wpisz hasło ponownie|Введіть пароль ще раз
 Utwórz konto|Створити акаунт
 ← Powrót do TrapMasters|← Назад до TrapMasters
-Zaloguj się na konto beta.|Увійдіть у бета-акаунт.
-Utwórz osobne konto beta.|Створіть бета-акаунт.
+Zaloguj się na swoje konto.|Увійдіть у свій акаунт.
+Załóż konto TrapMasters.|Створіть акаунт TrapMasters.
 Nie pamiętasz hasła? Wyślij link resetujący|Забули пароль? Надіслати посилання
 Resetowanie haseł wyłączone|Скидання пароля вимкнено
 Wróć na stronę główną|На головну
