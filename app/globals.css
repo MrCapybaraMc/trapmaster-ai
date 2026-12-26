@@ -433,7 +433,7 @@ html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2)
 }
 
 /* A style of a rank in Settings */
-.tm-banner { position: relative; overflow: hidden; padding: 0.7rem 0.9rem; text-align: left; color: #fff; cursor: pointer; border: 2px solid var(--a); border-radius: 10px; background: linear-gradient(110deg, var(--b), color-mix(in srgb, var(--a) 70%, #000) 45%, var(--b) 80%); background-size: 220% 100%; box-shadow: 0 0 14px color-mix(in srgb, var(--a) 40%, transparent); }
+.tm-banner { position: relative; overflow: hidden; padding: 0.7rem 0.9rem; text-align: left; color: #fff; cursor: pointer; border: 2px solid var(--a); border-radius: 10px; background: linear-gradient(110deg, color-mix(in srgb, var(--b) 42%, #0b0709), color-mix(in srgb, var(--a) 78%, #000) 45%, color-mix(in srgb, var(--b) 42%, #0b0709) 80%); background-size: 220% 100%; box-shadow: 0 0 14px color-mix(in srgb, var(--a) 40%, transparent); }
 .tm-banner[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
 .tm-banner:hover { filter: brightness(1.2); }
 @media (prefers-reduced-motion: no-preference) { .tm-banner { animation: tm-shine 7s linear infinite; } }
@@ -446,7 +446,7 @@ html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2)
 .tm-ttt button[data-hit] { background: #8a6a12; border-color: #ffe28a #a8741a #a8741a #ffe28a; }
 .tm-ttt[data-over] button:not([data-hit]) { opacity: 0.55; }
 .tm-mark { display: block; height: 100%; }
-.tm-mines { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; max-width: 250px; }
+.tm-mines { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; max-width: 230px; }
 /* The pixel font draws 2 like 8 and 5 like S. */
 .tm-game .tm-chip, .tm-num, .tm-mines button { font-family: Verdana, Arial, sans-serif; }
 .tm-mines button { aspect-ratio: 1; padding: 3px; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; border: 3px solid; }
@@ -455,8 +455,10 @@ html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2)
 .tm-mines [data-cell="open"] { background: #2b2422; border-color: #1c1715; cursor: default; }
 .tm-mines [data-cell="tnt"] { padding: 0; background: #5c1212; border-color: #ff5a41; }
 .tm-mines[data-over="lose"] [data-cell="tnt"] { animation: tm-hop 0.3s steps(3) 2; }
-.tm-lamps { display: grid; grid-template-columns: repeat(2, 84px); gap: 8px; }
-.tm-lamps button { height: 84px; cursor: pointer; transition: transform 0.08s; }
+.tm-lamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 320px; }
+/* A whole game fits on the screen without scrolling. */
+.tm-chat.tm-chat:has(.tm-game) { height: min(84svh, 720px); }
+.tm-lamps button { aspect-ratio: 1; cursor: pointer; transition: transform 0.08s; }
 .tm-lamps button > span { display: block; height: 100%; }
 .tm-lamps[data-busy] button { cursor: default; }
 .tm-lamps:not([data-busy]) button:active { transform: scale(0.95); }
