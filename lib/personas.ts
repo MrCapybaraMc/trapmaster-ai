@@ -37,21 +37,6 @@ export const PERSONAS: Record<string, Persona> = {
       win: ["Nice. You earned a melon."], lose: ["Oh, I won. No worries, try again."], draw: ["A draw. The best result, nobody is sad."],
     },
   },
-  soul: {
-    likes: /przyn[eę]t|bait|fake|loot|skrzyn|chest|podst[eę]p|ukryt|hidden|zaufan/i,
-    pl: {
-      hello: ["Witaj w moim barze, Kochanie. Usiądź, opowiedz, na kogo polujemy. Stawką jest oczywiście jego dusza."],
-      strategy: ["Kochanie, nikogo nie trzeba ciągnąć na siłę. Postaw piękną przynętę: skrzynkę z czymś błyszczącym, dwa kroki od wejścia. Zapadnia jest zawsze za skrzynką, nigdy przed.", "Zaproś gościa, pozwól mu wygrać coś małego i dopiero wtedy zamknij drzwi. Kto raz wygrał, zawsze wraca."],
-      recommend: ["Dla Ciebie, Kochanie, specjalność zakładu:"], unknown: ["Tego nie ma w karcie, Kochanie. Zapytaj o trapy, przynęty albo zagraj ze mną."],
-      win: ["Wygrałeś... tym razem. Twoja dusza zostaje u Ciebie, Kochanie."], lose: ["Wygrałam. Dusza trafia na półkę, zaraz obok pozostałych."], draw: ["Remis? To znaczy, że musisz zostać na kolejną rundę."],
-    },
-    en: {
-      hello: ["Welcome to my bar, Darling. Sit down and tell me who we are hunting. The stake is a soul, of course."],
-      strategy: ["Darling, nobody has to be dragged in. Set a beautiful bait: a chest with something shiny, two steps from the door. The trapdoor goes behind the chest, never before it.", "Invite the guest, let them win something small, and only then shut the door. Whoever won once always comes back."],
-      recommend: ["For you, Darling, the specialty of the house:"], unknown: ["That is not on the menu, Darling. Ask about traps, bait, or play with me."],
-      win: ["You win... this time. Your soul stays with you, Darling."], lose: ["I win. Your soul goes on the shelf, next to the others."], draw: ["A draw? Then you have to stay for another round."],
-    },
-  },
   sans: {
     likes: /dripstone|spad|upad|fall|wysoko|bone|szkielet|skeleton|grawit|anvil|kowad/i,
     pl: {

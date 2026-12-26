@@ -124,7 +124,7 @@ export default function Helper() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLook(saved);
     localStorage.removeItem("trapmasters-bot-picture");
-    if (saved.bot === "soul" || saved.bot.startsWith("a:")) void meet();
+    if (saved.bot.startsWith("a:")) void meet();
     // The button already needs the rank when a creator's character is saved.
     if (saved.name || saved.bot === "mine" || BOTS[saved.bot]?.creator) void db.auth.getSession().then(({ data }) => who(data.session?.user.id));
   }, [db, who, meet]);
@@ -259,7 +259,7 @@ export default function Helper() {
           {editing && (
             <div className="tm-chat-body grid flex-1 content-start gap-2 overflow-y-auto">
               <p>{tr("Postać")}</p>
-              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator && !b.given).map(([key, b]) => face(key, b.name))}</div>
+              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator).map(([key, b]) => face(key, b.name))}</div>
               {!!given.length && <><p>{tr("Asystenci")}</p><div className="flex flex-wrap gap-1">{given.map((a) => face(keyOf(a), a.name))}</div></>}
               {creator && <><p>{tr("Tylko dla Trap Creators")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name))}{skin && face("mine", "Mój skin")}</div></>}
               {staff && !creator && <><p>{tr("Tylko dla administracji")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.staff).map(([key, b]) => face(key, b.name))}</div></>}

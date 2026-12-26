@@ -535,7 +535,6 @@ img.tm-bot { image-rendering: pixelated; }
   html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="think"] { animation: tm-tilt 0.6s steps(4) infinite alternate; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tm-bot[data-bot="soul"] { animation: tm-float 4s ease-in-out infinite; }
 }
 @keyframes tm-hop { 50% { transform: translateY(-5px); } }
 @keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
