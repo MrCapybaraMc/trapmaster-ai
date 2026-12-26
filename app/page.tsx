@@ -1162,7 +1162,7 @@ export default function Home() {
                 YouTube
               </a>
 
-              <a href="https://discord.gg/sJaBPzx36" target="_blank" rel="noreferrer">
+              <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">
                 Discord
               </a>
             </nav>
@@ -1804,7 +1804,7 @@ export default function Home() {
 
           <div className="mt-5 flex flex-wrap justify-center gap-6 text-sm text-white/70">
             <a href="/login">Konto</a>
-            <a href="https://discord.gg/sJaBPzx36" target="_blank" rel="noreferrer">
+            <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">
               Discord
             </a>
             <a href="https://www.youtube.com/@MrCapybara-s" target="_blank" rel="noreferrer">

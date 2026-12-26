@@ -204,7 +204,7 @@ export default function Helper() {
     if (/polec|najleps|jaki trap|co wybra|recommend|suggest|best trap|which trap|empfiehl|recomiend|conseil|порад/.test(q) && traps.current.length) return [...list(likedFirst(bot, traps.current.filter((t) => t.collection === "traps"))), { key: "strategy", turn: turn.current }];
     if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy", turn: turn.current }];
     if (/capybar|kapibar|serwer|server|\bip\b|lifesteal/.test(q)) return [{ key: "capybara", links: [["/capybarasmp", "CapybarasSMP"]] }];
-    if (/discord|dc\b/.test(q)) return [{ key: "here", links: [["https://discord.gg/sJaBPzx36", "Discord TrapMasters"], ["https://discord.gg/YPbJNKRJZp", "Discord CapybarasSMP"]] }];
+    if (/discord|dc\b/.test(q)) return [{ key: "here", links: [["https://discord.gg/YPbJNKRJZp", "Discord"]] }];
     if (/ustawie|motyw|kolor|język|jezyk|czcion|setting|theme|language|einstell|ajustes|réglage|налаштув/.test(q)) return [{ text: "⚙️ ↘" }];
     const railgun = /railgun|piston|webtrap|pizza|dripstone|voodoo/.exec(q);
     if (railgun) {

@@ -16,8 +16,7 @@ export default function Footer() {
           <Link href="/capybarasmp">CapybarasSMP</Link>
         </nav>
         <div className="grid content-start gap-1">
-          <a href="https://discord.gg/sJaBPzx36" target="_blank" rel="noreferrer">Discord TrapMasters</a>
-          <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">Discord CapybarasSMP</a>
+          <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">Discord</a>
           <a href="https://www.youtube.com/@MrCapybara-s" target="_blank" rel="noreferrer">YouTube</a>
         </div>
       </div>

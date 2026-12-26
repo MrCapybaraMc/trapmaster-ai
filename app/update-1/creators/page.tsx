@@ -207,7 +207,7 @@ export default function CreatorsPage() {
           </section>
         )}
 
-        <p className="mt-8 text-center text-sm text-white/50">Chcesz zostać Trap Creatorem? Otwórz ticket na <a href="https://discord.gg/sJaBPzx36" target="_blank" rel="noreferrer">naszym Discordzie</a>.</p>
+        <p className="mt-8 text-center text-sm text-white/50">Chcesz zostać Trap Creatorem? Otwórz ticket na <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">naszym Discordzie</a>.</p>
       </div>
     </main>
   );

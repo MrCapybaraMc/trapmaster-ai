@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 const ABOUT = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": new URL("/#org", SITE_URL), name: "TrapMasters", url: SITE_URL, logo: new URL("/logo-stacked.svg", SITE_URL), sameAs: ["https://discord.gg/sJaBPzx36", "https://www.youtube.com/@MrCapybara-s"] },
+    { "@type": "Organization", "@id": new URL("/#org", SITE_URL), name: "TrapMasters", url: SITE_URL, logo: new URL("/logo-stacked.svg", SITE_URL), sameAs: ["https://discord.gg/YPbJNKRJZp", "https://www.youtube.com/@MrCapybara-s"] },
     { "@type": "WebSite", "@id": new URL("/#site", SITE_URL), name: "TrapMasters", alternateName: ["Trap Masters", "trapmasters.pl"], url: SITE_URL, inLanguage: ["pl", "en"], publisher: { "@id": new URL("/#org", SITE_URL) } },
   ],
 }).replace(/</g, "\\u003c");
