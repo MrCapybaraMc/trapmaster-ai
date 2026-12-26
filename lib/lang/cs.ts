@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Piškvorky
+Wróć do rozmowy|Zpět do chatu
+Asystenci|Asistenti
+Na czym polega ta gra?|Jak se tahle hra hraje?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Do žebříčku se počítají jen hry s přihlášeným účtem.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Ty dáváš křížky a bot kolečka, střídavě. Vyhrává ten, kdo první složí tři své znaky v jedné řadě: vodorovně, svisle nebo šikmo. Výhra dává 1, 2 nebo 5 bodů podle úrovně.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Klikni na sloupec a tvůj červený blok spadne až dolů. Bot přidává diamantové. Vyhrává ten, kdo první složí čtyři své bloky v jedné řadě: vodorovně, svisle nebo šikmo. Výhra dává 1, 3 nebo 6 bodů podle úrovně.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Bot rozsvěcí lampy jednu po druhé. Až skončí, klikni na ně ve stejném pořadí. Každé kolo přibude jedna lampa a první chyba hru ukončí. V žebříčku se počítá tvé nejdelší kolo.
+Powód|Důvod
+Koniec blokady|Konec blokace
+Bez terminu|Bez omezení
+Dobierz trap do celu|Vybrat past pro cíl
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Cíl stojí v pasti a kamarád čeká u jeho perly. Táhni a rozhlédni se.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Všechna zveřejněná schémata s popisem, videem a hodnocením hráčů.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Nejlépe hodnocené a nejstahovanější pasti a výsledky her s botem.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Kdo staví pasti, které tu najdeš, a jak je hodnotí ostatní.
+Jak dobrać trap|Jak vybrat past
+Pobierasz schemat i budujesz trap.|Stáhneš schéma a postavíš past.
+O projekcie|O projektu
+Administracja|Administrace
+Załóż konto|Vytvořit účet
+Dodaj do ulubionych|Přidat k oblíbeným
+Pobierz schemat|Stáhnout schéma
+Zaloguj się, aby pobrać pliki|Přihlas se a stáhni soubory
 Cztery w rzędzie|Čtyři v řadě
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Slož čtyři své bloky do řady. Bloky padají dolů jako písek.
 Cztery w rzędzie: najwięcej punktów|Čtyři v řadě: nejvíc bodů
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Stáhni schematic a chytej!
 Hasła nie są identyczne.|Hesla se neshodují.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Účet vytvořen! Potvrď e-mail.
 KONFIGURATOR TRAPA|PLÁNOVAČ PASTÍ
-KROK|KROK
-KROK 01|KROK 01
-KROK 02|KROK 02
-KROK 03|KROK 03
-KROK 04|KROK 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Tažením otočíš, kolečkem přiblížíš.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Kamarád stojí u perly. Když zavře poklop, perla cíl teleportuje pryč.
 ← Zmień itemy|← Změnit itemy
@@ -233,8 +252,6 @@ Każdy serwer|Jakýkoli server
 Każdy typ|Jakýkoli typ
 Brak trapów dla tych filtrów.|Žádné pasti pro tyto filtry.
 Schematy TrapMasters|Schémata TrapMasters
-⬇ Pobierz schemat|⬇ Stáhnout schéma
-☆ Ulubione|☆ Oblíbené
 Opinie|Názory
 Zgłoś błąd|Nahlásit chybu
 Edytuj|Upravit

@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Jogo do galo
+Wróć do rozmowy|Voltar à conversa
+Asystenci|Assistentes
+Na czym polega ta gra?|Como se joga?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Só contam para o ranking os jogos feitos com conta.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Tu colocas cruzes e o bot círculos, à vez. Ganha quem alinhar primeiro três dos seus sinais: na horizontal, na vertical ou na diagonal. A vitória dá 1, 2 ou 5 pontos, conforme o nível.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Clica numa coluna e o teu bloco vermelho cai até ao fundo. O bot junta blocos de diamante. Ganha quem alinhar primeiro quatro dos seus blocos: na horizontal, na vertical ou na diagonal. A vitória dá 1, 3 ou 6 pontos, conforme o nível.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|O bot acende as lâmpadas uma a uma. Quando acabar, clica nelas pela mesma ordem. Cada ronda junta uma lâmpada e o primeiro erro acaba o jogo. No ranking conta a tua ronda mais longa.
+Powód|Motivo
+Koniec blokady|Fim do bloqueio
+Bez terminu|Sem prazo
+Dobierz trap do celu|Escolher uma armadilha para o alvo
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|O alvo está na armadilha e um amigo espera junto à pérola dele. Arrasta para olhar à volta.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Todos os esquemas publicados com descrição, vídeo e avaliações.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|As armadilhas mais bem avaliadas e mais baixadas, e os resultados dos jogos com o bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Quem constrói as armadilhas daqui e como os outros as avaliam.
+Jak dobrać trap|Como escolher uma armadilha
+Pobierasz schemat i budujesz trap.|Baixas o esquema e constróis a armadilha.
+O projekcie|Sobre o projeto
+Administracja|A equipa
+Załóż konto|Criar conta
+Dodaj do ulubionych|Adicionar aos favoritos
+Pobierz schemat|Baixar esquema
+Zaloguj się, aby pobrać pliki|Entra na conta para baixar os arquivos
 Cztery w rzędzie|Quatro em linha
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Alinha quatro dos teus blocos. Os blocos caem como areia.
 Cztery w rzędzie: najwięcej punktów|Quatro em linha: mais pontos
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Baixe o esquema e arme a armadilha!
 Hasła nie są identyczne.|As senhas não coincidem.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Conta criada! Confirme no e-mail.
 KONFIGURATOR TRAPA|PLANEJADOR DE ARMADILHAS
-KROK|PASSO
-KROK 01|PASSO 01
-KROK 02|PASSO 02
-KROK 03|PASSO 03
-KROK 04|PASSO 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Arraste para girar, role para aproximar.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Um amigo fica na pérola. Ao fechar o alçapão, ela teleporta o alvo.
 ← Zmień itemy|← Mudar itens
@@ -233,8 +252,6 @@ Każdy serwer|Qualquer servidor
 Każdy typ|Qualquer tipo
 Brak trapów dla tych filtrów.|Nenhuma armadilha com esses filtros.
 Schematy TrapMasters|Esquemas TrapMasters
-⬇ Pobierz schemat|⬇ Baixar esquema
-☆ Ulubione|☆ Favorita
 Opinie|Avaliações
 Zgłoś błąd|Relatar erro
 Edytuj|Editar

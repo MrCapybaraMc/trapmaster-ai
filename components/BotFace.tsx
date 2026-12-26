@@ -1,14 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
+import { BOT_ART } from "../lib/botArt";
 
-// The characters of the chat bot are pixel art on a 16×16 grid, like in the game.
+// The characters of the chat bot are pixel art, like in the game.
 // Only Femme Soule is a smooth drawing, because she comes from another one.
 // Zapadek himself is the redstone robot.
 export type Mood = "idle" | "think" | "win" | "lose";
 type Rect = [x: number, y: number, w: number, h: number, color: string];
 type Smooth = (mood: Mood) => ReactNode;
 type Eye = [number, number, number, number][];
-type Bot = { name: string; creator?: boolean; staff?: boolean } & ({ draw: Smooth } | { body: Rect[]; eyes: Eye; ink: string } | { rows: string[]; ink: Record<string, string>; eyes: Eye; pupil: string });
+// "given" characters belong only to the people who got them from the Owner or a HeadAdmin.
+type Bot = { name: string; creator?: boolean; staff?: boolean; given?: boolean } & ({ draw: Smooth } | { body: Rect[]; eyes: Eye; ink: string } | { rows: string[]; ink: Record<string, string>; eyes: Eye; pupil: string });
 
 const spots = (color: string, cells: [number, number][]): Rect[] => cells.map(([x, y]) => [x, y, 1, 1, color]);
 const blink = (mood: Mood) => (mood === "idle" ? "tm-blink" : undefined);
@@ -84,12 +86,8 @@ export const BOTS: Record<string, Bot> = {
     rows: [".......gGg......","......ooOo......","..dd..oooo..dd..","..dBBBBBBBBBBd..","..BLLBBBBBBBBB..","..BLBBBBBBBBBB..","..BBBBBBBBBBBB..","..BBBBBBBBBBBB..","..BBMMMMMMMMBB..","..BMMnnnnnnMMB..","..BMMNnnnnNMMB..","..BMMMMnnMMMMB..","..dMMMnMMnMMMd..","..ddMMMMMMMMdd..","...dddddddddd...","..dBBBBBBBBBBd.."],
     ink: {"B":"#a8713f","L":"#c99058","d":"#6f4726","M":"#c18c58","n":"#3a2316","N":"#5d3d28","o":"#ff9a24","O":"#ffd08a","g":"#4c9a34","G":"#6cc24a"},
   },
-  soul: { name: "Femme Soule", creator: true, staff: true, draw: soul },
-  sans: {
-    name: "Sans", creator: true, staff: true, pupil: "#ffffff", eyes: [[4, 6, 2, 2], [10, 6, 2, 2]],
-    rows: ["................","....wwwwwwww....","..wwwwwwwwwwww..",".wwwwwwwwwwwwwv.",".wwwwwwwwwwwwwv.",".wwkkkwwwwkkkwv.",".wkkkkkwwkkkkkv.",".wkkkkkwwkkkkkv.",".wwkkkwkkwkkkwv.",".vwwwwwwwwwwwvv.","..kkkkkkkkkkkk..","..kwkwwkwwkwwk..","...kkkkkkkkkk...",".lBBvttttttvBBb.","lBBBBvttttvBBBBb","lBBBBBttttBBBBBb"],
-    ink: {"w":"#ffffff","v":"#c3c8d6","k":"#0c0d12","l":"#5f9bff","B":"#2f6ad0","b":"#1d458f","t":"#eceff6"},
-  },
+  soul: { name: "Femme Soule", given: true, draw: soul },
+  sans: { name: "Sans", creator: true, staff: true, ...BOT_ART.sans },
   creeper: {
     name: "Creeper", creator: true, staff: true, ink: "#0b0f0a",
     body: [
@@ -98,16 +96,8 @@ export const BOTS: Record<string, Bot> = {
     ],
     eyes: [[4, 5, 3, 3], [9, 5, 3, 3]],
   },
-  trapper: {
-    name: "Traper", creator: true, pupil: "#1c120b", eyes: [[4, 7, 2, 2], [10, 7, 2, 2]],
-    rows: ["....CCCCCCCC....","...CCccccccCC...","..CcccCggCcccd..","..cccccggccccd..",".lFlFFlFlFFlFFf.",".FFfFFFfFFfFFFf.",".FfSSSSSSSSSSfF.",".FfsssssssssSfF.",".FfsssssssssSfF.",".FfbsssnnsssbfF.",".FfbbbBBBBbbbfF.",".ffbbBmmmmBbbff.","..fbBbbbbbbBbf..",".RrbbBbBBbBbbrR.","RRkRbbBbbBbbRkRR","rRkRrkbbbbkrRkRr"],
-    ink: {"C":"#86a35a","c":"#64803f","d":"#43572b","g":"#d9dde4","l":"#c79a66","F":"#9a683c","f":"#643f20","s":"#dfa67b","S":"#b97b54","n":"#c4845a","b":"#7d4b28","B":"#54301a","m":"#8c3a2e","R":"#cf3524","r":"#8d2114","k":"#2a1512"},
-  },
-  warden: {
-    name: "Strażnik", creator: true, pupil: "#5ff8f2", eyes: [[4, 6, 2, 2], [10, 6, 2, 2]],
-    rows: ["C..............C","CT............TC","CTT..........TTC","TCT.LLLLLLLL.TCT","TCTLMMMMMMMMLTCT",".TTLMDMMMMDMLTT.","..TLMDDDDDDMLT..","...MDDDDDDDDM...","...MDDDDDDDDM...","...DkkkkkkkkD...","...DbkbkbkbkD...","...DkkkkkkkkD...","..MDDDDDDDDDDM..",".MMBkCkWWkCkBMM.",".MDBkCCWWCCkBDM.",".DDBkkCCCCkkBDD."],
-    ink: {"C":"#2fe3ea","T":"#0f6672","L":"#2a7f8c","M":"#17505d","D":"#0f3742","k":"#04141a","b":"#dfe3c8","B":"#aeb393","W":"#e2ffff"},
-  },
+  trapper: { name: "Traper", creator: true, ...BOT_ART.trapper },
+  warden: { name: "Strażnik", creator: true, ...BOT_ART.warden },
   ender: {
     name: "Enderman", creator: true, ink: "#e07bff",
     body: [
@@ -122,7 +112,7 @@ export type Rank = { creator: boolean; staff: boolean };
 export const botAllowed = (key: string, rank: Rank, skin: string) => {
   if (key === "mine") return rank.creator && !!skin;
   const bot = BOTS[key];
-  return !!bot && ((!bot.creator && !bot.staff) || (!!bot.creator && rank.creator) || (!!bot.staff && rank.staff));
+  return !!bot && !bot.given && ((!bot.creator && !bot.staff) || (!!bot.creator && rank.creator) || (!!bot.staff && rank.staff));
 };
 
 // Neighbouring pixels of one colour are one path.
@@ -142,15 +132,16 @@ function pixelEyes(eyes: [number, number, number, number][], mood: Mood, ink: st
 }
 
 // "mine" is the head of the creator's own skin.
-// "picture" is a file chosen by the user, kept only in their own browser.
+// "picture" is the graphic the Owner gave to an assistant.
 export default function BotFace({ bot, mood = "idle", skin = "", picture = "", className = "" }: { bot: string; mood?: Mood; skin?: string; picture?: string; className?: string }) {
-  if (bot === "soul" && picture.startsWith("data:image/")) return <img src={picture} alt="" className={`tm-bot rounded-lg ${className}`} data-mood={mood} />;
+  if (picture.startsWith("data:image/")) return <img src={picture} alt="" className={`tm-bot tm-bot-photo ${className}`} data-mood={mood} />;
   if (bot === "mine" && /^[A-Za-z0-9_]{3,16}$/.test(skin)) return <img src={`https://mc-heads.net/head/${skin}/128`} alt="" className={`tm-bot ${className}`} data-mood={mood} />;
   const look = BOTS[bot] ?? BOTS.robot;
   if ("draw" in look) return <svg viewBox="1 1 118 118" className={`tm-bot ${className}`} data-mood={mood} data-bot={bot} aria-hidden="true">{look.draw(mood)}</svg>;
   const pupil = "rows" in look ? look.pupil : look.ink;
+  const size = "rows" in look ? look.rows.length : 16;
   return (
-    <svg viewBox="0 0 16 16" className={`tm-pixel tm-bot ${className}`} data-mood={mood} data-bot={bot} aria-hidden="true">
+    <svg viewBox={`0 0 ${size} ${size}`} className={`tm-pixel tm-bot ${className}`} data-mood={mood} data-bot={bot} aria-hidden="true">
       {"rows" in look ? runs(look.rows, look.ink) : pixels(look.body)}<g className={blink(mood)}>{pixels(pixelEyes(look.eyes, mood, pupil))}</g>
     </svg>
   );

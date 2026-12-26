@@ -10,7 +10,13 @@ export type Game = "ttt" | "four" | "lamps";
 export type Result = "win" | "lose" | "draw";
 type Play = { db: ReturnType<typeof createClient>; ranked: boolean; tr: (text: string) => string; onEnd: (result: Result) => void; onError: (text: string) => void };
 
-export const GAMES: [Game, string, string][] = [["ttt", "❌", "Kółko i krzyżyk"], ["four", "🟥", "Cztery w rzędzie"], ["lamps", "💡", "Lampy redstone"]];
+export const GAMES: [Game, string][] = [["ttt", "Kółko i krzyżyk"], ["four", "Cztery w rzędzie"], ["lamps", "Lampy redstone"]];
+// What the bot says when somebody asks how a game works.
+export const RULES: Record<Game, string> = {
+  ttt: "Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.",
+  four: "Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.",
+  lamps: "Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.",
+};
 
 // The end of every game looks the same.
 const WORDS = { win: "Wygrana!", lose: "Przegrana", draw: "Remis" };
@@ -180,7 +186,6 @@ function Four({ db, ranked, tr, onEnd, onError }: Play) {
   return (
     <div className="grid gap-2">
       <Levels points={[1, 3, 6]} level={level} locked={busy || (board !== EMPTY && !over)} tr={tr} onPick={start} />
-      <p className="text-xs opacity-80">{tr("Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.")}</p>
       <div className="tm-four" data-over={over || undefined}>
         {columns.map((col) => (
           <button key={col} type="button" aria-label={`${tr("Kolumna")} ${col + 1}`} disabled={busy || !!over || board[col] !== "-"} onClick={() => void move(col)}>
@@ -270,7 +275,6 @@ function Lamps({ db, ranked, tr, onEnd, onError }: Play) {
 
   return (
     <div className="grid gap-2">
-      <p className="text-xs opacity-80">{tr("Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.")}</p>
       <div className="tm-lamps" data-busy={showing || busy || over || undefined}>
         {[0, 1, 2, 3].map((key) => <button key={key} type="button" data-quiet aria-label={`${tr("Lampa")} ${key + 1}`} data-lit={lit === key || undefined} onClick={() => void press(key)}><span style={{ filter: TINTS[key] }}><LampFace lit={lit === key} /></span></button>)}
       </div>

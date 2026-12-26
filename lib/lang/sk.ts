@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Piškvorky
+Wróć do rozmowy|Späť do chatu
+Asystenci|Asistenti
+Na czym polega ta gra?|Ako sa táto hra hrá?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Do rebríčka sa počítajú len hry s prihláseným účtom.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Ty dávaš krížiky a bot krúžky, striedavo. Vyhráva ten, kto prvý zloží tri svoje znaky v jednom rade: vodorovne, zvislo alebo šikmo. Výhra dáva 1, 2 alebo 5 bodov podľa úrovne.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Klikni na stĺpec a tvoj červený blok spadne až dolu. Bot pridáva diamantové. Vyhráva ten, kto prvý zloží štyri svoje bloky v jednom rade: vodorovne, zvislo alebo šikmo. Výhra dáva 1, 3 alebo 6 bodov podľa úrovne.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Bot zapaľuje lampy jednu po druhej. Keď skončí, klikni na ne v rovnakom poradí. Každé kolo pribudne jedna lampa a prvá chyba hru ukončí. V rebríčku sa počíta tvoje najdlhšie kolo.
+Powód|Dôvod
+Koniec blokady|Koniec blokovania
+Bez terminu|Bez obmedzenia
+Dobierz trap do celu|Vybrať pascu pre cieľ
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Cieľ stojí v pasci a kamarát čaká pri jeho perle. Potiahni a obzri sa.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Všetky zverejnené schémy s popisom, videom a hodnotením hráčov.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Najlepšie hodnotené a najsťahovanejšie pasce a výsledky hier s botom.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Kto stavia pasce, ktoré tu nájdeš, a ako ich hodnotia ostatní.
+Jak dobrać trap|Ako vybrať pascu
+Pobierasz schemat i budujesz trap.|Stiahneš schému a postavíš pascu.
+O projekcie|O projekte
+Administracja|Administrácia
+Załóż konto|Vytvoriť účet
+Dodaj do ulubionych|Pridať k obľúbeným
+Pobierz schemat|Stiahnuť schému
+Zaloguj się, aby pobrać pliki|Prihlás sa a stiahni súbory
 Cztery w rzędzie|Štyri v rade
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Zlož štyri svoje bloky do radu. Bloky padajú dole ako piesok.
 Cztery w rzędzie: najwięcej punktów|Štyri v rade: najviac bodov
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Stiahni schematic a chytaj!
 Hasła nie są identyczne.|Heslá sa nezhodujú.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Účet vytvorený! Potvrď e-mail.
 KONFIGURATOR TRAPA|PLÁNOVAČ PASCÍ
-KROK|KROK
-KROK 01|KROK 01
-KROK 02|KROK 02
-KROK 03|KROK 03
-KROK 04|KROK 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Ťahaním otočíš, kolieskom priblížiš.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Kamarát stojí pri perle. Keď zavrie poklop, perla cieľ teleportuje preč.
 ← Zmień itemy|← Zmeniť itemy
@@ -233,8 +252,6 @@ Każdy serwer|Akýkoľvek server
 Każdy typ|Akýkoľvek typ
 Brak trapów dla tych filtrów.|Žiadne pasce pre tieto filtre.
 Schematy TrapMasters|Schémy TrapMasters
-⬇ Pobierz schemat|⬇ Stiahnuť schému
-☆ Ulubione|☆ Obľúbené
 Opinie|Názory
 Zgłoś błąd|Nahlásiť chybu
 Edytuj|Upraviť

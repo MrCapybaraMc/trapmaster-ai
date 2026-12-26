@@ -147,7 +147,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         <label className="text-sm">…albo link (np. YouTube)
           <input type="url" className="tm-input mt-2" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} />
         </label>
-        <label className="text-sm">📦 Schemat .litematic / .schem (opcjonalnie)
+        <label className="text-sm">Schemat .litematic / .schem (opcjonalnie)
           <input type="file" accept=".litematic,.schem,.schematic" className="mt-2 block w-full text-sm" onChange={(e) => setSchematic(e.target.files?.[0] ?? null)} />
         </label>
         <label className="text-sm">Dodatkowy film (link, opcjonalnie)
@@ -161,7 +161,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
       >
-        <p className="font-bold">📎 Pliki do trapa</p>
+        <p className="font-bold">Pliki do trapa</p>
         <p className="mt-1 text-xs text-white/50">Przeciągnij tutaj albo wybierz. Do {MAX_FILES} plików, każdy do {fileSize(MAX_FILE_BYTES)} (np. zip, schematy, zdjęcia, instrukcje).</p>
         <label className="tm-ghost mt-3 inline-block cursor-pointer">Wybierz pliki
           <input type="file" multiple className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />

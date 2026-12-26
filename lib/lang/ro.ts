@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|X și 0
+Wróć do rozmowy|Înapoi la conversație
+Asystenci|Asistenți
+Na czym polega ta gra?|Cum se joacă?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|În clasament contează doar jocurile cu cont.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Tu pui X, iar botul pune zero, pe rând. Câștigă cine aliniază primul trei semne proprii: pe orizontală, pe verticală sau pe diagonală. O victorie aduce 1, 2 sau 5 puncte, în funcție de nivel.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Apasă pe o coloană și blocul tău roșu cade până jos. Botul adaugă blocuri de diamant. Câștigă cine aliniază primul patru blocuri proprii: pe orizontală, pe verticală sau pe diagonală. O victorie aduce 1, 3 sau 6 puncte, în funcție de nivel.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Botul aprinde lămpile una câte una. Când termină, apasă-le în aceeași ordine. În fiecare rundă apare încă o lampă, iar prima greșeală încheie jocul. În clasament contează cea mai lungă rundă a ta.
+Powód|Motiv
+Koniec blokady|Sfârșitul blocării
+Bez terminu|Fără termen
+Dobierz trap do celu|Alege o capcană pentru țintă
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Ținta stă în capcană, iar un prieten așteaptă lângă perla ei. Trage ca să privești în jur.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Toate schemele publicate, cu descriere, film și note de la jucători.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Capcanele cu cele mai bune note și cele mai descărcate, plus scorurile jocurilor cu botul.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Cine construiește capcanele de aici și cum le notează ceilalți.
+Jak dobrać trap|Cum alegi o capcană
+Pobierasz schemat i budujesz trap.|Descarci schema și construiești capcana.
+O projekcie|Despre proiect
+Administracja|Administrația
+Załóż konto|Creează un cont
+Dodaj do ulubionych|Adaugă la favorite
+Pobierz schemat|Descarcă schema
+Zaloguj się, aby pobrać pliki|Conectează-te ca să descarci fișierele
 Cztery w rzędzie|Patru în linie
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Aliniază patru dintre blocurile tale. Blocurile cad ca nisipul.
 Cztery w rzędzie: najwięcej punktów|Patru în linie: cele mai multe puncte
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Descarcă schema și prinde-l!
 Hasła nie są identyczne.|Parolele nu coincid.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Cont creat! Confirmă din e-mail.
 KONFIGURATOR TRAPA|PLANIFICATOR DE CAPCANE
-KROK|PAS
-KROK 01|PAS 01
-KROK 02|PAS 02
-KROK 03|PAS 03
-KROK 04|PAS 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Trage pentru rotire, rotița pentru zoom.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un prieten stă la perlă. Când închide trapa, perla teleportează ținta.
 ← Zmień itemy|← Schimbă itemele
@@ -233,8 +252,6 @@ Każdy serwer|Orice server
 Każdy typ|Orice tip
 Brak trapów dla tych filtrów.|Nicio capcană pentru aceste filtre.
 Schematy TrapMasters|Scheme TrapMasters
-⬇ Pobierz schemat|⬇ Descarcă schema
-☆ Ulubione|☆ Favorite
 Opinie|Păreri
 Zgłoś błąd|Raportează o eroare
 Edytuj|Editează

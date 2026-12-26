@@ -1,5 +1,57 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Tic tac toe
+Wróć do rozmowy|Back to the chat
+Asystenci|Assistants
+Na czym polega ta gra?|How does this game work?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Only games played on an account count for the ranking.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|You place crosses and the bot places noughts, in turns. The first to get three of their marks in one line wins: across, down or diagonally. A win gives 1, 2 or 5 points, depending on the level.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Click a column and your red block drops to the bottom. The bot adds diamond ones. The first to get four of their blocks in one line wins: across, down or diagonally. A win gives 1, 3 or 6 points, depending on the level.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|The bot lights the lamps one by one. When it stops, click them in the same order. Every round adds one lamp and the first mistake ends the game. Your longest round counts for the ranking.
+Powód|Reason
+Koniec blokady|Ban ends
+Bez terminu|No end date
+Dobierz trap do celu|Pick a trap for your target
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|The target stands in a trap while a friend waits at their pearl. Drag to look around.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Every published schematic with a description, a video and player ratings.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|The best rated and most downloaded traps, and the scores from games with the bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Who builds the traps you find here and how others rate them.
+Jak dobrać trap|How to pick a trap
+Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
+O projekcie|About the project
+Załóż konto|Create an account
+Dodaj do ulubionych|Add to favourites
+Pobierz schemat|Download schematic
+Zaloguj się, aby pobrać pliki|Log in to download the files
+Konta i bany|Accounts and bans
+Zbanuj|Ban
+Odbanuj|Unban
+Cofnij akcje|Undo actions
+Powód (zobaczy go ta osoba)|Reason (this person will see it)
+Na jak długo|For how long
+1 dzień|1 day
+7 dni|7 days
+30 dni|30 days
+na zawsze|for good
+Zbanuj konto|Ban the account
+Pokaż akcje|Show actions
+Ostatnia godzina|Last hour
+Ostatnie 24 godziny|Last 24 hours
+Ostatnie 7 dni|Last 7 days
+Brak zapisanych akcji w tym czasie.|No recorded actions in this time.
+Nowy asystent|New assistant
+Zmień asystenta|Change the assistant
+Wybierz obrazek|Choose a picture
+Krótki opis. Asystent przywita się tym tekstem.|A short description. The assistant says it as a greeting.
+Kto może z nim rozmawiać|Who can talk to it
+Tylko dla mnie|Only me
+Dla wybranych osób|Chosen people
+Dla Trap Creators|Trap Creators
+Dodaj asystenta|Add the assistant
+Nick lub e-mail osoby|Nick or e-mail of the person
+Daj dostęp|Give access
+zabierz|take away
+Przywróć|Bring back
 Cztery w rzędzie|Four in a row
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Line up four of your blocks. Blocks fall to the bottom like sand.
 Cztery w rzędzie: najwięcej punktów|Four in a row: most points
@@ -365,8 +417,6 @@ Każdy serwer|Any server
 Każdy typ|Any type
 Brak trapów dla tych filtrów.|No traps match these filters.
 Schematy TrapMasters|TrapMasters schematics
-⬇ Pobierz schemat|⬇ Download schematic
-☆ Ulubione|☆ Favorite
 Oceń|Rate
 Opinie|Reviews
 Zgłoś błąd|Report a bug
@@ -474,11 +524,6 @@ Wystąpił błąd.|Something went wrong.
 Ustaw nowe hasło.|Set a new password.
 Link resetujący został wysłany|Reset link sent
 KONFIGURATOR TRAPA|TRAP PLANNER
-KROK|STEP
-KROK 01|STEP 01
-KROK 02|STEP 02
-KROK 03|STEP 03
-KROK 04|STEP 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Drag to turn. Scroll to zoom.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|A friend stands at the target's pearl. When they shut the trapdoor, the pearl teleports the target out of the trap.
 ← Zmień itemy|← Change items

@@ -22,6 +22,10 @@ export async function GET(request: Request) {
   const known = BUILTIN_SCHEMATICS.find((name) => name === file);
   if (!known) return Response.json({ error: "Nie ma takiego schematu." }, { status: 404 });
 
+  // The staff can take a file off the library.
+  const { data: hidden } = await supabase.from("tm_hidden_files").select("path").eq("path", known);
+  if (hidden?.length) return Response.json({ error: "Ten schemat został usunięty." }, { status: 404 });
+
   const bytes = await readFile(path.join(process.cwd(), "private", "schematics", known));
   return new Response(new Uint8Array(bytes), {
     headers: {

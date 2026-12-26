@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import BgVideo from "@/components/BgVideo";
 import { createClient } from "@/lib/supabase/client";
 import { WHERE } from "@/lib/traps";
-import { METAL_TILE, chestplate, type Metal } from "@/lib/armorArt";
+import { chestplate, type Metal } from "@/lib/armorArt";
 
 const TargetScene = dynamic(() => import("@/components/TargetScene"), { ssr: false });
 
@@ -410,7 +410,6 @@ export default function TrapmasterAIPage() {
             <div className="space-y-6">
               {WHERE.map(([key, , label, any, options], index) => (
                 <div key={key} className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
-                  <p className="text-xs font-bold tracking-[0.25em] text-purple-400"><span>KROK</span> <span>0{index + 5}</span></p>
                   <h2 className="mt-2 text-2xl font-bold">{label}</h2>
                   <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {[["", any] as const, ...options].map(([value, text]) => (
@@ -440,7 +439,6 @@ export default function TrapmasterAIPage() {
         {step === 1 && <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_420px]">
           <div className="space-y-6">
             <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
-              <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 01</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Enemy equipment" : "Wyposa\u017Cenie przeciwnika"}</h2>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -452,14 +450,15 @@ export default function TrapmasterAIPage() {
                     <button
                       key={option}
                       onClick={() => selectArmor(option)}
-                      style={{ fontFamily: armorFonts[option], "--tile": METAL_TILE[metalOf(option)] } as React.CSSProperties}
+                      style={{ fontFamily: armorFonts[option] }}
                       data-metal={metalOf(option)}
-                      className={`tm-metal flex min-h-[84px] items-center gap-4 rounded-2xl border p-4 text-left transition duration-300 ${color.border} ${selected ? `${color.glow} scale-[1.02]` : "opacity-85 hover:opacity-100"}`}
+                      aria-pressed={selected}
+                      className={`flex min-h-[84px] items-center gap-4 rounded-lg border-2 bg-black/35 p-4 text-left transition ${selected ? color.border : "border-white/10 hover:border-white/35"}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={chestplate(metalOf(option))} alt="" className="h-12 w-12 shrink-0 drop-shadow-[0_4px_6px_rgba(0,0,0,.6)] [image-rendering:pixelated]" />
-                      <span className="text-sm font-semibold text-[#fff] [text-shadow:0_2px_4px_#000]">{armorLabel(option)}</span>
-                      <span className={`ml-auto h-5 w-5 shrink-0 rounded-full border-2 border-[#fff]/60 ${selected ? color.dot : "bg-[#000]/40"}`} />
+                      <span className="text-sm font-semibold">{armorLabel(option)}</span>
+                      <span className={`ml-auto h-5 w-5 shrink-0 rounded-full border-2 border-white/50 ${selected ? color.dot : ""}`} />
                     </button>
                   );
                 })}
@@ -467,7 +466,6 @@ export default function TrapmasterAIPage() {
             </div>
 
             <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
-              <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 02</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Totems of undying" : "Totemy nie\u015Bmiertelno\u015Bci"}</h2>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -507,7 +505,6 @@ export default function TrapmasterAIPage() {
             </div>
 
             <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
-              <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 03</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Puller option" : "Opcja pullera"}</h2>
 
               <button
@@ -527,7 +524,6 @@ export default function TrapmasterAIPage() {
             </div>
 
             <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
-              <p className="text-xs font-bold tracking-[0.25em] text-purple-400">KROK 04</p>
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Minecraft skin selection" : "Wyb\u00F3r skina Minecraft"}</h2>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -564,12 +560,11 @@ export default function TrapmasterAIPage() {
 
           <aside className="h-fit rounded-3xl border border-purple-400/25 bg-panel/80 p-6 backdrop-blur-md lg:sticky lg:top-6">
             <div className="text-center">
-              <p className="text-xs font-bold tracking-[0.25em] text-purple-400">{isEnglish ? "CHARACTER PREVIEW" : "PODGL\u0104D POSTACI"}</p>
               <h2 className="mt-2 text-2xl font-bold">{nickname}</h2>
               <p className="mt-1 text-xs text-white/60">{isEnglish ? "Drag to rotate the character." : "Przeci\u0105gnij, aby obr\u00F3ci\u0107 posta\u0107."}</p>
             </div>
 
-            <div className={`tm-metal tm-stage mt-4 flex justify-center overflow-hidden rounded-2xl border-2 transition-all duration-500 ${selectedColor.border} ${selectedColor.glow}`} data-metal={metalOf(armor)} style={{ "--tile": METAL_TILE[metalOf(armor)] } as React.CSSProperties}>
+            <div className="mt-4 overflow-hidden rounded-lg border border-white/15">
               <TargetScene studio onPick={handleSkinClick} className="h-[340px] cursor-pointer sm:h-[400px]" skin={skinUrl} armor={metalOf(armor)} totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={false} biome="" terrain="" place="" />
             </div>
 

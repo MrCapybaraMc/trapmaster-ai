@@ -91,7 +91,7 @@ export function LaunchControl() {
     <div className="mb-4 grid gap-3 text-sm">
       <p className="rounded-lg bg-black/30 p-3">{!state ? "Ładowanie..." : state.open ? "Strona jest otwarta dla wszystkich." : "Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators."}</p>
       {state && !state.open && state.opens_at && <p><span>Zaplanowany start:</span> <strong data-noedit>{new Date(state.opens_at).toLocaleString()}</strong></p>}
-      <button type="button" className="tm-btn" disabled={!state || state.open} onClick={() => void save(false, null)}>🚀 Uruchom stronę teraz</button>
+      <button type="button" className="tm-btn" disabled={!state || state.open} onClick={() => void save(false, null)}>Uruchom stronę teraz</button>
       <label className="grid gap-1"><span className="text-white/60">Data i godzina startu</span><input type="datetime-local" className="tm-input" value={date} onChange={(e) => setDate(e.target.value)} /></label>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="tm-ghost" disabled={!date} onClick={() => { const at = new Date(date); if (!(at.getTime() > Date.now())) { setMessage("Wybierz datę w przyszłości."); return; } void save(true, at.toISOString()); }}>Zamknij do tej daty</button>

@@ -5,9 +5,12 @@ import Logo from "@/components/Logo";
 import BgVideo from "../components/BgVideo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { createClient } from "../lib/supabase/client";
 import CommunityPage from "./update-1/community/page";
+
+const TargetScene = dynamic(() => import("../components/TargetScene"), { ssr: false });
 
 type Package = {
   id: "day" | "week" | "month" | "forever";
@@ -167,7 +170,14 @@ const translations = {
     heroTitle2: "TRAP MASTEREM",
     heroDescription:
       "Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.",
-    seeOffer: "PRZEGLĄDAJ TRAPY",
+    seeOffer: "Przeglądaj trapy",
+    pickTrap: "Dobierz trap do celu",
+    heroScene: "Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.",
+    library: "Biblioteka",
+    libraryText: "Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.",
+    rankings: "Rankingi",
+    rankingsText: "Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.",
+    creatorsText: "Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.",
     myAccount: "MOJE KONTO",
     choosePlan: "WYBIERZ SWÓJ PLAN",
     ourOffer: "NASZA OFERTA",
@@ -193,20 +203,20 @@ const translations = {
     sending: "WYSYŁANIE...",
     back: "Wróć do oferty",
     loginRequired: "Aby wysłać zamówienie, musisz się zalogować.",
-    stepsTitle: "CZYM JEST",
+    stepsTitle: "Jak dobrać trap",
     stepsIntro:
       "Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.",
     step1: "Zakładasz konto.",
+    step1Button: "Załóż konto",
     step2: "Wybierasz itemy, które ma Twój cel.",
     step3:
       "Strona pokazuje pasujące trapy i ich opisy.",
-    step4: "Pobierasz schematic i trapujesz go!",
-    stepsButton: "OTWÓRZ TRAPMASTER",
-    stepsBottom: "TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.",
-    infoTitle: "WAŻNA INFORMACJA",
+    step4: "Pobierasz schemat i budujesz trap.",
+    stepsButton: "Otwórz TrapMaster",
+    infoTitle: "O projekcie",
     infoText:
       "TRAPMASTERS jest niezależnym projektem społecznościowym.",
-    adminsTitle: "KONTA ADMINISTRATORÓW",
+    adminsTitle: "Administracja",
     adminsText:
       "Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.",
     help: "Pomoc",
@@ -291,7 +301,14 @@ const translations = {
     heroTitle2: "TRAP MASTER",
     heroDescription:
       "Minecraft traps and schematics in one place. You only need an account to download them.",
-    seeOffer: "BROWSE TRAPS",
+    seeOffer: "Browse traps",
+    pickTrap: "Pick a trap for your target",
+    heroScene: "The target stands in a trap while a friend waits at their pearl. Drag to look around.",
+    library: "Library",
+    libraryText: "Every published schematic with a description, a video and player ratings.",
+    rankings: "Rankings",
+    rankingsText: "The best rated and most downloaded traps, and the scores from games with the bot.",
+    creatorsText: "Who builds the traps you find here and how others rate them.",
     myAccount: "MY ACCOUNT",
     choosePlan: "CHOOSE YOUR PLAN",
     ourOffer: "OUR OFFER",
@@ -317,20 +334,20 @@ const translations = {
     sending: "SENDING...",
     back: "Back to offer",
     loginRequired: "You must log in to submit an order.",
-    stepsTitle: "WHAT IS",
+    stepsTitle: "How to pick a trap",
     stepsIntro:
       "Pick the items your target has and the site shows the traps and descriptions that match.",
     step1: "Create an account.",
+    step1Button: "Create an account",
     step2: "Pick the items your target has.",
     step3:
       "The site shows matching traps and their descriptions.",
-    step4: "Download the schematic and build your trap!",
-    stepsButton: "OPEN TRAPMASTER",
-    stepsBottom: "YOU PICK THE ITEMS. THE SITE SHOWS MATCHING TRAPS.",
-    infoTitle: "IMPORTANT INFORMATION",
+    step4: "Download the schematic and build the trap.",
+    stepsButton: "Open TrapMaster",
+    infoTitle: "About the project",
     infoText:
       "TRAPMASTERS is an independent community project.",
-    adminsTitle: "ADMINISTRATOR ACCOUNTS",
+    adminsTitle: "The staff",
     adminsText:
       "Selected user accounts may receive administrator permissions. Administrators help manage the website and submissions.",
     help: "Help",
@@ -1191,149 +1208,78 @@ export default function Home() {
 
         <>
             {/* HERO */}
-            <section className="mx-auto flex min-h-[72svh] max-w-7xl flex-col items-center justify-center px-5 py-14 sm:min-h-[650px] sm:px-6 sm:py-24 text-center">
-              <div className="tm-panel mb-6 px-8 py-4 text-2xl font-black text-red-300 md:text-4xl">
-                {language === "en" ? "100% FREE" : "100% ZA DARMO"}
+            <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 py-10 sm:px-6 lg:min-h-[calc(100svh-90px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-12">
+              <div>
+                <h1 className="text-[2.6rem] font-black leading-[1.05] sm:text-6xl xl:text-7xl">
+                  {t.heroTitle}
+                  <span className="block text-purple-400">{t.heroTitle2}</span>
+                </h1>
+                <p className="mt-6 max-w-md text-lg leading-8 text-white/85">{t.heroDescription}</p>
+                <div className="tm-actions mt-8 flex flex-wrap gap-3">
+                  <a href="/update-1" className="tm-btn px-7 py-4 text-lg">{t.seeOffer}</a>
+                  <a href="/trapmaster" className="tm-ghost px-7 py-4 text-lg">{t.pickTrap}</a>
+                </div>
+                <p className="mt-6 font-bold text-red-300">{language === "en" ? "100% FREE" : "100% ZA DARMO"}</p>
               </div>
-
-              <h1 className="text-[2.6rem] font-black leading-tight sm:text-5xl md:text-7xl">
-                {t.heroTitle}
-                <span className="block text-purple-400">{t.heroTitle2}</span>
-              </h1>
-
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-white drop-shadow-lg">
-                {t.heroDescription}
-              </p>
-
-              <div className="tm-actions mt-10 flex flex-wrap justify-center gap-4">
-                <a href="/update-1" className="tm-btn px-8 py-4">
-                  {t.seeOffer}
-                </a>
-                <a
-                  href={loggedIn ? "/account" : "/register"}
-                  className="rounded-xl border border-white/30 bg-black/40 px-8 py-4 font-bold"
-                >
-                  {t.myAccount}
-                </a>
-                <a href="/forum" className="rounded-xl border border-purple-400/50 bg-purple-950/50 px-8 py-4 font-bold text-purple-200 hover:bg-purple-900/60">
-                  FORUM
-                </a>
-                <a href="/aktualizacje" className="rounded-xl border border-purple-400/50 bg-purple-950/50 px-8 py-4 font-bold text-purple-200 hover:bg-purple-900/60">
-                  AKTUALIZACJE
-                </a>
-                <a href="/ogloszenia" className="rounded-xl border border-amber-400/50 bg-amber-950/40 px-8 py-4 font-bold text-amber-200 hover:bg-amber-900/50">
-                  OGŁOSZENIA
-                </a>
-              </div>
+              <figure>
+                <div className="tm-window">
+                  <TargetScene calm skin="/skins/zenek.png" armor="diamond" totems={1} puller biome="plains" terrain="" place="build" className="h-[320px] sm:h-[420px] lg:h-[min(62svh,560px)] !rounded-none" />
+                </div>
+                <figcaption className="mt-3 text-sm text-white/70">{t.heroScene}</figcaption>
+              </figure>
             </section>
 
             {/* COMMUNITY PLATFORM */}
-            <section id="oferta" className="mx-auto max-w-6xl px-6 py-24 text-center">
-              <p className="mb-3 font-bold tracking-[0.3em] text-emerald-300">TRAPMASTERS</p>
-              <h2 className="text-4xl font-black md:text-5xl">{language === "en" ? "The whole library is open" : "Cała biblioteka stoi otworem"}</h2>
-              <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-white/75">
-                {language === "en"
-                  ? "Browse and download every published trap schematic, rate traps and see who builds the best ones."
-                  : "Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze."}
-              </p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <a href="/update-1" className="rounded-xl bg-purple-600 px-7 py-4 font-bold">{language === "en" ? "Browse traps" : "Przeglądaj trapy"}</a>
-                <a href="/update-1/stats" className="rounded-xl border border-white/20 px-7 py-4 font-bold">{language === "en" ? "Community rankings" : "Rankingi społeczności"}</a>
-                <a href="/update-1/opinions" className="rounded-xl border border-white/20 px-7 py-4 font-bold">{language === "en" ? "Rate the website" : "Oceń stronę"}</a>
-              </div>
+            <section id="oferta" className="mx-auto max-w-7xl px-5 pb-20 sm:px-6">
+              <ul className="grid border-t border-white/15 md:grid-cols-3">
+                {[["/update-1", t.library, t.libraryText], ["/update-1/creators", t.creators, t.creatorsText], ["/update-1/stats", t.rankings, t.rankingsText]].map(([href, title, text]) => (
+                  <li key={href} className="border-b border-white/15 md:border-b-0 md:border-r md:last:border-r-0">
+                    <a href={href} className="group block h-full px-1 py-6 md:px-6">
+                      <strong className="text-2xl underline-offset-4 group-hover:underline">{title}</strong>
+                      <span className="mt-2 block leading-7 text-white/75">{text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
           </>
 
         {/* TRAPMASTER */}
         <section
           id="trapmaster"
-          className="border-y border-purple-400/20 bg-panel/90 px-6 py-24 backdrop-blur-md"
+          className="border-y border-purple-400/20 bg-panel px-6 py-16"
         >
-          <div className="mx-auto max-w-7xl">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-5 inline-block rounded-full border border-purple-400/40 bg-purple-950/60 px-5 py-2 text-sm font-bold tracking-widest text-purple-200">
-                DOBÓR TRAPA
-              </div>
-
-              <h2 className="text-4xl font-black md:text-6xl">
-                {t.stepsTitle} <span className="text-purple-400">TRAPMASTER?</span>
-              </h2>
-
-              <p className="mt-7 text-lg leading-8 text-white/80">
-                {t.stepsIntro}
-              </p>
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[5fr_6fr]">
+            <div>
+              <h2 className="text-4xl font-black md:text-5xl">{t.stepsTitle}</h2>
+              <p className="mt-5 max-w-md text-lg leading-8 text-white/80">{t.stepsIntro}</p>
+              <a href={loggedIn && hasTrapperAccess ? "/trapmaster" : "/register"} className="tm-btn mt-7 inline-block px-7 py-4">
+                {loggedIn && hasTrapperAccess ? t.stepsButton : t.step1Button}
+              </a>
             </div>
-
-            <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                { icon: "📦", step: language === "en" ? "STEP 01" : "KROK 01", description: t.step1 },
-                { icon: "📨", step: language === "en" ? "STEP 02" : "KROK 02", description: t.step2 },
-                { icon: "🔎", step: language === "en" ? "STEP 03" : "KROK 03", description: t.step3 },
-                { icon: "🗺️", step: language === "en" ? "STEP 04" : "KROK 04", description: t.step4 },
-              ].map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-2xl border border-purple-400/25 bg-black/50 p-7 transition hover:-translate-y-1 hover:border-purple-400/60"
-                >
-                  <div className="text-4xl">{item.icon}</div>
-                  <p className="mt-5 text-sm font-black tracking-widest text-purple-300">
-                    {item.step}
-                  </p>
-                  <p className="mt-4 leading-7 text-white/80">{item.description}</p>
-                </div>
+            <ol className="grid content-start">
+              {[t.step1, t.step2, t.step3, t.step4].map((step, i) => (
+                <li key={step} className="flex items-baseline gap-5 border-b border-white/15 py-5 first:pt-0 last:border-b-0">
+                  <span className="tm-num w-6 shrink-0 text-2xl font-black text-purple-300">{i + 1}</span>
+                  <span className="text-lg leading-7">{step}</span>
+                </li>
               ))}
-            </div>
-
-            <div className="mx-auto mt-14 max-w-4xl rounded-2xl border border-purple-400/30 bg-purple-950/50 p-8 text-center">
-              <p className="text-xl font-black leading-8 text-purple-200 md:text-2xl">
-                {t.stepsBottom}
-              </p>
-
-              {loggedIn && hasTrapperAccess ? (
-                <a
-                  href="/trapmaster"
-                  className="mt-8 inline-block rounded-xl bg-purple-600 px-9 py-4 font-black hover:bg-purple-500"
-                >
-                  {t.stepsButton}
-                </a>
-              ) : (
-                <a
-                  href="/update-1"
-                  className="mt-8 inline-block rounded-xl border border-purple-400/50 px-9 py-4 font-black hover:bg-purple-500/20"
-                >
-                  {t.seeOffer}
-                </a>
-              )}
-            </div>
+            </ol>
           </div>
         </section>
 
         {/* INFORMACJE */}
-        <section id="informacje" className="mx-auto max-w-6xl px-6 py-24">
-          <div className="grid gap-6 md:grid-cols-2">
-
-            {/* KARTA INFORMACYJNA */}
-            <div className="rounded-3xl border border-white/20 bg-black/50 p-8 backdrop-blur-md">
-              <div className="mb-5 text-3xl">ℹ️</div>
-              <h3 className="text-2xl font-black">{t.infoTitle}</h3>
-
-              <p className="mt-4 leading-7 text-white/85">{t.infoText}</p>
-
-              <p className="mt-4 text-sm text-white/70">
-                {language === "pl" ? "Kontakt: " : "Contact: "}
-                mrcapybarasyt@gmail.com
-              </p>
-            </div>
-
-            {/* KARTA ADMINISTRACJI */}
-            <div className="rounded-3xl border border-white/20 bg-black/50 p-8 backdrop-blur-md">
-              <div className="mb-5 text-3xl">👥</div>
-              <h3 className="text-2xl font-black">{t.adminsTitle}</h3>
-              <p className="mt-4 leading-7 text-white/85">{t.adminsText}</p>
-            </div>
-
+        <section id="informacje" className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2">
+          <div>
+            <h3 className="text-2xl font-black">{t.infoTitle}</h3>
+            <p className="mt-3 max-w-prose leading-7 text-white/85">{t.infoText}</p>
+            <p className="mt-3 text-white/75">{language === "pl" ? "Kontakt: " : "Contact: "}mrcapybarasyt@gmail.com</p>
           </div>
-          </section>
+          <div>
+            <h3 className="text-2xl font-black">{t.adminsTitle}</h3>
+            <p className="mt-3 max-w-prose leading-7 text-white/85">{t.adminsText}</p>
+          </div>
+        </section>
 
         <section
           id="community"
@@ -1343,17 +1289,12 @@ export default function Home() {
 
 
           <div className="relative z-10 mx-auto max-w-7xl">
-            <div className="mb-10 text-center">
-              <p className="font-bold tracking-[0.3em] text-purple-300">
-                TRAPMASTERS COMMUNITY
-              </p>
-              <h2 className="mt-3 text-4xl font-black md:text-5xl">
-                SPOŁECZNOŚĆ
-              </h2>
+            <div className="mb-8">
+              <h2 className="text-4xl font-black md:text-5xl">Społeczność</h2>
             </div>
 
             {/* Przyciski zakładek */}
-            <div className="mb-10 flex flex-wrap justify-center gap-3">
+            <div className="mb-8 flex flex-wrap gap-2">
               {tabItems.map((item) => (
                 <button
                   key={item.id}
@@ -1420,7 +1361,7 @@ export default function Home() {
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
-                            {post.author_avatar_url ? <img src={post.author_avatar_url} alt="" className="h-10 w-10 rounded-full border border-purple-300/30 object-cover" /> : <div className="grid h-10 w-10 place-items-center rounded-full bg-purple-900 text-lg">👤</div>}
+                            {post.author_avatar_url ? <img src={post.author_avatar_url} alt="" className="h-10 w-10 rounded-full border border-purple-300/30 object-cover" /> : <div className="grid h-10 w-10 place-items-center rounded-full bg-purple-900 text-lg"></div>}
                             <span className="truncate font-bold text-purple-200">{post.author_name}</span>
                           </div>
                           <span className="text-xs text-white/45">
@@ -1444,8 +1385,7 @@ export default function Home() {
 
             {activeTab === "updates" && (
               <div className="rounded-3xl border border-purple-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
-                <p className="text-xs font-black uppercase tracking-[.3em] text-purple-300">DZIENNIK ZMIAN TRAPMASTERS</p>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <h3 className="text-3xl font-black">Aktualizacje</h3>
                   <span className="rounded-full border border-green-400/30 bg-green-500/10 px-4 py-2 text-sm font-black text-green-300">Aktualna wersja: v.beta.09</span>
                 </div>
@@ -1464,8 +1404,7 @@ export default function Home() {
 
             {activeTab === "announcements" && (
               <div className="rounded-3xl border border-amber-400/30 bg-black/75 p-6 backdrop-blur-md md:p-10">
-                <p className="text-xs font-black uppercase tracking-[.3em] text-amber-300">TRAPMASTERS • TABLICA INFORMACYJNA</p>
-                <h3 className="mt-3 text-3xl font-black text-amber-100">Ogłoszenia</h3>
+                <h3 className="text-3xl font-black text-amber-100">Ogłoszenia</h3>
                 <p className="mt-2 text-white/65">Najnowsze informacje od administracji TRAPMASTERS.</p>
                 {isAdmin && (
                   <div className="mt-8 rounded-2xl border border-amber-300/25 bg-panel p-5">

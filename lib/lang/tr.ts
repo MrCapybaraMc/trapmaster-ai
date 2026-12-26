@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|XOX
+Wróć do rozmowy|Sohbete dön
+Asystenci|Asistanlar
+Na czym polega ta gra?|Bu oyun nasıl oynanır?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Sıralamaya yalnızca hesapla oynanan oyunlar sayılır.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Sen çarpı, bot daire koyar, sırayla. Üç işaretini ilk aynı çizgiye dizen kazanır: yatay, dikey ya da çapraz. Galibiyet seviyeye göre 1, 2 ya da 5 puan verir.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Bir sütuna tıkla, kırmızı bloğun en alta düşer. Bot elmas bloklar ekler. Dört bloğunu ilk aynı çizgiye dizen kazanır: yatay, dikey ya da çapraz. Galibiyet seviyeye göre 1, 3 ya da 6 puan verir.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Bot lambaları sırayla yakar. Bitirince onlara aynı sırayla tıkla. Her turda bir lamba eklenir ve ilk hata oyunu bitirir. Sıralamada en uzun turun sayılır.
+Powód|Neden
+Koniec blokady|Engelin bitişi
+Bez terminu|Süresiz
+Dobierz trap do celu|Hedefine tuzak seç
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Hedef tuzakta duruyor, bir arkadaş da incisinin yanında bekliyor. Etrafa bakmak için sürükle.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Yayınlanan tüm şemalar, açıklama, video ve oyuncu puanlarıyla.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|En yüksek puanlı ve en çok indirilen tuzaklar ile botla oynanan oyunların sonuçları.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Buradaki tuzakları kim yapıyor ve diğerleri onları nasıl puanlıyor.
+Jak dobrać trap|Tuzak nasıl seçilir
+Pobierasz schemat i budujesz trap.|Şemayı indirir ve tuzağı kurarsın.
+O projekcie|Proje hakkında
+Administracja|Yönetim
+Załóż konto|Hesap oluştur
+Dodaj do ulubionych|Favorilere ekle
+Pobierz schemat|Şemayı indir
+Zaloguj się, aby pobrać pliki|Dosyaları indirmek için giriş yap
 Cztery w rzędzie|Dörtlü sıra
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Dört bloğunu aynı sıraya diz. Bloklar kum gibi aşağı düşer.
 Cztery w rzędzie: najwięcej punktów|Dörtlü sıra: en çok puan
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Şemayı indir ve tuzağını kur!
 Hasła nie są identyczne.|Şifreler uyuşmuyor.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Hesap oluşturuldu! E-postanı onayla.
 KONFIGURATOR TRAPA|TUZAK PLANLAYICI
-KROK|ADIM
-KROK 01|ADIM 01
-KROK 02|ADIM 02
-KROK 03|ADIM 03
-KROK 04|ADIM 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Döndürmek için sürükle, yakınlaştırmak için kaydır.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Bir arkadaş incinin yanında. Kapağı kapatınca inci hedefi ışınlar.
 ← Zmień itemy|← Eşyaları değiştir
@@ -233,8 +252,6 @@ Każdy serwer|Her sunucu
 Każdy typ|Her tür
 Brak trapów dla tych filtrów.|Bu filtrelere uyan tuzak yok.
 Schematy TrapMasters|TrapMasters şemaları
-⬇ Pobierz schemat|⬇ Şemayı indir
-☆ Ulubione|☆ Favori
 Opinie|Yorumlar
 Zgłoś błąd|Hata bildir
 Edytuj|Düzenle

@@ -114,6 +114,14 @@ const polished: Paint = (c) => {
   dot(c, 0, 0, "#7b7b87", 16); dot(c, 0, 0, "#6a6a75", 1, 16); dot(c, 0, 15, "#26262c", 16); dot(c, 15, 0, "#2f2f36", 1, 16);
 };
 const gold: Paint = (c) => { strokes(["#f2c53d", "#e8b52e", "#ffd95c"], 52, 5)(c, 16, 16); dot(c, 0, 0, "#fff0a3", 16); dot(c, 0, 15, "#a8741a", 16); };
+// Smooth stone slab: a pale plate with a darker rim.
+const smooth: Paint = (c) => { strokes(["#a3a3a3", "#9d9d9d", "#a9a9a9", "#979797"], 61, 5)(c, 16, 16); dot(c, 0, 0, "#bdbdbd", 16); dot(c, 0, 0, "#b2b2b2", 1, 16); dot(c, 0, 15, "#6f6f6f", 16); dot(c, 15, 0, "#7a7a7a", 1, 16); };
+// Stone bricks, a few of them cracked.
+const cracked: Paint = (c) => { bricks(c, 16, 16); [[3, 1], [4, 2], [4, 3], [5, 4], [6, 5], [11, 9], [10, 10], [10, 11], [9, 12], [8, 13], [13, 3], [12, 4]].forEach(([x, y]) => dot(c, x, y, "#4a4a4a")); };
+// The table on which armour is upgraded: dark iron on top of planks.
+const smithTop: Paint = (c) => { strokes(["#3a3d46", "#40434d", "#343740"], 63, 5)(c, 16, 16); dot(c, 0, 0, "#5b5f6b", 16); dot(c, 0, 15, "#22242a", 16); dot(c, 3, 4, "#7d828f", 7, 2); dot(c, 9, 5, "#8a5a32", 2, 7); dot(c, 3, 10, "#23252b", 4, 3); };
+const smithSide: Paint = (c) => { tinted(planks, "#5d3b26")(c, 16, 16); dot(c, 0, 0, "#40434d", 16, 4); dot(c, 0, 4, "#22242a", 16); dot(c, 0, 0, "#5b5f6b", 16); [2, 12].forEach((x) => dot(c, x, 1, "#8b909c", 2, 2)); dot(c, 3, 7, "#8b909c", 2, 6); dot(c, 2, 6, "#a9aeb9", 4, 2); dot(c, 10, 6, "#a9aeb9", 1, 7); dot(c, 11, 7, "#8b909c", 2, 5); };
+const barrelSide: Paint = (c) => { tinted(planks, "#9a6f3e")(c, 16, 16); [2, 12].forEach((y) => { dot(c, 0, y, "#5b5f6b", 16, 2); dot(c, 0, y, "#8b909c", 16); }); };
 const soulsand: Paint = (c) => {
   speckle(["#3b2b22", "#46342a", "#513d31", "#5b4639", "#665042"], 24)(c, 16, 16);
   [[2, 3], [9, 2], [5, 9], [11, 10]].forEach(([x, y]) => { dot(c, x, y, "#2a1d17", 3, 2); dot(c, x + 1, y + 2, "#2a1d17"); dot(c, x, y - 1, "#735b4b", 3); });
@@ -144,6 +152,10 @@ function painters(name: string, tint: string): [Paint, Paint, Paint?] {
     case "soulsand": return [soulsand, soulsand];
     case "diamondblock": { const p = plate(METAL.diamond); return [p, p]; }
     case "netheriteblock": { const p = plate(METAL.netherite); return [p, p]; }
+    case "smooth": return [smooth, smooth];
+    case "cracked": return [cracked, cracked];
+    case "smith": return [smithTop, smithSide];
+    case "barrel": return [(c) => { tinted(planks, "#a87b48")(c, 16, 16); dot(c, 0, 0, "#5e4020", 16, 2); dot(c, 0, 14, "#5e4020", 16, 2); dot(c, 0, 0, "#5e4020", 2, 16); dot(c, 14, 0, "#5e4020", 2, 16); dot(c, 6, 6, "#2f1f10", 4, 4); }, barrelSide];
     case "polished": return [polished, polished];
     case "gold": return [gold, gold];
     case "glass": { const p = frame(tinted(speckle(["#ffffff"], 1), "#bfe6f2"), "#f4fbff"); return [p, p]; }
@@ -196,8 +208,8 @@ export const tuftTexture = (tint: string, flower = "") => pixelCanvas(16, 16, (c
 
 // Armour --------------------------------------------------------------------
 const METAL = {
-  netherite: ["#1d181a", "#2d2729", "#3f383a", "#524a4d", "#6b6266", "#8f868a"],
-  diamond: ["#0d4b46", "#15807a", "#1fb3a7", "#35dccb", "#74f3e5", "#d0fff8"],
+  netherite: ["#0f0c0d", "#262123", "#3d3537", "#574e51", "#7c7074", "#b3a6aa"],
+  diamond: ["#07363c", "#11666a", "#1c9c98", "#2fd0c1", "#79f3e2", "#e6fffb"],
 };
 export type Piece = "helmet" | "chest" | "sleeve" | "belt" | "leg" | "boot";
 
@@ -207,22 +219,26 @@ export type Piece = "helmet" | "chest" | "sleeve" | "belt" | "leg" | "boot";
 type Side = "front" | "back" | "side" | "top";
 const none = (rows: number, width = 4) => Array.from({ length: rows }, () => ".".repeat(width));
 const ART: Record<Piece, Record<Side, string[]>> = {
+  // A cap with a brow, open at the face, with guards on both cheeks.
   helmet: {
-    front: ["34455443", "45444454", "34433443", "22322322", "23....32", "12....21", "1......1", "........"],
-    side: ["34454443", "44544444", "34443443", "23333332", "23332333", "12323332", "11223221", "...01110"],
-    back: ["34455443", "44544544", "34433443", "33333333", "23322332", "22322322", "12222221", "01111110"],
-    top: ["34444443", "45555554", "45444454", "44444444", "44344344", "44444444", "34433443", "23333332"],
+    front: ["24555542", "35444453", "24333342", "35555553", "14....41", "13....31", "12....21", "01....10"],
+    side: ["24555442", "35444431", "24333321", "35555541", "14333321", "13322221", "12211110", "0110...."],
+    back: ["24555542", "35444453", "24333342", "35555553", "13333331", "12322321", "12222221", "01111110"],
+    top: ["12344321", "24455442", "34455443", "34455443", "34455443", "34455443", "24455442", "12344321"],
   },
+  // Two breast plates with a seam between them, then two rows of belly plates.
   chest: {
-    front: ["34....43", "454..454", "34444443", "44544544", "34455443", "23344332", "12333321", "23322332", "23333332", "12222221", ".011110.", "........"],
-    side: ["4443", "3443", "3333", "2332", "3333", "2222", "2332", "3333", "2332", "1221", "0110", "...."],
-    back: ["34444443", "45444454", "44544544", "34455443", "33444433", "23333332", "12333321", "23322332", "23333332", "12222221", ".011110.", "........"],
-    top: ["34444443", "45....54", "45....54", "34444443"],
+    front: ["14....41", "154..451", "15544551", "14533541", "13422431", "01211210", "13444431", "12333321", "01222210", ".012210.", ...none(2, 8)],
+    side: ["....", "1331", "1441", "1331", "1221", "0110", "1331", "1221", "0110", "....", "....", "...."],
+    back: ["14444441", "15555551", "14533541", "14422441", "13422431", "01211210", "13444431", "12333321", "01222210", ".012210.", ...none(2, 8)],
+    top: ["14444441", "15....51", "15....51", "14444441"],
   },
-  sleeve: { front: ["3443", "4554", "3443", "2332", "1221", "0110", ...none(6)], side: ["3444", "4554", "3443", "2332", "2222", "0110", ...none(6)], back: ["3443", "4454", "3443", "2332", "1221", "0110", ...none(6)], top: ["3444", "4554", "4554", "3443"] },
-  belt: { front: [...none(7, 8), "22222222", "33355333", "23344332", "22333322", "11222211"], side: [...none(7), "2222", "3333", "2332", "2222", "1111"], back: [...none(7, 8), "22222222", "33333333", "23333332", "22222222", "11111111"], top: none(4, 8) },
-  leg: { front: ["2332", "3443", "3443", "2332", "1221", "3443", "2332", "2222", "1221", "0110", ...none(2)], side: ["2332", "3443", "3333", "2332", "2222", "3333", "2332", "2222", "1221", "0110", ...none(2)], back: ["2332", "3333", "3443", "2332", "1221", "2332", "2332", "2222", "1221", "0110", ...none(2)], top: none(4) },
-  boot: { front: [...none(6), "3443", "2332", "3443", "3443", "2332", "0110"], side: [...none(6), "3443", "2332", "3443", "3333", "2222", "0000"], back: [...none(6), "3443", "2332", "2332", "3333", "2222", "0000"], top: none(4) },
+  // A round shoulder, a rim under it and a short sleeve.
+  sleeve: { front: ["2442", "4554", "3443", "1221", "2332", "0110", ...none(6)], side: ["2442", "4554", "3443", "1221", "2332", "0110", ...none(6)], back: ["2442", "3443", "2332", "1221", "2332", "0110", ...none(6)], top: ["2442", "4554", "4554", "2442"] },
+  belt: { front: [...none(8, 8), "01111110", "13355331", "12344321", "01222210"], side: [...none(8), "0110", "1331", "1221", "0110"], back: [...none(8, 8), "01111110", "13333331", "12222221", "01111110"], top: none(4, 8) },
+  // A thigh plate, a bright knee and the shin, which goes into the boot.
+  leg: { front: ["1331", "1441", "1331", "0110", "2552", "1441", "0110", "1331", "1221", "0110", ...none(2)], side: ["1331", "1331", "1221", "0110", "1441", "1331", "0110", "1221", "1221", "0110", ...none(2)], back: ["1331", "1331", "1221", "0110", "1331", "1221", "0110", "1221", "1221", "0110", ...none(2)], top: none(4) },
+  boot: { front: [...none(6), "2552", "0110", "1331", "1441", "2442", "0110"], side: [...none(6), "2442", "0110", "1331", "4331", "4321", "0000"], back: [...none(6), "2442", "0110", "1331", "1331", "1221", "0000"], top: none(4) },
 };
 
 // One pixel of armour is as large as one pixel of the skin under it.
@@ -240,7 +256,7 @@ export function armorMaterials(kind: "netherite" | "diamond", piece: Piece, size
     // White where there is metal: the glint is shown only there.
     const mask = pixelCanvas(w, h, (c) => { dot(c, 0, 0, "#000", w, h); rows.forEach((row, y) => [...row].forEach((tone, x) => { if (tone !== ".") dot(c, flip ? w - 1 - x : x, y, "#fff"); })); });
     // A little light of its own keeps the metal bright on the shaded side.
-    return new THREE.MeshLambertMaterial({ map, emissiveMap: map, emissive: new THREE.Color(0.16, 0.16, 0.16), alphaTest: 0.5, side: THREE.DoubleSide, userData: { mask } });
+    return new THREE.MeshLambertMaterial({ map, emissiveMap: map, emissive: new THREE.Color(0.1, 0.1, 0.1), alphaTest: 0.5, side: THREE.DoubleSide, userData: { mask } });
   };
   const [w, h, d] = size;
   return [face("side", d, h), face("side", d, h, true), face("top", w, d), new THREE.MeshLambertMaterial({ color: metal[0], visible: piece === "boot" }), face("front", w, h), face("back", w, h)];

@@ -347,15 +347,6 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-legend:hover .tm-head-turn { transform: rotateX(-12deg) rotateY(24deg); }
 @media (prefers-reduced-motion: no-preference) { .tm-head { animation: tm-float 4s ease-in-out infinite; } }
 
-/* Armour metals in the trap picker */
-.tm-metal { position: relative; overflow: hidden; isolation: isolate; background: var(--tile); image-rendering: pixelated; }
-.tm-metal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(8 8 12 / 82%) 25%, rgb(8 8 12 / 34%)); }
-.tm-metal[aria-pressed="true"]::before { background: linear-gradient(100deg, rgb(8 8 12 / 70%) 25%, rgb(8 8 12 / 8%)); }
-.tm-stage.tm-metal::before { background: radial-gradient(circle at 50% 45%, rgb(255 236 214 / 16%), transparent 45%), radial-gradient(circle at 50% 50%, rgb(8 8 12 / 78%) 30%, rgb(8 8 12 / 55%)); }
-.tm-stage.tm-metal::after { display: none; }
-/* Only enchanted sets shimmer. */
-.tm-metal:not([data-metal="plain"])::after { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(115deg, transparent 0 40px, rgb(150 92 255 / 26%) 52px 60px, transparent 74px 120px); background-size: 200% 100%; mix-blend-mode: screen; }
-
 /* From page to page. "travel" is chosen in Settings. */
 @view-transition { navigation: auto; }
 ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
@@ -438,6 +429,9 @@ html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2)
 .tm-banner:hover { filter: brightness(1.2); }
 @media (prefers-reduced-motion: no-preference) { .tm-banner { animation: tm-shine 7s linear infinite; } }
 
+/* The scene on the home page, framed like a window in a wall */
+.tm-window { overflow: hidden; border: 6px solid; border-color: #7a5636 #3b2710 #3b2710 #7a5636; background: #1b1310; }
+
 /* Games of the chat bot */
 .tm-game { padding: 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c500) 40%, transparent); background: color-mix(in srgb, var(--color-black) 45%, transparent); }
 .tm-ttt { display: grid; grid-template-columns: repeat(3, 58px); gap: 5px; }
@@ -494,10 +488,24 @@ img.tm-bot { image-rendering: pixelated; }
 .tm-bot-button { display: grid; place-items: center; width: 68px; height: 68px; padding: 6px; cursor: pointer; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c500) 55%, transparent); background: var(--panel, #160809); box-shadow: 0 8px 24px rgb(0 0 0 / 45%); transition: transform 0.15s; }
 .tm-bot-button:hover { transform: translateY(-3px); }
 .tm-bot-button .tm-bot { width: 100%; height: 100%; }
-.tm-chat { width: 20rem; max-width: 90vw; height: 72vh; }
-.tm-chat[data-size="small"] { width: 17rem; height: 54vh; font-size: 12px; }
-.tm-chat[data-size="large"] { width: 27rem; height: 80vh; font-size: 16px; }
-.tm-bubble { width: fit-content; max-width: 92%; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 12px; background: var(--color-black); background: color-mix(in srgb, var(--color-black) 55%, transparent); }
+.tm-bot-photo { border-radius: 8px; object-fit: cover; image-rendering: auto; }
+.tm-chat.tm-chat { width: 23rem; max-width: 92vw; height: min(72vh, 640px); padding: 0; overflow: hidden; }
+.tm-chat-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 2px solid color-mix(in srgb, currentColor 16%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); }
+.tm-chat-body { position: relative; padding: 12px; overscroll-behavior: contain; }
+.tm-chat-foot { padding: 8px 12px 12px; border-top: 2px solid color-mix(in srgb, currentColor 16%, transparent); }
+.tm-icon { display: inline-block; width: 16px; height: 16px; flex: none; }
+.tm-icon-btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 8px; cursor: pointer; }
+.tm-icon-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.tm-quick { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
+.tm-quick .tm-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+/* Before the first question the suggestions are a list, so they can be read at once. */
+.tm-quick-first { flex-direction: column; overflow: visible; }
+.tm-quick-first .tm-chip { justify-content: flex-start; padding: 0.55rem 0.8rem; font-size: 13px; text-align: left; }
+.tm-ask { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tm-ask .tm-icon { width: 13px; height: 13px; }
+.tm-chat.tm-chat[data-size="small"] { width: 18rem; height: 54vh; font-size: 12px; }
+.tm-chat.tm-chat[data-size="large"] { width: 29rem; height: 80vh; font-size: 16px; }
+.tm-bubble { width: fit-content; max-width: 88%; padding: 9px 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 12px; background: var(--color-black); background: color-mix(in srgb, var(--color-black) 55%, transparent); }
 .tm-bubble[data-mine="true"] { margin-left: auto; background: color-mix(in srgb, var(--chat, var(--c800)) 75%, transparent); }
 .tm-chat[data-look]:not([data-look="classic"]) { color-scheme: dark; text-shadow: none; }
 .tm-chat[data-look="redstone"] { background: #1a0705 radial-gradient(#5a120b 1.5px, transparent 2px) 0 0 / 16px 16px; border: 3px solid #b01c10; border-radius: 4px; box-shadow: 0 0 26px rgb(255 59 38 / 45%); color: #ffe3dc; }
@@ -516,7 +524,8 @@ img.tm-bot { image-rendering: pixelated; }
 .tm-chat[data-look="terminal"] .tm-bubble { border-radius: 0; background: transparent; padding: 2px 0; color: #6dff9f; }
 .tm-chat[data-look="terminal"] .tm-bubble[data-mine="true"] { margin: 0; background: transparent; color: var(--chat, #d8ffe5); }
 .tm-chat[data-look="terminal"] .tm-bubble[data-mine="true"]::before { content: "> "; }
-.tm-chat-logo { position: absolute; right: 14px; bottom: 120px; opacity: 0.1; pointer-events: none; }
+.tm-chat-logo { position: sticky; top: 40%; display: block; width: fit-content; height: 0 !important; margin: 0 auto; opacity: 0.08; pointer-events: none; }
+.tm-chat-logo img { height: 64px; }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="win"] { animation: tm-hop 0.35s steps(4) 3; }
   html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="think"] { animation: tm-tilt 0.6s steps(4) infinite alternate; }
@@ -560,11 +569,11 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   .tm-bot-button { width: 58px; height: 58px; }
   .tm-lamp { scale: 0.8; margin: -8px -10px; }
   /* Settings and the chat use the whole width. */
-  .tm-sheet, .tm-chat, .tm-chat[data-size] { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(5rem + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0; }
+  .tm-sheet, .tm-chat.tm-chat, .tm-chat.tm-chat[data-size] { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(5rem + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0; }
   .tm-sheet, .tm-chat[data-look="classic"] { background: var(--panel); }
   .tm-sheet { max-height: 72svh; }
-  .tm-chat, .tm-chat[data-size="large"] { height: 70svh; }
-  .tm-chat[data-size="small"] { height: 52svh; }
+  .tm-chat.tm-chat, .tm-chat.tm-chat[data-size="large"] { height: 70svh; }
+  .tm-chat.tm-chat[data-size="small"] { height: 52svh; }
   .tm-actions > * { flex: 1 1 100%; text-align: center; }
   .tm-cluster { width: 58px; opacity: 0.8; }
   .tm-pillar { width: 16px; opacity: 0.75; }

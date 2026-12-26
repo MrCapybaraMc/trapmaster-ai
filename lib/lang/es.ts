@@ -1,5 +1,28 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Tres en raya
+Wróć do rozmowy|Volver al chat
+Asystenci|Asistentes
+Na czym polega ta gra?|¿Cómo se juega?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Solo cuentan para la clasificación las partidas con cuenta iniciada.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Tú pones cruces y el bot círculos, por turnos. Gana quien consiga primero tres de sus marcas en línea: horizontal, vertical o diagonal. Ganar da 1, 2 o 5 puntos según el nivel.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Haz clic en una columna y tu bloque rojo caerá hasta el fondo. El bot añade bloques de diamante. Gana quien consiga primero cuatro de sus bloques en línea: horizontal, vertical o diagonal. Ganar da 1, 3 o 6 puntos según el nivel.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|El bot enciende las lámparas una a una. Cuando termine, púlsalas en el mismo orden. Cada ronda añade una lámpara y el primer fallo termina la partida. En la clasificación cuenta tu ronda más larga.
+Powód|Motivo
+Koniec blokady|Fin del bloqueo
+Bez terminu|Sin fecha
+Dobierz trap do celu|Elige una trampa para tu objetivo
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|El objetivo está en la trampa y un amigo espera junto a su perla. Arrastra para mirar alrededor.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Todos los esquemas publicados con descripción, vídeo y valoraciones.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Las trampas mejor valoradas y más descargadas, y los resultados de los juegos con el bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Quién construye las trampas de aquí y cómo las valoran los demás.
+Jak dobrać trap|Cómo elegir una trampa
+Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
+O projekcie|Sobre el proyecto
+Załóż konto|Crear una cuenta
+Dodaj do ulubionych|Añadir a favoritos
+Pobierz schemat|Descargar esquema
+Zaloguj się, aby pobrać pliki|Inicia sesión para descargar los archivos
 Cztery w rzędzie|Cuatro en raya
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Alinea cuatro de tus bloques. Los bloques caen como la arena.
 Cztery w rzędzie: najwięcej punktów|Cuatro en raya: más puntos
@@ -361,8 +384,6 @@ Każdy serwer|Cualquier servidor
 Każdy typ|Cualquier tipo
 Brak trapów dla tych filtrów.|No hay trampas con estos filtros.
 Schematy TrapMasters|Esquemas TrapMasters
-⬇ Pobierz schemat|⬇ Descargar esquema
-☆ Ulubione|☆ Favorito
 Oceń|Valorar
 Opinie|Opiniones
 Zgłoś błąd|Reportar error
@@ -412,11 +433,6 @@ Pobierasz schematic i trapujesz go!|¡Descarga el esquema y a atrapar!
 Hasła nie są identyczne.|Las contraseñas no coinciden.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|¡Cuenta creada! Confírmala en tu correo.
 KONFIGURATOR TRAPA|PLANIFICADOR DE TRAMPAS
-KROK|PASO
-KROK 01|PASO 01
-KROK 02|PASO 02
-KROK 03|PASO 03
-KROK 04|PASO 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Arrastra para girar, rueda para acercar.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un amigo está junto a la perla. Al cerrar la trampilla, la perla saca al objetivo.
 ← Zmień itemy|← Cambiar objetos

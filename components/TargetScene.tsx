@@ -14,10 +14,12 @@ export type SceneOptions = {
   biome: string;
   terrain: string;
   place: string;
-  // Only the player on a block of their armour's metal, turning slowly.
+  // Only the player, in a small armoury. Dragging turns the player, not the room.
   studio?: boolean;
+  // The wheel scrolls the page instead of zooming.
+  calm?: boolean;
 };
-type Engine = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; world: THREE.Group; draw: () => void; tick: ((time: number) => void)[] };
+type Engine = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; world: THREE.Group; draw: () => void; tick: ((time: number) => void)[]; turn: { angle: number; touched: number } };
 
 const B = 16;
 
@@ -71,7 +73,7 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
       glint.magFilter = glint.minFilter = THREE.LinearFilter;
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.3 : 0.26, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.2 : 0.15, depthWrite: false });
     }
     const metal = armor === "netherite" ? "netherite" : "diamond";
     // The sizes are those of the game: one pixel around the body, half of it for the
@@ -92,8 +94,8 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
     wear(head, "helmet", [8, 8, 8], 2, 4);
     wear(body, "belt", [8, 12, 4], 1.02, 0);
     wear(body, "chest", [8, 12, 4], 2, 0);
-    [rightArm, leftArm].forEach((part, i) => wear(part, "sleeve", [4, 12, 4], 1.96 - i * 0.03, -4));
-    [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 12, 4], 1 + i * 0.04, -6); wear(part, "boot", [4, 12, 4], 1.9 + i * 0.05, -6); });
+    [rightArm, leftArm].forEach((part, i) => wear(part, "sleeve", [4, 12, 4], 2.7 - i * 0.04, -4));
+    [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 12, 4], 1 + i * 0.04, -6); wear(part, "boot", [4, 12, 4], 1.8 + i * 0.05, -6); });
   }
   return { root, head, rightArm, leftArm };
 }
@@ -156,22 +158,62 @@ function slab(kind: string, [w, h, d]: [number, number, number], position: [numb
   mesh.position.set(...position);
   return mesh;
 }
-// The stand under the player: polished steps, a gold trim and a block of the
-// armour's metal with lit corners. Its top is at zero.
-function podium(armor: SceneOptions["armor"], light: THREE.Color, low: boolean) {
+// The stand under the player: two steps of plain stone, so the armour is the
+// brightest thing on it. The top of the tall one is at zero, of the low one at five.
+function podium(light: THREE.Color, low: boolean) {
   const stand = new THREE.Group();
   const add = (kind: string, size: [number, number, number], y: number) => stand.add(slab(kind, size, [0, y, 0], light));
-  if (low) {
-    add("polished", [28, 2, 28], 1); add("gold", [23, 1, 23], 2.5); add("polished", [22, 2, 22], 4);
-    stand.position.y = -5;
-  } else {
-    const metal = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 18), blockMaterials(armor === "netherite" ? "netheriteblock" : "diamondblock", light));
-    metal.position.y = -4.5;
-    stand.add(metal);
-    add("gold", [20, 1.2, 20], -9.6); add("polished", [25, 3.4, 25], -11.9); add("polished", [32, 3.4, 32], -15.3);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => { stand.add(slab("gold", [3.4, 1, 3.4], [x * 13.4, -13.1, z * 13.4], light), slab("glow", [2.6, 4, 2.6], [x * 13.4, -10.6, z * 13.4], light)); });
-  }
+  if (low) { add("smooth", [30, 2, 30], 1); add("bricks", [22, 3, 22], 3.5); }
+  else { add("smooth", [28, 3, 28], -1.5); add("bricks", [26, 3, 26], -4.5); add("smooth", [38, 3, 38], -7.5); }
   return stand;
+}
+
+// The room in which armour is tried on: stone bricks, spruce beams, a red banner
+// behind the player and tools by the walls. It is darker than the player.
+function armoury(world: THREE.Group) {
+  const FLOOR = -9;
+  const at = new THREE.Matrix4();
+  const shade = new THREE.Color();
+  const lay = (kind: string, light: string, spots: [number, number, number][]) => {
+    const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(B, B, B), blockMaterials(kind, new THREE.Color(light)), spots.length);
+    spots.forEach(([x, y, z], i) => {
+      blocks.setMatrixAt(i, at.makeTranslation(x * B, FLOOR + y * B + B / 2, z * B));
+      // Light falls off to the sides and towards the ceiling.
+      const far = Math.hypot(x * 0.8, y - 1.6);
+      blocks.setColorAt(i, shade.setScalar(Math.max(0.42, 1.05 - far * 0.13)));
+    });
+    world.add(blocks);
+  };
+  const wall: [number, number, number][] = [], worn: [number, number, number][] = [], floor: [number, number, number][] = [], beam: [number, number, number][] = [];
+  for (let x = -6; x <= 6; x++) {
+    for (let z = -2; z <= 3; z++) floor.push([x, -1, z]);
+    for (let y = 0; y <= 5; y++) {
+      if (Math.abs(x) === 3) beam.push([x, y, -2]);
+      else ((x * 7 + y * 5 + 40) % 9 === 0 ? worn : wall).push([x, y, -3]);
+    }
+  }
+  lay("bricks", "#8f8790", wall);
+  lay("cracked", "#8f8790", worn);
+  lay("planks:#7a5634", "#b5a08c", floor);
+  lay("log:#6a4a2e", "#a08a78", beam);
+  lay("smith", "#cfc4ba", [[-2, 0, -2]]);
+  lay("barrel", "#c4b6a6", [[2, 0, -2], [4, 0, -2], [4, 1, -2]]);
+  lay("chest", "#c9bba9", [[-4, 0, -2]]);
+  const dim = new THREE.Color("#c9bdb4");
+  // The banner.
+  const back = -2.5 * B + 0.6;
+  world.add(slab("wool:#7d1a14", [30, 58, 1], [0, 34, back], dim), slab("planks:#7a5634", [36, 3, 2.4], [0, 64, back], dim));
+  world.add(slab("wool:#d9a441", [30, 2, 1.3], [0, 8, back], dim), slab("wool:#d9a441", [2, 56, 1.3], [-12, 35, back], dim), slab("wool:#d9a441", [2, 56, 1.3], [12, 35, back], dim));
+  // Two lanterns on chains, each with a soft light on the wall.
+  const halo = pixelTexture(64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, "rgba(255,190,110,.75)"); g.addColorStop(1, "rgba(255,150,60,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+  halo.magFilter = THREE.LinearFilter;
+  [-34, 34].forEach((x) => {
+    const iron = new THREE.Color("#8d8d99");
+    world.add(slab("polished", [1.4, 22, 1.4], [x, 62, -22], iron), slab("polished", [7, 2, 7], [x, 50, -22], iron), slab("glow", [5, 7, 5], [x, 45.5, -22], new THREE.Color("#ffffff")), slab("polished", [6.4, 1.4, 6.4], [x, 41.4, -22], iron));
+    const light = new THREE.Mesh(new THREE.PlaneGeometry(74, 74), new THREE.MeshBasicMaterial({ map: halo, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.6 }));
+    light.position.set(x, 45, -21);
+    world.add(light);
+  });
 }
 
 // Places ----------------------------------------------------------------------
@@ -200,12 +242,17 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     const model = player(map, slim, options.armor, glints);
     hold(model, options.totems);
     world.add(model.root);
-    world.add(podium(options.armor, new THREE.Color("#ffffff"), false), shadow(17), new THREE.HemisphereLight("#ffffff", "#77707c", 2.4));
-    const lamp = new THREE.DirectionalLight("#fff4e4", 2.2);
-    lamp.position.set(50, 90, 80);
+    armoury(world);
+    world.add(podium(new THREE.Color("#d8d2cd"), false), shadow(20), new THREE.HemisphereLight("#ffffff", "#5b5058", 1.9));
+    const lamp = new THREE.DirectionalLight("#fff1dc", 2.7);
+    lamp.position.set(-45, 80, 90);
     world.add(lamp);
-    engine.tick.push(breathe(model, glints));
-    scene.background = null;
+    engine.tick.push(breathe(model, glints), (time) => {
+      // The front is what matters, so the player only sways until somebody turns them.
+      const rest = Math.min(1, Math.max(0, (time - engine.turn.touched) / 1500 - 1));
+      model.root.rotation.y = engine.turn.angle - 0.3 + Math.sin(time / 2600) * 0.45 * (engine.turn.touched ? rest : 1);
+    });
+    scene.background = new THREE.Color("#141013");
     scene.fog = null;
     return;
   }
@@ -360,7 +407,7 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   // Target
   const glints: THREE.Texture[] = [];
   const target = player(map, slim, options.armor, glints);
-  const stand = podium(options.armor, light, true);
+  const stand = podium(light, true);
   stand.position.y = 0;
   const under = shadow(18);
   under.position.y = 5.2;
@@ -514,12 +561,12 @@ async function loadSkin(url: string) {
 export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px] md:h-[520px]", ...options }: SceneOptions & { onPick?: () => void; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
-  const { skin, armor, totems, puller, biome, terrain, place, studio = false } = options;
+  const { skin, armor, totems, puller, biome, terrain, place, studio = false, calm = false } = options;
 
   useEffect(() => {
     const element = host.current!;
     const low = document.documentElement.dataset.perf === "low";
-    const renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: studio });
+    const renderer = new THREE.WebGLRenderer({ antialias: !low });
     renderer.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio));
     element.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
@@ -533,23 +580,37 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     controls.minDistance = 60;
     controls.maxDistance = 135;
     controls.maxPolarAngle = Math.PI * 0.52;
+    controls.enableZoom = !calm;
     // The building stands behind the target, so the camera stays in front of it.
     controls.minAzimuthAngle = -1;
     controls.maxAzimuthAngle = 1;
     if (studio) {
-      camera.position.set(-27, 24, 76);
-      controls.target.set(0, 7, 0);
-      controls.enableZoom = false;
-      controls.minAzimuthAngle = -Infinity;
-      controls.maxAzimuthAngle = Infinity;
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 2.4;
+      camera.position.set(0, 23, 74);
+      controls.target.set(0, 15.5, 0);
+      controls.enabled = false;
+    }
+    const turn: Engine["turn"] = { angle: 0, touched: 0 };
+    let held: number | null = null;
+    const grab = (event: PointerEvent) => { held = event.clientX; };
+    const drag = (event: PointerEvent) => {
+      if (held === null) return;
+      turn.angle += (event.clientX - held) / 90;
+      turn.touched = performance.now();
+      held = event.clientX;
+      if (still) draw();
+    };
+    const drop = () => { held = null; };
+    if (studio) {
+      renderer.domElement.addEventListener("pointerdown", grab);
+      window.addEventListener("pointermove", drag);
+      window.addEventListener("pointerup", drop);
+      window.addEventListener("pointercancel", drop);
     }
     // One finger over the picture still scrolls a phone up and down.
     renderer.domElement.style.touchAction = "pan-y";
     const tick: Engine["tick"] = [];
     const draw = () => { const now = performance.now(); tick.forEach((step) => step(now)); renderer.render(scene, camera); };
-    engine.current = { renderer, scene, world, draw, tick };
+    engine.current = { renderer, scene, world, draw, tick, turn };
 
     const fit = () => {
       const { clientWidth: w, clientHeight: h } = element;
@@ -563,11 +624,17 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     sizes.observe(element);
     controls.update();
     // Weak computers get a still picture that is redrawn only while turning it.
-    if (low || document.documentElement.dataset.motion === "off") controls.addEventListener("change", draw);
-    else renderer.setAnimationLoop(() => { controls.update(); draw(); });
+    const still = low || document.documentElement.dataset.motion === "off";
+    if (still) controls.addEventListener("change", draw);
+    const seen = still ? null : new IntersectionObserver(([entry]) => renderer.setAnimationLoop(entry.isIntersecting ? () => { controls.update(); draw(); } : null));
+    seen?.observe(element);
 
     return () => {
       sizes.disconnect();
+      seen?.disconnect();
+      window.removeEventListener("pointermove", drag);
+      window.removeEventListener("pointerup", drop);
+      window.removeEventListener("pointercancel", drop);
       renderer.setAnimationLoop(null);
       controls.dispose();
       if (engine.current) clear(engine.current);
@@ -576,7 +643,7 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, [studio]);
+  }, [studio, calm]);
 
   useEffect(() => {
     let stopped = false;

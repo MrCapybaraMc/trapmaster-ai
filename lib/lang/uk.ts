@@ -1,5 +1,28 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Хрестики-нулики
+Wróć do rozmowy|Назад до розмови
+Asystenci|Помічники
+Na czym polega ta gra?|Як грати в цю гру?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|До рейтингу зараховуються лише ігри з облікового запису.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Ти ставиш хрестики, а бот нулики, по черзі. Перемагає той, хто першим складе три свої знаки в одну лінію: горизонтально, вертикально або навскіс. Перемога дає 1, 2 або 5 очок залежно від рівня.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Натисни на стовпець, і твій червоний блок впаде на саме дно. Бот додає діамантові. Перемагає той, хто першим складе чотири свої блоки в одну лінію: горизонтально, вертикально або навскіс. Перемога дає 1, 3 або 6 очок залежно від рівня.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Бот вмикає лампи по черзі. Коли він закінчить, натисни їх у тому самому порядку. Щораунду додається одна лампа, а перша помилка завершує гру. У рейтингу рахується твій найдовший раунд.
+Powód|Причина
+Koniec blokady|Кінець блокування
+Bez terminu|Безстроково
+Dobierz trap do celu|Підібрати пастку для цілі
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Ціль стоїть у пастці, а друг чекає біля її перлини. Потягни, щоб озирнутися.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Усі опубліковані схеми з описом, відео та оцінками гравців.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Найкраще оцінені й найчастіше завантажувані пастки та результати ігор із ботом.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Хто будує пастки, які тут є, і як їх оцінюють інші.
+Jak dobrać trap|Як підібрати пастку
+Pobierasz schemat i budujesz trap.|Завантажуєш схему й будуєш пастку.
+O projekcie|Про проєкт
+Załóż konto|Створити акаунт
+Dodaj do ulubionych|Додати до улюблених
+Pobierz schemat|Завантажити схему
+Zaloguj się, aby pobrać pliki|Увійди, щоб завантажити файли
 Cztery w rzędzie|Чотири в ряд
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Постав чотири свої блоки в лінію. Блоки падають униз, як пісок.
 Cztery w rzędzie: najwięcej punktów|Чотири в ряд: найбільше очок
@@ -361,8 +384,6 @@ Każdy serwer|Будь-який сервер
 Każdy typ|Будь-який тип
 Brak trapów dla tych filtrów.|Немає пасток за цими фільтрами.
 Schematy TrapMasters|Схеми TrapMasters
-⬇ Pobierz schemat|⬇ Завантажити схему
-☆ Ulubione|☆ Обране
 Oceń|Оцінити
 Opinie|Відгуки
 Zgłoś błąd|Повідомити про помилку
@@ -412,11 +433,6 @@ Pobierasz schematic i trapujesz go!|Завантажуй схему й лови!
 Hasła nie są identyczne.|Паролі не збігаються.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Акаунт створено! Підтвердіть поштою.
 KONFIGURATOR TRAPA|ПЛАНУВАЛЬНИК ПАСТОК
-KROK|КРОК
-KROK 01|КРОК 01
-KROK 02|КРОК 02
-KROK 03|КРОК 03
-KROK 04|КРОК 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Тягніть, щоб повернути, колесо наближає.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Друг стоїть біля перлини. Коли закриє люк, вона телепортує ціль із пастки.
 ← Zmień itemy|← Змінити предмети

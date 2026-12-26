@@ -5,6 +5,7 @@ import { createClient } from "../lib/supabase/client";
 
 export default function AccountBanGuard({ children }: { children: React.ReactNode }) {
   const [blocked, setBlocked] = useState(false);
+  const [ban, setBan] = useState<{ reason: string; expires_at: string | null } | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -36,6 +37,10 @@ export default function AccountBanGuard({ children }: { children: React.ReactNod
           supabase.rpc("is_trapmasters_account_suspended")
         );
         if (active) setBlocked(!error && data === true);
+        if (data === true) {
+          const { data: rows } = await withTimeout(supabase.rpc("tm_my_ban"));
+          if (active) setBan((rows as { reason: string; expires_at: string | null }[] | null)?.[0] ?? null);
+        }
       } catch (error) {
         console.error("Account suspension check failed:", error);
         // Keep the site usable if the optional client-side check is unavailable.
@@ -62,9 +67,12 @@ export default function AccountBanGuard({ children }: { children: React.ReactNod
     return (
       <main className="min-h-screen bg-background text-white grid place-items-center p-6">
         <section className="max-w-lg rounded-3xl border border-red-400/30 bg-white/5 p-8 text-center">
-          <p className="text-sm font-bold tracking-widest text-red-300">TRAPMASTERS</p>
-          <h1 className="mt-4 text-3xl font-black">Dostęp do konta zablokowany</h1>
+          <h1 className="text-3xl font-black">Dostęp do konta zablokowany</h1>
           <p className="mt-4 text-gray-300">To konto nie ma obecnie dostępu do strony TrapMasters. Jeśli uważasz, że to pomyłka, skontaktuj się z administracją.</p>
+          {ban && <dl className="mt-5 grid gap-2 rounded-lg bg-black/30 p-4 text-left">
+            {ban.reason && <div><dt className="text-sm text-gray-300">Powód</dt><dd data-noedit className="break-words">{ban.reason}</dd></div>}
+            <div><dt className="text-sm text-gray-300">Koniec blokady</dt><dd>{ban.expires_at ? <span data-noedit>{new Date(ban.expires_at).toLocaleString()}</span> : "Bez terminu"}</dd></div>
+          </dl>}
           <button onClick={() => createClient().auth.signOut()} className="mt-7 rounded-xl bg-white/10 px-5 py-3 font-bold hover:bg-white/20">Wyloguj</button>
         </section>
       </main>

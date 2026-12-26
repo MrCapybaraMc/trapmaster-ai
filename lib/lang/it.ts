@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Tris
+Wróć do rozmowy|Torna alla chat
+Asystenci|Assistenti
+Na czym polega ta gra?|Come si gioca?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Per la classifica contano solo le partite con un account.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Tu metti le croci e il bot i cerchi, a turno. Vince chi allinea per primo tre dei propri segni: in orizzontale, in verticale o in diagonale. Una vittoria vale 1, 2 o 5 punti, a seconda del livello.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Clicca una colonna e il tuo blocco rosso cade fino in fondo. Il bot aggiunge quelli di diamante. Vince chi allinea per primo quattro dei propri blocchi: in orizzontale, in verticale o in diagonale. Una vittoria vale 1, 3 o 6 punti, a seconda del livello.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Il bot accende le lampade una alla volta. Quando ha finito, cliccale nello stesso ordine. Ogni turno aggiunge una lampada e il primo errore chiude la partita. In classifica conta il tuo turno più lungo.
+Powód|Motivo
+Koniec blokady|Fine del blocco
+Bez terminu|Senza scadenza
+Dobierz trap do celu|Scegli una trappola per il bersaglio
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Il bersaglio è nella trappola e un amico aspetta vicino alla sua perla. Trascina per guardarti intorno.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Tutti gli schemi pubblicati con descrizione, video e voti dei giocatori.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Le trappole più votate e più scaricate, e i risultati dei giochi con il bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Chi costruisce le trappole che trovi qui e come le votano gli altri.
+Jak dobrać trap|Come scegliere una trappola
+Pobierasz schemat i budujesz trap.|Scarichi lo schema e costruisci la trappola.
+O projekcie|Il progetto
+Administracja|Lo staff
+Załóż konto|Crea un account
+Dodaj do ulubionych|Aggiungi ai preferiti
+Pobierz schemat|Scarica lo schema
+Zaloguj się, aby pobrać pliki|Accedi per scaricare i file
 Cztery w rzędzie|Forza quattro
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Allinea quattro dei tuoi blocchi. I blocchi cadono come la sabbia.
 Cztery w rzędzie: najwięcej punktów|Forza quattro: più punti
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Scarica lo schema e intrappola!
 Hasła nie są identyczne.|Le password non coincidono.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account creato! Conferma dall'e-mail.
 KONFIGURATOR TRAPA|PIANIFICATORE
-KROK|PASSO
-KROK 01|PASSO 01
-KROK 02|PASSO 02
-KROK 03|PASSO 03
-KROK 04|PASSO 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Trascina per ruotare, rotella per lo zoom.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un amico sta alla perla. Se chiude la botola, la perla teletrasporta il bersaglio.
 ← Zmień itemy|← Cambia oggetti
@@ -233,8 +252,6 @@ Każdy serwer|Qualsiasi server
 Każdy typ|Qualsiasi tipo
 Brak trapów dla tych filtrów.|Nessuna trappola con questi filtri.
 Schematy TrapMasters|Schemi TrapMasters
-⬇ Pobierz schemat|⬇ Scarica schema
-☆ Ulubione|☆ Preferita
 Opinie|Recensioni
 Zgłoś błąd|Segnala errore
 Edytuj|Modifica

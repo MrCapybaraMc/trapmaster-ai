@@ -135,7 +135,7 @@ export default function CreatorsPage() {
               const url = socialUrl(c.socials?.[s.key], s.hosts);
               return url && <a key={s.key} tabIndex={tab} className="tm-chip" href={url} target="_blank" rel="noreferrer nofollow">{s.icon} {s.label}</a>;
             })}
-            {file && <a tabIndex={tab} className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
+            {file && <a tabIndex={tab} className="tm-chip" href={file} target="_blank" rel="noreferrer">Pobierz skina</a>}
           </div>
           <button type="button" tabIndex={tab} className="tm-ghost mt-4 text-sm" aria-expanded={opened === key} onClick={() => setOpened(opened === key ? "" : key)}>Oceny i opinie</button>
           {manager && <button type="button" tabIndex={tab} className="tm-ghost ml-2 mt-4 text-sm !border-red-500/60 !text-red-300" onClick={() => void removeCreator(c)}>Usuń</button>}
@@ -150,7 +150,6 @@ export default function CreatorsPage() {
       <div className="mx-auto max-w-6xl">
         <TopBar active="/update-1/creators" />
         <header className="tm-legend tm-legend-hero mb-10 px-6 py-16 text-center">
-          <p className="text-sm font-bold tracking-[.4em] text-red-300">✦ TRAPMASTERS ✦</p>
           <h1 className="tm-legend-title mt-3 text-5xl font-black md:text-7xl">TRAP CREATORS</h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/70">Ludzie, którzy budują trapy, które potem łapią wszystkich innych.</p>
           {canEdit && userId && <button type="button" className="tm-btn relative z-10 mt-6" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? "Zwiń" : listed ? "Edytuj swoją kartę" : "＋ Dodaj siebie"}</button>}

@@ -1,5 +1,28 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Tic-Tac-Toe
+Wróć do rozmowy|Zurück zum Chat
+Asystenci|Assistenten
+Na czym polega ta gra?|Wie funktioniert dieses Spiel?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Für die Rangliste zählen nur Spiele mit angemeldetem Konto.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Du setzt Kreuze, der Bot setzt Kreise, immer abwechselnd. Wer zuerst drei eigene Zeichen in einer Linie hat, gewinnt: waagerecht, senkrecht oder diagonal. Ein Sieg bringt je nach Stufe 1, 2 oder 5 Punkte.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Klicke auf eine Spalte und dein roter Block fällt ganz nach unten. Der Bot legt Diamantblöcke dazu. Wer zuerst vier eigene Blöcke in einer Linie hat, gewinnt: waagerecht, senkrecht oder diagonal. Ein Sieg bringt je nach Stufe 1, 3 oder 6 Punkte.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Der Bot schaltet die Lampen nacheinander ein. Danach klickst du sie in derselben Reihenfolge an. Jede Runde kommt eine Lampe dazu, der erste Fehler beendet das Spiel. In der Rangliste zählt deine längste Runde.
+Powód|Grund
+Koniec blokady|Ende der Sperre
+Bez terminu|Unbefristet
+Dobierz trap do celu|Falle für dein Ziel finden
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Das Ziel steht in der Falle, ein Freund wartet an seiner Perle. Ziehe, um dich umzusehen.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Alle veröffentlichten Schematics mit Beschreibung, Video und Bewertungen.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Die bestbewerteten und meistgeladenen Fallen sowie die Ergebnisse der Spiele mit dem Bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Wer die Fallen hier baut und wie andere sie bewerten.
+Jak dobrać trap|So findest du eine Falle
+Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust die Falle.
+O projekcie|Über das Projekt
+Załóż konto|Konto erstellen
+Dodaj do ulubionych|Zu Favoriten hinzufügen
+Pobierz schemat|Schematic herunterladen
+Zaloguj się, aby pobrać pliki|Melde dich an, um die Dateien herunterzuladen
 Cztery w rzędzie|Vier gewinnt
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Bring vier deiner Blöcke in eine Reihe. Blöcke fallen wie Sand nach unten.
 Cztery w rzędzie: najwięcej punktów|Vier gewinnt: meiste Punkte
@@ -361,8 +384,6 @@ Każdy serwer|Jeder Server
 Każdy typ|Jeder Typ
 Brak trapów dla tych filtrów.|Keine Fallen für diese Filter.
 Schematy TrapMasters|TrapMasters-Schematics
-⬇ Pobierz schemat|⬇ Schematic laden
-☆ Ulubione|☆ Favorit
 Oceń|Bewerten
 Opinie|Bewertungen
 Zgłoś błąd|Fehler melden
@@ -412,11 +433,6 @@ Pobierasz schematic i trapujesz go!|Schematic laden und Falle bauen!
 Hasła nie są identyczne.|Die Passwörter stimmen nicht überein.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Konto erstellt! Bestätige es per E-Mail.
 KONFIGURATOR TRAPA|FALLENPLANER
-KROK|SCHRITT
-KROK 01|SCHRITT 01
-KROK 02|SCHRITT 02
-KROK 03|SCHRITT 03
-KROK 04|SCHRITT 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Ziehen zum Drehen, Mausrad zum Zoomen.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Ein Freund steht an der Perle. Schließt er die Falltür, teleportiert sie das Ziel aus der Falle.
 ← Zmień itemy|← Items ändern

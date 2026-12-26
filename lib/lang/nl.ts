@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Boter-kaas-en-eieren
+Wróć do rozmowy|Terug naar de chat
+Asystenci|Assistenten
+Na czym polega ta gra?|Hoe werkt dit spel?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Alleen spellen met een account tellen mee voor de ranglijst.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Jij zet kruisjes en de bot rondjes, om de beurt. Wie als eerste drie eigen tekens op één lijn heeft, wint: horizontaal, verticaal of diagonaal. Winst geeft 1, 2 of 5 punten, afhankelijk van het niveau.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Klik op een kolom en je rode blok valt helemaal naar beneden. De bot legt er diamantblokken bij. Wie als eerste vier eigen blokken op één lijn heeft, wint: horizontaal, verticaal of diagonaal. Winst geeft 1, 3 of 6 punten, afhankelijk van het niveau.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|De bot zet de lampen één voor één aan. Klik ze daarna in dezelfde volgorde aan. Elke ronde komt er een lamp bij en de eerste fout beëindigt het spel. Voor de ranglijst telt je langste ronde.
+Powód|Reden
+Koniec blokady|Einde van de blokkade
+Bez terminu|Onbeperkt
+Dobierz trap do celu|Kies een val voor je doelwit
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|Het doelwit staat in de val en een vriend wacht bij zijn parel. Sleep om rond te kijken.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Alle gepubliceerde schematics met beschrijving, video en beoordelingen.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|De best beoordeelde en meest gedownloade vallen, en de scores van de spellen met de bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Wie de vallen hier bouwt en hoe anderen ze beoordelen.
+Jak dobrać trap|Zo kies je een val
+Pobierasz schemat i budujesz trap.|Je downloadt de schematic en bouwt de val.
+O projekcie|Over het project
+Administracja|Het team
+Załóż konto|Account maken
+Dodaj do ulubionych|Toevoegen aan favorieten
+Pobierz schemat|Schematic downloaden
+Zaloguj się, aby pobrać pliki|Log in om de bestanden te downloaden
 Cztery w rzędzie|Vier op een rij
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Leg vier van je blokken op een rij. Blokken vallen als zand naar beneden.
 Cztery w rzędzie: najwięcej punktów|Vier op een rij: meeste punten
@@ -67,11 +91,6 @@ Pobierasz schematic i trapujesz go!|Download de schematic en vang ze!
 Hasła nie są identyczne.|Wachtwoorden komen niet overeen.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account gemaakt! Bevestig via e-mail.
 KONFIGURATOR TRAPA|VALPLANNER
-KROK|STAP
-KROK 01|STAP 01
-KROK 02|STAP 02
-KROK 03|STAP 03
-KROK 04|STAP 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Sleep om te draaien, scroll om te zoomen.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Een vriend staat bij de parel. Sluit hij het luik, dan teleporteert het doel weg.
 ← Zmień itemy|← Items wijzigen
@@ -233,8 +252,6 @@ Każdy serwer|Elke server
 Każdy typ|Elk type
 Brak trapów dla tych filtrów.|Geen vallen voor deze filters.
 Schematy TrapMasters|TrapMasters-schematics
-⬇ Pobierz schemat|⬇ Schematic downloaden
-☆ Ulubione|☆ Favoriet
 Opinie|Meningen
 Zgłoś błąd|Fout melden
 Edytuj|Bewerken

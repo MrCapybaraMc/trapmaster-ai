@@ -45,8 +45,10 @@ export default function TrapLibraryPage() {
   const [sort, setSort] = useState<(typeof SORTS)[number][0]>("new");
   const [minScore, setMinScore] = useState(0);
   const [message, setMessage] = useState("");
+  const [hidden, setHidden] = useState<string[]>([]);
 
   const load = useCallback(async () => {
+    void db.from("tm_hidden_files").select("path").then(({ data }) => setHidden((data ?? []).map((row: { path: string }) => row.path)));
     const { data: auth } = await db.auth.getUser();
     if (!auth.user) {
       setUserId("");
@@ -129,10 +131,19 @@ export default function TrapLibraryPage() {
   }
 
   async function remove(id: string) {
-    if (!window.confirm("Usunąć ten trap?")) return;
+    if (!window.confirm("Usunąć ten trap z biblioteki?")) return;
     const { error } = await db.from("traps").delete().eq("id", id);
     setMessage(error ? error.message : "Trap usunięty.");
     if (!error) await load();
+  }
+
+  // Built-in schematics are files of the site, so taking one off only hides it.
+  async function toggleFile(file: string) {
+    const off = hidden.includes(file);
+    if (!off && !window.confirm("Usunąć ten schemat z biblioteki? Administracja może go potem przywrócić.")) return;
+    const { error } = off ? await db.from("tm_hidden_files").delete().eq("path", file) : await db.from("tm_hidden_files").insert({ path: file });
+    setMessage(error ? error.message : off ? "Schemat przywrócony." : "Schemat usunięty z biblioteki.");
+    if (!error) setHidden(off ? hidden.filter((path) => path !== file) : [...hidden, file]);
   }
 
   const visible = traps.filter((trap) =>
@@ -225,22 +236,22 @@ export default function TrapLibraryPage() {
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
                 {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.filter((s) => SERVERS.some((known) => known === s)).map((s) => <span key={s} className="tm-chip">{s}</span>)}{WHERE.flatMap(([key, column, , , options]) => (trap[column] ?? []).map((v) => <span key={key + v} className="tm-chip">{options.find(([o]) => o === v)?.[1] ?? v}</span>))}</div>
-                {!userId && trap.has_files && <a href="/login" className="tm-ghost mt-4 inline-block">🔒 Zaloguj się, aby pobrać pliki</a>}
+                {!userId && trap.has_files && <a href="/login" className="tm-ghost mt-4 inline-block">Zaloguj się, aby pobrać pliki</a>}
                 {userId && !!trap.attachments?.length && (
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                     {trap.attachments.map((file) => (
                       <li key={file.path}>
                         <button type="button" className="tm-ghost tm-lift w-full truncate text-left text-sm" onClick={() => void downloadFile(trap, file)}>
-                          📎 {file.name} <span className="text-white/40">{fileSize(file.size)}</span>
+                          {file.name} <span className="text-white/40">{fileSize(file.size)}</span>
                         </button>
                       </li>
                     ))}
                   </ul>
                 )}
                 {userId && <div className="mt-4 flex flex-wrap gap-2 text-sm">
-                  {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>⬇ Pobierz schemat</button>}
+                  {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>Pobierz schemat</button>}
                   {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
-                  <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>☆ Ulubione</button>
+                  <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>Dodaj do ulubionych</button>
                   <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
                   {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
                   {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
@@ -255,11 +266,14 @@ export default function TrapLibraryPage() {
           {userId && <section className="tm-panel mt-8 p-5">
             <h2 className="text-2xl font-black">Schematy TrapMasters</h2>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {BUILTIN_SCHEMATICS.map((file) => (
-                <button key={file} type="button" className="tm-ghost tm-lift text-left text-sm" onClick={() => void downloadBuiltin(file)}>
-                  ⬇ {file.split("/")[1].replace(".litematic", "")}
-                  <span className="block text-xs text-white/50">{file.split("/")[0]}</span>
-                </button>
+              {BUILTIN_SCHEMATICS.filter((file) => staff || !hidden.includes(file)).map((file) => (
+                <div key={file} className="flex items-stretch gap-1">
+                  <button type="button" disabled={hidden.includes(file)} className="tm-ghost min-w-0 flex-1 text-left text-sm disabled:line-through disabled:opacity-50" onClick={() => void downloadBuiltin(file)}>
+                    {file.split("/")[1].replace(".litematic", "")}
+                    <span className="block text-xs text-white/60">{file.split("/")[0]}</span>
+                  </button>
+                  {staff && <button type="button" className="tm-ghost shrink-0 text-xs" onClick={() => void toggleFile(file)}>{hidden.includes(file) ? "Przywróć" : "Usuń"}</button>}
+                </div>
               ))}
             </div>
           </section>}

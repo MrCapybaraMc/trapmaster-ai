@@ -1,5 +1,28 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Kółko i krzyżyk|Morpion
+Wróć do rozmowy|Retour à la discussion
+Asystenci|Assistants
+Na czym polega ta gra?|Comment se joue ce jeu ?
+Do rankingu liczą się tylko gry na zalogowanym koncie.|Seules les parties jouées avec un compte comptent pour le classement.
+Ty stawiasz krzyżyki, a bot kółka, na zmianę. Wygrywa ten, kto pierwszy ułoży trzy swoje znaki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu.|Tu places des croix et le bot des ronds, à tour de rôle. Le premier à aligner trois de ses signes gagne : à l'horizontale, à la verticale ou en diagonale. Une victoire donne 1, 2 ou 5 points selon le niveau.
+Kliknij kolumnę, a Twój czerwony blok spadnie na sam dół. Bot dokłada diamentowe. Wygrywa ten, kto pierwszy ułoży cztery swoje bloki w jednej linii: poziomo, pionowo albo na skos. Wygrana daje 1, 3 albo 6 punktów, zależnie od poziomu.|Clique sur une colonne et ton bloc rouge tombe tout en bas. Le bot ajoute des blocs de diamant. Le premier à aligner quatre de ses blocs gagne : à l'horizontale, à la verticale ou en diagonale. Une victoire donne 1, 3 ou 6 points selon le niveau.
+Bot zapala lampy po kolei. Gdy skończy, kliknij je w tej samej kolejności. Co rundę dochodzi jedna lampa, a pierwsza pomyłka kończy grę. W rankingu liczy się Twoja najdłuższa runda.|Le bot allume les lampes une par une. Quand il a fini, clique dessus dans le même ordre. Chaque manche ajoute une lampe et la première erreur termine la partie. Ta plus longue manche compte pour le classement.
+Powód|Raison
+Koniec blokady|Fin du blocage
+Bez terminu|Sans limite
+Dobierz trap do celu|Choisir un piège pour ta cible
+Cel stoi w trapie, a kolega czeka przy jego perle. Przeciągnij, aby się rozejrzeć.|La cible est dans le piège et un ami attend près de sa perle. Fais glisser pour regarder autour.
+Wszystkie opublikowane schematy z opisem, filmem i ocenami graczy.|Tous les schémas publiés avec description, vidéo et notes des joueurs.
+Najlepiej oceniane i najczęściej pobierane trapy oraz wyniki gier z botem.|Les pièges les mieux notés et les plus téléchargés, et les scores des jeux avec le bot.
+Kto buduje trapy, które tu znajdziesz, i jak oceniają go inni.|Qui construit les pièges d'ici et comment les autres les notent.
+Jak dobrać trap|Comment choisir un piège
+Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis le piège.
+O projekcie|À propos du projet
+Załóż konto|Créer un compte
+Dodaj do ulubionych|Ajouter aux favoris
+Pobierz schemat|Télécharger le schéma
+Zaloguj się, aby pobrać pliki|Connecte-toi pour télécharger les fichiers
 Cztery w rzędzie|Puissance 4
 Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Aligne quatre de tes blocs. Les blocs tombent comme du sable.
 Cztery w rzędzie: najwięcej punktów|Puissance 4 : le plus de points
@@ -361,8 +384,6 @@ Każdy serwer|Tout serveur
 Każdy typ|Tout type
 Brak trapów dla tych filtrów.|Aucun piège pour ces filtres.
 Schematy TrapMasters|Schémas TrapMasters
-⬇ Pobierz schemat|⬇ Télécharger le schéma
-☆ Ulubione|☆ Favori
 Oceń|Noter
 Opinie|Avis
 Zgłoś błąd|Signaler un bug
@@ -412,11 +433,6 @@ Pobierasz schematic i trapujesz go!|Télécharge le schéma et piège-le !
 Hasła nie są identyczne.|Les mots de passe diffèrent.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Compte créé ! Confirme-le par e-mail.
 KONFIGURATOR TRAPA|PLANIFICATEUR DE PIÈGE
-KROK|ÉTAPE
-KROK 01|ÉTAPE 01
-KROK 02|ÉTAPE 02
-KROK 03|ÉTAPE 03
-KROK 04|ÉTAPE 04
 Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.|Glisse pour tourner, molette pour zoomer.
 Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.|Un ami garde la perle. S'il ferme la trappe, elle téléporte la cible hors du piège.
 ← Zmień itemy|← Changer d'objets

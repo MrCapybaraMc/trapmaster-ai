@@ -7,10 +7,10 @@ export const metadata: Metadata = { title: "CapybarasSMP — TRAPMASTERS", descr
 const FEATURES = [
   ["❤️", "Lifesteal", "Za zabójstwo dostajesz serce przeciwnika. Stracisz wszystkie i odpadasz, aż ktoś użyje Księgi odrodzenia."],
   ["🦫", "Kapibary", "Oswajaj kapibary, które walczą u twojego boku."],
-  ["📦", "Zrzuty", "Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy."],
+  ["", "Zrzuty", "Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy."],
   ["📖", "Karnet", "150 poziomów i 750 zadań z nagrodami."],
-  ["✨", "Kosmetyki", "100 aur, śladów, skrzydeł i koron."],
-  ["👑", "KING tygodnia", "Najaktywniejszy gracz tygodnia. Nie da się tego kupić."],
+  ["", "Kosmetyki", "100 aur, śladów, skrzydeł i koron."],
+  ["", "KING tygodnia", "Najaktywniejszy gracz tygodnia. Nie da się tego kupić."],
 ];
 
 export default function CapybarasPage() {
