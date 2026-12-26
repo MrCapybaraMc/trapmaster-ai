@@ -140,7 +140,8 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   const calm = (x: number, z: number) => Math.min(Math.hypot(x, z) - 1.6, options.puller ? Math.hypot(x - 2.5, z + 3) - 1.8 : 9);
   const height = (x: number, z: number) => {
     const free = Math.max(0, calm(x, z));
-    if (terrain === "hills") return Math.round(Math.min(2.4, free * 0.9) * (0.5 + 0.5 * Math.sin(x * 1.1 + z * 0.7)));
+    // No hills between the camera and the player.
+    if (terrain === "hills") return z > 0 ? 0 : Math.round(Math.min(2.4, free * 0.9) * (0.5 + 0.5 * Math.sin(x * 1.1 + z * 0.7)));
     if (terrain === "slope") return Math.round(Math.min(free * 1.4, Math.max(0, (-x - z * 0.4) * 0.9)));
     return 0;
   };
