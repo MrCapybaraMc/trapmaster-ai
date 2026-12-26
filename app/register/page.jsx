@@ -57,6 +57,9 @@ export default function RegisterPage({ initialMode = "register" }) {
         // Nicks are public, so an e-mail address must not end up in one.
         if (cleanNickname.includes("@")) throw new Error("Nick widzą wszyscy, więc nie wpisuj w nim adresu e-mail.");
         if (cleanNickname.length < 3 || cleanNickname.length > 32) throw new Error("Nick konta musi mieć od 3 do 32 znaków.");
+        const { data: problem, error: nickError } = await supabase.rpc("tm_check_nick", { p_nick: cleanNickname });
+        if (nickError) throw nickError;
+        if (problem) throw new Error(problem);
         if (password !== confirmPassword) throw new Error("Hasła nie są identyczne.");
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -64,7 +67,8 @@ export default function RegisterPage({ initialMode = "register" }) {
           options: { data: { nickname: cleanNickname, display_name: cleanNickname }, emailRedirectTo: `${window.location.origin}/login` },
         });
 
-        if (error) throw error;
+        // The database refuses an account without a proper nick.
+        if (error) throw /database error/i.test(error.message) ? new Error("Tego nicku nie można użyć. Wybierz inny.") : error;
 
         if (!data.session) {
           setMessage("Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.");
@@ -90,7 +94,7 @@ export default function RegisterPage({ initialMode = "register" }) {
     <main className="min-h-screen bg-background text-white flex items-center justify-center p-5">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-panel p-8 shadow-2xl">
         <Link href="/" className="text-sm text-gray-400 hover:text-white">← Powrót do TrapMasters</Link>
-        <h1 className="mt-6 flex items-center gap-3 text-3xl font-black"><Logo className="h-11 w-11" /><span>TRAP<span className="text-purple-400">MASTERS</span></span></h1>
+        <h1 className="mt-6"><Logo className="h-10" /></h1>
         <p className="mt-2 text-gray-400">{recovery ? "Ustaw nowe hasło." : mode === "register" ? "Utwórz osobne konto beta." : "Zaloguj się na konto beta."}</p>
         <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-black/30 p-1">
           <button type="button" onClick={() => { setMode("register"); setMessage(""); }} className={`rounded-lg p-3 ${mode === "register" ? "bg-purple-600" : "text-gray-400"}`}>Rejestracja</button>
@@ -98,8 +102,9 @@ export default function RegisterPage({ initialMode = "register" }) {
         </div>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {mode === "register" && !recovery && <div>
-            <label className="mb-2 block text-sm text-gray-300">Nickname konta</label>
-            <input type="text" required minLength={3} maxLength={32} value={nickname} onChange={(e) => setNickname(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder="Twój nickname" />
+            <label htmlFor="nick" className="mb-2 block text-sm text-gray-300">Nick konta (wymagany)</label>
+            <input id="nick" type="text" required minLength={3} maxLength={32} value={nickname} onChange={(e) => setNickname(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 outline-none focus:border-purple-500" placeholder="Tak zobaczą Cię inni" />
+            <p className="mt-1 text-xs text-gray-400">Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.</p>
           </div>}
           <div>
             <label className="mb-2 block text-sm text-gray-300">E-mail</label>

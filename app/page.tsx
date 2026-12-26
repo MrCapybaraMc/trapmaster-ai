@@ -24,7 +24,6 @@ type Tab =
   | "forum"
   | "updates"
   | "announcements"
-  | "trappers"
   | "help"
   | "recruitment"
   | "creators"
@@ -45,11 +44,6 @@ type ForumPost = {
 
 type SiteAnnouncement = { id: string; title: string; content: string; created_by: string; created_at: string; };
 
-type Trapmaster = {
-  display_name: string;
-  access_type: string;
-  expires_at: string | null;
-};
 
 type SupportTicket = {
   id: string;
@@ -162,7 +156,7 @@ const packageTranslations = {
 };
 const translations = {
   pl: {
-    offer: "Za darmo",
+    offer: "Trapy",
     trapmaster: "TrapMaster",
     info: "Informacje",
     account: "Moje konto",
@@ -172,8 +166,8 @@ const translations = {
     heroTitle: "ZOSTAŃ",
     heroTitle2: "TRAP MASTEREM",
     heroDescription:
-      "Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.",
-    seeOffer: "PRZEGLĄDAJ ZA DARMO",
+      "Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.",
+    seeOffer: "PRZEGLĄDAJ TRAPY",
     myAccount: "MOJE KONTO",
     choosePlan: "WYBIERZ SWÓJ PLAN",
     ourOffer: "NASZA OFERTA",
@@ -202,7 +196,7 @@ const translations = {
     stepsTitle: "CZYM JEST",
     stepsIntro:
       "Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.",
-    step1: "Zakładasz darmowe konto.",
+    step1: "Zakładasz konto.",
     step2: "Wybierasz itemy, które ma Twój cel.",
     step3:
       "Strona pokazuje pasujące trapy i ich opisy.",
@@ -217,7 +211,6 @@ const translations = {
       "Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.",
     help: "Pomoc",
     forum: "Forum",
-    trappers: "TrapMasterzy",
     recruitment: "Rekrutacja",
     creators: "Trap Creators",
     settings: "Ustawienia",
@@ -254,8 +247,6 @@ const translations = {
     sound: "Dźwięk strony",
     soundOn: "WŁĄCZONY",
     soundOff: "WYŁĄCZONY",
-    trappersTitle: "AKTYWNI TRAPMASTERZY",
-    noTrappers: "Nie znaleziono jeszcze aktywnych TrapMasterów.",
     adminPanel: "PANEL ZGŁOSZEŃ",
     sender: "Nadawca",
     status: "Status",
@@ -289,7 +280,7 @@ const translations = {
     statusUpdated: "Status został zmieniony.",
   },
   en: {
-    offer: "Free",
+    offer: "Traps",
     trapmaster: "TrapMaster",
     info: "Information",
     account: "My account",
@@ -299,8 +290,8 @@ const translations = {
     heroTitle: "BECOME A",
     heroTitle2: "TRAP MASTER",
     heroDescription:
-      "Minecraft traps and schematics, completely free. You only need an account to download them.",
-    seeOffer: "BROWSE FOR FREE",
+      "Minecraft traps and schematics in one place. You only need an account to download them.",
+    seeOffer: "BROWSE TRAPS",
     myAccount: "MY ACCOUNT",
     choosePlan: "CHOOSE YOUR PLAN",
     ourOffer: "OUR OFFER",
@@ -329,7 +320,7 @@ const translations = {
     stepsTitle: "WHAT IS",
     stepsIntro:
       "Pick the items your target has and the site shows the traps and descriptions that match.",
-    step1: "Create a free account.",
+    step1: "Create an account.",
     step2: "Pick the items your target has.",
     step3:
       "The site shows matching traps and their descriptions.",
@@ -344,7 +335,6 @@ const translations = {
       "Selected user accounts may receive administrator permissions. Administrators help manage the website and submissions.",
     help: "Help",
     forum: "Forum",
-    trappers: "TrapMasters",
     recruitment: "Recruitment",
     creators: "Trap Creators",
     settings: "Settings",
@@ -381,8 +371,6 @@ const translations = {
     sound: "Website sound",
     soundOn: "ON",
     soundOff: "OFF",
-    trappersTitle: "ACTIVE TRAPMASTERS",
-    noTrappers: "No active TrapMasters found yet.",
     adminPanel: "SUBMISSIONS PANEL",
     sender: "Sender",
     status: "Status",
@@ -479,8 +467,6 @@ export default function Home() {
   const [announcementSending, setAnnouncementSending] = useState(false);
   const [announcementMessage, setAnnouncementMessage] = useState("");
 
-  const [trappers, setTrappers] = useState<Trapmaster[]>([]);
-  const [trappersLoading, setTrappersLoading] = useState(false);
 
   const [ticketSubject, setTicketSubject] = useState("");
   const [ticketCategory, setTicketCategory] = useState("other");
@@ -705,18 +691,6 @@ export default function Home() {
     setAnnouncementsLoading(false);
   }, [supabase]);
 
-  const loadTrappers = useCallback(async () => {
-    setTrappersLoading(true);
-
-    const { data, error } = await supabase.rpc("get_trapmasters");
-
-    if (!error) {
-      setTrappers((data ?? []) as Trapmaster[]);
-    }
-
-    setTrappersLoading(false);
-  }, [supabase]);
-
   // Zgłoszenia dla administratorów.
   const loadAdminSubmissions = useCallback(async () => {
     if (!isAdmin) return;
@@ -758,7 +732,6 @@ export default function Home() {
     const frame = window.requestAnimationFrame(() => {
       if (activeTab === "forum") void loadForum();
       if (activeTab === "announcements") void loadAnnouncements();
-      if (activeTab === "trappers") void loadTrappers();
       if (
         (activeTab === "support-admin" || activeTab === "recruitment-admin") &&
         isAdmin
@@ -772,7 +745,6 @@ export default function Home() {
     isAdmin,
     loadForum,
     loadAnnouncements,
-    loadTrappers,
     loadAdminSubmissions,
   ]);
 
@@ -1080,7 +1052,6 @@ export default function Home() {
     { id: "forum", label: t.forum },
     { id: "updates", label: "Aktualizacje" },
     { id: "announcements", label: "Ogłoszenia" },
-    { id: "trappers", label: t.trappers },
     { id: "help", label: t.help },
     { id: "recruitment", label: t.recruitment },
     { id: "creators", label: t.creators },
@@ -1256,14 +1227,14 @@ export default function Home() {
               </div>
             </section>
 
-            {/* FREE COMMUNITY PLATFORM */}
+            {/* COMMUNITY PLATFORM */}
             <section id="oferta" className="mx-auto max-w-6xl px-6 py-24 text-center">
-              <p className="mb-3 font-bold tracking-[0.3em] text-emerald-300">TRAPMASTERS · 100% FREE</p>
-              <h2 className="text-4xl font-black md:text-5xl">{language === "en" ? "Everything is free" : "Wszystko jest darmowe"}</h2>
+              <p className="mb-3 font-bold tracking-[0.3em] text-emerald-300">TRAPMASTERS</p>
+              <h2 className="text-4xl font-black md:text-5xl">{language === "en" ? "The whole library is open" : "Cała biblioteka stoi otworem"}</h2>
               <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-white/75">
                 {language === "en"
-                  ? "Browse and download every published trap schematic for free. No paid plans, premium packages, discount codes or point shop."
-                  : "Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego."}
+                  ? "Browse and download every published trap schematic, rate traps and see who builds the best ones."
+                  : "Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze."}
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <a href="/update-1" className="rounded-xl bg-purple-600 px-7 py-4 font-bold">{language === "en" ? "Browse traps" : "Przeglądaj trapy"}</a>
@@ -1532,50 +1503,7 @@ export default function Home() {
             {/* NOWE FUNKCJE — ZINTEGROWANE ZE STARYM INTERFEJSEM */}
             {activeTab === "community" && <div className="overflow-hidden rounded-3xl border border-purple-300/20 bg-background"><CommunityPage /></div>}
             {/* TRAPMASTERZY */}
-            {activeTab === "trappers" && (
-              <div className="rounded-3xl border border-purple-400/30 bg-black/70 p-6 backdrop-blur-md md:p-10">
-                <h3 className="text-3xl font-black text-purple-200">
-                  {t.trappersTitle}
-                </h3>
-                <p className="mt-3 text-sm text-white/60">
-                  {language === "pl"
-                    ? "Lista kont posiadających aktywny dostęp do narzędzia."
-                    : "Accounts with active access to the tool."}
-                </p>
-
-                {trappersLoading ? (
-                  <p className="mt-8 text-white/60">{t.loading}</p>
-                ) : trappers.length === 0 ? (
-                  <p className="mt-8 rounded-xl border border-white/10 bg-black/40 p-6 text-white/60">
-                    {t.noTrappers}
-                  </p>
-                ) : (
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {trappers.map((trapper, index) => (
-                      <div
-                        key={`${trapper.display_name}-${index}`}
-                        className="rounded-2xl border border-purple-400/25 bg-panel p-6"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-950 text-3xl">🧑‍💻</div>
-                          <div className="min-w-0">
-                            <h4 className="truncate font-black text-purple-200">
-                              {trapper.display_name}
-                            </h4>
-                            <p className="mt-1 text-xs text-white/60">
-                              {trapper.access_type}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="mt-5 text-xs text-white/50">
-                          {t.expires}: {formatDate(trapper.expires_at, language)}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+            
 
             {/* POMOC */}
             {activeTab === "help" && (

@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|TNT-veld
+Cztery w rzędzie|Vier op een rij
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Leg vier van je blokken op een rij. Blokken vallen als zand naar beneden.
+Cztery w rzędzie: najwięcej punktów|Vier op een rij: meeste punten
+Kolumna|Kolom
+Twój ruch|Jouw beurt
+Bot myśli…|De bot denkt na…
+Wygrana!|Gewonnen!
+Przegrana|Verloren
+Remis|Gelijkspel
+Do pobierania potrzebne jest tylko konto.|Je hebt alleen een account nodig om te downloaden.
+Do pobierania plików i schematów załóż konto.|Maak een account om te downloaden.
+Trapy i schematy Minecraft.|Minecraft-vallen en schematics.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Minecraft-vallen en schematics op één plek. Je hebt alleen een account nodig.
+PRZEGLĄDAJ TRAPY|VALLEN BEKIJKEN
+Zakładasz konto.|Maak een account.
+Cała biblioteka stoi otworem|De hele bibliotheek is open
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Bekijk en download alle schematics, beoordeel vallen en ontdek wie de beste bouwt.
+100 aur, śladów, skrzydeł i koron.|100 aura's, sporen, vleugels en kronen.
+Nick konta (wymagany)|Accountnaam (verplicht)
+Tak zobaczą Cię inni|Zo zien anderen je
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Anderen zien alleen je nick. Je e-mail ziet alleen het team.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Eigen plaatje van dit personage (alleen jij ziet het)
+Usuń obrazek|Plaatje verwijderen
+Nie udało się wczytać obrazka.|Het plaatje kon niet worden geladen.
 Lampy redstone|Redstonelampen
 Gry|Spellen
 Łatwy|Makkelijk
@@ -9,8 +32,6 @@ Trudny|Moeilijk
 Ty|Jij
 Remisy|Gelijk
 Nowa gra|Nieuw spel
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Open alle vakjes zonder TNT. Het getal zegt hoeveel TNT ernaast ligt.
-Flaga|Vlag
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Onthoud de volgorde van de lampen en herhaal die. Elke ronde komt er een bij.
 Lampa|Lamp
 Runda|Ronde
@@ -23,7 +44,6 @@ Włączony|Aan
 Wyłączony|Uit
 Każda postać mówi po swojemu i poleca inne trapy.|Elk personage praat op zijn eigen manier en raadt andere vallen aan.
 Kółko i krzyżyk: najwięcej punktów|Boter-kaas-en-eieren: meeste punten
-Pole TNT: najwięcej wygranych|TNT-veld: meeste overwinningen
 Lampy redstone: najdłuższa seria|Redstonelampen: langste reeks
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|De lijst met beste beoordelingen houdt rekening met het aantal stemmen, dus één tien is niet genoeg. Bij boter-kaas-en-eieren levert winst 1, 2 of 5 punten op, afhankelijk van het niveau. Tijd telt alleen als het tabblad op het scherm open is.
 O mnie|Over mij
@@ -43,7 +63,6 @@ Najnowsze posty|Nieuwste berichten
 Zaloguj się, aby dodać wpis.|Log in om te plaatsen.
 Wysłano pomyślnie!|Verzonden!
 Inne|Overig
-Za darmo|Gratis
 Pobierasz schematic i trapujesz go!|Download de schematic en vang ze!
 Hasła nie są identyczne.|Wachtwoorden komen niet overeen.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account gemaakt! Bevestig via e-mail.
@@ -204,9 +223,7 @@ Czat twórców|Makerschat
 Zaloguj się|Inloggen
 Zaloguj się / Załóż konto|Inloggen / Registreren
 Trapy i schematy|Vallen en schematics
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Alles gratis. Je hebt alleen een account nodig.
 Przeglądasz jako gość|Je kijkt als gast
-Do pobierania plików i schematów załóż darmowe konto.|Maak een gratis account om te downloaden.
 + Dodaj trap|+ Val toevoegen
 Biblioteka|Bibliotheek
 Backupy|Back-ups
@@ -239,7 +256,6 @@ Kolor nagłówków|Kleur van koppen
 Czcionka|Lettertype
 Rozmiar tekstu|Tekstgrootte
 Personalizuj konto|Account aanpassen
-Wszystko jest darmowe|Alles is gratis
 Przeglądaj trapy|Bekijk vallen
 Forum|Forum
 Aktualizacje|Updates
@@ -276,13 +292,10 @@ Zobacz trapy|Bekijk vallen
 Spróbuj ponownie|Opnieuw proberen
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|JIJ GEEFT ITEMS. DE SITE TOONT VALLEN.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Kies de items van je doel en zie passende vallen.
-Zakładasz darmowe konto.|Maak een gratis account.
 Wybierasz itemy, które ma Twój cel.|Kies de items van je doel.
 Strona pokazuje pasujące trapy i ich opisy.|De site toont vallen met uitleg.
 OTWÓRZ TRAPMASTER|OPEN TRAPMASTER
 Otwórz TrapMaster|Open TrapMaster
-PRZEGLĄDAJ ZA DARMO|GRATIS BEKIJKEN
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft-vallen en schematics, helemaal gratis. Je hebt alleen een account nodig.
 WAŻNA INFORMACJA|BELANGRIJK
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Probleem met toegang of account? Schrijf het team.
 Temat zgłoszenia|Onderwerp
@@ -296,7 +309,6 @@ AKTUALIZACJE|UPDATES
 OGŁOSZENIA|AANKONDIGINGEN
 SPOŁECZNOŚĆ|COMMUNITY
 DOBÓR TRAPA|VALKIEZER
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Bekijk en download alle schematics gratis. Geen Premium.
 Rankingi społeczności|Ranglijsten
 Oceń stronę|Beoordeel de site
 Statystyki TrapMasters|TrapMasters-statistieken
@@ -355,7 +367,6 @@ Opublikowane trapy|Geplaatste vallen
 kopiuj IP|IP kopiëren
 Skopiowano!|Gekopieerd!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Onafhankelijk project, niet verbonden aan Mojang of Microsoft.
-Darmowe trapy i schematy Minecraft.|Gratis Minecraft-vallen en schematics.
 Ctrl + K — szybkie szukanie|Ctrl + K: snel zoeken
 Szukaj strony…|Pagina zoeken…
 Motyw kolorów|Kleurthema

@@ -42,7 +42,7 @@ const gothic = Cinzel({ variable: "--font-gothic", subsets: ["latin", "latin-ext
 
 export const metadata: Metadata = {
   title: "TRAPMASTERS",
-  description: "TRAPMASTERS - darmowe trapy i schematy Minecraft",
+  description: "TRAPMASTERS - trapy i schematy Minecraft",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0a0506" };

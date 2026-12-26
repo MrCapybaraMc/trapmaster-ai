@@ -9,9 +9,13 @@ export async function GET(request: Request) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!token || !url || !key) return Response.json({ error: "Zaloguj się, aby pobierać schematy." }, { status: 401 });
 
-  const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
   const { data, error } = await supabase.auth.getUser(token);
   if (error || !data.user) return Response.json({ error: "Zaloguj się, aby pobierać schematy." }, { status: 401 });
+
+  // A banned account still has a valid session, so the database decides.
+  const { data: allowed } = await supabase.rpc("has_trapmaster_access");
+  if (allowed !== true) return Response.json({ error: "To konto nie ma dostępu." }, { status: 403 });
 
   // Only names from the fixed list are ever read from disk.
   const file = new URL(request.url).searchParams.get("file");

@@ -161,12 +161,12 @@ export default function TrapLibraryPage() {
       <div className="mx-auto max-w-4xl">
         <TopBar active="/update-1" />
         <h1 className="text-4xl font-black">Trapy i schematy</h1>
-        <p className="mt-2 mb-6 text-white/70">Wszystko za darmo. Do pobierania potrzebne jest tylko konto.</p>
+        <p className="mt-2 mb-6 text-white/70">Do pobierania potrzebne jest tylko konto.</p>
 
         {userId === null && <p>Sprawdzanie konta…</p>}
         {userId === "" && (
           <div className="tm-panel mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
-            <p><strong className="block">Przeglądasz jako gość</strong><span className="text-sm text-white/60">Do pobierania plików i schematów załóż darmowe konto.</span></p>
+            <p><strong className="block">Przeglądasz jako gość</strong><span className="text-sm text-white/60">Do pobierania plików i schematów załóż konto.</span></p>
             <a href="/login" className="tm-btn">Zaloguj się / Załóż konto</a>
           </div>
         )}

@@ -1,23 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { createClient } from "../lib/supabase/client";
-import { Pixels } from "./LampLever";
-import { LampFace } from "./LampLever";
+import { LampFace, Pixels } from "./LampLever";
 
 // Three small games against the chat bot. Accounts play against the database, so
 // a place in the rankings is a real one; guests play right here in the browser.
-export type Game = "ttt" | "mines" | "lamps";
+export type Game = "ttt" | "four" | "lamps";
 export type Result = "win" | "lose" | "draw";
 type Play = { db: ReturnType<typeof createClient>; ranked: boolean; tr: (text: string) => string; onEnd: (result: Result) => void; onError: (text: string) => void };
 
-export const GAMES: [Game, string, string][] = [["ttt", "❌", "Kółko i krzyżyk"], ["mines", "🧨", "Pole TNT"], ["lamps", "💡", "Lampy redstone"]];
+export const GAMES: [Game, string, string][] = [["ttt", "❌", "Kółko i krzyżyk"], ["four", "🟥", "Cztery w rzędzie"], ["lamps", "💡", "Lampy redstone"]];
+
+// The end of every game looks the same.
+const WORDS = { win: "Wygrana!", lose: "Przegrana", draw: "Remis" };
+function Verdict({ result, tr, onAgain }: { result: Result; tr: Play["tr"]; onAgain: () => void }) {
+  return <div className="tm-result" data-result={result} role="status"><strong>{tr(WORDS[result])}</strong><button type="button" className="tm-btn" onClick={onAgain}>{tr("Nowa gra")}</button></div>;
+}
+function Levels({ points, level, locked, tr, onPick }: { points: readonly number[]; level: number; locked: boolean; tr: Play["tr"]; onPick: (level: number) => void }) {
+  return <div className="flex flex-wrap gap-1">{LEVELS.map((name, i) => <button key={name} type="button" className="tm-chip !text-[11px]" aria-pressed={level === i} disabled={locked} onClick={() => onPick(i)}>{tr(name)} <span className="tm-num">+{points[i]}</span></button>)}</div>;
+}
 
 // Tic tac toe -------------------------------------------------------------------
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const lineOf = (board: string[]) => LINES.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
 const free = (board: string[]) => board.flatMap((v, i) => (v ? [] : [i]));
-const LEVELS = [["Łatwy", 1], ["Średni", 2], ["Trudny", 5]] as const;
+const LEVELS = ["Łatwy", "Średni", "Trudny"] as const;
 const SLIP = [0.6, 0.2, 0];
 
 function reply(board: string[], level: number) {
@@ -83,83 +91,105 @@ function TicTacToe({ db, ranked, tr, onEnd, onError }: Play) {
 
   return (
     <div className="grid gap-2">
-      <div className="flex flex-wrap gap-1">{LEVELS.map(([name, points], i) => <button key={name} type="button" className="tm-chip !text-[11px]" aria-pressed={level === i} disabled={busy || (!empty && !over)} onClick={() => void start(i)}>{tr(name)} <span className="tm-num">+{points}</span></button>)}</div>
+      <Levels points={[1, 2, 5]} level={level} locked={busy || (!empty && !over)} tr={tr} onPick={(i) => void start(i)} />
       <div className="tm-ttt" data-over={over || undefined}>
         {board.map((cell, i) => (
           <button key={i} type="button" aria-label={`${i + 1} ${cell}`} disabled={busy || over || !!cell} data-hit={line?.includes(i) || undefined} onClick={() => void move(i)}>
-            {cell && <span className="tm-mark"><Pixels rows={cell === "X" ? X_MARK : O_MARK} ink={MARK_INK} /></span>}
+            {cell ? <span className="tm-mark"><Pixels rows={cell === "X" ? X_MARK : O_MARK} ink={MARK_INK} /></span> : !over && <span className="tm-ghost-mark"><Pixels rows={X_MARK} ink={MARK_INK} /></span>}
           </button>
         ))}
       </div>
       <p className="text-xs opacity-80">{tr("Ty")} {tally[0]} · {tr("Remisy")} {tally[1]} · Bot {tally[2]}</p>
-      {over && <button type="button" className="tm-btn justify-self-start" onClick={() => void start()}>{tr("Nowa gra")}</button>}
+      {over && <Verdict result={line ? (board[line[0]] === "X" ? "win" : "lose") : "draw"} tr={tr} onAgain={() => void start()} />}
     </div>
   );
 }
 
-// TNT field ----------------------------------------------------------------------
-const SIDE = 6, BOMBS = 6, TILES = SIDE * SIDE;
-const near = (a: number, b: number) => Math.abs(Math.floor(a / SIDE) - Math.floor(b / SIDE)) <= 1 && Math.abs((a % SIDE) - (b % SIDE)) <= 1;
-const all = Array.from({ length: TILES }, (_, i) => i);
-const TNT = ["rRrrRrrR", "RrrRrrRr", "wwwwwwww", "wkkwkwkk", "wwkkwkkw", "wwwwwwww", "RrrRrrRr", "rRrrRrrR"];
-const TNT_INK = { r: "#c62a18", R: "#e8513c", w: "#f1ece6", k: "#2a1b18" };
-const FLAG = [".kr.....", ".krrr...", ".krrrrr.", ".krrr...", ".kr.....", ".k......", ".k......", "kkk....."];
-const COUNT_COLORS = ["", "#7cc7ff", "#7fe38b", "#ff8a7a", "#c79bff", "#ffb35c", "#5fe3e0", "#fff", "#bbb"];
+// Four in a row -------------------------------------------------------------------
+// Blocks of redstone against blocks of diamond. They fall to the bottom like sand.
+const COLS = 7, ROWS = 6, EMPTY = "-".repeat(COLS * ROWS);
+const LINES4 = Array.from({ length: COLS * ROWS }, (_, c) => c).flatMap((c) => [1, COLS, COLS + 1, COLS - 1].flatMap((step) => {
+  const x = c % COLS, fits = (step === 1 || c < COLS * 3) && (step === COLS || (step === COLS - 1 ? x >= 3 : x <= 3));
+  return fits ? [[c, c + step, c + 2 * step, c + 3 * step]] : [];
+}));
+const drop = (board: string, col: number, side: string) => {
+  for (let row = ROWS - 1; row >= 0; row--) { const at = row * COLS + col; if (board[at] === "-") return board.slice(0, at) + side + board.slice(at + 1); }
+  return "";
+};
+// Lines that hold exactly this many blocks of one side and nothing else.
+const linesWith = (board: string, side: string, need: number) => LINES4.filter((l) => l.filter((i) => board[i] === side).length === need && l.filter((i) => board[i] === "-").length === 4 - need);
+const wins = (board: string, side: string) => !!board && linesWith(board, side, 4).length > 0;
+const SLIP4 = [0.45, 0.12, 0];
+const columns = Array.from({ length: COLS }, (_, i) => i);
 
-function Mines({ db, ranked, tr, onEnd, onError }: Play) {
-  const [board, setBoard] = useState("#".repeat(TILES));
-  const [flags, setFlags] = useState<number[]>([]);
-  const [flagging, setFlagging] = useState(false);
-  const [over, setOver] = useState<"" | Result>("");
+function replyFour(board: string, level: number) {
+  const sloppy = Math.random() < SLIP4[level];
+  const scored = columns.flatMap((c) => {
+    const next = drop(board, c, "O");
+    if (!next) return [];
+    if (sloppy) return [[Math.random(), next] as const];
+    const opens = columns.filter((n) => wins(drop(next, n, "X"), "X")).length;
+    const score = Math.random() + 3 - Math.abs(c - 3) + 5 * linesWith(next, "O", 3).length + linesWith(next, "O", 2).length - 4 * linesWith(next, "X", 3).length
+      + (wins(next, "O") ? 100000 : 0) + (wins(drop(board, c, "X"), "X") ? 10000 : 0) - 1000 * opens;
+    return [[score, next] as const];
+  });
+  return scored.sort((a, b) => b[0] - a[0])[0]?.[1] ?? board;
+}
+
+const RED_BLOCK = ["pppppppd", "pRRrRRRd", "pRrRRrRd", "pRRRrRRd", "prRRRRrd", "pRRrRRRd", "pRrRRrRd", "dddddddd"];
+const GEM_BLOCK = ["pppppppd", "pwRRRRRd", "pRRRRwRd", "pRRRwRRd", "pRRwRRrd", "pRwRRRrd", "pRRRRrrd", "dddddddd"];
+const RED_INK = { p: "#ff8a70", R: "#d8301c", r: "#a81c0e", d: "#6d0f07" };
+const GEM_INK = { p: "#c2fff6", w: "#e9fffb", R: "#4fe0d2", r: "#2fb9ae", d: "#13756e" };
+
+function Four({ db, ranked, tr, onEnd, onError }: Play) {
+  const [board, setBoard] = useState(EMPTY);
+  const [level, setLevel] = useState(1);
   const [busy, setBusy] = useState(false);
-  const mines = useRef<number[]>([]);
-  const ready = useRef(false);
+  const [ready, setReady] = useState(false);
+  const [over, setOver] = useState<"" | Result>("");
+  const [tally, setTally] = useState([0, 0, 0]);
+  const line = over === "win" || over === "lose" ? linesWith(board, over === "win" ? "X" : "O", 4).flat() : [];
 
-  function start() { setBoard("#".repeat(TILES)); setFlags([]); setOver(""); setFlagging(false); mines.current = []; ready.current = false; }
-  const flag = (i: number) => { if (!over && board[i] === "#") setFlags(flags.includes(i) ? flags.filter((f) => f !== i) : [...flags, i]); };
-
-  function local(cell: number): { board: string; result: "" | Result } {
-    if (!mines.current.length) mines.current = all.filter((i) => !near(i, cell)).sort(() => Math.random() - 0.5).slice(0, BOMBS);
-    const count = (i: number) => mines.current.filter((m) => near(m, i)).length;
-    const opened = new Set(all.filter((i) => board[i] !== "#"));
-    const lost = mines.current.includes(cell);
-    const todo = lost ? [] : [cell];
-    while (todo.length) { const at = todo.pop()!; if (opened.has(at)) continue; opened.add(at); if (!count(at)) todo.push(...all.filter((i) => near(i, at) && !opened.has(i))); }
-    const result = lost ? "lose" : opened.size === TILES - BOMBS ? "win" : "";
-    return { result, board: all.map((i) => (result && mines.current.includes(i) ? "*" : opened.has(i) ? String(count(i)) : "#")).join("") };
+  function start(next = level) { setLevel(next); setBoard(EMPTY); setOver(""); setReady(false); }
+  function settle(next: string, result: "" | Result) {
+    setBoard(next);
+    setBusy(false);
+    if (!result) return;
+    setOver(result);
+    setTally(([w, d, l]) => [w + +(result === "win"), d + +(result === "draw"), l + +(result === "lose")]);
+    onEnd(result);
   }
-
-  async function step(cell: number) {
-    if (flagging) { flag(cell); return; }
-    if (busy || over || board[cell] !== "#" || flags.includes(cell)) return;
-    let answer: { board: string; result: "" | Result };
-    if (ranked) {
-      setBusy(true);
-      if (!ready.current) { await db.rpc("tm_mines_play", { p_cell: null }); ready.current = true; }
-      const { data, error } = await db.rpc("tm_mines_play", { p_cell: cell });
-      setBusy(false);
-      if (error || !data) { onError(error?.message ?? "?"); return; }
-      answer = data as typeof answer;
-    } else answer = local(cell);
-    setBoard(answer.board);
-    if (answer.result) { setOver(answer.result); onEnd(answer.result); }
+  async function move(col: number) {
+    const next = drop(board, col, "X");
+    if (busy || over || !next) return;
+    setBusy(true);
+    setBoard(next);
+    if (!ranked) {
+      if (wins(next, "X")) { settle(next, "win"); return; }
+      // The reply waits until the player's block has landed.
+      window.setTimeout(() => { const after = replyFour(next, level); settle(after, wins(after, "O") ? "lose" : after.includes("-") ? "" : "draw"); }, 480);
+      return;
+    }
+    if (!ready) { const { error } = await db.rpc("tm_four_play", { p_col: null, p_level: level }); if (error) { setBusy(false); setBoard(board); onError(error.message); return; } setReady(true); }
+    const { data, error } = await db.rpc("tm_four_play", { p_col: col });
+    if (error || !data) { setBusy(false); setBoard(board); onError(error?.message ?? "?"); return; }
+    const answer = data as { board: string; result: "" | Result };
+    settle(answer.board, answer.result);
   }
 
   return (
     <div className="grid gap-2">
-      <p className="text-xs opacity-80">{tr("Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.")}</p>
-      <div className="tm-mines" data-over={over || undefined}>
-        {[...board].map((cell, i) => (
-          <button key={i} type="button" data-cell={cell === "#" ? "closed" : cell === "*" ? "tnt" : "open"} aria-label={`${i + 1}: ${cell === "#" ? (flags.includes(i) ? "flag" : "?") : cell}`} onClick={() => void step(i)} onContextMenu={(e) => { e.preventDefault(); flag(i); }} style={{ color: COUNT_COLORS[Number(cell)] }}>
-            {cell === "*" ? <Pixels rows={TNT} ink={TNT_INK} /> : cell === "#" ? flags.includes(i) && <Pixels rows={FLAG} ink={{ k: "#3a2413", r: "#ff5a41" }} /> : cell === "0" ? "" : cell}
+      <Levels points={[1, 3, 6]} level={level} locked={busy || (board !== EMPTY && !over)} tr={tr} onPick={start} />
+      <p className="text-xs opacity-80">{tr("Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.")}</p>
+      <div className="tm-four" data-over={over || undefined}>
+        {columns.map((col) => (
+          <button key={col} type="button" aria-label={`${tr("Kolumna")} ${col + 1}`} disabled={busy || !!over || board[col] !== "-"} onClick={() => void move(col)}>
+            {Array.from({ length: ROWS }, (_, row) => { const at = row * COLS + col, cell = board[at]; return <span key={row} data-hit={line.includes(at) || undefined}>{cell !== "-" && <b style={{ "--fall": row + 1 } as CSSProperties}><Pixels rows={cell === "X" ? RED_BLOCK : GEM_BLOCK} ink={cell === "X" ? RED_INK : GEM_INK} /></b>}</span>; })}
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="tm-chip" aria-pressed={flagging} disabled={!!over} onClick={() => setFlagging(!flagging)}>🚩 {tr("Flaga")}</button>
-        <span className="text-xs opacity-80">TNT: {BOMBS - flags.length}</span>
-        {over && <button type="button" className="tm-btn" onClick={start}>{tr("Nowa gra")}</button>}
-      </div>
+      <p className="text-xs opacity-80">{tr("Ty")} {tally[0]} · {tr("Remisy")} {tally[1]} · Bot {tally[2]}{!over && <> · {busy ? tr("Bot myśli…") : tr("Twój ruch")}</>}</p>
+      {over && <Verdict result={over} tr={tr} onAgain={() => start()} />}
     </div>
   );
 }
@@ -211,7 +241,9 @@ function Lamps({ db, ranked, tr, onEnd, onError }: Play) {
     const { data, error } = await db.rpc("tm_lamps_play", { p_answer: null });
     setBusy(false);
     if (error || !data) { setOver(true); onError(error?.message ?? "?"); return; }
-    show((data as { seq: string }).seq);
+    const first = data as { seq: string; best?: number };
+    setBest(Math.max(best, first.best ?? 0));
+    show(first.seq);
   }
   function lose() { note(0, true); setOver(true); onEnd("lose"); }
 
@@ -242,12 +274,13 @@ function Lamps({ db, ranked, tr, onEnd, onError }: Play) {
       <div className="tm-lamps" data-busy={showing || busy || over || undefined}>
         {[0, 1, 2, 3].map((key) => <button key={key} type="button" data-quiet aria-label={`${tr("Lampa")} ${key + 1}`} data-lit={lit === key || undefined} onClick={() => void press(key)}><span style={{ filter: TINTS[key] }}><LampFace lit={lit === key} /></span></button>)}
       </div>
-      <p className="text-xs opacity-80">{tr("Runda")} {round} · {tr("Rekord")} {best}{!over && <> · {showing ? tr("Patrz…") : `${typed.length}/${seq.length}`}</>}</p>
+      <p className="text-xs opacity-80">{tr("Runda")} {round} · {tr("Rekord")} {best}{!over && <> · {showing ? tr("Patrz…") : tr("Twój ruch")}</>}</p>
+      <div className="tm-steps" aria-hidden="true">{[...seq].map((_, i) => <i key={i} data-on={i < typed.length || undefined} />)}</div>
       {over && <button type="button" className="tm-btn justify-self-start" disabled={busy} onClick={() => void start()}>{seq ? tr("Nowa gra") : "Start"}</button>}
     </div>
   );
 }
 
 export default function BotGames({ game, ...play }: Play & { game: Game }) {
-  return game === "ttt" ? <TicTacToe {...play} /> : game === "mines" ? <Mines {...play} /> : <Lamps {...play} />;
+  return game === "ttt" ? <TicTacToe {...play} /> : game === "four" ? <Four {...play} /> : <Lamps {...play} />;
 }

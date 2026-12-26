@@ -50,6 +50,7 @@ Deno.serve(async (req: Request) => {
     if (deleteError) return json({ error: deleteError.message }, 400);
     return json({ message: "Konto użytkownika zostało trwale usunięte." });
   } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "Nieoczekiwany błąd serwera." }, 500);
+    console.error(error);
+    return json({ error: "Nieoczekiwany błąd serwera." }, 500);
   }
 });

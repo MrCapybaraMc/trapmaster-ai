@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Câmp de TNT
+Cztery w rzędzie|Patru în linie
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Aliniază patru dintre blocurile tale. Blocurile cad ca nisipul.
+Cztery w rzędzie: najwięcej punktów|Patru în linie: cele mai multe puncte
+Kolumna|Coloana
+Twój ruch|E rândul tău
+Bot myśli…|Botul se gândește…
+Wygrana!|Ai câștigat!
+Przegrana|Ai pierdut
+Remis|Remiză
+Do pobierania potrzebne jest tylko konto.|Pentru descărcare ai nevoie doar de cont.
+Do pobierania plików i schematów załóż konto.|Creează un cont ca să descarci.
+Trapy i schematy Minecraft.|Capcane și scheme Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Capcane și scheme Minecraft într-un singur loc. Ai nevoie doar de cont.
+PRZEGLĄDAJ TRAPY|VEZI CAPCANELE
+Zakładasz konto.|Creează un cont.
+Cała biblioteka stoi otworem|Toată biblioteca este deschisă
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Vezi și descarcă toate schemele, notează capcanele și află cine le construiește pe cele mai bune.
+100 aur, śladów, skrzydeł i koron.|100 de aure, urme, aripi și coroane.
+Nick konta (wymagany)|Nickul contului (obligatoriu)
+Tak zobaczą Cię inni|Așa te vor vedea ceilalți
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Ceilalți văd doar nickul. E-mailul tău îl vede doar administrația.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Imaginea ta pentru acest personaj (o vezi doar tu)
+Usuń obrazek|Șterge imaginea
+Nie udało się wczytać obrazka.|Imaginea nu a putut fi încărcată.
 Lampy redstone|Lămpi de redstone
 Gry|Jocuri
 Łatwy|Ușor
@@ -9,8 +32,6 @@ Trudny|Greu
 Ty|Tu
 Remisy|Remize
 Nowa gra|Joc nou
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Deschide toate pătratele fără TNT. Numărul arată cât TNT este alături.
-Flaga|Steag
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Ține minte ordinea lămpilor și repet-o. La fiecare rundă se adaugă una.
 Lampa|Lampă
 Runda|Runda
@@ -23,7 +44,6 @@ Włączony|Pornit
 Wyłączony|Oprit
 Każda postać mówi po swojemu i poleca inne trapy.|Fiecare personaj vorbește în felul lui și recomandă alte capcane.
 Kółko i krzyżyk: najwięcej punktów|X și 0: cele mai multe puncte
-Pole TNT: najwięcej wygranych|Câmp de TNT: cele mai multe victorii
 Lampy redstone: najdłuższa seria|Lămpi de redstone: cea mai lungă serie
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Clasamentul celor mai bune note ține cont de numărul de voturi, deci un singur zece nu ajunge. La X și 0 o victorie aduce 1, 2 sau 5 puncte, în funcție de nivel. Timpul contează doar cu fila deschisă pe ecran.
 O mnie|Despre mine
@@ -43,7 +63,6 @@ Najnowsze posty|Ultimele postări
 Zaloguj się, aby dodać wpis.|Conectează-te ca să postezi.
 Wysłano pomyślnie!|Trimis!
 Inne|Altele
-Za darmo|Gratuit
 Pobierasz schematic i trapujesz go!|Descarcă schema și prinde-l!
 Hasła nie są identyczne.|Parolele nu coincid.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Cont creat! Confirmă din e-mail.
@@ -204,9 +223,7 @@ Czat twórców|Chat creatori
 Zaloguj się|Conectare
 Zaloguj się / Załóż konto|Conectare / Înregistrare
 Trapy i schematy|Capcane și scheme
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Totul e gratuit. Pentru descărcare ai nevoie doar de cont.
 Przeglądasz jako gość|Navighezi ca vizitator
-Do pobierania plików i schematów załóż darmowe konto.|Creează un cont gratuit ca să descarci.
 + Dodaj trap|+ Adaugă capcană
 Biblioteka|Bibliotecă
 Backupy|Copii de rezervă
@@ -239,7 +256,6 @@ Kolor nagłówków|Culoarea titlurilor
 Czcionka|Font
 Rozmiar tekstu|Mărimea textului
 Personalizuj konto|Personalizează contul
-Wszystko jest darmowe|Totul e gratuit
 Przeglądaj trapy|Vezi capcanele
 Forum|Forum
 Aktualizacje|Actualizări
@@ -276,13 +292,10 @@ Zobacz trapy|Vezi capcanele
 Spróbuj ponownie|Încearcă din nou
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TU DAI ITEMELE. SITE-UL ARATĂ CAPCANELE.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Alege itemele țintei și vezi capcanele potrivite.
-Zakładasz darmowe konto.|Creează un cont gratuit.
 Wybierasz itemy, które ma Twój cel.|Alege itemele țintei.
 Strona pokazuje pasujące trapy i ich opisy.|Site-ul arată capcanele și descrierile.
 OTWÓRZ TRAPMASTER|DESCHIDE TRAPMASTER
 Otwórz TrapMaster|Deschide TrapMaster
-PRZEGLĄDAJ ZA DARMO|VEZI GRATUIT
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Capcane și scheme Minecraft gratuite. Ai nevoie doar de cont.
 WAŻNA INFORMACJA|IMPORTANT
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Probleme cu accesul sau contul? Scrie echipei.
 Temat zgłoszenia|Subiect
@@ -296,7 +309,6 @@ AKTUALIZACJE|ACTUALIZĂRI
 OGŁOSZENIA|ANUNȚURI
 SPOŁECZNOŚĆ|COMUNITATE
 DOBÓR TRAPA|ALEGEREA CAPCANEI
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Toate schemele gratuit. Fără Premium sau coduri.
 Rankingi społeczności|Clasamente
 Oceń stronę|Notează site-ul
 Statystyki TrapMasters|Statistici TrapMasters
@@ -355,7 +367,6 @@ Opublikowane trapy|Capcane publicate
 kopiuj IP|copiază IP
 Skopiowano!|Copiat!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Proiect independent, fără legătură cu Mojang sau Microsoft.
-Darmowe trapy i schematy Minecraft.|Capcane și scheme Minecraft gratuite.
 Ctrl + K — szybkie szukanie|Ctrl + K: căutare rapidă
 Szukaj strony…|Caută pagina…
 Motyw kolorów|Temă de culori

@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Campo de TNT
+Cztery w rzędzie|Cuatro en raya
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Alinea cuatro de tus bloques. Los bloques caen como la arena.
+Cztery w rzędzie: najwięcej punktów|Cuatro en raya: más puntos
+Kolumna|Columna
+Twój ruch|Tu turno
+Bot myśli…|El bot está pensando…
+Wygrana!|¡Has ganado!
+Przegrana|Has perdido
+Remis|Empate
+Do pobierania potrzebne jest tylko konto.|Solo necesitas una cuenta para descargar.
+Do pobierania plików i schematów załóż konto.|Crea una cuenta para descargar archivos.
+Trapy i schematy Minecraft.|Trampas y esquemas de Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Trampas y esquemas de Minecraft en un solo lugar. Solo necesitas una cuenta para descargar.
+PRZEGLĄDAJ TRAPY|VER TRAMPAS
+Zakładasz konto.|Crea una cuenta.
+Cała biblioteka stoi otworem|Toda la biblioteca está abierta
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Mira y descarga todos los esquemas, valora trampas y descubre quién construye las mejores.
+100 aur, śladów, skrzydeł i koron.|100 auras, estelas, alas y coronas.
+Nick konta (wymagany)|Nick de la cuenta (obligatorio)
+Tak zobaczą Cię inni|Así te verán los demás
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Los demás solo ven tu nick. Tu correo solo lo ve la administración.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Tu propia imagen de este personaje (solo la ves tú)
+Usuń obrazek|Quitar la imagen
+Nie udało się wczytać obrazka.|No se pudo cargar la imagen.
 Lampy redstone|Lámparas de redstone
 Gry|Juegos
 Łatwy|Fácil
@@ -9,8 +32,6 @@ Trudny|Difícil
 Ty|Tú
 Remisy|Empates
 Nowa gra|Nueva partida
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Descubre todas las casillas sin TNT. El número indica cuánta TNT hay al lado.
-Flaga|Bandera
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memoriza el orden de las lámparas y repítelo. Cada ronda se añade una.
 Lampa|Lámpara
 Runda|Ronda
@@ -21,7 +42,6 @@ Ranking|Clasificación
 Charakter postaci|Carácter del personaje
 Każda postać mówi po swojemu i poleca inne trapy.|Cada personaje habla a su manera y recomienda otras trampas.
 Kółko i krzyżyk: najwięcej punktów|Tres en raya: más puntos
-Pole TNT: najwięcej wygranych|Campo de TNT: más victorias
 Lampy redstone: najdłuższa seria|Lámparas de redstone: racha más larga
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La lista de mejor valoradas tiene en cuenta el número de votos, así que un solo diez no basta. En tres en raya una victoria da 1, 2 o 5 puntos según el nivel. El tiempo cuenta solo con la pestaña abierta en pantalla.
 // One line per interface string: pl|es
@@ -87,13 +107,10 @@ Spróbuj ponownie|Reintentar
 Błąd uruchamiania strony|Error al iniciar el sitio
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TÚ PONES LOS OBJETOS. LA WEB MUESTRA LAS TRAMPAS.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Elige los objetos del objetivo y verás las trampas adecuadas.
-Zakładasz darmowe konto.|Crea una cuenta gratis.
 Wybierasz itemy, które ma Twój cel.|Elige los objetos del objetivo.
 Strona pokazuje pasujące trapy i ich opisy.|La web muestra las trampas y sus descripciones.
 OTWÓRZ TRAPMASTER|ABRIR TRAPMASTER
 Otwórz TrapMaster|Abrir TrapMaster
-PRZEGLĄDAJ ZA DARMO|VER GRATIS
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Trampas y esquemas de Minecraft totalmente gratis. Solo necesitas cuenta para descargar.
 WAŻNA INFORMACJA|IMPORTANTE
 TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS es un proyecto independiente de la comunidad.
 Minecraft jest znakiem towarowym Mojang Studios.|Minecraft es una marca de Mojang Studios.
@@ -133,7 +150,6 @@ AKTUALIZACJE|NOVEDADES
 OGŁOSZENIA|ANUNCIOS
 SPOŁECZNOŚĆ|COMUNIDAD
 DOBÓR TRAPA|SELECTOR DE TRAMPAS
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Mira y descarga todos los esquemas gratis. Sin pagos ni Premium.
 Rankingi społeczności|Clasificaciones
 Oceń stronę|Valora la web
 Statystyki TrapMasters|Estadísticas de TrapMasters
@@ -265,7 +281,6 @@ Wyloguj|Salir
 kopiuj IP|copiar IP
 Skopiowano!|¡Copiado!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Proyecto independiente, sin relación con Mojang ni Microsoft.
-Darmowe trapy i schematy Minecraft.|Trampas y esquemas de Minecraft gratis.
 Ctrl + K — szybkie szukanie|Ctrl + K — búsqueda rápida
 Szukaj strony…|Buscar página…
 Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|SMP Lifesteal polaco. Matas, robas el corazón y descansas con un capibara.
@@ -280,7 +295,6 @@ Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Al abrir, to
 Karnet|Pase
 150 poziomów i 750 zadań z nagrodami.|150 niveles y 750 misiones con premios.
 Kosmetyki|Cosméticos
-100 aur, śladów, skrzydeł i koron, większość za darmo.|100 auras, estelas, alas y coronas, casi todo gratis.
 KING tygodnia|REY de la semana
 Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|El jugador más activo. No se puede comprar.
 Aktualne rankingi, sklep i regulamin są na stronie serwera.|Clasificaciones, tienda y normas en la web del servidor.
@@ -337,9 +351,7 @@ Czat twórców|Chat de creadores
 Zaloguj się|Iniciar sesión
 Zaloguj się / Załóż konto|Entrar / Registrarse
 Trapy i schematy|Trampas y esquemas
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Todo gratis. Solo necesitas una cuenta para descargar.
 Przeglądasz jako gość|Navegas como invitado
-Do pobierania plików i schematów załóż darmowe konto.|Crea una cuenta gratis para descargar archivos.
 + Dodaj trap|+ Añadir trampa
 Biblioteka|Biblioteca
 Backupy|Copias
@@ -374,7 +386,6 @@ Czcionka|Fuente
 Rozmiar tekstu|Tamaño del texto
 Personalizuj konto|Personalizar cuenta
 100% ZA DARMO|100% GRATIS
-Wszystko jest darmowe|Todo es gratis
 Przeglądaj trapy|Ver trampas
 Forum|Foro
 Aktualizacje|Novedades
@@ -397,7 +408,6 @@ Najnowsze posty|Últimas publicaciones
 Zaloguj się, aby dodać wpis.|Inicia sesión para publicar.
 Wysłano pomyślnie!|¡Enviado!
 Inne|Otro
-Za darmo|Gratis
 Pobierasz schematic i trapujesz go!|¡Descarga el esquema y a atrapar!
 Hasła nie są identyczne.|Las contraseñas no coinciden.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|¡Cuenta creada! Confírmala en tu correo.

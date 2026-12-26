@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|TNT pole
+Cztery w rzędzie|Čtyři v řadě
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Slož čtyři své bloky do řady. Bloky padají dolů jako písek.
+Cztery w rzędzie: najwięcej punktów|Čtyři v řadě: nejvíc bodů
+Kolumna|Sloupec
+Twój ruch|Jsi na tahu
+Bot myśli…|Bot přemýšlí…
+Wygrana!|Výhra!
+Przegrana|Prohra
+Remis|Remíza
+Do pobierania potrzebne jest tylko konto.|Ke stažení stačí účet.
+Do pobierania plików i schematów załóż konto.|Pro stahování si založ účet.
+Trapy i schematy Minecraft.|Minecraft pasti a schémata.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Minecraft pasti a schémata na jednom místě. Ke stažení stačí účet.
+PRZEGLĄDAJ TRAPY|PROCHÁZET PASTI
+Zakładasz konto.|Založ si účet.
+Cała biblioteka stoi otworem|Celá knihovna je otevřená
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Prohlížej a stahuj všechna schémata, hodnoť pasti a zjisti, kdo staví nejlepší.
+100 aur, śladów, skrzydeł i koron.|100 aur, stop, křídel a korun.
+Nick konta (wymagany)|Nick účtu (povinný)
+Tak zobaczą Cię inni|Tak tě uvidí ostatní
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Ostatní vidí jen nick. Tvůj e-mail vidí pouze administrace.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Vlastní obrázek této postavy (vidíš ho jen ty)
+Usuń obrazek|Odebrat obrázek
+Nie udało się wczytać obrazka.|Obrázek se nepodařilo načíst.
 Lampy redstone|Redstone lampy
 Gry|Hry
 Łatwy|Lehká
@@ -9,8 +32,6 @@ Trudny|Těžká
 Ty|Ty
 Remisy|Remízy
 Nowa gra|Nová hra
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Odkryj všechna pole bez TNT. Číslo říká, kolik TNT leží vedle.
-Flaga|Vlajka
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Zapamatuj si pořadí lamp a zopakuj ho. Každé kolo přibude jedna.
 Lampa|Lampa
 Runda|Kolo
@@ -23,7 +44,6 @@ Włączony|Zapnuto
 Wyłączony|Vypnuto
 Każda postać mówi po swojemu i poleca inne trapy.|Každá postava mluví po svém a doporučuje jiné pasti.
 Kółko i krzyżyk: najwięcej punktów|Piškvorky: nejvíc bodů
-Pole TNT: najwięcej wygranych|TNT pole: nejvíc výher
 Lampy redstone: najdłuższa seria|Redstone lampy: nejdelší série
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Žebříček nejlepších hodnocení počítá s počtem hlasů, takže jedna desítka nestačí. V piškvorkách dává výhra 1, 2 nebo 5 bodů podle obtížnosti. Čas se počítá, jen když je karta otevřená na obrazovce.
 O mnie|O mně
@@ -43,7 +63,6 @@ Najnowsze posty|Nejnovější příspěvky
 Zaloguj się, aby dodać wpis.|Pro přidání se přihlas.
 Wysłano pomyślnie!|Odesláno!
 Inne|Jiné
-Za darmo|Zdarma
 Pobierasz schematic i trapujesz go!|Stáhni schematic a chytej!
 Hasła nie są identyczne.|Hesla se neshodují.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Účet vytvořen! Potvrď e-mail.
@@ -204,9 +223,7 @@ Czat twórców|Chat tvůrců
 Zaloguj się|Přihlásit se
 Zaloguj się / Załóż konto|Přihlášení / Registrace
 Trapy i schematy|Pasti a schémata
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Všechno zdarma. Ke stažení stačí účet.
 Przeglądasz jako gość|Prohlížíš jako host
-Do pobierania plików i schematów załóż darmowe konto.|Pro stahování si založ účet zdarma.
 + Dodaj trap|+ Přidat past
 Biblioteka|Knihovna
 Backupy|Zálohy
@@ -239,7 +256,6 @@ Kolor nagłówków|Barva nadpisů
 Czcionka|Písmo
 Rozmiar tekstu|Velikost textu
 Personalizuj konto|Přizpůsobit účet
-Wszystko jest darmowe|Všechno je zdarma
 Przeglądaj trapy|Procházet pasti
 Forum|Fórum
 Aktualizacje|Aktualizace
@@ -276,13 +292,10 @@ Zobacz trapy|Zobrazit pasti
 Spróbuj ponownie|Zkusit znovu
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TY ZADÁŠ ITEMY. WEB UKÁŽE PASTI.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Vyber itemy cíle a web ukáže vhodné pasti.
-Zakładasz darmowe konto.|Založ si účet zdarma.
 Wybierasz itemy, które ma Twój cel.|Vyber itemy svého cíle.
 Strona pokazuje pasujące trapy i ich opisy.|Web ukáže pasti s popisem.
 OTWÓRZ TRAPMASTER|OTEVŘÍT TRAPMASTER
 Otwórz TrapMaster|Otevřít TrapMaster
-PRZEGLĄDAJ ZA DARMO|PROCHÁZET ZDARMA
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft pasti a schémata úplně zdarma. Ke stažení stačí účet.
 WAŻNA INFORMACJA|DŮLEŽITÉ
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problém s přístupem nebo účtem? Napiš vedení.
 Temat zgłoszenia|Předmět
@@ -296,7 +309,6 @@ AKTUALIZACJE|AKTUALIZACE
 OGŁOSZENIA|OZNÁMENÍ
 SPOŁECZNOŚĆ|KOMUNITA
 DOBÓR TRAPA|VÝBĚR PASTI
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Všechna schémata zdarma. Žádné Premium ani kódy.
 Rankingi społeczności|Žebříčky komunity
 Oceń stronę|Ohodnoť web
 Statystyki TrapMasters|Statistiky TrapMasters
@@ -355,7 +367,6 @@ Opublikowane trapy|Zveřejněné pasti
 kopiuj IP|kopírovat IP
 Skopiowano!|Zkopírováno!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Nezávislý projekt, nespojený s Mojang ani Microsoft.
-Darmowe trapy i schematy Minecraft.|Minecraft pasti a schémata zdarma.
 Ctrl + K — szybkie szukanie|Ctrl + K: rychlé hledání
 Szukaj strony…|Hledat stránku…
 Motyw kolorów|Barevný motiv

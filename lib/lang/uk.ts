@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Поле TNT
+Cztery w rzędzie|Чотири в ряд
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Постав чотири свої блоки в лінію. Блоки падають униз, як пісок.
+Cztery w rzędzie: najwięcej punktów|Чотири в ряд: найбільше очок
+Kolumna|Стовпець
+Twój ruch|Твій хід
+Bot myśli…|Бот думає…
+Wygrana!|Перемога!
+Przegrana|Поразка
+Remis|Нічия
+Do pobierania potrzebne jest tylko konto.|Акаунт потрібен лише для завантаження.
+Do pobierania plików i schematów załóż konto.|Створіть акаунт, щоб завантажувати файли.
+Trapy i schematy Minecraft.|Пастки та схеми Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Пастки та схеми Minecraft в одному місці. Акаунт потрібен лише для завантаження.
+PRZEGLĄDAJ TRAPY|ДИВИТИСЯ ПАСТКИ
+Zakładasz konto.|Створіть акаунт.
+Cała biblioteka stoi otworem|Уся бібліотека відкрита
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Переглядай і завантажуй усі схеми, оцінюй пастки та дізнавайся, хто будує найкращі.
+100 aur, śladów, skrzydeł i koron.|100 аур, слідів, крил і корон.
+Nick konta (wymagany)|Нік акаунта (обов'язково)
+Tak zobaczą Cię inni|Так тебе бачитимуть інші
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Інші бачать лише нік. Твою пошту бачить тільки адміністрація.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Власна картинка цього персонажа (бачиш лише ти)
+Usuń obrazek|Прибрати картинку
+Nie udało się wczytać obrazka.|Не вдалося завантажити картинку.
 Lampy redstone|Лампи з редстоуну
 Gry|Ігри
 Łatwy|Легко
@@ -9,8 +32,6 @@ Trudny|Важко
 Ty|Ти
 Remisy|Нічиї
 Nowa gra|Нова гра
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Відкрий усі плитки без TNT. Число показує, скільки TNT поруч.
-Flaga|Прапорець
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Запам'ятай порядок ламп і повтори його. Щораунду додається одна.
 Lampa|Лампа
 Runda|Раунд
@@ -21,7 +42,6 @@ Ranking|Рейтинг
 Charakter postaci|Характер персонажа
 Każda postać mówi po swojemu i poleca inne trapy.|Кожен персонаж говорить по-своєму й радить інші пастки.
 Kółko i krzyżyk: najwięcej punktów|Хрестики-нулики: найбільше очок
-Pole TNT: najwięcej wygranych|Поле TNT: найбільше перемог
 Lampy redstone: najdłuższa seria|Лампи з редстоуну: найдовша серія
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Рейтинг найкращих оцінок враховує кількість голосів, тож однієї десятки замало. У хрестиках-нуликах перемога дає 1, 2 або 5 очок залежно від рівня. Час рахується лише тоді, коли вкладка відкрита на екрані.
 // One line per interface string: pl|uk
@@ -87,13 +107,10 @@ Spróbuj ponownie|Спробувати ще раз
 Błąd uruchamiania strony|Помилка запуску сайту
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|ВИ ВКАЗУЄТЕ ПРЕДМЕТИ. САЙТ ПОКАЗУЄ ПАСТКИ.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Оберіть предмети цілі, і сайт покаже відповідні пастки.
-Zakładasz darmowe konto.|Створіть безкоштовний акаунт.
 Wybierasz itemy, które ma Twój cel.|Оберіть предмети цілі.
 Strona pokazuje pasujące trapy i ich opisy.|Сайт показує пастки та їхні описи.
 OTWÓRZ TRAPMASTER|ВІДКРИТИ TRAPMASTER
 Otwórz TrapMaster|Відкрити TrapMaster
-PRZEGLĄDAJ ZA DARMO|ДИВИТИСЯ БЕЗКОШТОВНО
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Пастки та схеми Minecraft безкоштовно. Акаунт потрібен лише для завантаження.
 WAŻNA INFORMACJA|ВАЖЛИВО
 TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS — незалежний проєкт спільноти.
 Minecraft jest znakiem towarowym Mojang Studios.|Minecraft — торгова марка Mojang Studios.
@@ -133,7 +150,6 @@ AKTUALIZACJE|ОНОВЛЕННЯ
 OGŁOSZENIA|ОГОЛОШЕННЯ
 SPOŁECZNOŚĆ|СПІЛЬНОТА
 DOBÓR TRAPA|ПІДБІР ПАСТКИ
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Усі схеми безкоштовно. Без платних пакетів і Premium.
 Rankingi społeczności|Рейтинги спільноти
 Oceń stronę|Оцінити сайт
 Statystyki TrapMasters|Статистика TrapMasters
@@ -265,7 +281,6 @@ Wyloguj|Вийти
 kopiuj IP|копіювати IP
 Skopiowano!|Скопійовано!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Незалежний проєкт, не пов'язаний з Mojang чи Microsoft.
-Darmowe trapy i schematy Minecraft.|Безкоштовні пастки та схеми Minecraft.
 Ctrl + K — szybkie szukanie|Ctrl + K — швидкий пошук
 Szukaj strony…|Пошук сторінки…
 Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|Польський Lifesteal SMP. Забирайте серця та відпочивайте з капібарою.
@@ -280,7 +295,6 @@ Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Найшви
 Karnet|Перепустка
 150 poziomów i 750 zadań z nagrodami.|150 рівнів і 750 завдань.
 Kosmetyki|Косметика
-100 aur, śladów, skrzydeł i koron, większość za darmo.|100 аур, крил і корон, здебільшого безкоштовно.
 KING tygodnia|КОРОЛЬ тижня
 Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|Найактивніший гравець тижня. Купити не можна.
 Aktualne rankingi, sklep i regulamin są na stronie serwera.|Рейтинги, магазин і правила — на сайті сервера.
@@ -337,9 +351,7 @@ Czat twórców|Чат авторів
 Zaloguj się|Увійти
 Zaloguj się / Załóż konto|Увійти / Зареєструватися
 Trapy i schematy|Пастки та схеми
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Усе безкоштовно. Акаунт потрібен лише для завантаження.
 Przeglądasz jako gość|Ви переглядаєте як гість
-Do pobierania plików i schematów załóż darmowe konto.|Створіть безкоштовний акаунт, щоб завантажувати файли.
 + Dodaj trap|+ Додати пастку
 Biblioteka|Бібліотека
 Backupy|Резервні
@@ -374,7 +386,6 @@ Czcionka|Шрифт
 Rozmiar tekstu|Розмір тексту
 Personalizuj konto|Налаштувати акаунт
 100% ZA DARMO|100% БЕЗКОШТОВНО
-Wszystko jest darmowe|Усе безкоштовно
 Przeglądaj trapy|Переглянути пастки
 Forum|Форум
 Aktualizacje|Оновлення
@@ -397,7 +408,6 @@ Najnowsze posty|Останні дописи
 Zaloguj się, aby dodać wpis.|Увійдіть, щоб писати.
 Wysłano pomyślnie!|Надіслано!
 Inne|Інше
-Za darmo|Безкоштовно
 Pobierasz schematic i trapujesz go!|Завантажуй схему й лови!
 Hasła nie są identyczne.|Паролі не збігаються.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Акаунт створено! Підтвердіть поштою.

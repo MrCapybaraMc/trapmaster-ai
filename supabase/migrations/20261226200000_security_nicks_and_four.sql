@@ -18,6 +18,7 @@ begin
 end;
 $$;
 -- Not used by the site, and more talkative than the functions that replaced them.
+revoke all on function public.get_trapmasters() from public, anon, authenticated;
 revoke all on function public.tm_public_leaderboards() from public, anon, authenticated;
 revoke all on function public.tm_notify_roles(text[],text,text,text,text) from public, anon, authenticated;
 revoke all on function public.tm_ttt_play(integer) from public, anon, authenticated;
@@ -142,7 +143,7 @@ $$;
 revoke all on function public.create_forum_post(text) from public, anon;
 grant execute on function public.create_forum_post(text) to authenticated;
 
-create or replace function public.track_site_visit(p_session_id uuid, p_route text)
+create or replace function public.track_site_visit(p_session_id uuid, p_route text default '/')
 returns boolean language plpgsql security definer set search_path = ''
 as $$
 begin

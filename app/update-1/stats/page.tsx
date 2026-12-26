@@ -6,10 +6,10 @@ import { skinHead } from "@/lib/socials";
 import { createClient } from "@/lib/supabase/client";
 
 type Row = { name: string; mc: string | null; value: number; n: number | null };
-type Unit = "count" | "time" | "score" | "wins" | "points" | "rounds";
+type Unit = "count" | "time" | "score" | "points" | "rounds";
 const GROUPS: [string, [string, string, Unit][]][] = [
   ["Gracze", [["p_downloads", "Najwięcej pobranych trapów", "count"], ["p_time", "Najwięcej czasu na stronie", "time"], ["p_bot", "Najwięcej wiadomości do Zapadka", "count"]]],
-  ["Gry", [["p_ttt", "Kółko i krzyżyk: najwięcej punktów", "points"], ["p_mines", "Pole TNT: najwięcej wygranych", "wins"], ["p_lamps", "Lampy redstone: najdłuższa seria", "rounds"]]],
+  ["Gry", [["p_ttt", "Kółko i krzyżyk: najwięcej punktów", "points"], ["p_four", "Cztery w rzędzie: najwięcej punktów", "points"], ["p_lamps", "Lampy redstone: najdłuższa seria", "rounds"]]],
   ["Trapy", [["t_best", "Najlepiej oceniane", "score"], ["t_rated", "Najczęściej oceniane", "count"], ["t_downloads", "Najczęściej pobierane", "count"], ["t_searched", "Najczęściej wyszukiwane", "count"]]],
   ["Trap Creators", [["c_traps", "Najwięcej wstawionych trapów", "count"], ["c_downloads", "Najwięcej pobrań", "count"], ["c_best", "Najlepsze opinie o twórcy", "score"], ["c_trap_best", "Najlepiej oceniane trapy twórcy", "score"]]],
 ];
@@ -20,7 +20,6 @@ function show(row: Row, unit: Unit) {
   if (unit === "score") return `${Number(row.value).toFixed(1)}/10 (${row.n})`;
   if (unit === "points") return `${row.value} (${row.n} W)`;
   if (unit === "rounds") return String(row.value);
-  if (unit === "wins") return `${row.value} / ${row.n}`;
   return String(row.value);
 }
 

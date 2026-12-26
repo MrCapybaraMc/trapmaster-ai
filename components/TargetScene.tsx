@@ -71,39 +71,29 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
       glint.magFilter = glint.minFilter = THREE.LinearFilter;
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.34 : 0.3, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.3 : 0.26, depthWrite: false });
     }
     const metal = armor === "netherite" ? "netherite" : "diamond";
+    // The sizes are those of the game: one pixel around the body, half of it for the
+    // leggings, which lie under the chestplate and the boots.
     const wear = (part: THREE.Group, piece: Piece, size: [number, number, number], grow: number, y: number) => {
       const geometry = new THREE.BoxGeometry(size[0] + grow, size[1] + grow, size[2] + grow);
-      const mesh = new THREE.Mesh(geometry, armorMaterials(metal, piece, size));
+      const plates = armorMaterials(metal, piece, size);
+      const mesh = new THREE.Mesh(geometry, plates);
       mesh.position.y = y;
       part.add(mesh);
       if (!shine) return;
-      // The glint follows the metal; the open face of the helmet stays clear.
-      const none = new THREE.MeshBasicMaterial({ visible: false });
-      const layer = new THREE.Mesh(geometry, [shine, shine, shine, none, piece === "helmet" ? none : shine, shine]);
+      const own = shine;
+      const layer = new THREE.Mesh(geometry, plates.map((plate) => { const glow = own.clone(); glow.alphaMap = plate.userData.mask ?? null; glow.visible = !!plate.userData.mask; return glow; }));
       layer.position.y = y;
-      layer.scale.setScalar(1.01);
+      layer.scale.setScalar(1.008);
       part.add(layer);
     };
     wear(head, "helmet", [8, 8, 8], 2, 4);
-    wear(body, "belt", [8, 3, 4], 1, -4.6);
-    wear(body, "chest", [8, 11, 4], 2, 0.4);
-    // Raised plates over the armour, so it is not just a painted box.
-    const plate = (part: THREE.Group, size: [number, number, number], at: [number, number, number]) => {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), armorMaterials(metal, "trim", [4, 3, 4]));
-      mesh.position.set(...at);
-      part.add(mesh);
-    };
-    plate(head, [10.7, 1.5, 1.2], [0, 5, 4.9]);
-    plate(head, [1.6, 5.4, 1.1], [0, 7.4, 4.9]);
-    [-2.45, 2.45].forEach((x) => plate(body, [4.5, 4.4, 1], [x, 2, 3]));
-    plate(body, [2.6, 2.4, 0.8], [0, -4.6, 2.6]);
-    [rightArm, leftArm].forEach((part) => plate(part, [arm + 2.9, 2.3, 6.9], [0, 2.2, 0]));
-    [rightLeg, leftLeg].forEach((part) => { plate(part, [3.7, 2.7, 0.9], [0, -5.2, 2.5]); plate(part, [4.6, 2, 1.4], [0, -11.2, 3.1]); });
-    [rightArm, leftArm].forEach((part) => wear(part, "sleeve", [arm, 6, 4], 2, -1.1));
-    [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 8, 4], 0.9 + i * 0.04, -3.8); wear(part, "boot", [4, 5, 4], 1.8 + i * 0.05, -9.4); });
+    wear(body, "belt", [8, 12, 4], 1.02, 0);
+    wear(body, "chest", [8, 12, 4], 2, 0);
+    [rightArm, leftArm].forEach((part, i) => wear(part, "sleeve", [4, 12, 4], 1.96 - i * 0.03, -4));
+    [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 12, 4], 1 + i * 0.04, -6); wear(part, "boot", [4, 12, 4], 1.9 + i * 0.05, -6); });
   }
   return { root, head, rightArm, leftArm };
 }
@@ -228,9 +218,9 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) for (let z = z1; z <= z2; z++) put(x, y, z, color);
   };
 
-  // Flat spots under the target (0,0) and the pearl chamber (3,-3).
+  // Flat spots under the target (0,0) and the pearl chamber (4,-4).
   const housed = !!options.place && options.place !== "open";
-  const calm = (x: number, z: number) => Math.min(Math.hypot(x, z) - 1.6, options.puller ? Math.hypot(x - 3.6, z + 3.4) - 2.6 : 9, housed ? Math.hypot(x + 3, z + 3) - 2.4 : 9);
+  const calm = (x: number, z: number) => Math.min(Math.hypot(x, z) - 1.6, options.puller ? Math.hypot(x - 4, z + 4) - 2.9 : 9, housed ? Math.hypot(x + 3, z + 3) - 2.4 : 9);
   const height = (x: number, z: number) => {
     const free = Math.max(0, calm(x, z));
     // No hills between the camera and the player.
@@ -317,6 +307,18 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     }
   }
 
+  // The pearl chamber stands on the grid of blocks: soul sand in the floor, two blocks
+  // of water between logs and glass, and a wall behind it that holds the trapdoor.
+  if (options.puller) {
+    const log = "log:#7a5a34";
+    fill(2, 0, -5, 6, 4, -3, "");
+    fill(3, -1, -5, 5, -1, -3, "bricks");
+    put(2, -1, -3, "bricks"); put(4, -1, -4, "soulsand");
+    [[3, -5], [5, -5], [3, -3], [5, -3]].forEach(([x, z]) => fill(x, 0, z, x, 1, z, log));
+    fill(4, 0, -5, 4, 1, -5, "bricks");
+    fill(3, 2, -5, 5, 2, -5, "planks:#8a6237"); put(4, 2, -5, "glow");
+  }
+
   const solid = [...cubes.values()].filter(([, , , color]) => color);
   const dim = terrain === "underground" ? 0.78 : 1;
   const light = new THREE.Color(look.light).lerp(new THREE.Color("#ffffff"), 0.6).multiplyScalar(dim);
@@ -371,39 +373,35 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   // bubble column on soul sand; closing the trapdoor on top teleports the target.
   if (options.puller) {
     const chamber = new THREE.Group();
-    chamber.position.set(3.6 * B, 0, -3.4 * B);
-    const piece = (kind: string, size: [number, number, number], position: [number, number, number]) => { const mesh = slab(kind, size, position, light); chamber.add(mesh); return mesh; };
-    // A stone step, one block of soul sand, two blocks of water and a trapdoor.
-    piece("bricks", [48, 8, 48], [0, 4, 0]);
-    piece("polished", [20, 2, 20], [0, 9, 0]);
-    piece("soulsand", [16, 8, 16], [0, 12, 0]);
-    [[-21, -21], [21, -21], [-21, 21], [21, 21]].forEach(([x, z]) => { piece("log:#6b4a2a", [4, 50, 4], [x, 33, z]); piece("glow", [5, 6, 5], [x, 53, z]); });
-    [-21, 21].forEach((side) => { piece("planks:#7a5530", [38, 3, 3], [0, 55, side]); piece("planks:#7a5530", [3, 3, 38], [side, 55, 0]); });
-    // Around the trapdoor stands a frame of planks on the glass.
-    [-9.6, 9.6].forEach((side) => { piece("planks:#8a6237", [22, 3, 3], [0, 47, side]); piece("planks:#8a6237", [3, 3, 16], [side, 47, 0]); });
+    chamber.position.set(4 * B, 0, -4 * B);
     const flow = waterTexture(false);
-    flow.repeat.set(1, 2.1);
-    const column = new THREE.Mesh(new THREE.BoxGeometry(15, 32, 15), new THREE.MeshBasicMaterial({ map: flow, transparent: true, opacity: 0.55, depthWrite: false }));
-    column.position.y = 31.5;
+    flow.repeat.set(1, 2);
+    const column = new THREE.Mesh(new THREE.BoxGeometry(15.9, 31, 15.9), new THREE.MeshBasicMaterial({ map: flow, transparent: true, opacity: 0.58, depthWrite: false }));
+    column.position.y = 15.5;
     chamber.add(column);
-    const pane = paneTexture();
-    pane.wrapT = THREE.RepeatWrapping;
-    pane.repeat.set(1, 2);
-    const glass = new THREE.MeshBasicMaterial({ map: pane, transparent: true, opacity: 0.6, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false });
-    [[0, 8.5, 0], [0, -8.5, 0], [8.5, 0, Math.PI / 2], [-8.5, 0, Math.PI / 2]].forEach(([x, z, turn]) => { const sheet = new THREE.Mesh(new THREE.PlaneGeometry(17, 32), glass); sheet.position.set(x, 31, z); sheet.rotation.y = turn; chamber.add(sheet); });
+    const glass = new THREE.MeshBasicMaterial({ map: paneTexture(), color: light, transparent: true, opacity: 0.85, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false });
+    [[0, B], [B, 0], [-B, 0]].forEach(([x, z]) => [0, 1].forEach((level) => { const pane = new THREE.Mesh(new THREE.BoxGeometry(15.95, 15.95, 15.95), glass); pane.position.set(x, level * B + B / 2, z); chamber.add(pane); }));
+    // A lever on the log next to the friend.
+    const lever = new THREE.Group();
+    lever.position.set(-25.5, 24, B);
+    lever.add(slab("cobble", [3, 8, 6], [0, 0, 0], light));
+    const stick = new THREE.Group();
+    stick.add(slab("planks:#9c7443", [10, 2, 2], [-5, 0, 0], light));
+    lever.add(stick);
+    chamber.add(lever);
 
     const hatch = new THREE.Group();
-    hatch.position.set(0, 50, -8);
+    hatch.position.set(0, 33.5, -8);
     const wood = new THREE.MeshLambertMaterial({ map: hatchTexture(), alphaTest: 0.5, side: THREE.DoubleSide });
     const rim = new THREE.MeshLambertMaterial({ color: "#5a3f1f" });
-    const lid = new THREE.Mesh(new THREE.BoxGeometry(16, 2.6, 16), [rim, rim, wood, wood, rim, rim]);
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(16, 3, 16), [rim, rim, wood, wood, rim, rim]);
     lid.position.set(0, 0, 8);
     hatch.add(lid);
     chamber.add(hatch);
 
     const pearl = voxels(PEARL, PEARL_INK, 1.05, 1.6);
     chamber.add(pearl);
-    const bubbles = Array.from({ length: 12 }, (_, i) => { const bubble = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#e9faff", transparent: true, opacity: 0.85 })); bubble.position.set(((i * 5) % 12) - 5.5, 16, ((i * 7) % 12) - 5.5); chamber.add(bubble); return bubble; });
+    const bubbles = Array.from({ length: 12 }, (_, i) => { const bubble = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#e9faff", transparent: true, opacity: 0.85 })); bubble.position.set(((i * 5) % 12) - 5.5, 1, ((i * 7) % 12) - 5.5); chamber.add(bubble); return bubble; });
     // When the pearl breaks, the target is gone in a cloud of purple sparks.
     const sparks = Array.from({ length: 60 }, (_, i) => { const spark = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial({ color: ["#d58bff", "#9a3fe0", "#5c1f96"][i % 3] })); world.add(spark); return spark; });
     const CLOSE = 6000;
@@ -411,12 +409,13 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     engine.tick.push((time) => {
       const t = time % CYCLE;
       const shut = Math.min(1, Math.max(0, (t - CLOSE) / 180)) - Math.min(1, Math.max(0, (t - 9600) / 400));
-      hatch.rotation.x = -1.4 * (1 - shut);
+      hatch.rotation.x = -(Math.PI / 2) * (1 - shut);
+      stick.rotation.z = shut > 0.5 ? 0.7 : -0.7;
       flow.offset.y = -((time / 2600) % 1);
       pearl.visible = t < CLOSE + 180 || t > 10100;
-      pearl.position.y = 33 + Math.sin(time / 420) * 2.6;
+      pearl.position.y = 17 + Math.sin(time / 420) * 2.6;
       pearl.rotation.y = time / 1300;
-      bubbles.forEach((bubble, i) => { bubble.position.y = 16 + ((time / 45 + i * 3.1) % 30); });
+      bubbles.forEach((bubble, i) => { bubble.position.y = 1 + ((time / 45 + i * 3.1) % 29); });
       const age = (t - CLOSE - 150) / 1100;
       // Gone from the stand, and a moment later in front of the chamber.
       const moved = age > 0.12 && t < 10200;
@@ -436,8 +435,8 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     world.add(chamber);
 
     const friend = player(friendMap ?? map, friendMap ? false : slim, null, glints);
-    friend.root.position.set(3.6 * B - 17, 8, -3.4 * B + 5);
-    friend.root.rotation.y = 1.2;
+    friend.root.position.set(1.75 * B, 0, -2.9 * B);
+    friend.root.rotation.y = 1.1;
     friend.root.add(shadow(18));
     world.add(friend.root);
     engine.tick.push((time) => {
@@ -488,7 +487,7 @@ function clear(engine: Engine) {
     const mesh = item as THREE.Mesh;
     if (!mesh.isMesh) return;
     mesh.geometry.dispose();
-    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => { (material as THREE.MeshLambertMaterial).map?.dispose(); material.dispose(); });
+    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((material) => { (material as THREE.MeshLambertMaterial).map?.dispose(); (material as THREE.MeshBasicMaterial).alphaMap?.dispose(); material.dispose(); });
     if ((mesh as THREE.InstancedMesh).isInstancedMesh) (mesh as THREE.InstancedMesh).dispose();
   });
   engine.world.clear();

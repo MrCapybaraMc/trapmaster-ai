@@ -99,19 +99,14 @@ export const BOTS: Record<string, Bot> = {
     eyes: [[4, 5, 3, 3], [9, 5, 3, 3]],
   },
   trapper: {
-    name: "Traper", creator: true, pupil: "#1c120b", eyes: [[4, 6, 2, 2], [10, 6, 2, 2]],
-    rows: ["....llllllll....","..llGGGGGGGGgg..",".lGGGGGGGGGGGGg.",".lGGhhhhhhhhGGg.",".lGhhhhhhhhhhGg.",".lGhsssssssshGg.",".lGssssssssssGg.",".lGssssssssssGg.",".lGsssssnssssGg.",".lGbssssssssbGg.",".lGbbmmmmmmbbGg.",".lGbbbbbbbbbbGg.","..gGbbbbbbbbGg..",".RRRRRRRRRRRRRR.",".rrRRRRRRRRRRrr.","..ggGGGGGGRRgg.."],
-    ink: {"l":"#8ba35f","G":"#5f7540","g":"#3a4a26","h":"#4a2d1a","s":"#d79c70","n":"#b67a50","b":"#6b4329","m":"#a4573f","R":"#d23a26","r":"#8f2215"},
+    name: "Traper", creator: true, pupil: "#1c120b", eyes: [[4, 7, 2, 2], [10, 7, 2, 2]],
+    rows: ["....CCCCCCCC....","...CCccccccCC...","..CcccCggCcccd..","..cccccggccccd..",".lFlFFlFlFFlFFf.",".FFfFFFfFFfFFFf.",".FfSSSSSSSSSSfF.",".FfsssssssssSfF.",".FfsssssssssSfF.",".FfbsssnnsssbfF.",".FfbbbBBBBbbbfF.",".ffbbBmmmmBbbff.","..fbBbbbbbbBbf..",".RrbbBbBBbBbbrR.","RRkRbbBbbBbbRkRR","rRkRrkbbbbkrRkRr"],
+    ink: {"C":"#86a35a","c":"#64803f","d":"#43572b","g":"#d9dde4","l":"#c79a66","F":"#9a683c","f":"#643f20","s":"#dfa67b","S":"#b97b54","n":"#c4845a","b":"#7d4b28","B":"#54301a","m":"#8c3a2e","R":"#cf3524","r":"#8d2114","k":"#2a1512"},
   },
   warden: {
-    name: "Strażnik", creator: true, ink: "#3ff2ea",
-    body: [
-      [0, 1, 3, 6, "#0f4f5b"], [13, 1, 3, 6, "#0f4f5b"], [0, 1, 1, 4, "#29dfeb"], [15, 1, 1, 4, "#29dfeb"], [1, 6, 2, 2, "#0b343f"], [13, 6, 2, 2, "#0b343f"],
-      [2, 3, 12, 11, "#0f3d49"], [2, 3, 12, 1, "#17606e"], [13, 4, 1, 10, "#092a33"], ...spots("#17606e", [[4, 5], [9, 4], [11, 6], [3, 11]]),
-      [3, 10, 10, 3, "#071d24"], ...spots("#cfd9c8", [[4, 10], [6, 10], [8, 10], [10, 10], [5, 12], [7, 12], [9, 12], [11, 12]]),
-      [3, 14, 10, 2, "#0b343f"], [6, 14, 4, 2, "#29dfeb"], [7, 14, 2, 2, "#c9fdff"],
-    ],
-    eyes: [[4, 7, 2, 2], [10, 7, 2, 2]],
+    name: "Strażnik", creator: true, pupil: "#5ff8f2", eyes: [[4, 6, 2, 2], [10, 6, 2, 2]],
+    rows: ["C..............C","CT............TC","CTT..........TTC","TCT.LLLLLLLL.TCT","TCTLMMMMMMMMLTCT",".TTLMDMMMMDMLTT.","..TLMDDDDDDMLT..","...MDDDDDDDDM...","...MDDDDDDDDM...","...DkkkkkkkkD...","...DbkbkbkbkD...","...DkkkkkkkkD...","..MDDDDDDDDDDM..",".MMBkCkWWkCkBMM.",".MDBkCCWWCCkBDM.",".DDBkkCCCCkkBDD."],
+    ink: {"C":"#2fe3ea","T":"#0f6672","L":"#2a7f8c","M":"#17505d","D":"#0f3742","k":"#04141a","b":"#dfe3c8","B":"#aeb393","W":"#e2ffff"},
   },
   ender: {
     name: "Enderman", creator: true, ink: "#e07bff",
@@ -147,7 +142,9 @@ function pixelEyes(eyes: [number, number, number, number][], mood: Mood, ink: st
 }
 
 // "mine" is the head of the creator's own skin.
-export default function BotFace({ bot, mood = "idle", skin = "", className = "" }: { bot: string; mood?: Mood; skin?: string; className?: string }) {
+// "picture" is a file chosen by the user, kept only in their own browser.
+export default function BotFace({ bot, mood = "idle", skin = "", picture = "", className = "" }: { bot: string; mood?: Mood; skin?: string; picture?: string; className?: string }) {
+  if (bot === "soul" && picture.startsWith("data:image/")) return <img src={picture} alt="" className={`tm-bot rounded-lg ${className}`} data-mood={mood} />;
   if (bot === "mine" && /^[A-Za-z0-9_]{3,16}$/.test(skin)) return <img src={`https://mc-heads.net/head/${skin}/128`} alt="" className={`tm-bot ${className}`} data-mood={mood} />;
   const look = BOTS[bot] ?? BOTS.robot;
   if ("draw" in look) return <svg viewBox="1 1 118 118" className={`tm-bot ${className}`} data-mood={mood} data-bot={bot} aria-hidden="true">{look.draw(mood)}</svg>;

@@ -9,7 +9,7 @@ const FEATURES = [
   ["🦫", "Kapibary", "Oswajaj kapibary, które walczą u twojego boku."],
   ["📦", "Zrzuty", "Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy."],
   ["📖", "Karnet", "150 poziomów i 750 zadań z nagrodami."],
-  ["✨", "Kosmetyki", "100 aur, śladów, skrzydeł i koron, większość za darmo."],
+  ["✨", "Kosmetyki", "100 aur, śladów, skrzydeł i koron."],
   ["👑", "KING tygodnia", "Najaktywniejszy gracz tygodnia. Nie da się tego kupić."],
 ];
 

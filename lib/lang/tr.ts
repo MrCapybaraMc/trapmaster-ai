@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|TNT tarlası
+Cztery w rzędzie|Dörtlü sıra
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Dört bloğunu aynı sıraya diz. Bloklar kum gibi aşağı düşer.
+Cztery w rzędzie: najwięcej punktów|Dörtlü sıra: en çok puan
+Kolumna|Sütun
+Twój ruch|Sıra sende
+Bot myśli…|Bot düşünüyor…
+Wygrana!|Kazandın!
+Przegrana|Kaybettin
+Remis|Berabere
+Do pobierania potrzebne jest tylko konto.|İndirmek için sadece hesap gerekir.
+Do pobierania plików i schematów załóż konto.|Dosya indirmek için hesap aç.
+Trapy i schematy Minecraft.|Minecraft tuzakları ve şemaları.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Minecraft tuzakları ve şemaları tek yerde. İndirmek için sadece hesap gerekir.
+PRZEGLĄDAJ TRAPY|TUZAKLARA GÖZ AT
+Zakładasz konto.|Hesap aç.
+Cała biblioteka stoi otworem|Tüm kütüphane açık
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Tüm şemalara bak ve indir, tuzakları puanla ve en iyileri kimin yaptığını gör.
+100 aur, śladów, skrzydeł i koron.|100 aura, iz, kanat ve taç.
+Nick konta (wymagany)|Hesap adı (zorunlu)
+Tak zobaczą Cię inni|Diğerleri seni böyle görür
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Diğerleri yalnızca adını görür. E-postanı sadece yönetim görür.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Bu karakter için kendi resmin (yalnızca sen görürsün)
+Usuń obrazek|Resmi kaldır
+Nie udało się wczytać obrazka.|Resim yüklenemedi.
 Lampy redstone|Kızıltaş lambaları
 Gry|Oyunlar
 Łatwy|Kolay
@@ -9,8 +32,6 @@ Trudny|Zor
 Ty|Sen
 Remisy|Beraberlik
 Nowa gra|Yeni oyun
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|TNT olmayan tüm kareleri aç. Sayı, yanında kaç TNT olduğunu gösterir.
-Flaga|Bayrak
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Lambaların sırasını aklında tut ve tekrarla. Her turda bir tane eklenir.
 Lampa|Lamba
 Runda|Tur
@@ -23,7 +44,6 @@ Włączony|Açık
 Wyłączony|Kapalı
 Każda postać mówi po swojemu i poleca inne trapy.|Her karakter kendine göre konuşur ve farklı tuzaklar önerir.
 Kółko i krzyżyk: najwięcej punktów|XOX: en çok puan
-Pole TNT: najwięcej wygranych|TNT tarlası: en çok galibiyet
 Lampy redstone: najdłuższa seria|Kızıltaş lambaları: en uzun seri
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|En iyi puanlar sıralaması oy sayısını da hesaba katar, yani tek bir on yetmez. XOX'ta galibiyet seviyeye göre 1, 2 veya 5 puan verir. Süre yalnızca sekme ekranda açıkken sayılır.
 O mnie|Hakkımda
@@ -43,7 +63,6 @@ Najnowsze posty|Son gönderiler
 Zaloguj się, aby dodać wpis.|Yazmak için giriş yap.
 Wysłano pomyślnie!|Gönderildi!
 Inne|Diğer
-Za darmo|Ücretsiz
 Pobierasz schematic i trapujesz go!|Şemayı indir ve tuzağını kur!
 Hasła nie są identyczne.|Şifreler uyuşmuyor.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Hesap oluşturuldu! E-postanı onayla.
@@ -204,9 +223,7 @@ Czat twórców|Yapımcı sohbeti
 Zaloguj się|Giriş yap
 Zaloguj się / Załóż konto|Giriş yap / Kaydol
 Trapy i schematy|Tuzaklar ve şemalar
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Her şey ücretsiz. İndirmek için sadece hesap gerekir.
 Przeglądasz jako gość|Misafir olarak geziyorsun
-Do pobierania plików i schematów załóż darmowe konto.|Dosya indirmek için ücretsiz hesap aç.
 + Dodaj trap|+ Tuzak ekle
 Biblioteka|Kütüphane
 Backupy|Yedekler
@@ -239,7 +256,6 @@ Kolor nagłówków|Başlık rengi
 Czcionka|Yazı tipi
 Rozmiar tekstu|Metin boyutu
 Personalizuj konto|Hesabı özelleştir
-Wszystko jest darmowe|Her şey ücretsiz
 Przeglądaj trapy|Tuzaklara göz at
 Forum|Forum
 Aktualizacje|Güncellemeler
@@ -276,13 +292,10 @@ Zobacz trapy|Tuzakları gör
 Spróbuj ponownie|Tekrar dene
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|SEN EŞYALARI SEÇ. SİTE TUZAKLARI GÖSTERSİN.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Hedefinin eşyalarını seç, uygun tuzakları gör.
-Zakładasz darmowe konto.|Ücretsiz hesap aç.
 Wybierasz itemy, które ma Twój cel.|Hedefinin eşyalarını seç.
 Strona pokazuje pasujące trapy i ich opisy.|Site tuzakları açıklamalarıyla gösterir.
 OTWÓRZ TRAPMASTER|TRAPMASTER'I AÇ
 Otwórz TrapMaster|TrapMaster'ı aç
-PRZEGLĄDAJ ZA DARMO|ÜCRETSİZ GÖZ AT
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft tuzakları ve şemaları tamamen ücretsiz. İndirmek için sadece hesap gerekir.
 WAŻNA INFORMACJA|ÖNEMLİ
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Erişim veya hesap sorunu mu var? Ekibe yaz.
 Temat zgłoszenia|Konu
@@ -296,7 +309,6 @@ AKTUALIZACJE|GÜNCELLEMELER
 OGŁOSZENIA|DUYURULAR
 SPOŁECZNOŚĆ|TOPLULUK
 DOBÓR TRAPA|TUZAK SEÇİMİ
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Tüm şemalar ücretsiz. Premium veya kod yok.
 Rankingi społeczności|Topluluk sıralamaları
 Oceń stronę|Siteyi puanla
 Statystyki TrapMasters|TrapMasters istatistikleri
@@ -355,7 +367,6 @@ Opublikowane trapy|Yayınlanan tuzaklar
 kopiuj IP|IP'yi kopyala
 Skopiowano!|Kopyalandı!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Bağımsız proje, Mojang veya Microsoft ile ilgisi yok.
-Darmowe trapy i schematy Minecraft.|Ücretsiz Minecraft tuzakları ve şemaları.
 Ctrl + K — szybkie szukanie|Ctrl + K: hızlı arama
 Szukaj strony…|Sayfa ara…
 Motyw kolorów|Renk teması

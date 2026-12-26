@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
         <div>
           <p><Logo /></p>
-          <p className="mt-2">Darmowe trapy i schematy Minecraft.</p>
+          <p className="mt-2">Trapy i schematy Minecraft.</p>
           <p className="mt-2 text-xs text-white/45">Ctrl + K — szybkie szukanie</p>
         </div>
         <nav className="grid gap-1" aria-label="Strony">

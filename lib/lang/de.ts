@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|TNT-Feld
+Cztery w rzędzie|Vier gewinnt
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Bring vier deiner Blöcke in eine Reihe. Blöcke fallen wie Sand nach unten.
+Cztery w rzędzie: najwięcej punktów|Vier gewinnt: meiste Punkte
+Kolumna|Spalte
+Twój ruch|Du bist dran
+Bot myśli…|Der Bot denkt nach…
+Wygrana!|Gewonnen!
+Przegrana|Verloren
+Remis|Unentschieden
+Do pobierania potrzebne jest tylko konto.|Zum Herunterladen brauchst du nur ein Konto.
+Do pobierania plików i schematów załóż konto.|Erstelle ein Konto, um Dateien herunterzuladen.
+Trapy i schematy Minecraft.|Minecraft-Fallen und Schematics.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Minecraft-Fallen und Schematics an einem Ort. Zum Laden brauchst du nur ein Konto.
+PRZEGLĄDAJ TRAPY|FALLEN ANSEHEN
+Zakładasz konto.|Erstelle ein Konto.
+Cała biblioteka stoi otworem|Die ganze Bibliothek ist offen
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Sieh dir alle Schematics an, lade sie herunter, bewerte Fallen und finde die besten Erbauer.
+100 aur, śladów, skrzydeł i koron.|100 Auren, Spuren, Flügel und Kronen.
+Nick konta (wymagany)|Kontoname (Pflichtfeld)
+Tak zobaczą Cię inni|So sehen dich andere
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Andere sehen nur deinen Nick. Deine E-Mail sieht nur das Team.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Eigenes Bild dieser Figur (nur du siehst es)
+Usuń obrazek|Bild entfernen
+Nie udało się wczytać obrazka.|Das Bild konnte nicht geladen werden.
 Lampy redstone|Redstone-Lampen
 Gry|Spiele
 Łatwy|Leicht
@@ -9,8 +32,6 @@ Trudny|Schwer
 Ty|Du
 Remisy|Unentschieden
 Nowa gra|Neues Spiel
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Öffne alle Felder ohne TNT. Die Zahl zeigt, wie viel TNT daneben liegt.
-Flaga|Flagge
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Merke dir die Reihenfolge der Lampen und wiederhole sie. Jede Runde kommt eine dazu.
 Lampa|Lampe
 Runda|Runde
@@ -21,7 +42,6 @@ Ranking|Rangliste
 Charakter postaci|Charakter der Figur
 Każda postać mówi po swojemu i poleca inne trapy.|Jede Figur spricht auf ihre Art und empfiehlt andere Fallen.
 Kółko i krzyżyk: najwięcej punktów|Tic-Tac-Toe: meiste Punkte
-Pole TNT: najwięcej wygranych|TNT-Feld: meiste Siege
 Lampy redstone: najdłuższa seria|Redstone-Lampen: längste Serie
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Die Bestenliste berücksichtigt die Zahl der Stimmen, eine einzelne Zehn reicht also nicht. Bei Tic-Tac-Toe gibt ein Sieg je nach Stufe 1, 2 oder 5 Punkte. Zeit zählt nur, wenn der Tab auf dem Bildschirm offen ist.
 // One line per interface string: pl|de
@@ -87,13 +107,10 @@ Spróbuj ponownie|Erneut versuchen
 Błąd uruchamiania strony|Fehler beim Starten
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|DU GIBST ITEMS AN. DIE SEITE ZEIGT PASSENDE FALLEN.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Wähle die Items deines Ziels und die Seite zeigt passende Fallen.
-Zakładasz darmowe konto.|Erstelle ein kostenloses Konto.
 Wybierasz itemy, które ma Twój cel.|Wähle die Items deines Ziels.
 Strona pokazuje pasujące trapy i ich opisy.|Die Seite zeigt passende Fallen mit Beschreibung.
 OTWÓRZ TRAPMASTER|TRAPMASTER ÖFFNEN
 Otwórz TrapMaster|TrapMaster öffnen
-PRZEGLĄDAJ ZA DARMO|KOSTENLOS ANSEHEN
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft-Fallen und Schematics, komplett kostenlos. Zum Laden brauchst du ein Konto.
 WAŻNA INFORMACJA|WICHTIG
 TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS ist ein unabhängiges Community-Projekt.
 Minecraft jest znakiem towarowym Mojang Studios.|Minecraft ist eine Marke von Mojang Studios.
@@ -133,7 +150,6 @@ AKTUALIZACJE|UPDATES
 OGŁOSZENIA|ANKÜNDIGUNGEN
 SPOŁECZNOŚĆ|COMMUNITY
 DOBÓR TRAPA|FALLENWAHL
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Alle Schematics kostenlos ansehen und laden. Kein Premium, keine Codes.
 Rankingi społeczności|Community-Ranglisten
 Oceń stronę|Seite bewerten
 Statystyki TrapMasters|TrapMasters-Statistiken
@@ -265,7 +281,6 @@ Wyloguj|Abmelden
 kopiuj IP|IP kopieren
 Skopiowano!|Kopiert!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Unabhängiges Projekt, nicht mit Mojang oder Microsoft verbunden.
-Darmowe trapy i schematy Minecraft.|Kostenlose Minecraft-Fallen und Schematics.
 Ctrl + K — szybkie szukanie|Ctrl + K — Schnellsuche
 Szukaj strony…|Seite suchen…
 Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|Polnischer Lifesteal-SMP. Töte, nimm das Herz und entspann mit einem Capybara.
@@ -280,7 +295,6 @@ Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Beim Öffnen
 Karnet|Pass
 150 poziomów i 750 zadań z nagrodami.|150 Stufen und 750 Aufgaben mit Belohnungen.
 Kosmetyki|Kosmetik
-100 aur, śladów, skrzydeł i koron, większość za darmo.|100 Auren, Spuren, Flügel und Kronen, meist gratis.
 KING tygodnia|KING der Woche
 Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|Der aktivste Spieler der Woche. Nicht käuflich.
 Aktualne rankingi, sklep i regulamin są na stronie serwera.|Ranglisten, Shop und Regeln auf der Serverseite.
@@ -337,9 +351,7 @@ Czat twórców|Creator-Chat
 Zaloguj się|Anmelden
 Zaloguj się / Załóż konto|Anmelden / Registrieren
 Trapy i schematy|Fallen und Schematics
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Alles kostenlos. Zum Herunterladen brauchst du nur ein Konto.
 Przeglądasz jako gość|Du surfst als Gast
-Do pobierania plików i schematów załóż darmowe konto.|Erstelle ein kostenloses Konto, um Dateien herunterzuladen.
 + Dodaj trap|+ Falle hinzufügen
 Biblioteka|Bibliothek
 Backupy|Backups
@@ -374,7 +386,6 @@ Czcionka|Schriftart
 Rozmiar tekstu|Textgröße
 Personalizuj konto|Konto anpassen
 100% ZA DARMO|100% KOSTENLOS
-Wszystko jest darmowe|Alles ist kostenlos
 Przeglądaj trapy|Fallen ansehen
 Forum|Forum
 Aktualizacje|Updates
@@ -397,7 +408,6 @@ Najnowsze posty|Neueste Beiträge
 Zaloguj się, aby dodać wpis.|Zum Posten anmelden.
 Wysłano pomyślnie!|Gesendet!
 Inne|Andere
-Za darmo|Kostenlos
 Pobierasz schematic i trapujesz go!|Schematic laden und Falle bauen!
 Hasła nie są identyczne.|Die Passwörter stimmen nicht überein.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Konto erstellt! Bestätige es per E-Mail.

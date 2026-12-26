@@ -24,23 +24,26 @@ export default function AccountPage() {
   const [favorites, setFavorites] = useState<Named[]>([]);
   const [downloads, setDownloads] = useState<Named[]>([]);
   const [usesPuller, setUsesPuller] = useState(false);
+  const [staff, setStaff] = useState(false);
   const [message, setMessage] = useState("");
 
   const load = useCallback(async () => {
     const { data: auth } = await db.auth.getUser();
     setUser(auth.user);
     if (!auth.user) return;
-    const [{ data: row, error }, { data: favs }, { data: got }, { data: settings }] = await Promise.all([
+    const [{ data: row, error }, { data: favs }, { data: got }, { data: settings }, { data: isStaff }] = await Promise.all([
       db.from("profiles").select("nickname,bio,minecraft_nick,accent,banner,favorite_armor,avatar_url").eq("user_id", auth.user.id).maybeSingle(),
       db.from("trap_favorites").select("traps(id,title)"),
       db.from("tm_download_events").select("traps(id,title)").eq("user_id", auth.user.id).order("downloaded_at", { ascending: false }).limit(20),
       db.from("tm_user_settings").select("uses_puller").eq("user_id", auth.user.id).maybeSingle(),
+      db.rpc("tm_has_role", { p_roles: ["admin", "headadmin", "owner"] }),
     ]);
     if (error) setMessage("Nie udało się wczytać profilu: " + error.message);
     if (row) setProfile({ ...EMPTY, ...row, nickname: row.nickname ?? "", minecraft_nick: row.minecraft_nick ?? "" });
     setFavorites(titles(favs));
     setDownloads(titles(got));
     setUsesPuller(settings?.uses_puller ?? false);
+    setStaff(isStaff === true);
   }, [db]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -94,7 +97,7 @@ export default function AccountPage() {
             <div className="flex flex-wrap items-end gap-4 p-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={profile.avatar_url ?? (mc ? `https://mc-heads.net/avatar/${mc}/96` : "/skins/zenek.png")} alt="" className="-mt-16 h-24 w-24 rounded-2xl border-4 border-red-600 bg-black object-cover" />
-              <div><h1 className="text-3xl font-black">{profile.nickname || "Gracz"}</h1><p className="text-sm text-white/50">{user.email}</p></div>
+              <div><h1 className="text-3xl font-black">{profile.nickname || "Gracz"}</h1>{staff && <p data-noedit className="text-sm text-white/50">{user.email}</p>}</div>
               <p className="w-full whitespace-pre-wrap text-white/80">{profile.bio}</p>
               {profile.favorite_armor && <span className="tm-chip">Ulubiona zbroja: {profile.favorite_armor}</span>}
             </div>
@@ -104,7 +107,7 @@ export default function AccountPage() {
 
           <form onSubmit={save} className="tm-panel mt-6 grid gap-4 p-6 md:grid-cols-2">
             <h2 className="text-2xl font-black md:col-span-2">Personalizacja</h2>
-            <label className="text-sm">Nick<input className="tm-input mt-1" required maxLength={32} value={profile.nickname} onChange={(e) => set({ nickname: e.target.value })} /></label>
+            <label className="text-sm">Nick<input className="tm-input mt-1" required minLength={3} maxLength={32} value={profile.nickname} onChange={(e) => set({ nickname: e.target.value })} /></label>
             <label className="text-sm">Nick Minecraft<input className="tm-input mt-1" maxLength={16} pattern="[A-Za-z0-9_]{3,16}" value={profile.minecraft_nick} onChange={(e) => set({ minecraft_nick: e.target.value })} /></label>
             <label className="text-sm md:col-span-2">O mnie<textarea className="tm-input mt-1" rows={3} maxLength={500} value={profile.bio} onChange={(e) => set({ bio: e.target.value })} /></label>
             <label className="text-sm">Baner<select className="tm-input mt-1" value={profile.banner} onChange={(e) => set({ banner: e.target.value })}><option value="dripstone">Dripstone</option><option value="lava">Lawa</option><option value="obsidian">Obsydian</option></select></label>

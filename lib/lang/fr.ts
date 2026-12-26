@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Champ de TNT
+Cztery w rzędzie|Puissance 4
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Aligne quatre de tes blocs. Les blocs tombent comme du sable.
+Cztery w rzędzie: najwięcej punktów|Puissance 4 : le plus de points
+Kolumna|Colonne
+Twój ruch|À toi de jouer
+Bot myśli…|Le bot réfléchit…
+Wygrana!|Gagné !
+Przegrana|Perdu
+Remis|Égalité
+Do pobierania potrzebne jest tylko konto.|Un compte suffit pour télécharger.
+Do pobierania plików i schematów załóż konto.|Créez un compte pour télécharger les fichiers.
+Trapy i schematy Minecraft.|Pièges et schémas Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Pièges et schémas Minecraft au même endroit. Un compte suffit pour télécharger.
+PRZEGLĄDAJ TRAPY|VOIR LES PIÈGES
+Zakładasz konto.|Crée un compte.
+Cała biblioteka stoi otworem|Toute la bibliothèque est ouverte
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Consulte et télécharge tous les schémas, note les pièges et découvre les meilleurs bâtisseurs.
+100 aur, śladów, skrzydeł i koron.|100 auras, traînées, ailes et couronnes.
+Nick konta (wymagany)|Pseudo du compte (obligatoire)
+Tak zobaczą Cię inni|C'est ainsi que les autres te voient
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Les autres ne voient que ton pseudo. Seule l'administration voit ton e-mail.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Ta propre image de ce personnage (toi seul la vois)
+Usuń obrazek|Supprimer l'image
+Nie udało się wczytać obrazka.|Impossible de charger l'image.
 Lampy redstone|Lampes de redstone
 Gry|Jeux
 Łatwy|Facile
@@ -9,8 +32,6 @@ Trudny|Difficile
 Ty|Toi
 Remisy|Nuls
 Nowa gra|Nouvelle partie
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Ouvre toutes les cases sans TNT. Le chiffre indique combien de TNT se trouve à côté.
-Flaga|Drapeau
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Retiens l'ordre des lampes et répète-le. Une lampe de plus à chaque manche.
 Lampa|Lampe
 Runda|Manche
@@ -21,7 +42,6 @@ Ranking|Classement
 Charakter postaci|Caractère du personnage
 Każda postać mówi po swojemu i poleca inne trapy.|Chaque personnage parle à sa façon et conseille d'autres pièges.
 Kółko i krzyżyk: najwięcej punktów|Morpion : le plus de points
-Pole TNT: najwięcej wygranych|Champ de TNT : le plus de victoires
 Lampy redstone: najdłuższa seria|Lampes de redstone : la plus longue série
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Le classement des mieux notés tient compte du nombre de votes, un seul dix ne suffit donc pas. Au morpion, une victoire donne 1, 2 ou 5 points selon le niveau. Le temps ne compte que si l'onglet est ouvert à l'écran.
 // One line per interface string: pl|fr
@@ -87,13 +107,10 @@ Spróbuj ponownie|Réessayer
 Błąd uruchamiania strony|Erreur de démarrage
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TU DONNES LES OBJETS. LE SITE MONTRE LES PIÈGES.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Choisis les objets de ta cible et le site montre les pièges adaptés.
-Zakładasz darmowe konto.|Crée un compte gratuit.
 Wybierasz itemy, które ma Twój cel.|Choisis les objets de ta cible.
 Strona pokazuje pasujące trapy i ich opisy.|Le site montre les pièges et leurs descriptions.
 OTWÓRZ TRAPMASTER|OUVRIR TRAPMASTER
 Otwórz TrapMaster|Ouvrir TrapMaster
-PRZEGLĄDAJ ZA DARMO|VOIR GRATUITEMENT
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Pièges et schémas Minecraft gratuits. Un compte suffit pour télécharger.
 WAŻNA INFORMACJA|IMPORTANT
 TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS est un projet communautaire indépendant.
 Minecraft jest znakiem towarowym Mojang Studios.|Minecraft est une marque de Mojang Studios.
@@ -133,7 +150,6 @@ AKTUALIZACJE|MISES À JOUR
 OGŁOSZENIA|ANNONCES
 SPOŁECZNOŚĆ|COMMUNAUTÉ
 DOBÓR TRAPA|CHOIX DU PIÈGE
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Consulte et télécharge tous les schémas gratuitement. Sans Premium.
 Rankingi społeczności|Classements
 Oceń stronę|Noter le site
 Statystyki TrapMasters|Statistiques TrapMasters
@@ -265,7 +281,6 @@ Wyloguj|Déconnexion
 kopiuj IP|copier l'IP
 Skopiowano!|Copié !
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Projet indépendant, sans lien avec Mojang ou Microsoft.
-Darmowe trapy i schematy Minecraft.|Pièges et schémas Minecraft gratuits.
 Ctrl + K — szybkie szukanie|Ctrl + K — recherche rapide
 Szukaj strony…|Chercher une page…
 Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|SMP Lifesteal polonais. Tue, prends le cœur, puis repose-toi avec un capybara.
@@ -280,7 +295,6 @@ Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|L'ouverture 
 Karnet|Passe
 150 poziomów i 750 zadań z nagrodami.|150 niveaux et 750 quêtes récompensées.
 Kosmetyki|Cosmétiques
-100 aur, śladów, skrzydeł i koron, większość za darmo.|100 auras, traînées, ailes et couronnes, surtout gratuites.
 KING tygodnia|ROI de la semaine
 Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|Le joueur le plus actif. Impossible à acheter.
 Aktualne rankingi, sklep i regulamin są na stronie serwera.|Classements, boutique et règlement sur le site.
@@ -337,9 +351,7 @@ Czat twórców|Chat des créateurs
 Zaloguj się|Se connecter
 Zaloguj się / Załóż konto|Connexion / Inscription
 Trapy i schematy|Pièges et schémas
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Tout est gratuit. Un compte suffit pour télécharger.
 Przeglądasz jako gość|Vous naviguez en invité
-Do pobierania plików i schematów załóż darmowe konto.|Créez un compte gratuit pour télécharger les fichiers.
 + Dodaj trap|+ Ajouter un piège
 Biblioteka|Bibliothèque
 Backupy|Sauvegardes
@@ -374,7 +386,6 @@ Czcionka|Police
 Rozmiar tekstu|Taille du texte
 Personalizuj konto|Personnaliser le compte
 100% ZA DARMO|100% GRATUIT
-Wszystko jest darmowe|Tout est gratuit
 Przeglądaj trapy|Voir les pièges
 Forum|Forum
 Aktualizacje|Mises à jour
@@ -397,7 +408,6 @@ Najnowsze posty|Derniers messages
 Zaloguj się, aby dodać wpis.|Connecte-toi pour publier.
 Wysłano pomyślnie!|Envoyé !
 Inne|Autre
-Za darmo|Gratuit
 Pobierasz schematic i trapujesz go!|Télécharge le schéma et piège-le !
 Hasła nie są identyczne.|Les mots de passe diffèrent.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Compte créé ! Confirme-le par e-mail.

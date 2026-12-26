@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Campo di TNT
+Cztery w rzędzie|Forza quattro
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Allinea quattro dei tuoi blocchi. I blocchi cadono come la sabbia.
+Cztery w rzędzie: najwięcej punktów|Forza quattro: più punti
+Kolumna|Colonna
+Twój ruch|Tocca a te
+Bot myśli…|Il bot sta pensando…
+Wygrana!|Hai vinto!
+Przegrana|Hai perso
+Remis|Pareggio
+Do pobierania potrzebne jest tylko konto.|Per scaricare serve solo un account.
+Do pobierania plików i schematów załóż konto.|Crea un account per scaricare i file.
+Trapy i schematy Minecraft.|Trappole e schemi Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Trappole e schemi Minecraft in un unico posto. Per scaricare serve solo un account.
+PRZEGLĄDAJ TRAPY|SFOGLIA LE TRAPPOLE
+Zakładasz konto.|Crea un account.
+Cała biblioteka stoi otworem|Tutta la libreria è aperta
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Sfoglia e scarica tutti gli schemi, vota le trappole e scopri chi costruisce le migliori.
+100 aur, śladów, skrzydeł i koron.|100 aure, scie, ali e corone.
+Nick konta (wymagany)|Nick dell'account (obbligatorio)
+Tak zobaczą Cię inni|Così ti vedranno gli altri
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Gli altri vedono solo il nick. La tua e-mail la vede solo l'amministrazione.
+Własny obrazek tej postaci (widzisz go tylko Ty)|La tua immagine di questo personaggio (la vedi solo tu)
+Usuń obrazek|Rimuovi l'immagine
+Nie udało się wczytać obrazka.|Impossibile caricare l'immagine.
 Lampy redstone|Lampade di redstone
 Gry|Giochi
 Łatwy|Facile
@@ -9,8 +32,6 @@ Trudny|Difficile
 Ty|Tu
 Remisy|Pareggi
 Nowa gra|Nuova partita
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Scopri tutte le caselle senza TNT. Il numero dice quanta TNT c'è accanto.
-Flaga|Bandiera
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memorizza l'ordine delle lampade e ripetilo. A ogni turno se ne aggiunge una.
 Lampa|Lampada
 Runda|Turno
@@ -23,7 +44,6 @@ Włączony|Attivo
 Wyłączony|Disattivo
 Każda postać mówi po swojemu i poleca inne trapy.|Ogni personaggio parla a modo suo e consiglia trappole diverse.
 Kółko i krzyżyk: najwięcej punktów|Tris: più punti
-Pole TNT: najwięcej wygranych|Campo di TNT: più vittorie
 Lampy redstone: najdłuższa seria|Lampade di redstone: serie più lunga
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La classifica dei più votati tiene conto del numero di voti, quindi un solo dieci non basta. A tris una vittoria vale 1, 2 o 5 punti secondo il livello. Il tempo conta solo con la scheda aperta sullo schermo.
 O mnie|Su di me
@@ -43,7 +63,6 @@ Najnowsze posty|Ultimi post
 Zaloguj się, aby dodać wpis.|Accedi per scrivere.
 Wysłano pomyślnie!|Inviato!
 Inne|Altro
-Za darmo|Gratis
 Pobierasz schematic i trapujesz go!|Scarica lo schema e intrappola!
 Hasła nie są identyczne.|Le password non coincidono.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Account creato! Conferma dall'e-mail.
@@ -204,9 +223,7 @@ Czat twórców|Chat creatori
 Zaloguj się|Accedi
 Zaloguj się / Załóż konto|Accedi / Registrati
 Trapy i schematy|Trappole e schemi
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Tutto gratis. Per scaricare serve solo un account.
 Przeglądasz jako gość|Stai navigando come ospite
-Do pobierania plików i schematów załóż darmowe konto.|Crea un account gratuito per scaricare i file.
 + Dodaj trap|+ Aggiungi trappola
 Biblioteka|Libreria
 Backupy|Backup
@@ -239,7 +256,6 @@ Kolor nagłówków|Colore dei titoli
 Czcionka|Carattere
 Rozmiar tekstu|Dimensione testo
 Personalizuj konto|Personalizza account
-Wszystko jest darmowe|È tutto gratis
 Przeglądaj trapy|Sfoglia le trappole
 Forum|Forum
 Aktualizacje|Aggiornamenti
@@ -276,13 +292,10 @@ Zobacz trapy|Vedi trappole
 Spróbuj ponownie|Riprova
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|TU DAI GLI OGGETTI. IL SITO MOSTRA LE TRAPPOLE.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Scegli gli oggetti del bersaglio e il sito mostra le trappole adatte.
-Zakładasz darmowe konto.|Crea un account gratuito.
 Wybierasz itemy, które ma Twój cel.|Scegli gli oggetti del bersaglio.
 Strona pokazuje pasujące trapy i ich opisy.|Il sito mostra le trappole con le descrizioni.
 OTWÓRZ TRAPMASTER|APRI TRAPMASTER
 Otwórz TrapMaster|Apri TrapMaster
-PRZEGLĄDAJ ZA DARMO|SFOGLIA GRATIS
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Trappole e schemi Minecraft gratis. Serve solo un account per scaricare.
 WAŻNA INFORMACJA|IMPORTANTE
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problemi con l'accesso o l'account? Scrivi allo staff.
 Temat zgłoszenia|Oggetto
@@ -296,7 +309,6 @@ AKTUALIZACJE|AGGIORNAMENTI
 OGŁOSZENIA|ANNUNCI
 SPOŁECZNOŚĆ|COMUNITÀ
 DOBÓR TRAPA|SCELTA TRAPPOLA
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Sfoglia e scarica tutti gli schemi gratis. Niente Premium né codici.
 Rankingi społeczności|Classifiche
 Oceń stronę|Vota il sito
 Statystyki TrapMasters|Statistiche TrapMasters
@@ -355,7 +367,6 @@ Opublikowane trapy|Trappole pubblicate
 kopiuj IP|copia IP
 Skopiowano!|Copiato!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Progetto indipendente, non legato a Mojang o Microsoft.
-Darmowe trapy i schematy Minecraft.|Trappole e schemi Minecraft gratis.
 Ctrl + K — szybkie szukanie|Ctrl + K: ricerca rapida
 Szukaj strony…|Cerca pagina…
 Motyw kolorów|Tema colori

@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|TNT field
+Cztery w rzędzie|Four in a row
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Line up four of your blocks. Blocks fall to the bottom like sand.
+Cztery w rzędzie: najwięcej punktów|Four in a row: most points
+Kolumna|Column
+Twój ruch|Your move
+Bot myśli…|The bot is thinking…
+Wygrana!|You win!
+Przegrana|You lose
+Remis|Draw
+Do pobierania potrzebne jest tylko konto.|You only need an account to download.
+Do pobierania plików i schematów załóż konto.|Create an account to download files and schematics.
+Trapy i schematy Minecraft.|Minecraft traps and schematics.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Minecraft traps and schematics in one place. You only need an account to download.
+PRZEGLĄDAJ TRAPY|BROWSE TRAPS
+Zakładasz konto.|Create an account.
+Cała biblioteka stoi otworem|The whole library is open
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Browse and download every published schematic, rate traps and see who builds the best ones.
+100 aur, śladów, skrzydeł i koron.|100 auras, trails, wings and crowns.
+Nick konta (wymagany)|Account nick (required)
+Tak zobaczą Cię inni|This is how others see you
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Others see only your nick. Only the staff can see your e-mail.
+Własny obrazek tej postaci (widzisz go tylko Ty)|Your own picture of this character (only you see it)
+Usuń obrazek|Remove the picture
+Nie udało się wczytać obrazka.|The picture could not be loaded.
 Lampy redstone|Redstone lamps
 Gry|Games
 Łatwy|Easy
@@ -9,8 +32,6 @@ Trudny|Hard
 Ty|You
 Remisy|Draws
 Nowa gra|New game
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Open every tile without TNT. A number tells how much TNT is next to it.
-Flaga|Flag
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Remember the order of the lamps and repeat it. Every round adds one.
 Lampa|Lamp
 Runda|Round
@@ -25,7 +46,6 @@ Każda postać mówi po swojemu i poleca inne trapy.|Every character talks its o
 🤖 Notka tylko dla bota (opcjonalnie)|🤖 Note only for the bot (optional)
 Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy poleci ten trap. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.|Players will not see it. The bot compares it with a player's question and then recommends this trap. For example: good in mines, for greedy players, cheap, no puller. Only people who can edit the trap can read and change it.
 Kółko i krzyżyk: najwięcej punktów|Tic tac toe: most points
-Pole TNT: najwięcej wygranych|TNT field: most wins
 Lampy redstone: najdłuższa seria|Redstone lamps: longest streak
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|The best-rated ranking takes the number of votes into account, so a single ten is not enough. In tic tac toe a win gives 1, 2 or 5 points, depending on the level. Time counts only while the tab is open on the screen.
 // One line per interface string: pl|en
@@ -91,13 +111,10 @@ Spróbuj ponownie|Try again
 Błąd uruchamiania strony|Site failed to start
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|YOU ENTER ITEMS. THE SITE SHOWS MATCHING TRAPS.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Choose your target's items and the site shows matching traps and descriptions.
-Zakładasz darmowe konto.|Create a free account.
 Wybierasz itemy, które ma Twój cel.|Choose your target's items.
 Strona pokazuje pasujące trapy i ich opisy.|The site shows matching traps with descriptions.
 OTWÓRZ TRAPMASTER|OPEN TRAPMASTER
 Otwórz TrapMaster|Open TrapMaster
-PRZEGLĄDAJ ZA DARMO|BROWSE FOR FREE
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft traps and schematics, completely free. You only need an account to download.
 WAŻNA INFORMACJA|IMPORTANT
 TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS is an independent community project.
 Minecraft jest znakiem towarowym Mojang Studios.|Minecraft is a trademark of Mojang Studios.
@@ -137,7 +154,6 @@ AKTUALIZACJE|UPDATES
 OGŁOSZENIA|ANNOUNCEMENTS
 SPOŁECZNOŚĆ|COMMUNITY
 DOBÓR TRAPA|TRAP PICKER
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Browse and download every published schematic for free. No paid plans, no Premium, no codes, no point shop.
 Rankingi społeczności|Community rankings
 Oceń stronę|Rate the site
 Statystyki TrapMasters|TrapMasters stats
@@ -269,7 +285,6 @@ Wyloguj|Log out
 kopiuj IP|copy IP
 Skopiowano!|Copied!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Independent project. Not affiliated with Mojang or Microsoft.
-Darmowe trapy i schematy Minecraft.|Free Minecraft traps and schematics.
 Ctrl + K — szybkie szukanie|Ctrl + K — quick search
 Szukaj strony…|Search pages…
 Polski Lifesteal SMP. Zabijasz i zabierasz serce, a po walce odpoczywasz z kapibarą.|A Polish Lifesteal SMP. Kill to take a heart, then relax with a capybara.
@@ -284,7 +299,6 @@ Otwarcie odrzuca wszystkich wokół, a skrzynię bierze najszybszy.|Opening knoc
 Karnet|Battle pass
 150 poziomów i 750 zadań z nagrodami.|150 levels and 750 quests with rewards.
 Kosmetyki|Cosmetics
-100 aur, śladów, skrzydeł i koron, większość za darmo.|100 auras, trails, wings and crowns, most free.
 KING tygodnia|KING of the week
 Najaktywniejszy gracz tygodnia. Nie da się tego kupić.|The most active player of the week. It cannot be bought.
 Aktualne rankingi, sklep i regulamin są na stronie serwera.|Rankings, shop and rules are on the server website.
@@ -341,9 +355,7 @@ Czat twórców|Creator chat
 Zaloguj się|Log in
 Zaloguj się / Załóż konto|Log in / Sign up
 Trapy i schematy|Traps and schematics
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Everything is free. You only need an account to download.
 Przeglądasz jako gość|You are browsing as a guest
-Do pobierania plików i schematów załóż darmowe konto.|Create a free account to download files and schematics.
 + Dodaj trap|+ Add trap
 Biblioteka|Library
 Backupy|Backups
@@ -378,7 +390,6 @@ Czcionka|Font
 Rozmiar tekstu|Text size
 Personalizuj konto|Customise account
 100% ZA DARMO|100% FREE
-Wszystko jest darmowe|Everything is free
 Przeglądaj trapy|Browse traps
 Forum|Forum
 Aktualizacje|Updates
@@ -439,7 +450,6 @@ Jak masz na imię?|What is your first name?
 Czy masz doświadczenie?|Do you have experience?
 Opowiedz coś o sobie (minimum 5 zdań).|Tell us about yourself (at least 5 sentences).
 Napisz minimum pięć zdań o sobie...|Write at least five sentences about yourself...
-Za darmo|Free
 Pobierasz schematic i trapujesz go!|Download the schematic and trap them!
 Lista kont posiadających aktywny dostęp do narzędzia.|Accounts with active access to the tool.
 Nie znaleziono jeszcze aktywnych TrapMasterów.|No active TrapMasters yet.

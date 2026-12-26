@@ -104,6 +104,14 @@ export default function CreatorsPage() {
     }
   }
 
+  async function removeCreator(c: Creator) {
+    const name = c.account_nick ?? c.minecraft_username ?? "?";
+    if (!window.confirm(`Usunąć ${name} z Trap Creators? Konto i trapy zostaną, zniknie karta i ranga.`)) return;
+    const { error } = await db.rpc("tm_remove_creator", { p_user: c.user_id });
+    setMessage(error ? error.message : `Usunięto z Trap Creators: ${name}.`);
+    if (!error) await load();
+  }
+
   const card = (c: Creator, copy: number) => {
     const skin = skinTexture(c.minecraft_username);
     const file = skinFile(c.minecraft_username);
@@ -130,6 +138,7 @@ export default function CreatorsPage() {
             {file && <a tabIndex={tab} className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
           </div>
           <button type="button" tabIndex={tab} className="tm-ghost mt-4 text-sm" aria-expanded={opened === key} onClick={() => setOpened(opened === key ? "" : key)}>Oceny i opinie</button>
+          {manager && <button type="button" tabIndex={tab} className="tm-ghost ml-2 mt-4 text-sm !border-red-500/60 !text-red-300" onClick={() => void removeCreator(c)}>Usuń</button>}
           {opened === key && <div className="mt-3"><Reviews db={db} kind="creator" target={c.user_id} signedIn={!!userId} staff={roles.some((r) => ["admin", "headadmin", "owner"].includes(r))} own={c.user_id === userId} onChange={() => void refreshScores()} /></div>}
         </div>
       </article>

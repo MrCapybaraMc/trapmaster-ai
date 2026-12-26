@@ -98,7 +98,8 @@ export default function SiteSettings() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState(0);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
-  const [email, setEmail] = useState("");
+  // Shown in the sheet: the nick, or the e-mail for the staff.
+  const [account, setAccount] = useState("");
   const [roles, setRoles] = useState<string[] | null>(null);
   const [mc, setMc] = useState("");
   const [looks, setLooks] = useState<Looks | null>(null);
@@ -166,7 +167,6 @@ export default function SiteSettings() {
 
     const supabase = createClient();
     async function who(user: { id: string; email?: string } | undefined) {
-      setEmail(user?.email ?? "");
       let mine: string[] = [];
       let nick = "";
       if (user) {
@@ -178,6 +178,9 @@ export default function SiteSettings() {
           nick = card?.minecraft_username ?? "";
         }
       }
+      const { data: own } = user ? await supabase.from("profiles").select("nickname").eq("user_id", user.id).maybeSingle() : { data: null };
+      const known = mine.some((r) => ["admin", "headadmin", "owner"].includes(r)) ? user?.email : "";
+      setAccount(user ? [own?.nickname ?? "Gracz", known].filter(Boolean).join(" · ") : "");
       setRoles(mine);
       setMc(nick);
       if (nick) localStorage.setItem("trapmasters-my-skin", nick); else localStorage.removeItem("trapmasters-my-skin");
@@ -340,8 +343,8 @@ export default function SiteSettings() {
           )}
           {tab === 6 && owner && <LaunchControl />}
           <div className="border-t border-white/10 pt-3 text-sm">
-            {email && <p data-noedit className="mb-2 break-all text-white/60">{email}</p>}
-            <a href={email ? "/account" : "/login"} className="tm-btn block text-center">{email ? "Personalizuj konto" : "Zaloguj się"}</a>
+            {account && <p data-noedit className="mb-2 break-all text-white/60">{account}</p>}
+            <a href={account ? "/account" : "/login"} className="tm-btn block text-center">{account ? "Personalizuj konto" : "Zaloguj się"}</a>
           </div>
         </div>
       )}

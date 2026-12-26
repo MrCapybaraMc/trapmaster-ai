@@ -51,6 +51,7 @@ function selectionFrom(q: string): Selection | null {
 type Look = { bot: string; name: string; style: string; size: string; color: string; persona: string };
 const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "", persona: "on" };
 const LOOK_KEY = "trapmasters-bot";
+const PICTURE_KEY = "trapmasters-bot-picture";
 const STYLES = [["classic", "Klasyczny"], ["redstone", "Redstone"], ["game", "Czat z gry"], ["book", "Książka"], ["terminal", "Terminal"]];
 const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
 const COLORS = ["", "#c22a1c", "#b5651d", "#2f8f3a", "#1f7fb8", "#7a3fc0", "#c0448f"];
@@ -67,6 +68,8 @@ export default function Helper() {
   const [mood, setMood] = useState<Mood>("idle");
   const [ranked, setRanked] = useState(false);
   const [look, setLook] = useState<Look>(PLAIN);
+  const [picture, setPicture] = useState("");
+  const [pictureNote, setPictureNote] = useState("");
   const [editing, setEditing] = useState(false);
   const [rank, setRank] = useState({ creator: false, staff: false });
   const { creator, staff } = rank;
@@ -103,9 +106,26 @@ export default function Helper() {
     try { saved = { ...PLAIN, ...JSON.parse(localStorage.getItem(LOOK_KEY) ?? "{}") as Partial<Look> }; } catch { /* a broken entry means the plain look */ }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLook(saved);
+    setPicture(localStorage.getItem(PICTURE_KEY) ?? "");
     // The button already needs the rank when a creator's character is saved.
     if (saved.name || saved.bot === "mine" || BOTS[saved.bot]?.creator) void db.auth.getSession().then(({ data }) => who(data.session?.user.id));
   }, [db, who]);
+
+  // The picture is made small and never leaves this browser.
+  async function pickPicture(file: File | undefined) {
+    if (!file) return;
+    try {
+      const image = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 192;
+      const side = Math.min(image.width, image.height);
+      canvas.getContext("2d")!.drawImage(image, (image.width - side) / 2, 0, side, side, 0, 0, 192, 192);
+      const next = canvas.toDataURL("image/webp", 0.9);
+      localStorage.setItem(PICTURE_KEY, next);
+      setPicture(next);
+    } catch { setPictureNote("Nie udało się wczytać obrazka."); return; }
+    setPictureNote("");
+  }
 
   function restyle(part: Partial<Look>) {
     const next = { ...look, ...part };
@@ -140,7 +160,7 @@ export default function Helper() {
 
   function answer(question: string, noted: Trap[]): Line[] {
     const q = question.toLowerCase();
-    const wants: [RegExp, Game][] = [[/saper|min(y|ami|es)\b|pole tnt|sweeper/, "mines"], [/lampy redstone|pami[eę][cć]|memory|simon|lamps/, "lamps"], [/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик/, "ttt"], [/zagra|\bgra(my|j)?\b|\bgry\b|\bplay\b|\bgames?\b/, "ttt"]];
+    const wants: [RegExp, Game][] = [[/cztery|czw[óo]rk|4 w rz|connect.?(four|4)|four in|vier gewinnt|conecta 4|puissance 4/, "four"], [/lampy redstone|pami[eę][cć]|memory|simon|lamps/, "lamps"], [/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик/, "ttt"], [/zagra|\bgra(my|j)?\b|\bgry\b|\bplay\b|\bgames?\b/, "ttt"]];
     const chosenGame = wants.find(([pattern]) => pattern.test(q));
     if (chosenGame) {
       setMood("idle");
@@ -212,7 +232,7 @@ export default function Helper() {
   const talk = (key: HelperKey, count = 0) => (acting && personaLine(voice, lang, key, count)) || say(lang, key);
   const face = (key: string, label: string) => (
     <button key={key} type="button" aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px]" onClick={() => restyle({ bot: key })}>
-      <BotFace bot={key} skin={skin} className="h-11 w-11" />{tr(label)}
+      <BotFace bot={key} skin={skin} picture={picture} className="h-11 w-11" />{tr(label)}
     </button>
   );
   const chips = (key: "style" | "size", options: string[][]) => <div className="flex flex-wrap gap-1">{options.map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look[key] === value} onClick={() => restyle({ [key]: value })}>{tr(label)}</button>)}</div>;
@@ -223,7 +243,7 @@ export default function Helper() {
         <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={look.style} data-size={look.size} style={look.color ? { "--chat": look.color } as React.CSSProperties : undefined} aria-label={name}>
           <Logo stacked className="tm-chat-logo h-20" />
           <header className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2"><BotFace bot={bot} skin={skin} mood={mood} className="h-11 w-11" /><h2 className="break-all font-bold">{name}</h2></div>
+            <div className="flex items-center gap-2"><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="h-11 w-11" /><h2 className="break-all font-bold">{name}</h2></div>
             <div className="flex gap-1"><button type="button" className="tm-ghost !px-3" aria-pressed={editing} aria-label={tr("Wygląd czatu")} title={tr("Wygląd czatu")} onClick={() => setEditing(!editing)}>🎨</button><button type="button" className="tm-ghost !px-3" aria-label="✕" onClick={() => setOpen(false)}>✕</button></div>
           </header>
           {editing && (
@@ -233,6 +253,7 @@ export default function Helper() {
               {creator && <><p>{tr("Tylko dla Trap Creators")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name))}{skin && face("mine", "Mój skin")}</div></>}
               {staff && !creator && <><p>{tr("Tylko dla administracji")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.staff).map(([key, b]) => face(key, b.name))}</div></>}
               {creator && <label className="grid gap-1">{tr("Nazwa bota (widzisz ją tylko Ty)")}<input className="tm-input" maxLength={20} value={look.name} placeholder="Zapadek" onChange={(e) => restyle({ name: e.target.value })} /></label>}
+              {bot === "soul" && <div className="grid gap-1"><p>{tr("Własny obrazek tej postaci (widzisz go tylko Ty)")}</p><input type="file" accept="image/png,image/jpeg,image/webp" className="w-full text-xs" onChange={(e) => void pickPicture(e.target.files?.[0])} />{pictureNote && <p role="alert">{tr(pictureNote)}</p>}{picture && <button type="button" className="tm-chip justify-self-start" onClick={() => { localStorage.removeItem(PICTURE_KEY); setPicture(""); }}>{tr("Usuń obrazek")}</button>}</div>}
               <p>{tr("Charakter postaci")}</p>
               <div className="flex flex-wrap gap-1">{[["on", "Włączony"], ["off", "Wyłączony"]].map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look.persona === value} onClick={() => restyle({ persona: value })}>{tr(label)}</button>)}</div>
               <p className="text-xs opacity-70">{tr("Każda postać mówi po swojemu i poleca inne trapy.")}</p>
@@ -276,7 +297,7 @@ export default function Helper() {
           </form></>}
         </section>
       )}
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={name} title={name} className="tm-bot-button"><BotFace bot={bot} skin={skin} mood={mood} /></button>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={name} title={name} className="tm-bot-button"><BotFace bot={bot} skin={skin} picture={picture} mood={mood} /></button>
     </div>
   );
 }

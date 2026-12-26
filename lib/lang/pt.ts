@@ -1,6 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
-Pole TNT|Campo de TNT
+Cztery w rzędzie|Quatro em linha
+Ułóż cztery swoje bloki w linii. Bloki spadają na dół jak piasek.|Alinha quatro dos teus blocos. Os blocos caem como areia.
+Cztery w rzędzie: najwięcej punktów|Quatro em linha: mais pontos
+Kolumna|Coluna
+Twój ruch|É a tua vez
+Bot myśli…|O bot está a pensar…
+Wygrana!|Vitória!
+Przegrana|Derrota
+Remis|Empate
+Do pobierania potrzebne jest tylko konto.|Para baixar só precisa de uma conta.
+Do pobierania plików i schematów załóż konto.|Crie uma conta para baixar arquivos.
+Trapy i schematy Minecraft.|Armadilhas e esquemas de Minecraft.
+Trapy i schematy Minecraft w jednym miejscu. Do pobierania potrzebujesz tylko konta.|Armadilhas e esquemas de Minecraft num só lugar. Só precisa de conta para baixar.
+PRZEGLĄDAJ TRAPY|VER ARMADILHAS
+Zakładasz konto.|Crie uma conta.
+Cała biblioteka stoi otworem|Toda a biblioteca está aberta
+Przeglądaj i pobieraj wszystkie opublikowane schematy, oceniaj trapy i sprawdzaj, kto buduje najlepsze.|Veja e baixe todos os esquemas, avalie armadilhas e descubra quem constrói as melhores.
+100 aur, śladów, skrzydeł i koron.|100 auras, rastos, asas e coroas.
+Nick konta (wymagany)|Nick da conta (obrigatório)
+Tak zobaczą Cię inni|É assim que os outros te veem
+Inni widzą tylko nick. Twój e-mail widzi wyłącznie administracja.|Os outros só veem o nick. O teu e-mail só é visto pela administração.
+Własny obrazek tej postaci (widzisz go tylko Ty)|A tua imagem desta personagem (só tu a vês)
+Usuń obrazek|Remover a imagem
+Nie udało się wczytać obrazka.|Não foi possível carregar a imagem.
 Lampy redstone|Lâmpadas de redstone
 Gry|Jogos
 Łatwy|Fácil
@@ -9,8 +32,6 @@ Trudny|Difícil
 Ty|Tu
 Remisy|Empates
 Nowa gra|Novo jogo
-Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Abre todas as casas sem TNT. O número diz quanta TNT está ao lado.
-Flaga|Bandeira
 Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memoriza a ordem das lâmpadas e repete-a. Em cada ronda junta-se mais uma.
 Lampa|Lâmpada
 Runda|Ronda
@@ -23,7 +44,6 @@ Włączony|Ligado
 Wyłączony|Desligado
 Każda postać mówi po swojemu i poleca inne trapy.|Cada personagem fala à sua maneira e recomenda armadilhas diferentes.
 Kółko i krzyżyk: najwięcej punktów|Jogo do galo: mais pontos
-Pole TNT: najwięcej wygranych|Campo de TNT: mais vitórias
 Lampy redstone: najdłuższa seria|Lâmpadas de redstone: maior sequência
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|A lista dos mais bem avaliados considera o número de votos, por isso um único dez não chega. No jogo do galo uma vitória dá 1, 2 ou 5 pontos, conforme o nível. O tempo só conta com o separador aberto no ecrã.
 O mnie|Sobre mim
@@ -43,7 +63,6 @@ Najnowsze posty|Últimas publicações
 Zaloguj się, aby dodać wpis.|Entre para publicar.
 Wysłano pomyślnie!|Enviado!
 Inne|Outro
-Za darmo|Grátis
 Pobierasz schematic i trapujesz go!|Baixe o esquema e arme a armadilha!
 Hasła nie są identyczne.|As senhas não coincidem.
 Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.|Conta criada! Confirme no e-mail.
@@ -204,9 +223,7 @@ Czat twórców|Chat de criadores
 Zaloguj się|Entrar
 Zaloguj się / Załóż konto|Entrar / Criar conta
 Trapy i schematy|Armadilhas e esquemas
-Wszystko za darmo. Do pobierania potrzebne jest tylko konto.|Tudo grátis. Para baixar só precisa de uma conta.
 Przeglądasz jako gość|Você está como visitante
-Do pobierania plików i schematów załóż darmowe konto.|Crie uma conta grátis para baixar arquivos.
 + Dodaj trap|+ Adicionar armadilha
 Biblioteka|Biblioteca
 Backupy|Backups
@@ -239,7 +256,6 @@ Kolor nagłówków|Cor dos títulos
 Czcionka|Fonte
 Rozmiar tekstu|Tamanho do texto
 Personalizuj konto|Personalizar conta
-Wszystko jest darmowe|Tudo é grátis
 Przeglądaj trapy|Ver armadilhas
 Forum|Fórum
 Aktualizacje|Atualizações
@@ -276,13 +292,10 @@ Zobacz trapy|Ver armadilhas
 Spróbuj ponownie|Tentar de novo
 TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.|VOCÊ DÁ OS ITENS. O SITE MOSTRA AS ARMADILHAS.
 Wybierasz itemy, które ma Twój cel, a strona pokazuje trapy i opisy pasujące do tego wyboru.|Escolha os itens do alvo e o site mostra as armadilhas certas.
-Zakładasz darmowe konto.|Crie uma conta grátis.
 Wybierasz itemy, które ma Twój cel.|Escolha os itens do alvo.
 Strona pokazuje pasujące trapy i ich opisy.|O site mostra as armadilhas e descrições.
 OTWÓRZ TRAPMASTER|ABRIR TRAPMASTER
 Otwórz TrapMaster|Abrir TrapMaster
-PRZEGLĄDAJ ZA DARMO|VER GRÁTIS
-Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Armadilhas e esquemas de Minecraft grátis. Só precisa de conta para baixar.
 WAŻNA INFORMACJA|IMPORTANTE
 Masz problem z zakupem, dostępem lub kontem? Napisz do administracji bezpośrednio przez formularz.|Problema com acesso ou conta? Escreva à equipe.
 Temat zgłoszenia|Assunto
@@ -296,7 +309,6 @@ AKTUALIZACJE|ATUALIZAÇÕES
 OGŁOSZENIA|ANÚNCIOS
 SPOŁECZNOŚĆ|COMUNIDADE
 DOBÓR TRAPA|ESCOLHA DA ARMADILHA
-Przeglądaj i pobieraj wszystkie opublikowane schematy za darmo. Bez płatnych pakietów, Premium, kodów rabatowych i sklepu punktowego.|Veja e baixe todos os esquemas grátis. Sem Premium.
 Rankingi społeczności|Rankings da comunidade
 Oceń stronę|Avaliar o site
 Statystyki TrapMasters|Estatísticas TrapMasters
@@ -355,7 +367,6 @@ Opublikowane trapy|Armadilhas publicadas
 kopiuj IP|copiar IP
 Skopiowano!|Copiado!
 Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.|Projeto independente, sem ligação com Mojang ou Microsoft.
-Darmowe trapy i schematy Minecraft.|Armadilhas e esquemas de Minecraft grátis.
 Ctrl + K — szybkie szukanie|Ctrl + K: busca rápida
 Szukaj strony…|Buscar página…
 Motyw kolorów|Tema de cores
