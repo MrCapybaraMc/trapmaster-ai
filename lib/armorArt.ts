@@ -2,7 +2,7 @@
 // background tile and a chestplate icon for every armour in the picker.
 export type Metal = "diamond" | "plain" | "netherite";
 const TONES: Record<Metal, string[]> = {
-  diamond: ["#0d5450", "#1a8a84", "#27b3ab", "#3bd6cc", "#74efe4", "#d9fffb"],
+  diamond: ["#0f6f70", "#1c9c98", "#2cc4bb", "#4ae6d6", "#86f2e5", "#cdfbf5"],
   plain: ["#14595f", "#22808a", "#3a9fa8", "#56b8bf", "#83d2d6", "#c9f1f2"],
   netherite: ["#1b1618", "#2b2527", "#3d3638", "#4d4548", "#665d60", "#93878a"],
 };

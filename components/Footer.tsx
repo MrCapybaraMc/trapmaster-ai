@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="relative z-10 mt-auto border-t border-red-500/20 bg-black/60 px-6 pb-28 pt-8 text-sm text-white/70">
       <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
         <div>
-          <p className="flex items-center gap-2 text-lg font-black text-white"><Logo /><span>TRAP<span className="text-red-500">MASTERS</span></span></p>
+          <p><Logo /></p>
           <p className="mt-2">Darmowe trapy i schematy Minecraft.</p>
           <p className="mt-2 text-xs text-white/45">Ctrl + K — szybkie szukanie</p>
         </div>

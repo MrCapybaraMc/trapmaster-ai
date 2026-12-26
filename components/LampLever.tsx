@@ -4,13 +4,13 @@ import type { CSSProperties, ReactNode } from "react";
 // game's proportions: a 6×8×3 cobblestone base and a 2×2×10 stick that points
 // up when off and down when on. Lit = light mode.
 // One quarter of the lamp face, seen from the outer corner; the rest mirrors it.
-const QUARTER = ["kkkkkkkk", "kfffffff", "kfkkkkkk", "kfkabbka", "kfkbccka", "kfkbcckb", "kfkkkkbc", "kfkaabcd"];
+const QUARTER = ["kgffgffg", "gfkkkkkk", "fkacbbka", "fkcbbkab", "gkbbkabb", "fkbkabbc", "fkkabbcc", "gkabbccd"];
 const HALF = QUARTER.map((row) => row + [...row].reverse().join(""));
 const FACE = [...HALF, ...[...HALF].reverse()];
 const BASE = ["dllldd", "lmmgmd", "mgmmld", "lmdmgd", "mmlmmd", "gmmgld", "lmgmmd", "dddddd"];
 const STONE: Record<string, string> = { l: "#b4b4b4", m: "#8b8b8b", g: "#6f6f6f", d: "#4d4d4d" };
-const OFF: Record<string, string> = { k: "#1d0f0a", f: "#5a3620", a: "#6d4326", b: "#8a5830", c: "#a46d3c", d: "#c08a50" };
-const ON: Record<string, string> = { k: "#7c451c", f: "#c98a42", a: "#ffc766", b: "#ffdd8f", c: "#fff0bd", d: "#ffffff" };
+const OFF: Record<string, string> = { k: "#3b2114", f: "#5d3720", g: "#6e4427", a: "#7a4b2a", b: "#8f5d35", c: "#a87245", d: "#c99561" };
+const ON: Record<string, string> = { k: "#a35a20", f: "#c9772a", g: "#dd8c36", a: "#ffbe58", b: "#ffd57f", c: "#ffeab0", d: "#ffffff" };
 const STICK = ["#b08a55", "#8f6a3c", "#a87f4b", "#7d5a31", "#9c7443", "#84602f", "#a87f4b", "#8f6a3c", "#b08a55", "#d0ab74"];
 const U = 3;
 

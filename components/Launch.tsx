@@ -56,8 +56,7 @@ export default function LaunchGate({ children }: { children: React.ReactNode }) 
   return (
     <main className="grid min-h-screen place-items-center px-4 py-16 text-center text-white">
       <section className="tm-legend tm-legend-hero w-full max-w-3xl px-5 py-14">
-        <Logo className="h-28 w-28" />
-        <h1 className="tm-legend-title mt-6 text-4xl font-black sm:text-6xl">TRAPMASTERS</h1>
+        <h1><Logo stacked className="h-32 sm:h-48" /></h1>
         <p className="mt-4 text-xl">Startujemy już niedługo</p>
         {left !== null && (
           <div className="mx-auto mt-8 grid max-w-xl grid-cols-4 gap-2 sm:gap-4" role="timer">

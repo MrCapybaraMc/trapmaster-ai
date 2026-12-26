@@ -2,9 +2,10 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
+import SkinHead from "@/components/SkinHead";
 import TopBar from "@/components/TopBar";
 import { createClient } from "@/lib/supabase/client";
-import { SOCIALS, skinBody, skinFile, skinHead, socialUrl } from "@/lib/socials";
+import { SOCIALS, skinFile, skinTexture, socialUrl } from "@/lib/socials";
 
 type Creator = { id: string; user_id: string; account_nick: string | null; minecraft_username: string | null; bio: string; socials: Record<string, string>; avatar_url: string | null };
 type Found = { user_id: string; nickname: string | null; email: string; created_at: string; roles: string[] };
@@ -104,23 +105,17 @@ export default function CreatorsPage() {
   }
 
   const card = (c: Creator, copy: number) => {
-    const body = skinBody(c.minecraft_username);
-    const face = skinHead(c.minecraft_username);
+    const skin = skinTexture(c.minecraft_username);
     const file = skinFile(c.minecraft_username);
     const key = `${copy}:${c.user_id}`;
     // Copies only keep the row full while it moves, so keyboards and readers skip them.
     const tab = copy ? -1 : undefined;
     return (
       <article key={key} aria-hidden={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="tm-legend tm-lift text-center">
-        <div className="tm-legend-stage flex h-64 items-end justify-center pt-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {body ? <img src={body} alt="" loading="lazy" className="tm-float h-52" /> : <span className="pb-16 text-7xl">🕸️</span>}
+        <div className="tm-legend-stage flex h-56 items-center justify-center">
+          {skin ? <SkinHead skin={skin} label={`Główka skina ${c.minecraft_username}`} /> : <span className="text-7xl">🕸️</span>}
         </div>
         <div className="relative p-5">
-          {face && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={face} alt={`Główka skina ${c.minecraft_username}`} className="tm-face mx-auto -mt-14 mb-3 h-20 w-20" />
-          )}
           <h2 data-noedit className="tm-legend-title break-words text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
           {c.minecraft_username && <p data-noedit className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
           <p data-noedit className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>

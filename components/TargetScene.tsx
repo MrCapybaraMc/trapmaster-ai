@@ -58,14 +58,20 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
   if (armor) {
     let shine: THREE.MeshBasicMaterial | null = null;
     if (armor !== "plain") {
-      // Thin slanted streaks, like on enchanted items.
-      const glint = pixelTexture(32, (c) => {
-        c.fillStyle = "#000"; c.fillRect(0, 0, 32, 32);
-        for (let y = 0; y < 32; y++) [[0, "#6a35c9", 3], [9, "#2f1766", 6], [21, "#8a4df0", 2], [26, "#2a145c", 4]].forEach(([x, color, wide]) => { c.fillStyle = color as string; for (let i = 0; i < (wide as number); i++) c.fillRect(((x as number) + i + y) % 32, y, 1, 1); });
+      // Soft slanted bands of violet light, like on enchanted items.
+      const glint = pixelTexture(64, (c) => {
+        const picture = c.createImageData(64, 64);
+        for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+          const wave = (Math.PI * 2 * (x + y)) / 64;
+          const v = Math.max(0, Math.sin(wave) * 0.6 + Math.sin(wave * 3 + 1.3) * 0.4) ** 2;
+          picture.data.set([170 * v, 96 * v, 255 * v, 255], (y * 64 + x) * 4);
+        }
+        c.putImageData(picture, 0, 0);
       });
+      glint.magFilter = glint.minFilter = THREE.LinearFilter;
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.13 : 0.15, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.34 : 0.3, depthWrite: false });
     }
     const metal = armor === "netherite" ? "netherite" : "diamond";
     const wear = (part: THREE.Group, piece: Piece, size: [number, number, number], grow: number, y: number) => {
@@ -93,7 +99,7 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
 // Small items made of cubes, drawn row by row.
 function voxels(rows: string[], ink: Record<string, string>, size: number, depth = 1) {
   const cells = rows.flatMap((row, y) => [...row].flatMap((cell, x) => (ink[cell] ? [[x, y, ink[cell]] as const] : [])));
-  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size * depth), new THREE.MeshLambertMaterial(), cells.length);
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size * depth), new THREE.MeshLambertMaterial({ emissive: "#ffffff", emissiveIntensity: 0.06 }), cells.length);
   const at = new THREE.Matrix4();
   cells.forEach(([x, y, color], i) => {
     mesh.setMatrixAt(i, at.makeTranslation((x - rows[0].length / 2 + 0.5) * size, (rows.length / 2 - y - 0.5) * size, 0));
@@ -102,15 +108,15 @@ function voxels(rows: string[], ink: Record<string, string>, size: number, depth
   return mesh;
 }
 // Half of the totem; the other half mirrors it.
-const TOTEM = ["....ddd", "...dYYY", "..dYyyy", "..dygGy", "..dyggy", "..dyyyo", "ddddyyy", "dYyyddd", "dyyyYYy", ".dooyyg", "..ddyyG", "....dyy", "....dyo", "....doy", ".....dd"].map((row) => row + [...row].reverse().join(""));
-const TOTEM_INK = { d: "#8a5f14", o: "#c4922a", y: "#f0cb4e", Y: "#fff3a6", g: "#1f8f4a", G: "#59e08a" };
+const TOTEM = ["....dddd", "...dYYYY", "..dYyyyy", "..dyyyyy", "..dogGoy", "..dyGGyo", "..doyyoY", "ddddoyyy", "dYYydooo", "dYyyyddY", ".doyyydy", "..ddoydG", "....dydg", "....doyy", ".....dyo", "......dd"].map((row) => row + [...row].reverse().join(""));
+const TOTEM_INK = { d: "#8f5f12", o: "#d19a2c", y: "#f7d54f", Y: "#fff7b8", g: "#15804a", G: "#4df08c" };
 const PEARL = ["..kkkk..", ".kllEEk.", "klwEEEEk", "klEEEEek", "kEEEEeek", "kEEEeeek", ".kEeeek.", "..kkkk.."];
 const PEARL_INK = { k: "#0a332e", l: "#8fe3cd", w: "#e9fff8", E: "#2b9c88", e: "#12594e" };
 
 type Model = ReturnType<typeof player>;
 function hold(model: Model, totems: number) {
   ([[model.rightArm, -1], [model.leftArm, 1]] as const).slice(0, totems).forEach(([part, side]) => {
-    const item = voxels(TOTEM, TOTEM_INK, 0.66, 1.6);
+    const item = voxels(TOTEM, TOTEM_INK, 0.62, 1.9);
     item.position.set(side * 0.6, -10.5, 4.9);
     part.add(item);
     part.rotation.x = -0.5;
@@ -134,6 +140,35 @@ function shadow(size: number) {
 }
 
 const OAK = "planks:#c29d62";
+
+// Pieces of real blocks: the picture keeps its size, whatever the piece is.
+function slab(kind: string, [w, h, d]: [number, number, number], position: [number, number, number], light: THREE.Color) {
+  const geometry = new THREE.BoxGeometry(w, h, d);
+  const uv = geometry.attributes.uv as THREE.BufferAttribute;
+  [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]].forEach(([a, b], side) => { for (let k = side * 4; k < side * 4 + 4; k++) uv.setXY(k, 0.5 + ((uv.getX(k) - 0.5) * a) / B, 1 + ((uv.getY(k) - 1) * b) / B); });
+  const materials = blockMaterials(kind, light);
+  materials.forEach(({ map: picture }) => { if (picture) picture.wrapS = picture.wrapT = THREE.RepeatWrapping; });
+  const mesh = new THREE.Mesh(geometry, materials);
+  mesh.position.set(...position);
+  return mesh;
+}
+// The stand under the player: polished steps, a gold trim and a block of the
+// armour's metal with lit corners. Its top is at zero.
+function podium(armor: SceneOptions["armor"], light: THREE.Color, low: boolean) {
+  const stand = new THREE.Group();
+  const add = (kind: string, size: [number, number, number], y: number) => stand.add(slab(kind, size, [0, y, 0], light));
+  if (low) {
+    add("polished", [28, 2, 28], 1); add("gold", [23, 1, 23], 2.5); add("polished", [22, 2, 22], 4);
+    stand.position.y = -5;
+  } else {
+    const metal = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 18), blockMaterials(armor === "netherite" ? "netheriteblock" : "diamondblock", light));
+    metal.position.y = -4.5;
+    stand.add(metal);
+    add("gold", [20, 1.2, 20], -9.6); add("polished", [25, 3.4, 25], -11.9); add("polished", [32, 3.4, 32], -15.3);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => { stand.add(slab("gold", [3.4, 1, 3.4], [x * 13.4, -13.1, z * 13.4], light), slab("glow", [2.6, 4, 2.6], [x * 13.4, -10.6, z * 13.4], light)); });
+  }
+  return stand;
+}
 
 // Places ----------------------------------------------------------------------
 type Look = { top: string; side: string; sky: string; light: string; prop: "oak" | "spruce" | "cactus" | "acacia" | "jungle" | "cherry" | "spikes" | "fungus" | "chorus" | "coral" | "mesa" | "bush"; water?: string };
@@ -161,9 +196,7 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     const model = player(map, slim, options.armor, glints);
     hold(model, options.totems);
     world.add(model.root);
-    const stand = new THREE.Mesh(new THREE.BoxGeometry(B, B, B), blockMaterials(options.armor === "netherite" ? "netheriteblock" : "diamondblock", new THREE.Color("#ffffff")));
-    stand.position.y = -B / 2;
-    world.add(stand, new THREE.HemisphereLight("#ffffff", "#77707c", 2.4));
+    world.add(podium(options.armor, new THREE.Color("#ffffff"), false), shadow(17), new THREE.HemisphereLight("#ffffff", "#77707c", 2.4));
     const lamp = new THREE.DirectionalLight("#fff4e4", 2.2);
     lamp.position.set(50, 90, 80);
     world.add(lamp);
@@ -293,9 +326,13 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   // Target
   const glints: THREE.Texture[] = [];
   const target = player(map, slim, options.armor, glints);
-  world.add(target.root);
+  const stand = podium(options.armor, light, true);
+  stand.position.y = 0;
+  const under = shadow(18);
+  under.position.y = 5.2;
+  target.root.position.y = 5;
+  world.add(target.root, stand, under);
   hold(target, options.totems);
-  world.add(shadow(20));
   engine.tick.push(breathe(target, glints));
 
   // The puller: a friend at the target's pearl chamber. The pearl floats in a
@@ -304,18 +341,7 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     const chamber = new THREE.Group();
     chamber.position.set(3.4 * B, 0, -3.4 * B);
     chamber.rotation.y = -0.3;
-    // Pieces of real blocks: the picture keeps its size, whatever the piece is.
-    const piece = (kind: string, [w, h, d]: [number, number, number], position: [number, number, number]) => {
-      const geometry = new THREE.BoxGeometry(w, h, d);
-      const uv = geometry.attributes.uv as THREE.BufferAttribute;
-      [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]].forEach(([a, b], side) => { for (let k = side * 4; k < side * 4 + 4; k++) uv.setXY(k, (uv.getX(k) * a) / B, (uv.getY(k) * b) / B); });
-      const materials = blockMaterials(kind, light);
-      materials.forEach(({ map: picture }) => { if (picture) picture.wrapS = picture.wrapT = THREE.RepeatWrapping; });
-      const mesh = new THREE.Mesh(geometry, materials);
-      mesh.position.set(...position);
-      chamber.add(mesh);
-      return mesh;
-    };
+    const piece = (kind: string, size: [number, number, number], position: [number, number, number]) => { const mesh = slab(kind, size, position, light); chamber.add(mesh); return mesh; };
     piece("bricks", [22, 6, 22], [0, 3, 0]);
     piece("soulsand", [15, 3, 15], [0, 7, 0]);
     [[-9.5, -9.5], [9.5, -9.5], [-9.5, 9.5], [9.5, 9.5]].forEach(([x, z]) => piece("log:#6b4a2a", [3, 38, 3], [x, 25, z]));
@@ -447,7 +473,7 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     const world = new THREE.Group();
     scene.add(world);
     const camera = new THREE.PerspectiveCamera(42, 1, 1, 600);
-    camera.position.set(-18, 46, 112);
+    camera.position.set(-14, 44, 92);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(12, 19, -10);
     controls.enablePan = false;
@@ -458,8 +484,8 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     controls.minAzimuthAngle = -1.3;
     controls.maxAzimuthAngle = 1.3;
     if (studio) {
-      camera.position.set(-26, 30, 62);
-      controls.target.set(0, 13, 0);
+      camera.position.set(-27, 24, 76);
+      controls.target.set(0, 7, 0);
       controls.enableZoom = false;
       controls.minAzimuthAngle = -Infinity;
       controls.maxAzimuthAngle = Infinity;

@@ -379,7 +379,7 @@ export default function TrapmasterAIPage() {
               }}
               className="text-xl font-black tracking-[0.2em]"
             >
-              <Logo className="mr-3 h-9 w-9" /><span className="text-purple-400">TRAP</span>MASTERS
+              <Logo />
             </button>
 
             <button
@@ -397,7 +397,7 @@ export default function TrapmasterAIPage() {
           </div>
 
           <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-            <span className="text-purple-400">TRAP</span>MASTERS
+            <Logo stacked className="h-28 sm:h-40" />
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">

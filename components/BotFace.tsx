@@ -26,20 +26,29 @@ function Eyes({ mood, at, r = 4, ink, shine = "#fff" }: { mood: Mood; at: [numbe
 }
 
 const robot: Smooth = (mood) => {
-  const glow = mood === "win" ? "#ffc23d" : mood === "lose" ? "#8f2a1c" : "#ff4a2e";
+  const glow = mood === "win" ? "#ffd057" : mood === "lose" ? "#9c3021" : "#ff5236";
+  const open = mood === "win" ? 3 : 0;
+  const tooth = (x: number, y: number, tall: number) => `M${x} ${y}l2.2 ${tall} 2.2 ${-tall}z`;
   return <>
     <defs>
-      <linearGradient id="bot-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eceef4" /><stop offset=".5" stopColor="#a5a9b6" /><stop offset="1" stopColor="#626674" /></linearGradient>
-      <linearGradient id="bot-copper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffb48e" /><stop offset="1" stopColor="#9a4a2c" /></linearGradient>
+      <linearGradient id="bot-shell" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset=".45" stopColor="#d3d7e2" /><stop offset="1" stopColor="#868c9f" /></linearGradient>
+      <linearGradient id="bot-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a6072" /><stop offset="1" stopColor="#262935" /></linearGradient>
+      <linearGradient id="bot-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b1418" /><stop offset="1" stopColor="#0a0507" /></linearGradient>
+      <linearGradient id="bot-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff7a5e" /><stop offset="1" stopColor="#a81a10" /></linearGradient>
+      <radialGradient id={`bot-glow-${mood}`}><stop offset="0" stopColor={glow} stopOpacity=".75" /><stop offset="1" stopColor={glow} stopOpacity="0" /></radialGradient>
     </defs>
-    <path d="M32 14V7" stroke="#8a5f36" strokeWidth="3.5" strokeLinecap="round" /><circle cx="32" cy="6" r="8" fill={glow} opacity=".25" /><circle cx="32" cy="6" r="4" fill={glow} /><circle cx="30.8" cy="4.8" r="1.3" fill="#fff" opacity=".9" />
-    <rect x="18" y="47" width="28" height="15" rx="6" fill="url(#bot-iron)" stroke="#2b2d36" strokeWidth="1.5" /><path d="M24 52h5l2 4 3-6 2 4h4" stroke={glow} strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round" />
-    <rect x="3" y="24" width="9" height="16" rx="4" fill="url(#bot-copper)" stroke="#4a2415" strokeWidth="1.3" /><rect x="52" y="24" width="9" height="16" rx="4" fill="url(#bot-copper)" stroke="#4a2415" strokeWidth="1.3" />
-    <rect x="9" y="13" width="46" height="36" rx="11" fill="url(#bot-iron)" stroke="#2b2d36" strokeWidth="1.6" /><path d="M18 16.5h28" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".75" />
-    <rect x="15" y="22" width="34" height="19" rx="8" fill="#170a0a" stroke="#3a3d48" strokeWidth="1.5" />
-    <Eyes mood={mood} at={[25, 39, 31]} r={4.2} ink={glow} shine="#ffe4d6" />
-    {[[14, 18], [50, 18], [14, 44], [50, 44]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.5" fill="#4a4d59" />)}
-    <path d={mood === "lose" ? "M27 46q5-3 10 0" : "M27 44.5q5 3 10 0"} stroke="#33353f" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M12 64c0-7 5-10 11-10h18c6 0 11 3 11 10z" fill="url(#bot-dark)" stroke="#14161d" strokeWidth="1.2" /><circle cx="32" cy="60" r="7" fill={`url(#bot-glow-${mood})`} /><path d="M32 56.500l3.500 3.500-3.500 3.500-3.500-3.500z" fill={glow} stroke="#ffe7dc" strokeWidth=".7" />
+    <path d="M30 14h4V7h-4z" fill="#9b6d3d" /><path d="M32.500 14H34V7h-1.500z" fill="#6e4a25" /><circle cx="32" cy="5.500" r="9" fill={`url(#bot-glow-${mood})`} /><rect x="29" y="2.500" width="6" height="6" rx="1.600" fill={glow} /><rect x="30" y="3.500" width="2.400" height="2.400" rx=".8" fill="#fff" opacity=".85" />
+    <path d="M8.500 24H6c-2.500 0-4 2-4 4.500v7C2 38 3.500 40 6 40h2.500zM55.500 24H58c2.500 0 4 2 4 4.500v7c0 2.500-1.500 4.500-4 4.500h-2.500z" fill="url(#bot-red)" stroke="#3d0c07" strokeWidth="1.200" /><path d="M4.500 29v5M59.500 29v5" stroke="#ffc9ba" strokeWidth="1.200" strokeLinecap="round" />
+    <path d="M22 12.500h20c9 0 14 5 14 14V37c0 4-2 6.500-5 8H13c-3-1.500-5-4-5-8V26.500c0-9 5-14 14-14z" fill="url(#bot-shell)" stroke="#2a2d38" strokeWidth="1.400" />
+    <path d="M13.500 22.500c1.200-4 4-6 8.500-6h9" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" /><path d="M39 12.700h5.500l2 6h-5.500z" fill="url(#bot-red)" /><path d="M47 13.400l1.800 5.300" stroke="#a81a10" strokeWidth="1.400" />
+    <path d="M20 21.500h24c4.500 0 7 2.500 7 7v3c0 4.500-2.500 7-7 7H20c-4.500 0-7-2.500-7-7v-3c0-4.500 2.500-7 7-7z" fill="url(#bot-visor)" stroke="#383c4a" strokeWidth="1.600" /><path d="M17 24.500h13l-5 11.500h-7.500c-1.800-1-2.500-2.500-2.500-4.500v-3c0-1.800.7-3.200 2-4z" fill="#fff" opacity=".07" />
+    <circle cx="23.500" cy="30" r="8" fill={`url(#bot-glow-${mood})`} /><circle cx="40.500" cy="30" r="8" fill={`url(#bot-glow-${mood})`} />
+    {mood === "win" || mood === "lose" ? <Eyes mood={mood} at={[23.500, 40.500, 30]} r={3.800} ink={glow} />
+      : <g className={blink(mood)} transform={mood === "think" ? "translate(2 -1.500)" : undefined}>{[21, 38].map((x) => <g key={x}><rect x={x} y="25.500" width="5" height="9" rx="2.500" fill={glow} /><rect x={x + 1.200} y="26.800" width="1.800" height="2.800" rx=".9" fill="#fff" opacity=".9" /></g>)}</g>}
+    <g transform={`translate(0 ${open})`}><path d="M12 47h40c0 6-4 9-10 9H22c-6 0-10-3-10-9z" fill="url(#bot-dark)" stroke="#14161d" strokeWidth="1.300" strokeLinejoin="round" /><path d={[17.500, 23, 28.500, 34, 39.500].map((x) => tooth(x + 0.6, 50.800, -4.600)).join("")} fill="#f4f6fb" stroke="#4b5060" strokeWidth=".6" strokeLinejoin="round" /></g>
+    <path d="M12 43.500h40v3H12z" fill="#4a5062" /><path d={[14.700, 20.200, 25.700, 31.200, 36.700, 42.200].map((x) => tooth(x + 0.6, 46.400, 4.400)).join("")} fill="#fff" stroke="#4b5060" strokeWidth=".6" strokeLinejoin="round" />
+    {[[14, 45], [50, 45]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r="2.400" fill="#8a90a3" stroke="#22252f" /><path d={`M${x - 1.200} ${y}h2.400`} stroke="#22252f" strokeWidth=".9" /></g>)}
   </>;
 };
 
@@ -54,23 +63,35 @@ const capybara: Smooth = (mood) => <>
   <circle cx="32" cy="8" r="6.500" fill="#ff9a24" /><path d="M29 4.500q2-1.500 4-1" stroke="#ffd9a0" strokeWidth="1.500" fill="none" strokeLinecap="round" /><path d="M33 2.500c3-3 7-2 8 0-2 2.500-6 2.500-8 0z" fill="#58a83a" />
 </>;
 
-// Our own ghost girl: soul fire for hair and a veil instead of legs.
+// Femme Soule, the demon barkeeper of "Drunken Goddess Reflux", in our own small
+// drawing: two different horns, one eye with a cross, a bell, and a stray soul.
 const soul: Smooth = (mood) => <>
   <defs>
-    <linearGradient id="bot-veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset=".55" stopColor="#d5f7fa" /><stop offset="1" stopColor="#6fdde8" stopOpacity=".55" /></linearGradient>
-    <linearGradient id="bot-fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d4ffff" /><stop offset=".3" stopColor="#54e6ee" /><stop offset="1" stopColor="#1583a8" /></linearGradient>
-    <radialGradient id="bot-aura"><stop offset="0" stopColor="#54e6ee" stopOpacity=".5" /><stop offset="1" stopColor="#54e6ee" stopOpacity="0" /></radialGradient>
+    <linearGradient id="fs-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d9647f" /><stop offset=".5" stopColor="#e27c93" /><stop offset=".78" stopColor="#f9bccb" /><stop offset="1" stopColor="#fff0f3" /></linearGradient>
+    <linearGradient id="fs-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffa3b6" /><stop offset="1" stopColor="#e2738d" /></linearGradient>
+    <linearGradient id="fs-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3a99c" /><stop offset=".45" stopColor="#ffd2c4" /><stop offset="1" stopColor="#ffc4b5" /></linearGradient>
+    <linearGradient id="fs-dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b353d" /><stop offset="1" stopColor="#1a161c" /></linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="32" fill="url(#bot-aura)" />
-  <path className="tm-soul-hair" d="M32 5c3-3 3-5 2-5 7 2 8 6 7 9 4-1 5-3 5-5 5 6 4 10 3 12 5 5 6 14 5 24-1 9 3 11 5 11-6 5-12 2-13-3l-3-26H21l-3 26c-1 5-7 8-13 3 2 0 6-2 5-11-1-10 0-19 5-24-2-4-1-9 4-13 0 3 1 5 4 6 0-5 3-9 9-12-1 3-1 6 0 8z" fill="url(#bot-fire)" />
-  <path className="tm-soul-body" d="M17 32c0-10 6-17 15-17s15 7 15 17v19c0 5 2 8 4 10-5 2-9 0-10-3-2 4-6 5-9 2-3 3-7 2-9-2-1 3-5 5-10 3 2-2 4-5 4-10z" fill="url(#bot-veil)" stroke="#2aa6bd" strokeWidth="1.2" />
-  <path d="M17 31c0-11 6-17 15-17s15 6 15 17c-3-2-5-5-6-9-3 4-8 6-13 6 1-1 2-2 2-4-3 4-8 6-13 7z" fill="url(#bot-fire)" />
-  <ellipse cx="21.500" cy="41" rx="3.200" ry="1.900" fill="#ff9cc4" opacity=".75" /><ellipse cx="42.500" cy="41" rx="3.200" ry="1.900" fill="#ff9cc4" opacity=".75" />
-  <Eyes mood={mood} at={[25, 39, 35.500]} r={3.600} ink="#0d4f66" shine="#eaffff" />
-  {(mood === "idle" || mood === "think") && <path d="M21.500 32l-2.500-1.500M22.500 30.800l-1.500-2M42.500 32l2.500-1.500M41.500 30.800l1.500-2" stroke="#0d4f66" strokeWidth="1.300" strokeLinecap="round" />}
-  <path d={mood === "lose" ? "M29.500 44q2.500-2 5 0" : "M29.500 42.500q2.500 2.500 5 0"} stroke="#c94f86" strokeWidth="1.700" fill="none" strokeLinecap="round" />
-  <path className="tm-soul-heart" d="M32 57c-5-3-6.500-5-6.500-7.200 0-3.200 4.600-4 6.500-1 1.900-3 6.500-2.200 6.500 1C38.500 52 37 54 32 57z" fill="#35d3e2" stroke="#eaffff" strokeWidth="1.200" />
-  <path d="M46 14l5-3v7zM46 14l-5-3v7z" fill="#ff7fb2" /><circle cx="46" cy="14" r="1.800" fill="#ffd0e3" />
+  <path className="tm-soul-hair" d="M32 5C15 5 10 16 10 28c0 9-3 13-7 17 3 0 5-.5 6.500-1.500C9 50 5 53 1.500 55c4 1 7 .5 9.500-1-.5 4-3 7-5 9 9 1.500 17-1 20-6h12c3 5 11 7.500 20 6-2-2-4.500-5-5-9 2.500 1.500 5.500 2 9.500 1-3.500-2-7.500-5-8-11.500 1.500 1 3.500 1.500 6.500 1.500-4-4-7-8-7-17C54 16 49 5 32 5z" fill="url(#fs-back)" stroke="#5a1f31" strokeWidth="1.300" strokeLinejoin="round" />
+  <path d="M15.500 64c.5-7 4.500-11.500 11-13h11c6.500 1.500 10.500 6 11 13z" fill="url(#fs-dress)" stroke="#0d0a0e" strokeWidth="1.200" />
+  <path d="M26.500 45h11v7.500h-11z" fill="#e99c8f" /><path d="M25.500 49.500h13v3.500h-13z" fill="#1a161c" /><path d="M20 53.500l12-2 12 2-3.500 6L32 56l-8.500 3.500z" fill="#2a252c" stroke="#8d8792" strokeWidth=".8" strokeLinejoin="round" />
+  <path d="M32 55.500l-7.500-3.500v7.500zM32 55.500l7.500-3.500v7.500z" fill="#0f0c10" stroke="#5e5763" strokeWidth=".6" strokeLinejoin="round" /><g className="tm-bell"><path d="M29.300 61c.6-1 .7-2.500.9-3.700.3-1.600 3.300-1.600 3.600 0 .2 1.200.3 2.700.9 3.700z" fill="#d5d3dc" stroke="#3d3942" strokeWidth=".7" /><circle cx="32" cy="61.700" r="1" fill="#8b8794" /></g>
+  <path d="M12.500 27C6 27.500 1.500 31 .8 36.500c5 1.500 10-.5 13-4.500zM51.500 27c6.500.5 11 4 11.700 9.500-5 1.500-10-.5-13-4.500z" fill="#ee92a6" stroke="#5a1f31" strokeWidth="1.200" strokeLinejoin="round" /><path d="M11.500 30C7.500 30.500 4.500 32.500 3 35c3.500.3 7-1 9.200-3.300zM52.500 30c4 .5 7 2.500 8.500 5-3.500.3-7-1-9.200-3.300z" fill="#ffdfe4" />
+  <path d="M32 15c10.500 0 15 7 15 17 0 9-6.500 15.500-15 18.500-8.500-3-15-9.500-15-18.500 0-10 4.500-17 15-17z" fill="url(#fs-skin)" stroke="#7b3140" strokeWidth="1" />
+  <ellipse cx="21.500" cy="41" rx="3.300" ry="1.700" fill="#ff6f86" opacity=".5" /><ellipse cx="42.500" cy="41" rx="3.300" ry="1.700" fill="#ff6f86" opacity=".5" />
+  {mood === "win" || mood === "lose" ? <Eyes mood={mood} at={[24.500, 39.500, 35.500]} r={3.900} ink="#3a1420" />
+    : <g className={blink(mood)}>
+      <ellipse cx="24.500" cy="35" rx="4.300" ry="5" fill="#fff" /><ellipse cx="39.500" cy="35" rx="4.300" ry="5" fill="#fff" />
+      <g transform={mood === "think" ? "translate(.8 -1.200)" : undefined}><ellipse cx="24.700" cy="35.200" rx="3.600" ry="4.500" fill="#17121a" /><path d="M24.700 32v6.200M22.700 34.300h4" stroke="#fff" strokeWidth="1.100" strokeLinecap="round" /><ellipse cx="39.300" cy="35.200" rx="3.600" ry="4.500" fill="#f0355f" /><ellipse cx="39.300" cy="36.800" rx="2.500" ry="2.500" fill="#ff8fa6" /><ellipse cx="39.300" cy="35" rx="1.300" ry="1.900" fill="#6d0f2a" /><circle cx="40.700" cy="33" r="1.100" fill="#fff" /></g>
+      <path d="M19.300 33.500c1-3 3-4.300 5.500-4.300s4 1 4.800 2.800M44.700 33.500c-1-3-3-4.300-5.500-4.300s-4 1-4.800 2.800M19.500 33l-1.800-.8M44.500 33l1.800-.8" stroke="#3a1420" strokeWidth="1.500" fill="none" strokeLinecap="round" />
+    </g>}
+  {mood === "win" ? <path d="M28.500 42.500h7c0 3-1.500 4.500-3.500 4.500s-3.500-1.500-3.500-4.500z" fill="#a82443" stroke="#3a1420" strokeWidth=".9" strokeLinejoin="round" /> : <path d={mood === "lose" ? "M29 45q3-2.500 6 0" : "M28.500 43q3.500 2.800 7 0"} stroke="#7b2136" strokeWidth="1.300" fill="none" strokeLinecap="round" />}
+  {mood !== "lose" && <path d="M33.600 43.700l.9 1.700.7-2.100z" fill="#fff" stroke="#7b2136" strokeWidth=".3" />}
+  <path d="M32 6.500c12.500 0 19 7.500 18.500 20 0 5-1 9-3 12.500-1.200-3-1.700-6-1.700-9.500-2.300-1-4-3-4.800-6-.8 3-2 5-4 6.700.2-2.700-.3-5-1.500-7.200-1.200 3.500-3.500 6-7 7.500.8-2 1-4 .5-6-1.800 3-4.500 5-8 6 0 3.500-.6 6-1.800 8.500-2-3.500-3-7.500-3-12.500C15.700 14 19.500 6.500 32 6.500z" fill="url(#fs-hair)" stroke="#5a1f31" strokeWidth="1.200" strokeLinejoin="round" />
+  <path d="M33 7.500c2.800 4 4 9 2.900 14.500-1-1.500-2.300-2.500-3.900-3 .8-4 .8-7.500 1-11.500z" fill="#fff6f7" /><path d="M20.500 15.500c1.500-2.700 3.800-4.300 6.500-5" stroke="#ffdbe2" strokeWidth="1.700" fill="none" strokeLinecap="round" />
+  <path d="M17.500 17.500C10 18.500 5 14.500 5.200 8.700 5.400 4.500 8.500 2 12 2.700c-2.300 1.300-2.800 4-1.200 6 2 2.400 6.500 2.600 10.700 1.300z" fill="#2b262e" stroke="#0d0a0e" strokeWidth="1.200" strokeLinejoin="round" /><path d="M7 11.500l4-1.800M10.500 15.300l2.700-3.900M15 16.300l1-4.700" stroke="#6b6470" strokeWidth="1" strokeLinecap="round" />
+  <path d="M46.500 17.500C54 18.500 59 14.500 58.800 8.700 58.600 4.500 55.500 2 52 2.700c2.300 1.300 2.800 4 1.200 6-2 2.400-6.500 2.600-10.700 1.300z" fill="#a39da9" stroke="#3d3942" strokeWidth="1.200" strokeLinejoin="round" /><path d="M57 11.500l-4-1.800M53.500 15.300l-2.700-3.900M49 16.300l-1-4.700" stroke="#e2dfe7" strokeWidth="1" strokeLinecap="round" />
+  <g className="tm-soul-heart"><circle cx="54" cy="51" r="8" fill="#7df3ff" opacity=".22" /><path d="M54 43.500c3.800 0 6 2.700 6 6.200V58l-2.200-1.600L56 58.200l-2-1.800-2 1.800-1.800-1.800L48 58v-8.300c0-3.500 2.200-6.200 6-6.200z" fill="#eafdff" stroke="#3bb7cb" strokeWidth="1.100" strokeLinejoin="round" /><circle cx="52" cy="49.800" r="1" fill="#17505e" /><circle cx="56" cy="49.800" r="1" fill="#17505e" /><path d="M53 52q1 .9 2 0" stroke="#17505e" strokeWidth=".8" fill="none" strokeLinecap="round" /></g>
 </>;
 
 const sans: Smooth = (mood) => <>
@@ -98,7 +119,7 @@ const trapper: Smooth = (mood) => <>
 export const BOTS: Record<string, Bot> = {
   robot: { name: "Robot z redstone", draw: robot },
   capybara: { name: "Kapibara", draw: capybara },
-  soul: { name: "Femme Soul", creator: true, staff: true, draw: soul },
+  soul: { name: "Femme Soule", creator: true, staff: true, draw: soul },
   sans: { name: "Sans", creator: true, staff: true, draw: sans },
   creeper: {
     name: "Creeper", creator: true, staff: true, ink: "#0b0f0a",

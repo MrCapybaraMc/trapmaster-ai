@@ -336,11 +336,16 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-lever-stick { transform: translateZ(var(--out)) rotateX(58deg); transition: transform 0.14s cubic-bezier(0.5, 0, 0.8, 0.6); }
 .tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-46deg); }
 
-/* The sign: the trap snaps a little when touched */
-.tm-logo { overflow: visible; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 45%)); }
-.tm-jaw-top, .tm-jaw-bottom { transition: transform 0.12s ease-in; }
-:is(a, button):hover > .tm-logo .tm-jaw-top { transform: translateY(3px); }
-:is(a, button):hover > .tm-logo .tm-jaw-bottom { transform: translateY(-3px); }
+/* The sign */
+.tm-logo { image-rendering: pixelated; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 40%)); transition: transform 0.15s; }
+:is(a, button):hover > .tm-logo { transform: translateY(-2px); }
+
+/* A skin's head as a box, seen from its side */
+.tm-head { position: relative; display: block; perspective: 700px; }
+.tm-head-turn { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(56deg); transition: transform 0.45s; }
+.tm-head-turn > span { position: absolute; display: block; image-rendering: pixelated; background-repeat: no-repeat; backface-visibility: hidden; }
+.tm-legend:hover .tm-head-turn { transform: rotateX(-12deg) rotateY(24deg); }
+@media (prefers-reduced-motion: no-preference) { .tm-head { animation: tm-float 4s ease-in-out infinite; } }
 
 /* Armour metals in the trap picker */
 .tm-metal { position: relative; overflow: hidden; isolation: isolate; background: var(--tile); image-rendering: pixelated; }
@@ -453,10 +458,12 @@ img.tm-bot { image-rendering: pixelated; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .tm-bot[data-bot="soul"] { animation: tm-float 4s ease-in-out infinite; }
-  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 32px 58px; }
-  .tm-soul-heart { animation: tm-beat 1.4s ease-in-out infinite; transform-origin: 32px 52px; }
+  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 32px 20px; }
+  .tm-soul-heart { animation: tm-beat 1.4s ease-in-out infinite; transform-origin: 54px 52px; }
+  .tm-bell { animation: tm-bell 2.4s ease-in-out infinite; transform-origin: 32px 55px; }
 }
 @keyframes tm-soul { from { transform: scale(0.98, 1) skewX(-1.5deg); } to { transform: scale(1.02, 1.04) skewX(1.5deg); } }
+@keyframes tm-bell { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(9deg); } 80% { transform: rotate(-9deg); } }
 @keyframes tm-beat { 0%, 60%, 100% { transform: scale(1); } 15%, 40% { transform: scale(1.16); } }
 @keyframes tm-hop { 50% { transform: translateY(-5px); } }
 @keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }

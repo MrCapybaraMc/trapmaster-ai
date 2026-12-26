@@ -1143,7 +1143,7 @@ export default function Home() {
         <header className="relative z-50 border-b border-white/10 bg-black/35 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
             <Link href="/" className="flex items-center gap-3 text-2xl font-black tracking-wider">
-              <Logo className="h-11 w-11" /><span>TRAP<span className="text-purple-500">MASTERS</span></span>
+              <Logo className="h-8 sm:h-10" />
             </Link>
 
             <nav className="tm-nav flex flex-wrap items-center gap-4 text-sm text-gray-200">

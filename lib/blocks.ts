@@ -99,13 +99,21 @@ const frame = (base: Paint, edge: string): Paint => (c) => { base(c, 16, 16); do
 const chest = frame(tinted(planks, "#a8742c"), "#3b2710");
 const sand = (colors: string[]) => speckle(colors, 3);
 
-// A block of metal: bevelled plate with a shine from the upper left.
+// A block of metal: a bevelled edge, a raised panel and slanted lights on it.
 const plate = (tones: string[]): Paint => (c) => {
-  strokes([tones[2], tones[2], tones[3]], 41, 7)(c, 16, 16);
-  dot(c, 0, 0, tones[4], 16); dot(c, 0, 0, tones[4], 1, 16); dot(c, 0, 15, tones[0], 16); dot(c, 15, 0, tones[0], 1, 16);
-  dot(c, 2, 2, tones[1], 12); dot(c, 2, 2, tones[1], 1, 12); dot(c, 2, 13, tones[4], 12); dot(c, 13, 2, tones[4], 1, 12);
-  for (let i = 0; i < 5; i++) { dot(c, 4 + i, 8 - i, tones[5]); dot(c, 6 + i, 10 - i, tones[4]); }
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const edge = Math.min(x, y, 15 - x, 15 - y);
+    const shine = (x + y + 32) % 11;
+    const tone = edge === 0 ? (x + y < 15 ? 5 : 1) : edge === 1 ? (x + y < 15 ? 4 : 2) : edge === 2 ? (x + y < 15 ? 2 : 4) : shine === 0 ? 5 : shine === 1 || shine === 10 ? 4 : hash(x, y, 41) > 0.82 ? 4 : 3;
+    dot(c, x, y, tones[tone]);
+  }
 };
+// Dark polished stone with a carved line, and a gold trim.
+const polished: Paint = (c) => {
+  strokes(["#4a4a52", "#4a4a52", "#53535c", "#42424a"], 51, 7)(c, 16, 16);
+  dot(c, 0, 0, "#7b7b87", 16); dot(c, 0, 0, "#6a6a75", 1, 16); dot(c, 0, 15, "#26262c", 16); dot(c, 15, 0, "#2f2f36", 1, 16);
+};
+const gold: Paint = (c) => { strokes(["#f2c53d", "#e8b52e", "#ffd95c"], 52, 5)(c, 16, 16); dot(c, 0, 0, "#fff0a3", 16); dot(c, 0, 15, "#a8741a", 16); };
 const soulsand: Paint = (c) => {
   speckle(["#3b2b22", "#46342a", "#513d31", "#5b4639", "#665042"], 24)(c, 16, 16);
   [[2, 3], [9, 2], [5, 9], [11, 10]].forEach(([x, y]) => { dot(c, x, y, "#2a1d17", 3, 2); dot(c, x + 1, y + 2, "#2a1d17"); dot(c, x, y - 1, "#735b4b", 3); });
@@ -136,6 +144,8 @@ function painters(name: string, tint: string): [Paint, Paint, Paint?] {
     case "soulsand": return [soulsand, soulsand];
     case "diamondblock": { const p = plate(METAL.diamond); return [p, p]; }
     case "netheriteblock": { const p = plate(METAL.netherite); return [p, p]; }
+    case "polished": return [polished, polished];
+    case "gold": return [gold, gold];
     case "glass": { const p = frame(tinted(speckle(["#ffffff"], 1), "#bfe6f2"), "#f4fbff"); return [p, p]; }
     case "chest": return [chest, (c) => { chest(c, 16, 16); dot(c, 0, 5, "#3b2710", 16); }, (c) => { chest(c, 16, 16); dot(c, 0, 5, "#3b2710", 16); dot(c, 7, 4, "#d9d9d9", 2, 4); dot(c, 7, 7, "#8a8a8a", 2); }];
     case "furnace": return [frame(strokes(STONE, 5, 4), "#565656"), frame(cobble, "#565656"), (c) => { frame(cobble, "#565656")(c, 16, 16); dot(c, 4, 3, "#2b2b2b", 8, 3); dot(c, 3, 9, "#2b2b2b", 10, 5); dot(c, 4, 11, "#ff8a1f", 8, 3); dot(c, 5, 10, "#ffd24a", 2, 3); dot(c, 9, 10, "#ffd24a", 2, 3); }];
@@ -186,46 +196,48 @@ export const tuftTexture = (tint: string, flower = "") => pixelCanvas(16, 16, (c
 
 // Armour --------------------------------------------------------------------
 const METAL = {
-  netherite: ["#1b1618", "#2b2527", "#3d3638", "#4d4548", "#665d60", "#93878a"],
-  diamond: ["#0d5450", "#1a8a84", "#27b3ab", "#3bd6cc", "#74efe4", "#d9fffb"],
+  netherite: ["#241d20", "#342c2f", "#453b3f", "#564b50", "#74676c", "#a89a9e"],
+  diamond: ["#0f6f70", "#1c9c98", "#2cc4bb", "#4ae6d6", "#86f2e5", "#cdfbf5"],
 };
 export type Piece = "helmet" | "chest" | "sleeve" | "belt" | "leg" | "boot";
 
 // Each side is drawn by hand: 0 is the darkest tone, 5 the shine, a dot is a hole.
+// The left edge of a "side" is the front of the player.
 type Side = "front" | "back" | "side" | "top";
 const ART: Record<Piece, Record<Side, string[]>> = {
   helmet: {
-    front: ["34444443", "45555554", "34433443", "22211222", "3..22..2", "2..11..2", "2......1", "1......1"],
-    side: ["34444443", "45555554", "34443333", "33333332", "23333322", "22333221", "12222211", ".111111."],
-    back: ["34444443", "45555554", "34443333", "33333332", "23333322", "22333221", "12222211", ".111111."],
-    top: ["23333332", "34444443", "34455443", "34455443", "34455443", "34455443", "34444443", "23333332"],
+    front: ["34455443", "45555444", "34444443", "22133122", "31....13", "42....24", "32....23", ".1....1."],
+    side: ["44554443", "55544433", "44444332", "22233332", "34332221", "44322211", "3321....", ".11....."],
+    back: ["34455443", "45544443", "34444433", "33333332", "23333322", "12222211", ".111111.", "........"],
+    top: ["23355332", "34455443", "34455443", "33455433", "33455433", "34455443", "34444443", "23333332"],
   },
   chest: {
-    front: ["44....33", "4553.332", "45544332", "35544322", "24433321", "11222211", "24455332", "23444322", "23344321", "12333211", "01222110"],
-    side: ["3443", "4543", "4433", "3432", "3332", "2221", "3432", "3332", "2322", "2221", "1110"],
-    back: ["443..333", "45444433", "45544332", "44433332", "34433322", "23322221", "34433322", "33433221", "23332221", "12222110", "01111100"],
-    top: ["33433433", "34433443", "34433443", "23333332"],
+    front: ["54....45", "454..454", "35544453", "25555442", "13444431", "01333310", "24433442", "35443443", "24433332", "12333321", ".011110."],
+    side: ["3443", "3543", "2432", "2332", "1221", "0110", "2332", "3443", "2332", "1221", "0110"],
+    back: ["54444445", "45444454", "34544543", "34455443", "24455432", "13444431", "02333320", "13444331", "12333221", "01222210", ".011110."],
+    top: ["34433443", "44522544", "44522544", "34433443"],
   },
-  sleeve: { front: ["4554", "4543", "3432", "2221", "3432", "1111"], side: ["4554", "5443", "3432", "2221", "3432", "1111"], back: ["4443", "4432", "3322", "2221", "3322", "1111"], top: ["3443", "4554", "4554", "3443"] },
-  belt: { front: ["34455443", "11155111", "00111100"], side: ["3443", "1111", "0000"], back: ["33444433", "11111111", "00000000"], top: ["2222", "2222"] },
-  leg: { front: ["2332", "3443", "3543", "2332", "1221", "2442", "2332", "1..1"], side: ["2332", "3443", "3432", "3332", "2221", "2332", "2322", "1221"], back: ["2332", "3332", "3332", "2322", "1221", "2332", "2322", "1..1"], top: ["22", "22"] },
-  boot: { front: ["3443", "4554", "3433", "2332", "0000"], side: ["3443", "3543", "3433", "2332", "0000"], back: ["3443", "3433", "3332", "2222", "0000"], top: ["22", "22"] },
+  sleeve: { front: ["4554", "5554", "3443", "1221", "3442", "0110"], side: ["4554", "5554", "3443", "1221", "2332", "0110"], back: ["4554", "4544", "3443", "1221", "2332", "0110"], top: ["3443", "4554", "4554", "3443"] },
+  belt: { front: ["34455443", "11355311", "01122110"], side: ["3443", "1331", "0110"], back: ["34444443", "11333311", "01111110"], top: ["2222", "2222"] },
+  leg: { front: ["3443", "4543", "4443", "2332", "3553", "2442", "2332", "1221"], side: ["3443", "4543", "3432", "2332", "3443", "2332", "2321", "1221"], back: ["3443", "3443", "3432", "1221", "2332", "2332", "2321", "1221"], top: ["22", "22"] },
+  boot: { front: ["4554", "3443", "4543", "3432", "0110"], side: ["4554", "3443", "4433", "3332", "0110"], back: ["4554", "2332", "3443", "2332", "0110"], top: ["22", "22"] },
 };
 
 // One pixel of armour is as large as one pixel of the skin under it.
 export function armorMaterials(kind: "netherite" | "diamond", piece: Piece, size: [number, number, number]) {
   const metal = METAL[kind];
-  const face = (side: Side, w: number, h: number) => {
+  const face = (side: Side, w: number, h: number, flip = false) => {
     const rows = ART[piece][side];
     const map = pixelCanvas(w, h, (c) => {
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         const row = rows[Math.floor(((y + 0.5) * rows.length) / h)];
-        const tone = row[Math.floor(((x + 0.5) * row.length) / w)];
+        const tone = row[Math.floor((((flip ? w - 1 - x : x) + 0.5) * row.length) / w)];
         if (tone !== ".") dot(c, x, y, metal[Number(tone)]);
       }
     });
-    return new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide });
+    // A little light of its own keeps the metal bright on the shaded side.
+    return new THREE.MeshLambertMaterial({ map, emissiveMap: map, emissive: new THREE.Color(0.12, 0.12, 0.12), alphaTest: 0.5, side: THREE.DoubleSide });
   };
   const [w, h, d] = size;
-  return [face("side", d, h), face("side", d, h), face("top", w, d), new THREE.MeshLambertMaterial({ color: metal[0], visible: piece === "boot" }), face("front", w, h), face("back", w, h)];
+  return [face("side", d, h), face("side", d, h, true), face("top", w, d), new THREE.MeshLambertMaterial({ color: metal[0], visible: piece === "boot" }), face("front", w, h), face("back", w, h)];
 }

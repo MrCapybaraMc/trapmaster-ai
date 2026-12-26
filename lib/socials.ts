@@ -25,5 +25,5 @@ export function socialUrl(value: string | undefined, hosts: readonly string[]) {
 const NICK = /^[A-Za-z0-9_]{3,16}$/;
 // mc-heads.net looks the skin up by Minecraft nick, so nothing has to be uploaded.
 export const skinHead = (nick: string | null | undefined, size = 96) => (nick && NICK.test(nick) ? `https://mc-heads.net/head/${nick}/${size}` : null);
-export const skinBody = (nick: string | null | undefined) => (nick && NICK.test(nick) ? `https://mc-heads.net/body/${nick}/220` : null);
+export const skinTexture = (nick: string | null | undefined) => (nick && NICK.test(nick) ? `https://mc-heads.net/skin/${nick}` : null);
 export const skinFile = (nick: string | null | undefined) => (nick && NICK.test(nick) ? `https://mc-heads.net/download/${nick}` : null);

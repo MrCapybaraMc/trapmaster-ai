@@ -252,7 +252,7 @@ export default function Helper() {
     <div data-noedit className="tm-corner fixed bottom-5 left-5 z-[101] text-sm text-white">
       {open && (
         <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={look.style} data-size={look.size} style={look.color ? { "--chat": look.color } as React.CSSProperties : undefined} aria-label={name}>
-          <Logo className="tm-chat-logo h-24 w-24" />
+          <Logo stacked className="tm-chat-logo h-20" />
           <header className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-2"><BotFace bot={bot} skin={skin} mood={mood} className="h-11 w-11" /><h2 className="break-all font-bold">{name}</h2></div>
             <div className="flex gap-1"><button type="button" className="tm-ghost !px-3" aria-pressed={editing} aria-label={tr("Wygląd czatu")} title={tr("Wygląd czatu")} onClick={() => setEditing(!editing)}>🎨</button><button type="button" className="tm-ghost !px-3" aria-label="✕" onClick={() => setOpen(false)}>✕</button></div>
