@@ -372,11 +372,27 @@ Włączone|Pornite
 Wyłączone|Oprite
 Dźwięki kliknięć|Sunete la clic
 Głośność|Volum
+Wygląd czatu|Aspectul chatului
+Postać|Personaj
+Nazwa bota (widzisz ją tylko Ty)|Numele botului (îl vezi doar tu)
+Styl czatu|Stilul chatului
+Rozmiar czatu|Mărimea chatului
+Kolor moich wiadomości|Culoarea mesajelor mele
+Przywróć domyślny wygląd|Revino la aspectul inițial
+Robot z redstone|Robot de redstone
+Kapibara|Capibara
+Strażnik|Warden
+Traper|Vânător
+Mój skin|Skinul meu
+Klasyczny|Clasic
+Czat z gry|Chat din joc
+Książka|Carte
+Mały|Mic
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, vânător. Stau sub trapa asta. Spune ce poartă ținta sau ce cauți. Te plictisești? Jucăm X și 0.",
+  "hello": "Aici Zapadek. Am grijă de capcane. Spune ce poartă ținta sau ce cauți. Te plictisești? Jucăm X și 0.",
   "input": "Scrie o întrebare…",
   "send": "Trimite",
   "open": "Deschide",

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Logo from "./Logo";
 import { createClient } from "../lib/supabase/client";
 
 const LINKS = [
@@ -66,7 +67,7 @@ export default function TopBar({ active }: { active: string }) {
 
   return (
     <header className="tm-panel relative z-50 mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <Link href="/" className="text-xl font-black">TRAP<span className="text-red-500">MASTERS</span></Link>
+      <Link href="/" className="flex items-center gap-2 text-xl font-black"><Logo /><span>TRAP<span className="text-red-500">MASTERS</span></span></Link>
       <nav className="flex flex-wrap items-center gap-2 text-sm">
         {links.map(([href, label]) => (
           <Link key={href} href={href} className="tm-chip" aria-pressed={active === href}>{label}</Link>

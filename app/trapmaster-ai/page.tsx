@@ -1,6 +1,7 @@
 
 "use client";
 
+import Logo from "@/components/Logo";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -429,7 +430,7 @@ export default function TrapmasterAIPage() {
               }}
               className="text-xl font-black tracking-[0.2em]"
             >
-              <span className="text-purple-400">TRAP</span>MASTERS
+              <Logo className="mr-3 h-9 w-9" /><span className="text-purple-400">TRAP</span>MASTERS
             </button>
 
             <button

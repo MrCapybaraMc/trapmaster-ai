@@ -71,8 +71,8 @@ Otwórz TrapMaster|Відкрити TrapMaster
 PRZEGLĄDAJ ZA DARMO|ДИВИТИСЯ БЕЗКОШТОВНО
 Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Пастки та схеми Minecraft безкоштовно. Акаунт потрібен лише для завантаження.
 WAŻNA INFORMACJA|ВАЖЛИВО
-TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS — незалежний проєкт, не офіційний сайт BananaSMP.pl.
-TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS не пов'язаний з BananaSMP.pl. Minecraft — торгова марка Mojang Studios.
+TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS — незалежний проєкт спільноти.
+Minecraft jest znakiem towarowym Mojang Studios.|Minecraft — торгова марка Mojang Studios.
 KONTA ADMINISTRATORÓW|АКАУНТИ АДМІНІСТРАТОРІВ
 Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Деякі акаунти можуть отримати права адміністратора.
 Zgłoszenia|Звернення
@@ -523,4 +523,20 @@ Legenda|Легенда
 Pustka|Порожнеча
 Obwód redstone|Схема редстоуну
 Smok Endu|Дракон Енду
+Wygląd czatu|Вигляд чату
+Postać|Персонаж
+Nazwa bota (widzisz ją tylko Ty)|Ім'я бота (бачиш лише ти)
+Styl czatu|Стиль чату
+Rozmiar czatu|Розмір чату
+Kolor moich wiadomości|Колір моїх повідомлень
+Przywróć domyślny wygląd|Повернути стандартний вигляд
+Robot z redstone|Робот із редстоуну
+Kapibara|Капібара
+Strażnik|Страж
+Traper|Трапер
+Mój skin|Мій скін
+Klasyczny|Класичний
+Czat z gry|Ігровий чат
+Książka|Книга
+Mały|Малий
 `;

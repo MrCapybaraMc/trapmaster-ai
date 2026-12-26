@@ -372,11 +372,27 @@ Włączone|Açık
 Wyłączone|Kapalı
 Dźwięki kliknięć|Tıklama sesleri
 Głośność|Ses düzeyi
+Wygląd czatu|Sohbet görünümü
+Postać|Karakter
+Nazwa bota (widzisz ją tylko Ty)|Bot adı (yalnızca sen görürsün)
+Styl czatu|Sohbet stili
+Rozmiar czatu|Sohbet boyutu
+Kolor moich wiadomości|Mesajlarımın rengi
+Przywróć domyślny wygląd|Varsayılana dön
+Robot z redstone|Kızıltaş robotu
+Kapibara|Kapibara
+Strażnik|Warden
+Traper|Tuzakçı
+Mój skin|Skinim
+Klasyczny|Klasik
+Czat z gry|Oyun sohbeti
+Książka|Kitap
+Mały|Küçük
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, tuzakçı. Bu kapağın altında yaşıyorum. Hedefin ne giydiğini ya da ne aradığını söyle. Sıkıldın mı? XOX oynarız.",
+  "hello": "Ben Zapadek. Tuzaklara ben bakıyorum. Hedefin ne giydiğini ya da ne aradığını söyle. Sıkıldın mı? XOX oynarız.",
   "input": "Bir soru yaz…",
   "send": "Gönder",
   "open": "Aç",

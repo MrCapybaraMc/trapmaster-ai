@@ -1,5 +1,5 @@
 export const ARMORS = ["Diax zbroja 4/3", "Diax bez enchantów", "Netherite 4/3"] as const;
-export const SERVERS = ["BananaSMP", "Hoplite"] as const;
+export const SERVERS = ["Hoplite"] as const;
 export const TRAP_TYPES = [
   ["standard", "Standardowy"],
   ["piston", "Piston trap"],

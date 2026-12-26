@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/Logo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -87,7 +88,7 @@ export default function RegisterPage({ initialMode = "register" }) {
     <main className="min-h-screen bg-background text-white flex items-center justify-center p-5">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-panel p-8 shadow-2xl">
         <Link href="/" className="text-sm text-gray-400 hover:text-white">← Powrót do TrapMasters</Link>
-        <h1 className="mt-6 text-3xl font-black">TRAP<span className="text-purple-400">MASTERS</span></h1>
+        <h1 className="mt-6 flex items-center gap-3 text-3xl font-black"><Logo className="h-11 w-11" /><span>TRAP<span className="text-purple-400">MASTERS</span></span></h1>
         <p className="mt-2 text-gray-400">{recovery ? "Ustaw nowe hasło." : mode === "register" ? "Utwórz osobne konto beta." : "Zaloguj się na konto beta."}</p>
         <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-black/30 p-1">
           <button type="button" onClick={() => { setMode("register"); setMessage(""); }} className={`rounded-lg p-3 ${mode === "register" ? "bg-purple-600" : "text-gray-400"}`}>Rejestracja</button>

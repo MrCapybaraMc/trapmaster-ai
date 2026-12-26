@@ -55,7 +55,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   const [armor, setArmor] = useState<string[]>(editing?.armor_types ?? []);
   const [fits, setFits] = useState({ puller: editing?.puller_fit ?? "any", totems: editing?.totems_fit ?? "any", feather: editing?.feather_fit ?? "any" } as Record<"puller" | "totems" | "feather", Fit>);
   const [where, setWhere] = useState<Record<string, string[]>>({ biomes: editing?.biomes ?? [], terrains: editing?.terrains ?? [], places: editing?.places ?? [] });
-  const [servers, setServers] = useState<string[]>(editing?.servers ?? []);
+  const [servers, setServers] = useState<string[]>((editing?.servers ?? []).filter((s) => SERVERS.some((known) => known === s)));
   const [type, setType] = useState(editing?.trap_type ?? "standard");
   const [collection, setCollection] = useState<Trap["collection"]>(editing?.collection ?? "traps");
   const [authorId, setAuthorId] = useState(editing?.author_user_id ?? "");

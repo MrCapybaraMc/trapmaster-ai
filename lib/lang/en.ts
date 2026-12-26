@@ -71,8 +71,8 @@ Otwórz TrapMaster|Open TrapMaster
 PRZEGLĄDAJ ZA DARMO|BROWSE FOR FREE
 Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Minecraft traps and schematics, completely free. You only need an account to download.
 WAŻNA INFORMACJA|IMPORTANT
-TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS is an independent community project. It is not the official BananaSMP.pl site and is not run or supported by that server.
-TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS is not officially affiliated with BananaSMP.pl. Minecraft is a trademark of Mojang Studios.
+TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS is an independent community project.
+Minecraft jest znakiem towarowym Mojang Studios.|Minecraft is a trademark of Mojang Studios.
 KONTA ADMINISTRATORÓW|ADMIN ACCOUNTS
 Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Selected accounts can receive admin rights. Admins help manage the site and tickets.
 Zgłoszenia|Tickets
@@ -666,4 +666,20 @@ Kliknij bezpośrednio w napis. Treści graczy edytuje się w ich formularzach.|C
 Zapisano dla wszystkich.|Saved for everyone.
 To konto nie ma obecnie dostępu do strony TrapMasters. Jeśli uważasz, że to pomyłka, skontaktuj się z administracją.|This account has no access to TrapMasters right now. If you think this is a mistake, contact the staff.
 Zgłoszenia i podsumowanie|Reports and summary
+Wygląd czatu|Chat look
+Postać|Character
+Nazwa bota (widzisz ją tylko Ty)|Bot name (only you see it)
+Styl czatu|Chat style
+Rozmiar czatu|Chat size
+Kolor moich wiadomości|Colour of my messages
+Przywróć domyślny wygląd|Restore default look
+Robot z redstone|Redstone robot
+Kapibara|Capybara
+Strażnik|Warden
+Traper|Trapper
+Mój skin|My skin
+Klasyczny|Classic
+Czat z gry|In-game chat
+Książka|Book
+Mały|Small
 `;

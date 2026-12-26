@@ -71,8 +71,8 @@ Otwórz TrapMaster|Abrir TrapMaster
 PRZEGLĄDAJ ZA DARMO|VER GRATIS
 Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Trampas y esquemas de Minecraft totalmente gratis. Solo necesitas cuenta para descargar.
 WAŻNA INFORMACJA|IMPORTANTE
-TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS es un proyecto independiente, no la web oficial de BananaSMP.pl.
-TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS no está afiliado a BananaSMP.pl. Minecraft es marca de Mojang Studios.
+TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS es un proyecto independiente de la comunidad.
+Minecraft jest znakiem towarowym Mojang Studios.|Minecraft es una marca de Mojang Studios.
 KONTA ADMINISTRATORÓW|CUENTAS DE ADMINISTRADOR
 Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Algunas cuentas pueden ser administradoras y ayudan a gestionar el sitio.
 Zgłoszenia|Tickets
@@ -523,4 +523,20 @@ Legenda|Leyenda
 Pustka|Vacío
 Obwód redstone|Circuito de redstone
 Smok Endu|Dragón del End
+Wygląd czatu|Aspecto del chat
+Postać|Personaje
+Nazwa bota (widzisz ją tylko Ty)|Nombre del bot (solo lo ves tú)
+Styl czatu|Estilo del chat
+Rozmiar czatu|Tamaño del chat
+Kolor moich wiadomości|Color de mis mensajes
+Przywróć domyślny wygląd|Restablecer aspecto
+Robot z redstone|Robot de redstone
+Kapibara|Capibara
+Strażnik|Warden
+Traper|Trampero
+Mój skin|Mi skin
+Klasyczny|Clásico
+Czat z gry|Chat del juego
+Książka|Libro
+Mały|Pequeño
 `;

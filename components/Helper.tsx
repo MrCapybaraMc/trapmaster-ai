@@ -5,7 +5,8 @@ import { createClient } from "../lib/supabase/client";
 import { say, type HelperKey, type Lang } from "../lib/helperTexts";
 import { BUILTIN_SCHEMATICS } from "../lib/schematics";
 import { dictionary } from "../lib/translations";
-import Zapadek, { Head, type Mood } from "./Zapadek";
+import BotFace, { BOTS, type Mood } from "./BotFace";
+import Logo from "./Logo";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
@@ -64,6 +65,14 @@ function selectionFrom(q: string): Selection | null {
   return found ? s : null;
 }
 
+// How the chat looks. Kept in this browser only, so nobody else sees it.
+type Look = { bot: string; name: string; style: string; size: string; color: string };
+const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "" };
+const LOOK_KEY = "trapmasters-bot";
+const STYLES = [["classic", "Klasyczny"], ["redstone", "Redstone"], ["game", "Czat z gry"], ["book", "Książka"], ["terminal", "Terminal"]];
+const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
+const COLORS = ["", "#c22a1c", "#b5651d", "#2f8f3a", "#1f7fb8", "#7a3fc0", "#c0448f"];
+
 export default function Helper() {
   const [db] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
   const [open, setOpen] = useState(false);
@@ -75,18 +84,50 @@ export default function Helper() {
   const [mood, setMood] = useState<Mood>("idle");
   const [ranked, setRanked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [look, setLook] = useState<Look>(PLAIN);
+  const [editing, setEditing] = useState(false);
+  const [creator, setCreator] = useState(false);
+  const [skin, setSkin] = useState("");
   const traps = useRef<Trap[]>([]);
   const end = useRef<HTMLDivElement>(null);
+
+  // Names and the special characters belong to Trap Creators, so the rank is
+  // checked here and the look falls back to the robot without it.
+  const who = useCallback(async (id: string | undefined) => {
+    if (!id) { setCreator(false); return; }
+    const { data } = await db.from("user_roles").select("role").eq("user_id", id);
+    const allowed = (data ?? []).some((row: { role: string }) => row.role === "trapcreator" || row.role === "owner");
+    setCreator(allowed);
+    if (!allowed) return;
+    const { data: card } = await db.from("creator_profiles").select("minecraft_username").eq("user_id", id).maybeSingle();
+    setSkin(card?.minecraft_username ?? "");
+  }, [db]);
 
   // Guests get the public list; accounts get the same list the library shows.
   const learn = useCallback(async () => {
     const { data: session } = await db.auth.getSession();
     setRanked(!!session.session);
+    await who(session.session?.user.id);
     const { data } = session.session
       ? await db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false })
       : await db.rpc("tm_public_traps");
     if (data) traps.current = data as Trap[];
-  }, [db]);
+  }, [db, who]);
+
+  useEffect(() => {
+    let saved = PLAIN;
+    try { saved = { ...PLAIN, ...JSON.parse(localStorage.getItem(LOOK_KEY) ?? "{}") as Partial<Look> }; } catch { /* a broken entry means the plain look */ }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLook(saved);
+    // The button already needs the rank when a creator's character is saved.
+    if (saved.name || saved.bot === "mine" || BOTS[saved.bot]?.creator) void db.auth.getSession().then(({ data }) => who(data.session?.user.id));
+  }, [db, who]);
+
+  function restyle(part: Partial<Look>) {
+    const next = { ...look, ...part };
+    setLook(next);
+    localStorage.setItem(LOOK_KEY, JSON.stringify(next));
+  }
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -195,18 +236,44 @@ export default function Helper() {
     if (won || !empty(next).length) finish(won === "X" ? "win" : won === "O" ? "lose" : "draw");
   }
 
+  const tr = (text: string) => dictionary(lang).get(text) ?? text;
+  const special = look.bot === "mine" || !!BOTS[look.bot]?.creator;
+  const bot = (special && !creator) || !(look.bot === "mine" ? skin : BOTS[look.bot]) ? "robot" : look.bot;
+  const name = (creator && look.name.trim()) || say(lang, "title");
+  const face = (key: string, label: string, locked = false) => (
+    <button key={key} type="button" disabled={locked} aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px] disabled:opacity-45" onClick={() => restyle({ bot: key })}>
+      <BotFace bot={key} skin={skin} className="h-11 w-11" />{tr(label)}
+    </button>
+  );
+  const chips = (key: "style" | "size", options: string[][]) => <div className="flex flex-wrap gap-1">{options.map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look[key] === value} onClick={() => restyle({ [key]: value })}>{tr(label)}</button>)}</div>;
+
   return (
     <div data-noedit className="fixed bottom-5 left-5 z-[101] text-sm text-white">
       {open && (
-        <section className="tm-panel mb-3 flex h-[72vh] w-80 max-w-[90vw] flex-col p-3" aria-label={say(lang, "title")}>
+        <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={look.style} data-size={look.size} style={look.color ? { "--chat": look.color } as React.CSSProperties : undefined} aria-label={name}>
+          <Logo className="tm-chat-logo h-24 w-24" />
           <header className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2"><Head mood={mood} className="h-10 w-10" /><h2 className="font-bold">{say(lang, "title")}</h2></div>
-            <button type="button" className="tm-ghost" aria-label="✕" onClick={() => setOpen(false)}>✕</button>
+            <div className="flex items-center gap-2"><BotFace bot={bot} skin={skin} mood={mood} className="h-11 w-11" /><h2 className="break-all font-bold">{name}</h2></div>
+            <div className="flex gap-1"><button type="button" className="tm-ghost !px-3" aria-pressed={editing} aria-label={tr("Wygląd czatu")} title={tr("Wygląd czatu")} onClick={() => setEditing(!editing)}>🎨</button><button type="button" className="tm-ghost !px-3" aria-label="✕" onClick={() => setOpen(false)}>✕</button></div>
           </header>
-          <div className="flex-1 space-y-2 overflow-y-auto pr-1" aria-live="polite">
+          {editing && (
+            <div className="grid flex-1 content-start gap-2 overflow-y-auto pr-1">
+              <p>{tr("Postać")}</p>
+              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator).map(([key, b]) => face(key, b.name))}</div>
+              <p>{tr("Tylko dla Trap Creators")}</p>
+              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name, !creator))}{face("mine", "Mój skin", !creator || !skin)}</div>
+              {creator && <label className="grid gap-1">{tr("Nazwa bota (widzisz ją tylko Ty)")}<input className="tm-input" maxLength={20} value={look.name} placeholder="Zapadek" onChange={(e) => restyle({ name: e.target.value })} /></label>}
+              <p>{tr("Styl czatu")}</p>{chips("style", STYLES)}
+              <p>{tr("Rozmiar czatu")}</p>{chips("size", SIZES)}
+              <p>{tr("Kolor moich wiadomości")}</p>
+              <div className="flex flex-wrap gap-2">{COLORS.map((color) => <button key={color} type="button" aria-label={color || tr("Jak motyw")} aria-pressed={look.color === color} onClick={() => restyle({ color })} className="h-8 w-8 rounded-lg border-2 border-white/30 aria-pressed:border-white" style={{ background: color || "var(--c800)" }} />)}</div>
+              <button type="button" className="tm-ghost justify-self-start" onClick={() => restyle(PLAIN)}>{tr("Przywróć domyślny wygląd")}</button>
+            </div>
+          )}
+          {!editing && <><div className="flex-1 space-y-2 overflow-y-auto pr-1" aria-live="polite">
             {lines.map((line, i) => (
-              <div key={i} className={`w-fit max-w-[92%] whitespace-pre-wrap break-words rounded-xl p-2 ${line.mine ? "ml-auto bg-red-800/70" : "bg-black/50"}`}>
-                {line.key ? say(lang, line.key) : line.text}
+              <div key={i} className="tm-bubble" data-mine={!!line.mine}>
+                {line.key ? say(lang, line.key).replace("Zapadek", name) : line.text}
                 {line.links?.map(([href, label]) => (
                   <a key={href} href={href} className="tm-chip mr-1 mt-1 inline-block" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{say(lang, "open")}: {dictionary(lang).get(label) ?? label}</a>
                 ))}
@@ -230,10 +297,10 @@ export default function Helper() {
           <form className="flex gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(input); }}>
             <input className="tm-input" maxLength={300} value={input} placeholder={say(lang, "input")} onChange={(e) => setInput(e.target.value)} />
             <button className="tm-btn">{say(lang, "send")}</button>
-          </form>
+          </form></>}
         </section>
       )}
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={say(lang, "title")} title={say(lang, "title")} className="block cursor-pointer"><Zapadek mood={mood} open={open} /></button>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={name} title={name} className="tm-bot-button"><BotFace bot={bot} skin={skin} mood={mood} /></button>
     </div>
   );
 }

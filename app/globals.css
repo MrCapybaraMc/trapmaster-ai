@@ -298,12 +298,12 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-shaft { flex: 1; margin: -1px 22.5% -1px 20%; background: repeating-linear-gradient(0deg, transparent 0 58px, rgb(0 0 0 / 28%) 58px 62px), linear-gradient(90deg, var(--d0) 0 27.3%, var(--d1) 27.3% 54.5%, var(--d2) 54.5% 72.7%, var(--d3) 72.7% 100%); }
 
 /* Redstone lamp and lever */
-.tm-lamp { width: 56px; height: 56px; cursor: pointer; border-radius: 4px; transition: filter 0.25s; }
-.tm-lamp svg { width: 100%; height: 100%; overflow: visible; }
+.tm-lamp { position: relative; width: 64px; height: 64px; cursor: pointer; perspective: 340px; transition: filter 0.25s; }
+.tm-lamp-scene { position: absolute; left: 50%; top: 54%; display: block; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-32deg); }
 .tm-lamp[data-lit="true"] { filter: drop-shadow(0 0 14px #ffc24d); }
 .tm-lamp:active { transform: scale(0.96); }
-.tm-lever { transform-origin: 6px 7px; transform: rotate(-38deg); transition: transform 0.22s cubic-bezier(0.5, 1.8, 0.6, 1); }
-.tm-lamp[data-lit="true"] .tm-lever { transform: rotate(38deg); }
+.tm-lever-stick { transform: translateZ(var(--out)) rotateX(45deg); transition: transform 0.16s cubic-bezier(0.4, 0, 0.7, 1); }
+.tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-45deg); }
 
 /* Light mode: the palette is turned around in lib/themes.ts, white and black swap here. */
 html[data-mode="light"] { --foreground: #241a1a; --color-white: #1d1515; --color-black: #ffffff; --ink: #1d1515; --well: rgb(255 255 255 / 75%); --web: #7b7b7b; --accent: var(--c300); }
@@ -346,11 +346,39 @@ html[data-wait] body { visibility: hidden; }
 .tm-verdict[data-tone="mid"] { background: #9a6200; }
 .tm-verdict[data-tone="bad"] { background: #b3261e; }
 
-/* Zapadek, the trapper under the trapdoor */
-.tm-hatch { position: relative; display: block; width: 64px; height: 64px; }
-.tm-hatch-hole { position: absolute; inset: 0 0 12px; overflow: hidden; }
-.tm-hatch-head { position: absolute; left: 4px; bottom: 0; width: 56px; height: 56px; transform: translateY(18px); transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.6, 1); }
-.tm-hatch[data-open="true"] .tm-hatch-head, button:hover > .tm-hatch .tm-hatch-head { transform: translateY(2px); }
-.tm-hatch-door { position: absolute; left: 0; bottom: 0; width: 64px; height: 24px; filter: drop-shadow(0 4px 0 rgb(0 0 0 / 45%)); }
+/* The chat bot and the looks of its window */
+.tm-bot { display: block; overflow: visible; image-rendering: pixelated; object-fit: contain; }
+.tm-bot-button { display: grid; place-items: center; width: 68px; height: 68px; padding: 6px; cursor: pointer; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c500) 55%, transparent); background: var(--panel, #160809); box-shadow: 0 8px 24px rgb(0 0 0 / 45%); transition: transform 0.15s; }
+.tm-bot-button:hover { transform: translateY(-3px); }
+.tm-bot-button .tm-bot { width: 100%; height: 100%; }
+.tm-chat { width: 20rem; max-width: 90vw; height: 72vh; }
+.tm-chat[data-size="small"] { width: 17rem; height: 54vh; font-size: 12px; }
+.tm-chat[data-size="large"] { width: 27rem; height: 80vh; font-size: 16px; }
+.tm-bubble { width: fit-content; max-width: 92%; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 12px; background: var(--color-black); background: color-mix(in srgb, var(--color-black) 55%, transparent); }
+.tm-bubble[data-mine="true"] { margin-left: auto; background: color-mix(in srgb, var(--chat, var(--c800)) 75%, transparent); }
+.tm-chat[data-look]:not([data-look="classic"]) { color-scheme: dark; text-shadow: none; }
+.tm-chat[data-look="redstone"] { background: #1a0705 radial-gradient(#5a120b 1.5px, transparent 2px) 0 0 / 16px 16px; border: 3px solid #b01c10; border-radius: 4px; box-shadow: 0 0 26px rgb(255 59 38 / 45%); color: #ffe3dc; }
+.tm-chat[data-look="redstone"] .tm-bubble { border-radius: 2px; background: #2c0d09; border-left: 3px solid #ff3b26; color: #ffe3dc; }
+.tm-chat[data-look="redstone"] .tm-bubble[data-mine="true"] { background: var(--chat, #7d1a10); border-left: 0; border-right: 3px solid #ff9a80; }
+.tm-chat[data-look="game"] { background: rgb(0 0 0 / 62%); border: 0; border-radius: 0; box-shadow: none; color: #fff; }
+.tm-chat[data-look="game"] .tm-bubble { max-width: 100%; width: auto; margin: 0; padding: 2px 4px; border-radius: 0; background: transparent; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
+.tm-chat[data-look="game"] .tm-bubble[data-mine="true"] { background: transparent; color: var(--chat, #ffff55); }
+.tm-chat[data-look="book"] { background: #f3e7c6 linear-gradient(90deg, #d9c594, transparent 9%, transparent 91%, #d9c594); border: 6px solid #6b3f22; border-radius: 6px; color: #2c1d10; color-scheme: light; }
+.tm-chat[data-look="book"] :is(h2, p, input, .tm-chip, .tm-ghost) { color: #2c1d10; -webkit-text-fill-color: currentColor; }
+.tm-chat[data-look="book"] :is(input, .tm-chip, .tm-ghost) { background: #fbf4dd; border-color: #a5845a; }
+.tm-chat[data-look="book"] .tm-chip[aria-pressed="true"] { background: #d9b879; }
+.tm-chat[data-look="book"] .tm-bubble { border-radius: 2px; background: transparent; border-bottom: 1px solid #c9b07c; color: #2c1d10; }
+.tm-chat[data-look="book"] .tm-bubble[data-mine="true"] { background: transparent; color: var(--chat, #8a2413); }
+.tm-chat[data-look="terminal"] { background: #020a04 repeating-linear-gradient(0deg, transparent 0 2px, rgb(60 255 120 / 5%) 2px 3px); border: 1px solid #2cff73; border-radius: 0; color: #6dff9f; font-family: ui-monospace, monospace; }
+.tm-chat[data-look="terminal"] .tm-bubble { border-radius: 0; background: transparent; padding: 2px 0; color: #6dff9f; }
+.tm-chat[data-look="terminal"] .tm-bubble[data-mine="true"] { margin: 0; background: transparent; color: var(--chat, #d8ffe5); }
+.tm-chat[data-look="terminal"] .tm-bubble[data-mine="true"]::before { content: "> "; }
+.tm-chat-logo { position: absolute; right: 14px; bottom: 120px; opacity: 0.1; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="win"] { animation: tm-hop 0.35s steps(4) 3; }
+  html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="think"] { animation: tm-tilt 0.6s steps(4) infinite alternate; }
+}
+@keyframes tm-hop { 50% { transform: translateY(-5px); } }
+@keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: no-preference) { .tm-blink { animation: tm-blink 5s steps(1) infinite; } }
 @keyframes tm-blink { 0%, 95% { opacity: 1; } 96%, 98% { opacity: 0; } 99% { opacity: 1; } }

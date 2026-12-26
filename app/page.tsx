@@ -1,6 +1,7 @@
 
 "use client";
 
+import Logo from "@/components/Logo";
 import BgVideo from "../components/BgVideo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -188,7 +189,7 @@ const translations = {
     copied: "SKOPIOWANO!",
     howToPay: "Jak zrealizować zamówienie?",
     pay1: "Skopiuj komendę płatności.",
-    pay2: "Wejdź na BananaSMP i wykonaj komendę.",
+    pay2: "Wejdź na serwer i wykonaj komendę.",
     pay3: "Upewnij się, że płatność została wysłana.",
     pay4: "Wróć tutaj i kliknij przycisk wysłania zamówienia.",
     processing: "Czas realizacji zamówienia",
@@ -210,7 +211,7 @@ const translations = {
     stepsBottom: "TY PODAJESZ ITEMY. STRONA POKAZUJE PASUJĄCE TRAPY.",
     infoTitle: "WAŻNA INFORMACJA",
     infoText:
-      "TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.",
+      "TRAPMASTERS jest niezależnym projektem społecznościowym.",
     adminsTitle: "KONTA ADMINISTRATORÓW",
     adminsText:
       "Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.",
@@ -315,7 +316,7 @@ const translations = {
     copied: "COPIED!",
     howToPay: "Jak zrealizować zamówienie?",
     pay1: "Copy the payment command.",
-    pay2: "Join BananaSMP and execute the command.",
+    pay2: "Join the server and execute the command.",
     pay3: "Make sure the payment was sent.",
     pay4: "Return here and submit your order.",
     processing: "Order processing time",
@@ -337,7 +338,7 @@ const translations = {
     stepsBottom: "YOU PICK THE ITEMS. THE SITE SHOWS MATCHING TRAPS.",
     infoTitle: "IMPORTANT INFORMATION",
     infoText:
-      "TRAPMASTERS is an independent community project. It is not an official BananaSMP.pl website and is not operated or endorsed by that server.",
+      "TRAPMASTERS is an independent community project.",
     adminsTitle: "ADMINISTRATOR ACCOUNTS",
     adminsText:
       "Selected user accounts may receive administrator permissions. Administrators help manage the website and submissions.",
@@ -1141,8 +1142,8 @@ export default function Home() {
         {/* NAWIGACJA */}
         <header className="relative z-50 border-b border-white/10 bg-black/35 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-            <Link href="/" className="text-2xl font-black tracking-wider">
-              TRAP<span className="text-purple-500">MASTERS</span>
+            <Link href="/" className="flex items-center gap-3 text-2xl font-black tracking-wider">
+              <Logo className="h-11 w-11" /><span>TRAP<span className="text-purple-500">MASTERS</span></span>
             </Link>
 
             <nav className="flex flex-wrap items-center gap-4 text-sm text-gray-200">
@@ -1889,7 +1890,6 @@ export default function Home() {
             </div>
 
           <p className="mx-auto mt-6 max-w-2xl text-xs leading-6 text-white/50">
-            TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl.
             Minecraft jest znakiem towarowym Mojang Studios.
           </p>
 

@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "../lib/supabase/client";
 import { LANGUAGES } from "../lib/translations";
+import LampLever from "./LampLever";
 
 type Looks = typeof import("../lib/themes");
 const loadLooks = () => import("../lib/themes");
@@ -86,21 +87,6 @@ function useClickSounds(enabled: boolean, volume: number) {
 }
 
 const GEAR = ["....###....", ".##.###.##.", ".#########.", "..##...##..", "###.....###", "###.....###", "###.....###", "..##...##..", ".#########.", ".##.###.##.", "....###...."];
-const LAMP = ["kkkkkkkkkkkk", "kaabkaabkaak", "kabbkabbkabk", "kbbckbbckbbk", "kkkkkkkkkkkk", "kabkaaabkaak", "kbbkabbbkabk", "kbckbbbckbbk", "kkkkkkkkkkkk", "kaabkaabkaak", "kbbckbbckbbk", "kkkkkkkkkkkk"];
-
-// A redstone lamp with a lever on it: lit = light mode, off = dark mode.
-function Lamp({ lit, onFlip }: { lit: boolean; onFlip: () => void }) {
-  const ink = lit ? { k: "#7a4a1c", a: "#fff6c9", b: "#ffd873", c: "#f3a83c" } : { k: "#24140c", a: "#6d4526", b: "#54331b", c: "#3f2513" };
-  return (
-    <button type="button" className="tm-lamp" data-lit={lit} aria-pressed={lit} aria-label={lit ? "Wyłącz lampę: tryb ciemny" : "Zapal lampę: tryb jasny"} title={lit ? "Tryb jasny" : "Tryb ciemny"} onClick={onFlip}>
-      <svg viewBox="0 0 12 12" className="tm-pixel" aria-hidden="true">
-        {LAMP.flatMap((row, y) => [...row].map((cell, x) => <rect key={`${x}-${y}`} x={x} y={y} width="1.04" height="1.04" fill={ink[cell as keyof typeof ink]} />))}
-        <g className="tm-lever"><rect x="5.4" y="1.6" width="1.2" height="5.4" fill="#8a6237" /><rect x="5.4" y="1.6" width=".5" height="5.4" fill="#b98a55" /><rect x="5.4" y="1.2" width="1.2" height="1" fill={lit ? "#ff3b26" : "#5b0f08"} /></g>
-        <rect x="3.5" y="6.4" width="5" height="3" fill="#6f6f6f" /><rect x="3.5" y="6.4" width="5" height=".8" fill="#9a9a9a" /><rect x="3.5" y="8.7" width="5" height=".7" fill="#474747" />
-      </svg>
-    </button>
-  );
-}
 
 type Test = { nick: string; what: "cursor" | "site" | "both" };
 const TEST_KEY = "trapmasters-look-test";
@@ -334,7 +320,7 @@ export default function SiteSettings() {
       )}
       <div className="flex items-end justify-end gap-2">
         {test && <button type="button" className="tm-chip" onClick={stopTest}><span>Wyłącz test</span> <span data-noedit>({test.nick})</span></button>}
-        <Lamp lit={prefs.mode === "light"} onFlip={() => change("mode", prefs.mode === "light" ? "dark" : "light")} />
+        <LampLever lit={prefs.mode === "light"} onFlip={() => change("mode", prefs.mode === "light" ? "dark" : "light")} />
         <button type="button" onClick={() => setOpen(!open)} aria-label="Ustawienia" aria-expanded={open} className="tm-btn grid h-14 w-14 place-items-center !rounded-xl !p-0">
           <svg viewBox="0 0 11 11" className="tm-pixel h-7 w-7" aria-hidden="true">
             {GEAR.flatMap((row, y) => [...row].map((cell, x) => cell === "#" && <rect key={`${x}-${y}`} x={x} y={y} width="1.03" height="1.03" fill="#fff" />))}

@@ -372,11 +372,27 @@ Włączone|Attive
 Wyłączone|Spente
 Dźwięki kliknięć|Suoni dei clic
 Głośność|Volume
+Wygląd czatu|Aspetto della chat
+Postać|Personaggio
+Nazwa bota (widzisz ją tylko Ty)|Nome del bot (lo vedi solo tu)
+Styl czatu|Stile della chat
+Rozmiar czatu|Dimensione della chat
+Kolor moich wiadomości|Colore dei miei messaggi
+Przywróć domyślny wygląd|Ripristina aspetto
+Robot z redstone|Robot di redstone
+Kapibara|Capibara
+Strażnik|Warden
+Traper|Trapper
+Mój skin|La mia skin
+Klasyczny|Classico
+Czat z gry|Chat di gioco
+Książka|Libro
+Mały|Piccolo
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, trapper. Vivo sotto questa botola. Dimmi cosa indossa il bersaglio o cosa cerchi. Ti annoi? Giochiamo a tris.",
+  "hello": "Qui Zapadek. Mi occupo delle trappole. Dimmi cosa indossa il bersaglio o cosa cerchi. Ti annoi? Giochiamo a tris.",
   "input": "Scrivi una domanda…",
   "send": "Invia",
   "open": "Apri",

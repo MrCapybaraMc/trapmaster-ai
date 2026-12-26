@@ -372,11 +372,27 @@ Włączone|Zapnuté
 Wyłączone|Vypnuté
 Dźwięki kliknięć|Zvuky kliknutí
 Głośność|Hlasitost
+Wygląd czatu|Vzhled chatu
+Postać|Postava
+Nazwa bota (widzisz ją tylko Ty)|Jméno bota (vidíš jen ty)
+Styl czatu|Styl chatu
+Rozmiar czatu|Velikost chatu
+Kolor moich wiadomości|Barva mých zpráv
+Przywróć domyślny wygląd|Obnovit výchozí vzhled
+Robot z redstone|Redstone robot
+Kapibara|Kapybara
+Strażnik|Warden
+Traper|Trapper
+Mój skin|Můj skin
+Klasyczny|Klasický
+Czat z gry|Herní chat
+Książka|Kniha
+Mały|Malý
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, trapper. Bydlím pod tímhle poklopem. Řekni, co má cíl na sobě, nebo co hledáš. Nuda? Zahrajeme piškvorky.",
+  "hello": "Tady Zapadek. Hlídám pasti. Řekni, co má cíl na sobě, nebo co hledáš. Nuda? Zahrajeme piškvorky.",
   "input": "Napiš otázku…",
   "send": "Odeslat",
   "open": "Otevřít",

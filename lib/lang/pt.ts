@@ -372,11 +372,27 @@ Włączone|Ligadas
 Wyłączone|Desligadas
 Dźwięki kliknięć|Sons de clique
 Głośność|Volume
+Wygląd czatu|Visual do chat
+Postać|Personagem
+Nazwa bota (widzisz ją tylko Ty)|Nome do bot (só você vê)
+Styl czatu|Estilo do chat
+Rozmiar czatu|Tamanho do chat
+Kolor moich wiadomości|Cor das minhas mensagens
+Przywróć domyślny wygląd|Restaurar padrão
+Robot z redstone|Robô de redstone
+Kapibara|Capivara
+Strażnik|Warden
+Traper|Caçador
+Mój skin|Minha skin
+Klasyczny|Clássico
+Czat z gry|Chat do jogo
+Książka|Livro
+Mały|Pequeno
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, caçador. Moro debaixo deste alçapão. Diga o que o alvo usa ou o que procura. Entediado? Jogamos da velha.",
+  "hello": "Aqui é o Zapadek. Eu cuido das armadilhas. Diga o que o alvo usa ou o que procura. Entediado? Jogamos da velha.",
   "input": "Escreva uma pergunta…",
   "send": "Enviar",
   "open": "Abrir",

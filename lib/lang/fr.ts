@@ -71,8 +71,8 @@ Otwórz TrapMaster|Ouvrir TrapMaster
 PRZEGLĄDAJ ZA DARMO|VOIR GRATUITEMENT
 Trapy i schematy Minecraft całkowicie za darmo. Potrzebujesz tylko konta, żeby je pobierać.|Pièges et schémas Minecraft gratuits. Un compte suffit pour télécharger.
 WAŻNA INFORMACJA|IMPORTANT
-TRAPMASTERS jest niezależnym projektem społecznościowym. Nie jest oficjalną stroną BananaSMP.pl i nie jest przez ten serwer prowadzony ani wspierany.|TRAPMASTERS est un projet indépendant, pas le site officiel de BananaSMP.pl.
-TRAPMASTERS nie jest oficjalnie powiązany z BananaSMP.pl. Minecraft jest znakiem towarowym Mojang Studios.|TRAPMASTERS n'est pas affilié à BananaSMP.pl. Minecraft est une marque de Mojang Studios.
+TRAPMASTERS jest niezależnym projektem społecznościowym.|TRAPMASTERS est un projet communautaire indépendant.
+Minecraft jest znakiem towarowym Mojang Studios.|Minecraft est une marque de Mojang Studios.
 KONTA ADMINISTRATORÓW|COMPTES ADMINISTRATEURS
 Wybranym kontom użytkowników możemy przyznać uprawnienia administratora. Administratorzy pomagają w zarządzaniu stroną i zgłoszeniami.|Certains comptes peuvent devenir administrateurs et aident à gérer le site.
 Zgłoszenia|Tickets
@@ -523,4 +523,20 @@ Legenda|Légende
 Pustka|Le Vide
 Obwód redstone|Circuit de redstone
 Smok Endu|Ender Dragon
+Wygląd czatu|Apparence du chat
+Postać|Personnage
+Nazwa bota (widzisz ją tylko Ty)|Nom du bot (toi seul le vois)
+Styl czatu|Style du chat
+Rozmiar czatu|Taille du chat
+Kolor moich wiadomości|Couleur de mes messages
+Przywróć domyślny wygląd|Rétablir par défaut
+Robot z redstone|Robot de redstone
+Kapibara|Capybara
+Strażnik|Warden
+Traper|Trappeur
+Mój skin|Mon skin
+Klasyczny|Classique
+Czat z gry|Chat du jeu
+Książka|Livre
+Mały|Petit
 `;

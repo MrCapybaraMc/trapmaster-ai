@@ -372,11 +372,27 @@ Włączone|Aan
 Wyłączone|Uit
 Dźwięki kliknięć|Klikgeluiden
 Głośność|Volume
+Wygląd czatu|Uiterlijk van chat
+Postać|Personage
+Nazwa bota (widzisz ją tylko Ty)|Naam van de bot (alleen jij ziet dit)
+Styl czatu|Chatstijl
+Rozmiar czatu|Chatgrootte
+Kolor moich wiadomości|Kleur van mijn berichten
+Przywróć domyślny wygląd|Standaard herstellen
+Robot z redstone|Redstone-robot
+Kapibara|Capibara
+Strażnik|Warden
+Traper|Trapper
+Mój skin|Mijn skin
+Klasyczny|Klassiek
+Czat z gry|Spelchat
+Książka|Boek
+Mały|Klein
 `;
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek, vallenzetter. Ik woon onder dit luik. Zeg wat je doel draagt of wat je zoekt. Verveeld? Boter-kaas-en-eieren.",
+  "hello": "Zapadek hier. Ik pas op de vallen. Zeg wat je doel draagt of wat je zoekt. Verveeld? Boter-kaas-en-eieren.",
   "input": "Typ een vraag…",
   "send": "Stuur",
   "open": "Open",

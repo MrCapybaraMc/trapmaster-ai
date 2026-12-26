@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { armorMaterials, blockMaterials, pixelCanvas, tuftTexture, waterTexture, type Piece } from "../lib/blocks";
 
 // The chosen player in the chosen place. One block is 16 units, like in the game.
 export type SceneOptions = {
@@ -18,25 +19,7 @@ type Engine = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; world: THREE.
 
 const B = 16;
 
-function pixelTexture(size: number, paint: (context: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  paint(canvas.getContext("2d")!);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.magFilter = texture.minFilter = THREE.NearestFilter;
-  texture.generateMipmaps = false;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
-// A grey block texture; every block tints it with its own colour.
-const grain = () => pixelTexture(16, (c) => {
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    const v = 205 + ((x * 31 + y * 57 + ((x * y) % 7) * 23) % 50) - (x === 15 || y === 15 ? 18 : 0);
-    c.fillStyle = `rgb(${v},${v},${v})`;
-    c.fillRect(x, y, 1, 1);
-  }
-});
+const pixelTexture = (size: number, paint: (context: CanvasRenderingContext2D) => void) => pixelCanvas(size, size, paint);
 
 // Player ----------------------------------------------------------------------
 function skinBox(map: THREE.Texture, [w, h, d]: number[], [u, v]: number[], grow = 0) {
@@ -48,18 +31,6 @@ function skinBox(map: THREE.Texture, [w, h, d]: number[], [u, v]: number[], grow
     [[l, t], [r, t], [l, b], [r, b]].forEach(([a, c], k) => uv.setXY(i * 4 + k, a, c));
   });
   return new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: grow ? THREE.DoubleSide : THREE.FrontSide }));
-}
-
-function armorTexture(kind: SceneOptions["armor"], openFace: boolean) {
-  const [light, base, dark] = kind === "netherite" ? ["#6b6068", "#4a4147", "#2f282d"] : ["#9ff5ec", "#3fd6cb", "#1d8f8c"];
-  return pixelTexture(9, (c) => {
-    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
-      if (openFace && y > 2 && x > 1 && x < 7) continue;
-      const edge = x === 0 || y === 0 ? light : x === 8 || y === 8 ? dark : (x * 5 + y * 3) % 7 === 0 ? light : (x * 3 + y * 7) % 8 === 0 ? dark : base;
-      c.fillStyle = edge;
-      c.fillRect(x, y, 1, 1);
-    }
-  });
 }
 
 function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] | null, glints: THREE.Texture[]) {
@@ -83,8 +54,6 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
   const leftLeg = limb([4, 12, 4], [16, 48], [0, 48], [2, 12, 0], -6);
 
   if (armor) {
-    const plate = new THREE.MeshLambertMaterial({ map: armorTexture(armor, false) });
-    const visor = new THREE.MeshLambertMaterial({ map: armorTexture(armor, true), alphaTest: 0.5, side: THREE.DoubleSide });
     let shine: THREE.MeshBasicMaterial | null = null;
     if (armor !== "plain") {
       const glint = pixelTexture(32, (c) => {
@@ -94,24 +63,27 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
       });
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.55, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.4, depthWrite: false });
     }
-    const wear = (part: THREE.Group, size: [number, number, number], y: number, face = false) => {
-      const geometry = new THREE.BoxGeometry(...size);
-      const mesh = new THREE.Mesh(geometry, face ? [plate, plate, plate, plate, visor, plate] : plate);
+    const metal = armor === "netherite" ? "netherite" : "diamond";
+    const wear = (part: THREE.Group, piece: Piece, size: [number, number, number], grow: number, y: number) => {
+      const geometry = new THREE.BoxGeometry(size[0] + grow, size[1] + grow, size[2] + grow);
+      const mesh = new THREE.Mesh(geometry, armorMaterials(metal, piece, size));
       mesh.position.y = y;
       part.add(mesh);
-      if (shine) {
-        const layer = new THREE.Mesh(geometry, face ? [shine, shine, shine, shine, new THREE.MeshBasicMaterial({ visible: false }), shine] : shine);
-        layer.position.y = y;
-        layer.scale.setScalar(1.012);
-        part.add(layer);
-      }
+      if (!shine) return;
+      // The glint follows the metal; the open face of the helmet stays clear.
+      const none = new THREE.MeshBasicMaterial({ visible: false });
+      const layer = new THREE.Mesh(geometry, [shine, shine, shine, none, piece === "helmet" ? none : shine, shine]);
+      layer.position.y = y;
+      layer.scale.setScalar(1.01);
+      part.add(layer);
     };
-    wear(head, [9.8, 9.8, 9.8], 4, true);
-    wear(body, [9.4, 12.6, 5.6], 0);
-    [rightArm, leftArm].forEach((part) => wear(part, [arm + 1.5, 6.6, 5.6], -1.2));
-    [rightLeg, leftLeg].forEach((part) => { wear(part, [4.7, 7.6, 4.9], -3.6); wear(part, [5.2, 4.4, 5.6], -10); });
+    wear(head, "helmet", [8, 8, 8], 2, 4);
+    wear(body, "belt", [8, 3, 4], 1, -4.6);
+    wear(body, "chest", [8, 11, 4], 2, 0.4);
+    [rightArm, leftArm].forEach((part) => wear(part, "sleeve", [arm, 6, 4], 2, -1.1));
+    [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 8, 4], 0.9 + i * 0.04, -3.8); wear(part, "boot", [4, 5, 4], 1.8 + i * 0.05, -9.4); });
   }
   return { root, head, rightArm, leftArm };
 }
@@ -132,29 +104,32 @@ const TOTEM_INK = { y: "#f0cf52", Y: "#fbe98a", o: "#b98a1e", g: "#2fa85a" };
 const PEARL = ["..kkkk..", ".kllEEk.", "klwEEEEk", "klEEEEek", "kEEEEeek", "kEEEeeek", ".kEeeek.", "..kkkk.."];
 const PEARL_INK = { k: "#0a332e", l: "#8fe3cd", w: "#e9fff8", E: "#2b9c88", e: "#12594e" };
 
+const OAK = "planks:#c29d62";
+
 // Places ----------------------------------------------------------------------
 type Look = { top: string; side: string; sky: string; light: string; prop: "oak" | "spruce" | "cactus" | "acacia" | "jungle" | "cherry" | "spikes" | "fungus" | "chorus" | "coral" | "mesa" | "bush"; water?: string };
 const LOOKS: Record<string, Look> = {
-  plains: { top: "#7cbd52", side: "#8a6242", sky: "#8fc7ff", light: "#fff6e0", prop: "bush" },
-  forest: { top: "#5da03c", side: "#7d573a", sky: "#8cc4f5", light: "#fff3d6", prop: "oak" },
-  taiga: { top: "#5f8f5b", side: "#75543a", sky: "#9fbfd6", light: "#eaf2ff", prop: "spruce" },
-  snow: { top: "#f3f8fb", side: "#8a6a54", sky: "#cfe2f0", light: "#f2f7ff", prop: "spruce" },
-  desert: { top: "#e2d3a0", side: "#d1bd86", sky: "#a9d3f7", light: "#fff0c8", prop: "cactus" },
-  savanna: { top: "#b5ae55", side: "#8a6242", sky: "#a8d2f2", light: "#fff0cf", prop: "acacia" },
-  jungle: { top: "#4fb02e", side: "#7a5536", sky: "#93d1f0", light: "#fff5d8", prop: "jungle" },
-  swamp: { top: "#5c6b34", side: "#5d4632", sky: "#7f9b9c", light: "#e8edcf", prop: "oak", water: "#4d5a34" },
-  badlands: { top: "#c0632b", side: "#9c4a28", sky: "#f0c493", light: "#ffe0b5", prop: "mesa" },
-  cherry: { top: "#86c45f", side: "#8a6242", sky: "#c7dcf7", light: "#fff1f1", prop: "cherry" },
-  ocean: { top: "#d8cc9a", side: "#bfae7c", sky: "#6fb4ea", light: "#e6f6ff", prop: "coral" },
-  caves: { top: "#7b7b7f", side: "#5e5e63", sky: "#15131a", light: "#ffd9a8", prop: "spikes" },
-  nether: { top: "#7a2b2b", side: "#5a1d1d", sky: "#2e0a0a", light: "#ff9a5c", prop: "fungus", water: "#e2560e" },
-  end: { top: "#dcdc9f", side: "#c5c587", sky: "#120c1c", light: "#e3d0ff", prop: "chorus", water: "#1b1226" },
+  plains: { top: "grass:#79c05a", side: "dirt", sky: "#8fc7ff", light: "#fff6e0", prop: "bush" },
+  forest: { top: "grass:#59ae30", side: "dirt", sky: "#8cc4f5", light: "#fff3d6", prop: "oak" },
+  taiga: { top: "grass:#68a464", side: "dirt", sky: "#9fbfd6", light: "#eaf2ff", prop: "spruce" },
+  snow: { top: "snow", side: "dirt", sky: "#cfe2f0", light: "#f2f7ff", prop: "spruce" },
+  desert: { top: "sand", side: "sandstone", sky: "#a9d3f7", light: "#fff0c8", prop: "cactus" },
+  savanna: { top: "grass:#bfb755", side: "dirt", sky: "#a8d2f2", light: "#fff0cf", prop: "acacia" },
+  jungle: { top: "grass:#59c93c", side: "dirt", sky: "#93d1f0", light: "#fff5d8", prop: "jungle" },
+  swamp: { top: "grass:#6a7039", side: "dirt", sky: "#7f9b9c", light: "#e8edcf", prop: "oak", water: "#4d5a34" },
+  badlands: { top: "redsand", side: "terra:#9c5432", sky: "#f0c493", light: "#ffe0b5", prop: "mesa" },
+  cherry: { top: "grass:#8fd062", side: "dirt", sky: "#c7dcf7", light: "#fff1f1", prop: "cherry" },
+  ocean: { top: "sand", side: "sand", sky: "#6fb4ea", light: "#e6f6ff", prop: "coral" },
+  caves: { top: "stone", side: "deepslate", sky: "#15131a", light: "#ffd9a8", prop: "spikes" },
+  nether: { top: "netherrack", side: "netherrack", sky: "#2e0a0a", light: "#ff9a5c", prop: "fungus", water: "#e2560e" },
+  end: { top: "endstone", side: "endstone", sky: "#120c1c", light: "#e3d0ff", prop: "chorus", water: "#1b1226" },
 };
 
 function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: boolean, friendMap: THREE.Texture | null) {
   const { world, scene } = engine;
   const look = LOOKS[options.biome] ?? LOOKS.plains;
   const terrain = options.terrain || (options.biome === "caves" ? "underground" : "flat");
+  const plants: [number, number, number][] = [];
   const cubes = new Map<string, [number, number, number, string]>();
   const put = (x: number, y: number, z: number, color: string) => cubes.set(`${x},${y},${z}`, [x, y, z, color]);
   const fill = (x1: number, y1: number, z1: number, x2: number, y2: number, z2: number, color: string) => {
@@ -175,41 +150,43 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     if (!inside(x, z)) continue;
     if (terrain === "water" && calm(x, z) > 0) { put(x, -3, z, look.side); continue; }
     const top = height(x, z);
-    put(x, top - 1, z, terrain === "water" ? "#a9824f" : (x * 7 + z * 13) % 6 === 0 ? look.side : look.top);
+    put(x, top - 1, z, terrain === "water" ? OAK : look.top);
+    if (look.top.startsWith("grass") && terrain !== "water" && calm(x, z) > 0 && (x * 5 + z * 11 + 60) % 4 === 0) plants.push([x, top, z]);
     const under = terrain === "sky" ? Math.round(4 - Math.hypot(x, z + 1) * 0.8) : top + 1;
     for (let y = 1; y <= under; y++) put(x, top - 1 - y, z, look.side);
   }
   if (terrain === "underground") {
-    const rock = options.biome === "nether" ? "#5a1d1d" : options.biome === "end" ? "#c5c587" : "#5b5b60";
+    const rock = options.biome === "nether" ? "netherrack" : options.biome === "end" ? "endstone" : "stone";
     fill(-5, 0, -6, 5, 5, -6, rock);
     fill(-6, 0, -5, -6, 5, 0, rock);
     fill(-5, 5, -5, 5, 5, -2, rock);
-    [[-3, -4], [1, -5], [4, -3]].forEach(([x, z]) => put(x, 4, z, "#93705a"));
+    [[-3, -4], [1, -5], [4, -3]].forEach(([x, z]) => put(x, 4, z, "terra:#93705a"));
   }
 
   const free = (x: number, z: number) => inside(x, z) && terrain !== "water";
   const tree = (x: number, z: number, log: string, leaf: string, tall: number) => {
     const y = height(x, z);
-    fill(x, y, z, x, y + tall, z, log);
-    fill(x - 1, y + tall, z - 1, x + 1, y + tall, z + 1, leaf);
-    put(x, y + tall + 1, z, leaf);
+    const [bark, green] = [`log:${log}`, `leaves:${leaf}`];
+    fill(x, y, z, x, y + tall, z, bark);
+    fill(x - 1, y + tall, z - 1, x + 1, y + tall, z + 1, green);
+    put(x, y + tall + 1, z, green);
   };
   ([[-4, 2], [4, 1], [5, -1]] as const).forEach(([x, z], i) => {
     if (!free(x, z)) return;
     const y = height(x, z);
     switch (look.prop) {
-      case "oak": tree(x, z, "#6d5230", "#3f7d2a", 2 + (i % 2)); break;
-      case "spruce": tree(x, z, "#4a3520", options.biome === "snow" ? "#dfeaf0" : "#2f5a3a", 3); break;
-      case "acacia": tree(x, z, "#7d6a5e", "#7b8f2f", 3); break;
-      case "jungle": tree(x, z, "#5f4a26", "#2f8f1d", 4); break;
-      case "cherry": tree(x, z, "#3b2730", "#f3b3d1", 2); break;
-      case "cactus": fill(x, y, z, x, y + 1 + (i % 2), z, "#4f8b3a"); break;
-      case "fungus": fill(x, y, z, x, y + 2, z, "#6b2740"); fill(x - 1, y + 3, z, x + 1, y + 3, z, "#8c1717"); break;
-      case "chorus": fill(x, y, z, x, y + 2, z, "#6b4a6e"); put(x + (i % 2 ? 1 : -1), y + 2, z, "#6b4a6e"); put(x, y + 3, z, "#b58cb9"); break;
-      case "mesa": put(x, y, z, "#d98a4a"); put(x, y + 1, z, "#e6c49a"); put(x, y + 2, z, "#9c4a28"); break;
-      case "coral": put(x, y, z, ["#e0529c", "#e8d23a", "#3b57d6"][i]); break;
-      case "bush": put(x, y, z, "#4f8f33"); break;
-      case "spikes": put(x, y, z, "#93705a"); break;
+      case "oak": tree(x, z, "#8a6a40", "#59ae30", 2 + (i % 2)); break;
+      case "spruce": tree(x, z, "#5a4026", options.biome === "snow" ? "#dfeaf0" : "#4a7a50", 3); break;
+      case "acacia": tree(x, z, "#8f8078", "#96a53a", 3); break;
+      case "jungle": tree(x, z, "#75602f", "#3fae28", 4); break;
+      case "cherry": tree(x, z, "#543844", "#ffc2dd", 2); break;
+      case "cactus": fill(x, y, z, x, y + 1 + (i % 2), z, "cactus"); break;
+      case "fungus": fill(x, y, z, x, y + 2, z, "log:#8a3a58"); fill(x - 1, y + 3, z, x + 1, y + 3, z, "wool:#8c1717"); break;
+      case "chorus": fill(x, y, z, x, y + 2, z, "wool:#7b5580"); put(x + (i % 2 ? 1 : -1), y + 2, z, "wool:#7b5580"); put(x, y + 3, z, "wool:#c9a3cd"); break;
+      case "mesa": put(x, y, z, "terra:#a35328"); put(x, y + 1, z, "terra:#d1b1a1"); put(x, y + 2, z, "terra:#8f3d2e"); break;
+      case "coral": put(x, y, z, ["wool:#e0529c", "wool:#e8d23a", "wool:#3b57d6"][i]); break;
+      case "bush": put(x, y, z, "leaves:#59ae30"); break;
+      case "spikes": put(x, y, z, "terra:#93705a"); break;
     }
   });
 
@@ -217,34 +194,49 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   // colour clears a block.
   if (options.place && options.place !== "open") {
     fill(-4, 0, -4, -2, 4, -2, "");
-    fill(-4, -1, -4, -2, -1, -2, options.place === "structure" ? "#6f7469" : "#a9824f");
+    fill(-4, -1, -4, -2, -1, -2, options.place === "structure" ? "cobble" : OAK);
     if (options.place === "structure") {
-      const brick = "#7d7d7d", moss = "#6c7a55";
+      const brick = "bricks", moss = "bricks:#b4c796";
       fill(-4, 0, -4, -4, 3, -4, brick); fill(-2, 0, -4, -2, 3, -4, moss); fill(-4, 3, -4, -2, 3, -4, brick);
       fill(-4, 0, -2, -4, 2, -2, moss); put(-4, 3, -3, brick); put(-2, 0, -2, brick); put(-3, 4, -4, moss);
     } else {
       const own = options.place === "build";
-      const wall = own ? "#c9a36a" : "#8f8f8f", log = own ? "#5b4426" : "#6b6b6b";
+      const wall = own ? OAK : "cobble", log = own ? "log:#8a6a40" : "bricks";
       fill(-4, 0, -4, -2, 2, -4, wall); fill(-4, 0, -4, -4, 2, -2, wall);
       fill(-4, 0, -4, -4, 3, -4, log); fill(-2, 0, -4, -2, 3, -4, log); fill(-4, 0, -2, -4, 3, -2, log);
-      if (own) { fill(-4, 3, -4, -2, 3, -3, "#8c3b2e"); fill(-4, 4, -4, -2, 4, -4, "#a14a3a"); put(-3, 1, -4, "#bfe6f2"); }
+      if (own) { fill(-4, 3, -4, -2, 3, -3, "planks:#7a4a2c"); fill(-4, 4, -4, -2, 4, -4, "planks:#7a4a2c"); put(-3, 1, -4, "glass"); }
       // A fake base: chests, a furnace, a crafting table, a bed and a light as bait.
-      else { put(-3, 0, -3, "#b5803a"); put(-2, 0, -3, "#4d4d4d"); put(-3, 1, -3, "#8a5a2c"); put(-3, 0, -2, "#b23a3a"); put(-2, 1, -3, "#ff9d3b"); }
+      else { put(-3, 0, -3, "furnace"); put(-3, 1, -3, "craft"); put(-3, 0, -2, "chest"); put(-2, 0, -3, "chest"); put(-2, 1, -3, "glow"); }
     }
   }
 
   const solid = [...cubes.values()].filter(([, , , color]) => color);
-  const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(B, B, B), new THREE.MeshLambertMaterial({ map: grain() }), solid.length);
+  const dim = terrain === "underground" ? 0.78 : 1;
+  const light = new THREE.Color(look.light).lerp(new THREE.Color("#ffffff"), 0.6).multiplyScalar(dim);
   const at = new THREE.Matrix4();
-  solid.forEach(([x, y, z, color], i) => {
-    blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B));
-    blocks.setColorAt(i, new THREE.Color(color));
+  const kinds = new Map<string, [number, number, number][]>();
+  solid.forEach(([x, y, z, kind]) => kinds.set(kind, [...(kinds.get(kind) ?? []), [x, y, z]]));
+  kinds.forEach((spots, kind) => {
+    const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(B, B, B), blockMaterials(kind, light), spots.length);
+    spots.forEach(([x, y, z], i) => blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B)));
+    world.add(blocks);
   });
-  world.add(blocks);
+
+  // Grass and flowers are two crossed pictures, as in the game.
+  const spare = plants.filter(([x, y, z]) => !cubes.get(`${x},${y},${z}`)?.[3]);
+  [tuftTexture(look.top.split(":")[1] ?? "#79c05a"), tuftTexture("#79c05a", options.biome === "cherry" ? "#f7b9d7" : "#e8443a")].forEach((map, flower) => {
+    const mine = spare.filter((_, i) => (i % 4 === 3) === !!flower);
+    const material = new THREE.MeshBasicMaterial({ map, color: light, alphaTest: 0.5, side: THREE.DoubleSide });
+    [1, -1].forEach((turn) => {
+      const cross = new THREE.InstancedMesh(new THREE.PlaneGeometry(B, B), material, mine.length);
+      mine.forEach(([x, y, z], i) => cross.setMatrixAt(i, at.makeRotationY(turn * Math.PI / 4).setPosition(x * B, y * B + B / 2, z * B)));
+      world.add(cross);
+    });
+  });
 
   if (terrain === "water") {
     const lava = options.biome === "nether";
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(11 * B, 11 * B), new THREE.MeshLambertMaterial({ color: look.water ?? "#2f6fd6", transparent: !lava, opacity: 0.72, emissive: lava ? "#a83200" : "#000000" }));
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(11 * B, 11 * B), new THREE.MeshBasicMaterial({ map: waterTexture(lava), color: options.biome === "swamp" ? "#8f9a62" : options.biome === "end" ? "#5a4a80" : "#ffffff", transparent: !lava, opacity: lava ? 1 : 0.74 }));
     water.rotation.x = -Math.PI / 2;
     water.position.y = -4;
     world.add(water);
@@ -290,7 +282,7 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     [-9, 9].forEach((side) => { box([18, 38, 0.6], "#dff6ff", [0, 24, side], 0.16); box([0.6, 38, 18], "#dff6ff", [side, 24, 0], 0.16); });
     const hatch = new THREE.Group();
     hatch.position.set(0, 44, -9);
-    const lid = new THREE.Mesh(new THREE.BoxGeometry(18, 2.4, 18), new THREE.MeshLambertMaterial({ color: "#8a6237", map: grain() }));
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(18, 2.4, 18), new THREE.MeshLambertMaterial({ color: "#8a6237", map: pixelTexture(16, (c) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 4 === 3 ? "#9a9a9a" : i % 2 ? "#ffffff" : "#e4e4e4"; c.fillRect(0, i, 16, 1); } }) }));
     lid.position.set(0, 0, 9);
     hatch.add(lid);
     hatch.rotation.x = -1.35;
@@ -317,8 +309,7 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
 
   scene.background = new THREE.Color(look.sky);
   scene.fog = new THREE.Fog(look.sky, 190, 380);
-  const dim = terrain === "underground" ? 0.75 : 1;
-  world.add(new THREE.HemisphereLight(look.light, look.side, 2.1 * dim));
+  world.add(new THREE.HemisphereLight(look.light, "#8a7f78", 2.2 * dim));
   const sun = new THREE.DirectionalLight(look.light, 2.2 * dim);
   sun.position.set(60, 110, 90);
   world.add(sun);
@@ -381,6 +372,9 @@ export default function TargetScene(options: SceneOptions) {
     controls.minDistance = 60;
     controls.maxDistance = 190;
     controls.maxPolarAngle = Math.PI * 0.52;
+    // The building stands behind the target, so the camera stays in front of it.
+    controls.minAzimuthAngle = -1.3;
+    controls.maxAzimuthAngle = 1.3;
     const tick: Engine["tick"] = [];
     const draw = () => { const now = performance.now(); tick.forEach((step) => step(now)); renderer.render(scene, camera); };
     engine.current = { renderer, scene, world, draw, tick };
