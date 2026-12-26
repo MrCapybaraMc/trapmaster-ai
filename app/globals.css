@@ -299,11 +299,11 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 
 /* Redstone lamp and lever */
 .tm-lamp { position: relative; width: 64px; height: 64px; cursor: pointer; perspective: 340px; transition: filter 0.25s; }
-.tm-lamp-scene { position: absolute; left: 50%; top: 54%; display: block; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-32deg); }
+.tm-lamp-scene { position: absolute; left: 50%; top: 54%; display: block; transform-style: preserve-3d; transform: rotateX(-18deg) rotateY(-34deg); }
 .tm-lamp[data-lit="true"] { filter: drop-shadow(0 0 14px #ffc24d); }
 .tm-lamp:active { transform: scale(0.96); }
-.tm-lever-stick { transform: translateZ(var(--out)) rotateX(45deg); transition: transform 0.16s cubic-bezier(0.4, 0, 0.7, 1); }
-.tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-45deg); }
+.tm-lever-stick { transform: translateZ(var(--out)) rotateX(62deg); transition: transform 0.16s cubic-bezier(0.4, 0, 0.7, 1); }
+.tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-50deg); }
 
 /* Light mode: the palette is turned around in lib/themes.ts, white and black swap here. */
 html[data-mode="light"] { --foreground: #241a1a; --color-white: #1d1515; --color-black: #ffffff; --ink: #1d1515; --well: rgb(255 255 255 / 75%); --web: #7b7b7b; --accent: var(--c300); }
@@ -364,7 +364,7 @@ html[data-wait] body { visibility: hidden; }
 .tm-chat[data-look="game"] .tm-bubble { max-width: 100%; width: auto; margin: 0; padding: 2px 4px; border-radius: 0; background: transparent; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
 .tm-chat[data-look="game"] .tm-bubble[data-mine="true"] { background: transparent; color: var(--chat, #ffff55); }
 .tm-chat[data-look="book"] { background: #f3e7c6 linear-gradient(90deg, #d9c594, transparent 9%, transparent 91%, #d9c594); border: 6px solid #6b3f22; border-radius: 6px; color: #2c1d10; color-scheme: light; }
-.tm-chat[data-look="book"] :is(h2, p, input, .tm-chip, .tm-ghost) { color: #2c1d10; -webkit-text-fill-color: currentColor; }
+.tm-chat[data-look="book"] :is(h2, p, input, .tm-chip, .tm-ghost) { color: #2c1d10; -webkit-text-fill-color: currentColor; text-shadow: none; }
 .tm-chat[data-look="book"] :is(input, .tm-chip, .tm-ghost) { background: #fbf4dd; border-color: #a5845a; }
 .tm-chat[data-look="book"] .tm-chip[aria-pressed="true"] { background: #d9b879; }
 .tm-chat[data-look="book"] .tm-bubble { border-radius: 2px; background: transparent; border-bottom: 1px solid #c9b07c; color: #2c1d10; }
