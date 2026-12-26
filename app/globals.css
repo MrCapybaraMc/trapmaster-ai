@@ -310,6 +310,8 @@ html[data-mode="light"] { --foreground: #241a1a; --color-white: #1d1515; --color
 html[data-mode="light"][data-accent="bone"] { --accent: #6b5138; }
 html[data-mode="light"][data-accent="gold"] { --accent: #8f5a05; }
 html[data-mode="light"][data-accent="white"] { --accent: #1d1515; }
+/* Pale text colours need dark versions on a light page. */
+html[data-mode="light"] { --color-yellow-200: #7a5a00; --color-yellow-300: #7a5a00; --color-amber-100: #6b4a05; --color-amber-200: #7a5205; --color-amber-300: #8a5a06; --color-cyan-200: #0b5a68; --color-green-200: #14602f; --color-green-300: #14602f; --color-emerald-200: #0d5c44; --color-emerald-300: #0d5c44; --color-sky-300: #0b5580; --color-zinc-200: #33292a; --color-gray-200: #33292a; --color-gray-300: #43383a; --color-gray-400: #5b4f51; }
 html[data-mode="light"] body { color-scheme: light; }
 html[data-mode="light"] :is(h1, h2, h3, h4, button) { text-shadow: none; }
 html[data-mode="light"] .tm-btn { background: linear-gradient(180deg, var(--c400), var(--c200)); border-color: var(--c200); color: #fff; }
