@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import CopyIp from "@/components/CopyIp";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "CapybarasSMP — TRAPMASTERS", description: "Polski serwer Minecraft Lifesteal SMP" };
+export const metadata = pageMeta("/capybarasmp");
 
 const FEATURES = [
   ["❤️", "Lifesteal", "Za zabójstwo dostajesz serce przeciwnika. Stracisz wszystkie i odpadasz, aż ktoś użyje Księgi odrodzenia."],

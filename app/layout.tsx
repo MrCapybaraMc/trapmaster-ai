@@ -11,6 +11,7 @@ import AccountBanGuard from "../components/AccountBanGuard";
 import Dripstones from "../components/Dripstones";
 import Tracker from "../components/Tracker";
 import LaunchGate from "../components/Launch";
+import { SITE_URL, pageMeta } from "../lib/site";
 
 // Applies the saved look before the first paint, so the page never flashes red.
 const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["vines"],["lanterns"],["snow"],["petals"],["fireflies"],["torchkind"],["travel"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
@@ -41,9 +42,22 @@ const round = Nunito({ variable: "--font-round", subsets: ["latin", "latin-ext",
 const gothic = Cinzel({ variable: "--font-gothic", subsets: ["latin", "latin-ext"], preload: false });
 
 export const metadata: Metadata = {
-  title: "TRAPMASTERS",
-  description: "TRAPMASTERS - trapy i schematy Minecraft",
+  ...pageMeta("/"),
+  metadataBase: SITE_URL,
+  // "./" is the address of the page itself, so filters in the address never make a copy.
+  alternates: { canonical: "./" },
+  twitter: { card: "summary_large_image" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
+
+// Tells search engines who runs the site.
+const ABOUT = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": new URL("/#org", SITE_URL), name: "TrapMasters", url: SITE_URL, logo: new URL("/logo-stacked.svg", SITE_URL), sameAs: ["https://discord.gg/sJaBPzx36", "https://www.youtube.com/@MrCapybara-s"] },
+    { "@type": "WebSite", "@id": new URL("/#site", SITE_URL), name: "TrapMasters", alternateName: ["Trap Masters", "trapmasters.pl"], url: SITE_URL, inLanguage: ["pl", "en"], publisher: { "@id": new URL("/#org", SITE_URL) } },
+  ],
+}).replace(/</g, "\\u003c");
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0a0506" };
 
@@ -60,6 +74,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT }} />
         <AccountBanGuard><LaunchGate><ViewTransition default="tm-page">{children}</ViewTransition></LaunchGate></AccountBanGuard>
         <Footer />
         <SiteSettings />

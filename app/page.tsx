@@ -1026,18 +1026,6 @@ export default function Home() {
   }
 
   function openTab(tab: Tab) {
-    if (tab === "forum") {
-      router.push("/forum");
-      return;
-    }
-    if (tab === "updates") {
-      router.push("/aktualizacje");
-      return;
-    }
-    if (tab === "announcements") {
-      router.push("/ogloszenia");
-      return;
-    }
     if (pathname !== "/") router.push("/");
     setActiveTab(tab);
 
@@ -1048,10 +1036,18 @@ export default function Home() {
     }, 50);
   }
 
+  // These three have pages of their own, so they are links.
+  const tabLinks: { id: Tab; label: string; href: string }[] = [
+    { id: "forum", label: t.forum, href: "/forum" },
+    { id: "updates", label: "Aktualizacje", href: "/aktualizacje" },
+    { id: "announcements", label: "Ogłoszenia", href: "/ogloszenia" },
+  ];
+  const tabStyle = (id: Tab) => `rounded-xl border px-5 py-3 text-sm font-bold transition ${
+    activeTab === id
+      ? "border-purple-400 bg-purple-600 text-white"
+      : "border-white/20 bg-black/50 text-white/75 hover:border-purple-400/60"
+  }`;
   const tabItems: { id: Tab; label: string }[] = [
-    { id: "forum", label: t.forum },
-    { id: "updates", label: "Aktualizacje" },
-    { id: "announcements", label: "Ogłoszenia" },
     { id: "help", label: t.help },
     { id: "recruitment", label: t.recruitment },
     { id: "creators", label: t.creators },
@@ -1127,11 +1123,11 @@ export default function Home() {
               <a href="#informacje" className="hover:text-purple-400">
                 {t.info}
               </a>
-              <button onClick={() => openTab("forum")} className="hover:text-purple-400">
+              <Link href="/forum" className="tm-as-button hover:text-purple-400">
                 {t.forum}
-              </button>
-              <button onClick={() => openTab("updates")} className="hover:text-purple-300">Aktualizacje</button>
-              <button onClick={() => openTab("announcements")} className="hover:text-amber-300">Ogłoszenia</button>
+              </Link>
+              <Link href="/aktualizacje" className="tm-as-button hover:text-purple-300">Aktualizacje</Link>
+              <Link href="/ogloszenia" className="tm-as-button hover:text-amber-300">Ogłoszenia</Link>
               <Link href="/update-1/creators" className="font-bold">Trap Creators</Link>
               <Link href="/capybarasmp" className="font-bold">CapybarasSMP</Link>
               {loggedIn && hasTrapperAccess && <Link href="/update-1" className="font-bold text-purple-300 hover:text-purple-200">Biblioteka trapów</Link>}
@@ -1144,7 +1140,7 @@ export default function Home() {
 
               {loggedIn && hasTrapperAccess && (
                 <a
-                  href="/trapmaster"
+                  href="/trapmaster-ai"
                   className="rounded-lg border border-purple-400/50 bg-purple-600/20 px-4 py-2 font-bold text-purple-200"
                 >
                   {t.trapper}
@@ -1152,7 +1148,7 @@ export default function Home() {
               )}
 
               {userRole === "owner" && (
-                <a href="/owner" className="font-bold text-yellow-300">
+                <a href="/update-1/admin" className="font-bold text-yellow-300">
                   Panel ownera
                 </a>
               )}
@@ -1291,7 +1287,7 @@ export default function Home() {
 
               {loggedIn && hasTrapperAccess ? (
                 <a
-                  href="/trapmaster"
+                  href="/trapmaster-ai"
                   className="mt-8 inline-block rounded-xl bg-purple-600 px-9 py-4 font-black hover:bg-purple-500"
                 >
                   {t.stepsButton}
@@ -1354,15 +1350,14 @@ export default function Home() {
 
             {/* Przyciski zakładek */}
             <div className="mb-10 flex flex-wrap justify-center gap-3">
+              <nav className="contents">
+                {tabLinks.map((item) => <Link key={item.id} href={item.href} className={`tm-as-button ${tabStyle(item.id)}`}>{item.label}</Link>)}
+              </nav>
               {tabItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => openTab(item.id)}
-                  className={`rounded-xl border px-5 py-3 text-sm font-bold transition ${
-                    activeTab === item.id
-                      ? "border-purple-400 bg-purple-600 text-white"
-                      : "border-white/20 bg-black/50 text-white/75 hover:border-purple-400/60"
-                  }`}
+                  className={tabStyle(item.id)}
                 >
                   {item.label}
                 </button>

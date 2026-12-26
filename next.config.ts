@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   poweredByHeader: false,
+  // One address per page: old addresses lead to the current one for good.
+  async redirects() {
+    return [["/trapmaster", "/trapmaster-ai"], ["/admin", "/update-1/admin"], ["/owner", "/update-1/admin"], ["/update-1/account", "/account"]].map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       {
@@ -40,7 +44,9 @@ const nextConfig: NextConfig = {
         ],
       },
       // The panel, accounts and the API never appear in search engines or caches.
-      ...["/update-1/admin", "/admin", "/owner", "/account", "/api/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] })),
+      ...["/update-1/admin", "/account", "/api/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] })),
+      // Nothing here to look for in a search engine.
+      ...["/login", "/register", "/reset-password", "/health", "/r/:slug", "/update-1/chat", "/update-1/community", "/update-1/partners"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
     ];
   },
   outputFileTracingIncludes: {

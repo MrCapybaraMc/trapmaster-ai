@@ -8,7 +8,7 @@ import { createClient } from "../lib/supabase/client";
 const LINKS = [
   ["/update-1", "Trapy"],
   ["/update-1/creators", "Trap Creators"],
-  ["/trapmaster", "Dobierz trap"],
+  ["/trapmaster-ai", "Dobierz trap"],
   ["/update-1/stats", "Rankingi"],
   ["/update-1/opinions", "Opinie"],
   ["/update-1/community", "Społeczność"],

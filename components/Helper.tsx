@@ -19,7 +19,7 @@ type Line = { mine?: boolean; text?: string; rule?: Game; key?: HelperKey; turn?
 const PAGES: [RegExp, string, string][] = [
   [/schemat|schematic|pobra|download|herunter|descarg|télécharg|schém|схем|завантаж|trapy|traps|fallen|trampas|pièges|пастк/i, "/update-1", "Trapy"],
   [/creator|twórc|tworc|ersteller|creador|créateur|автор/i, "/update-1/creators", "Trap Creators"],
-  [/dobierz|dobór|item|picker|wählen|elegir|choisir|підібр/i, "/trapmaster", "Dobierz trap"],
+  [/dobierz|dobór|item|picker|wählen|elegir|choisir|підібр/i, "/trapmaster-ai", "Dobierz trap"],
   [/konto|account|profil|cuenta|compte|акаунт|avatar|nick/i, "/account", "Konto"],
   [/logow|zaloguj|rejestr|log ?in|sign ?up|anmeld|sesión|connexion|увійти/i, "/login", "Zaloguj się"],
   [/forum|społecz|spolecz|community|propozyc|współpr|comunidad|спільнот/i, "/update-1/community", "Społeczność"],

@@ -4,6 +4,7 @@
 import Logo from "@/components/Logo";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BgVideo from "@/components/BgVideo";
 import { createClient } from "@/lib/supabase/client";
@@ -369,25 +370,24 @@ export default function TrapmasterAIPage() {
       <div className="relative z-10">
         <header className="border-b border-white/10 bg-black/20 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-20 2xl:px-6">
-            <button
+            <Link
+              href="/"
               onClick={() => {
                 videoRef.current?.pause();
                 secretAudioRef.current?.pause();
                 bruhAudioRef.current?.pause();
                 setSecretPlaying(false);
-                router.push("/");
               }}
               className="text-xl font-black tracking-[0.2em]"
             >
               <Logo />
-            </button>
+            </Link>
 
-            <button
-              onClick={() => router.push("/account")}
-              className="rounded-xl border border-white/15 px-4 py-2 text-sm transition hover:border-purple-400/60"
-            >
-              {isEnglish ? "My account" : "Moje konto"}
-            </button>
+            <nav className="contents">
+              <Link href="/account" className="tm-as-button rounded-xl border border-white/15 text-center px-4 py-2 text-sm transition hover:border-purple-400/60">
+                {isEnglish ? "My account" : "Moje konto"}
+              </Link>
+            </nav>
           </div>
         </header>
 
@@ -406,7 +406,7 @@ export default function TrapmasterAIPage() {
         </section>
 
         {step === 2 && (
-          <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_1.15fr]">
+          <section className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 pb-20 lg:grid-cols-[1fr_1.15fr]">
             <div className="space-y-6">
               {WHERE.map(([key, , label, any, options], index) => (
                 <div key={key} className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
@@ -436,7 +436,7 @@ export default function TrapmasterAIPage() {
           </section>
         )}
 
-        {step === 1 && <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-20 lg:grid-cols-[1fr_420px]">
+        {step === 1 && <section className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 pb-20 lg:grid-cols-[1fr_420px]">
           <div className="space-y-6">
             <div className="rounded-3xl border border-purple-400/20 bg-panel/80 p-6 backdrop-blur-md">
               <h2 className="mt-2 text-2xl font-bold">{isEnglish ? "Enemy equipment" : "Wyposa\u017Cenie przeciwnika"}</h2>

@@ -215,6 +215,8 @@ h1, h2, h3, h4 { color: var(--accent); text-shadow: 3px 3px 0 var(--c950); }
 a { color: var(--c300); }
 a:hover { color: var(--ink); }
 button { text-shadow: 1px 1px 0 rgb(0 0 0 / 45%); }
+/* A real link that looks exactly like the button it replaced (inside a nav). */
+a.tm-as-button { color: revert-layer; text-shadow: 1px 1px 0 rgb(0 0 0 / 45%); }
 input, textarea, select { color: inherit; }
 
 

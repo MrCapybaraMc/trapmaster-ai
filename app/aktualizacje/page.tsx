@@ -1,5 +1,8 @@
 import Logo from "@/components/Logo";
 import Link from "next/link";
+import { pageMeta } from "@/lib/site";
+
+export const metadata = pageMeta("/aktualizacje");
 
 const changes = [
   "Dodano osobną stronę Aktualizacje z historią wersji.",
