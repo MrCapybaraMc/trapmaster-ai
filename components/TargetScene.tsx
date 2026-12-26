@@ -65,7 +65,7 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
       });
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.3 : 0.24, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.13 : 0.15, depthWrite: false });
     }
     const metal = armor === "netherite" ? "netherite" : "diamond";
     const wear = (part: THREE.Group, piece: Piece, size: [number, number, number], grow: number, y: number) => {

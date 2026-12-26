@@ -368,7 +368,7 @@ export default function TrapmasterAIPage() {
 
       <div className="relative z-10">
         <header className="border-b border-white/10 bg-black/20 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-20 2xl:px-6">
             <button
               onClick={() => {
                 videoRef.current?.pause();
@@ -569,7 +569,7 @@ export default function TrapmasterAIPage() {
               <p className="mt-1 text-xs text-white/60">{isEnglish ? "Drag to rotate the character." : "Przeci\u0105gnij, aby obr\u00F3ci\u0107 posta\u0107."}</p>
             </div>
 
-            <div className={`tm-metal mt-4 flex justify-center overflow-hidden rounded-2xl border-2 transition-all duration-500 ${selectedColor.border} ${selectedColor.glow}`} data-metal={metalOf(armor)} style={{ "--tile": METAL_TILE[metalOf(armor)] } as React.CSSProperties}>
+            <div className={`tm-metal tm-stage mt-4 flex justify-center overflow-hidden rounded-2xl border-2 transition-all duration-500 ${selectedColor.border} ${selectedColor.glow}`} data-metal={metalOf(armor)} style={{ "--tile": METAL_TILE[metalOf(armor)] } as React.CSSProperties}>
               <TargetScene studio onPick={handleSkinClick} className="h-[340px] cursor-pointer sm:h-[400px]" skin={skinUrl} armor={metalOf(armor)} totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={false} biome="" terrain="" place="" />
             </div>
 

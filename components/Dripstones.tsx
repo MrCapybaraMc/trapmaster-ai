@@ -108,6 +108,8 @@ const FIRE = (() => {
       const u = y / 20;
       const middle = 5.5 + Math.sin(turn - y * 0.42) * u * 1.9;
       const wide = 5 * (u < 0.22 ? 0.62 + u * 1.75 : ((1 - u) / 0.78) ** 0.9) + Math.sin(turn * 2 - y * 0.9) * 0.55 * (u + 0.25);
+      // Above the tip there is no flame at all.
+      if (wide <= 0.3) continue;
       for (let x = 0; x < 12; x++) {
         const deep = 1 - Math.abs(x - middle) / wide;
         if (deep <= 0) continue;
@@ -167,7 +169,7 @@ export default function Dripstones() {
         <div data-drip="pillars"><Pillar side="left" /><Pillar side="right" /></div>
       </div>
       <div data-deco="cobwebs"><Web /><Web flip /></div>
-      <div data-deco="lanterns"><Lantern left="13%" drop={9} delay={0} /><Lantern left="87%" drop={15} delay={-2.2} /></div>
+      <div data-deco="lanterns"><Lantern left="11%" drop={19} delay={0} /><Lantern left="89%" drop={26} delay={-2.2} /></div>
       <div data-deco="torches"><Torch side="left" /><Torch side="right" /></div>
       <div data-deco="lava">{[4, 9, 91, 96].map((left, i) => <span key={left} className="tm-drop" style={{ left: `${left}%`, animationDelay: `${i * 1.3}s` }} />)}</div>
       <div data-deco="embers"><Drift kind="tm-ember" count={18} /></div>
