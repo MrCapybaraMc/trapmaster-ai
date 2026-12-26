@@ -639,6 +639,7 @@ Nowa opinia o trapie|Neue Bewertung einer Falle
 Nowa opinia o stronie|Neue Bewertung der Website
 Nowa opinia o Trap Creatorze|Neue Bewertung eines Trap Creators
 Start strony|Start der Website
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Diese Funktion ist ab dem 1. Januar 2027, 00:00 Uhr (polnische Zeit) verfügbar.
 Startujemy już niedługo|Wir starten bald
 dni|Tage
 godz.|Std.

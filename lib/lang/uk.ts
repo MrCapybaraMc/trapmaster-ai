@@ -639,6 +639,7 @@ Nowa opinia o trapie|Новий відгук про пастку
 Nowa opinia o stronie|Новий відгук про сайт
 Nowa opinia o Trap Creatorze|Новий відгук про Trap Creator
 Start strony|Запуск сайту
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Ця функція буде доступна з 1 січня 2027, 00:00 (за польським часом).
 Startujemy już niedługo|Скоро відкриття
 dni|днів
 godz.|год

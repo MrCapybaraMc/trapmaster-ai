@@ -492,6 +492,7 @@ Nowa opinia o trapie|Nieuwe review van een val
 Nowa opinia o stronie|Nieuwe review van de site
 Nowa opinia o Trap Creatorze|Nieuwe review van een Trap Creator
 Start strony|Lancering van de site
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Deze functie is beschikbaar vanaf 1 januari 2027, 00:00 (Poolse tijd).
 Startujemy już niedługo|We gaan binnenkort open
 dni|dagen
 godz.|uur

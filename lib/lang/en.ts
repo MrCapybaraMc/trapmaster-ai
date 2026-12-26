@@ -817,6 +817,7 @@ Nowa opinia o trapie|New review of a trap
 Nowa opinia o stronie|New review of the website
 Nowa opinia o Trap Creatorze|New review of a Trap Creator
 Start strony|Site launch
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|This feature will be available from 1 January 2027, 00:00 (Polish time).
 Startujemy już niedługo|We are launching soon
 dni|days
 godz.|hours

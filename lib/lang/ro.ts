@@ -492,6 +492,7 @@ Nowa opinia o trapie|Recenzie nouă a unei capcane
 Nowa opinia o stronie|Recenzie nouă a site-ului
 Nowa opinia o Trap Creatorze|Recenzie nouă a unui Trap Creator
 Start strony|Lansarea site-ului
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Această funcție va fi disponibilă de la 1 ianuarie 2027, ora 00:00 (ora Poloniei).
 Startujemy już niedługo|Lansăm în curând
 dni|zile
 godz.|ore

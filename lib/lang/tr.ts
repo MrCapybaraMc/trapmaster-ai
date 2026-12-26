@@ -492,6 +492,7 @@ Nowa opinia o trapie|Bir tuzak için yeni yorum
 Nowa opinia o stronie|Site için yeni yorum
 Nowa opinia o Trap Creatorze|Bir Trap Creator için yeni yorum
 Start strony|Site açılışı
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Bu özellik 1 Ocak 2027, 00:00'da (Polonya saati) açılacak.
 Startujemy już niedługo|Çok yakında açılıyoruz
 dni|gün
 godz.|saat

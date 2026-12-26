@@ -492,6 +492,7 @@ Nowa opinia o trapie|Nová recenzia pasce
 Nowa opinia o stronie|Nová recenzia webu
 Nowa opinia o Trap Creatorze|Nová recenzia Trap Creatora
 Start strony|Spustenie webu
+Ta funkcja będzie dostępna od 1 stycznia 2027, godz. 00:00.|Táto funkcia bude dostupná od 1. januára 2027, 00:00 (poľského času).
 Startujemy już niedługo|Čoskoro spúšťame
 dni|dní
 godz.|hod.

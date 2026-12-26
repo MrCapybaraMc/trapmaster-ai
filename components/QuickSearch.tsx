@@ -25,7 +25,7 @@ export default function QuickSearch() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const found = PLACES.filter(([, label]) => label.toLowerCase().includes(query.toLowerCase()));
+  const found = PLACES.filter(([href, label]) => (label + (href === "/trapmaster-ai" ? " dopasuj mi trapy" : "")).toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <dialog ref={dialog} className="tm-panel m-auto mt-24 w-[28rem] max-w-[92vw] p-4 text-white backdrop:bg-black/70">
       <form onSubmit={(e) => { e.preventDefault(); if (found[0]) window.location.assign(found[0][0]); }}>
