@@ -51,6 +51,7 @@ export default function AccountPage() {
   async function save(event: FormEvent) {
     event.preventDefault();
     if (!user) return;
+    if (profile.nickname.includes("@")) { setMessage("Nick widzą wszyscy, więc nie wpisuj w nim adresu e-mail."); return; }
     const { error } = await db.from("profiles").update({
       nickname: profile.nickname.trim(), bio: profile.bio.trim(), minecraft_nick: profile.minecraft_nick.trim() || null,
       accent: profile.accent, banner: profile.banner, favorite_armor: profile.favorite_armor,

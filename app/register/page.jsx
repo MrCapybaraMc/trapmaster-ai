@@ -54,6 +54,8 @@ export default function RegisterPage({ initialMode = "register" }) {
         await supabase.auth.signOut();
       } else if (mode === "register") {
         const cleanNickname = nickname.trim();
+        // Nicks are public, so an e-mail address must not end up in one.
+        if (cleanNickname.includes("@")) throw new Error("Nick widzą wszyscy, więc nie wpisuj w nim adresu e-mail.");
         if (cleanNickname.length < 3 || cleanNickname.length > 32) throw new Error("Nick konta musi mieć od 3 do 32 znaków.");
         if (password !== confirmPassword) throw new Error("Hasła nie są identyczne.");
         const { data, error } = await supabase.auth.signUp({

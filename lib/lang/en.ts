@@ -682,4 +682,6 @@ Klasyczny|Classic
 Czat z gry|In-game chat
 Książka|Book
 Mały|Small
+Nick widzą wszyscy, więc nie wpisuj w nim adresu e-mail.|Everybody sees your nick, so do not use an e-mail address.
+✏️ Edytuj|✏️ Edit
 `;
