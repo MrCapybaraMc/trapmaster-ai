@@ -288,7 +288,7 @@ html[data-dripkind="magma"] { --d0: #ffcf5c; --d1: #f27a1d; --d2: #a83a12; --d3:
 html[data-dripkind="sculk"] { --d0: #3fe0d8; --d1: #128090; --d2: #0b4a5c; --d3: #0a2c3b; --d4: #061a24; }
 html[data-dripkind="copper"] { --d0: #f0a07c; --d1: #c9704e; --d2: #9c6b4e; --d3: #4f8f7a; --d4: #356556; }
 html[data-dripkind="quartz"] { --d0: #ffffff; --d1: #ece6df; --d2: #d3cabf; --d3: #b3a89c; --d4: #8f857a; }
-[data-drip] { display: none; }
+body [data-drip] { display: none; }
 html:not([data-drip]) [data-drip="corners"], html[data-drip="corners"] [data-drip="corners"], html[data-drip="pillars"] [data-drip="pillars"] { display: block; }
 html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-ceiling { position: absolute; inset: 0 0 auto; opacity: 0.92; }
