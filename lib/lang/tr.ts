@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|TNT tarlası
+Lampy redstone|Kızıltaş lambaları
+Gry|Oyunlar
+Łatwy|Kolay
+Średni|Orta
+Trudny|Zor
+Ty|Sen
+Remisy|Beraberlik
+Nowa gra|Yeni oyun
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|TNT olmayan tüm kareleri aç. Sayı, yanında kaç TNT olduğunu gösterir.
+Flaga|Bayrak
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Lambaların sırasını aklında tut ve tekrarla. Her turda bir tane eklenir.
+Lampa|Lamba
+Runda|Tur
+Rekord|Rekor
+Patrz…|İzle…
+Zamknij grę|Oyunu kapat
+Ranking|Sıralama
+Charakter postaci|Karakterin kişiliği
+Włączony|Açık
+Wyłączony|Kapalı
+Każda postać mówi po swojemu i poleca inne trapy.|Her karakter kendine göre konuşur ve farklı tuzaklar önerir.
+Kółko i krzyżyk: najwięcej punktów|XOX: en çok puan
+Pole TNT: najwięcej wygranych|TNT tarlası: en çok galibiyet
+Lampy redstone: najdłuższa seria|Kızıltaş lambaları: en uzun seri
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|En iyi puanlar sıralaması oy sayısını da hesaba katar, yani tek bir on yetmez. XOX'ta galibiyet seviyeye göre 1, 2 veya 5 puan verir. Süre yalnızca sekme ekranda açıkken sayılır.
 O mnie|Hakkımda
 Baner|Afiş
 Lawa|Lav

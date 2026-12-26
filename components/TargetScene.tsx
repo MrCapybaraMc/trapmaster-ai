@@ -90,6 +90,18 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
     wear(head, "helmet", [8, 8, 8], 2, 4);
     wear(body, "belt", [8, 3, 4], 1, -4.6);
     wear(body, "chest", [8, 11, 4], 2, 0.4);
+    // Raised plates over the armour, so it is not just a painted box.
+    const plate = (part: THREE.Group, size: [number, number, number], at: [number, number, number]) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), armorMaterials(metal, "trim", [4, 3, 4]));
+      mesh.position.set(...at);
+      part.add(mesh);
+    };
+    plate(head, [10.7, 1.5, 1.2], [0, 5, 4.9]);
+    plate(head, [1.6, 5.4, 1.1], [0, 7.4, 4.9]);
+    [-2.45, 2.45].forEach((x) => plate(body, [4.5, 4.4, 1], [x, 2, 3]));
+    plate(body, [2.6, 2.4, 0.8], [0, -4.6, 2.6]);
+    [rightArm, leftArm].forEach((part) => plate(part, [arm + 2.9, 2.3, 6.9], [0, 2.2, 0]));
+    [rightLeg, leftLeg].forEach((part) => { plate(part, [3.7, 2.7, 0.9], [0, -5.2, 2.5]); plate(part, [4.6, 2, 1.4], [0, -11.2, 3.1]); });
     [rightArm, leftArm].forEach((part) => wear(part, "sleeve", [arm, 6, 4], 2, -1.1));
     [rightLeg, leftLeg].forEach((part, i) => { wear(part, "leg", [4, 8, 4], 0.9 + i * 0.04, -3.8); wear(part, "boot", [4, 5, 4], 1.8 + i * 0.05, -9.4); });
   }
@@ -139,6 +151,8 @@ function shadow(size: number) {
   return mesh;
 }
 
+// One round of the puller: the pearl waits, breaks and is thrown again.
+const CYCLE = 10800;
 const OAK = "planks:#c29d62";
 
 // Pieces of real blocks: the picture keeps its size, whatever the piece is.
@@ -215,22 +229,29 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   };
 
   // Flat spots under the target (0,0) and the pearl chamber (3,-3).
-  const calm = (x: number, z: number) => Math.min(Math.hypot(x, z) - 1.6, options.puller ? Math.hypot(x - 2.5, z + 3) - 1.8 : 9);
+  const housed = !!options.place && options.place !== "open";
+  const calm = (x: number, z: number) => Math.min(Math.hypot(x, z) - 1.6, options.puller ? Math.hypot(x - 3.6, z + 3.4) - 2.6 : 9, housed ? Math.hypot(x + 3, z + 3) - 2.4 : 9);
   const height = (x: number, z: number) => {
     const free = Math.max(0, calm(x, z));
     // No hills between the camera and the player.
-    if (terrain === "hills") return z > 0 ? 0 : Math.round(Math.min(2.4, free * 0.9) * (0.5 + 0.5 * Math.sin(x * 1.1 + z * 0.7)));
-    if (terrain === "slope") return Math.round(Math.min(free * 1.4, Math.max(0, (-x - z * 0.4) * 0.9)));
-    return 0;
+    if (z > 0 || terrain === "sky" || terrain === "water" || terrain === "underground") return 0;
+    const wave = 0.5 + 0.3 * Math.sin(x * 0.7 + z * 0.4) + 0.2 * Math.sin(x * 0.31 - z * 0.9);
+    // Far hills close the view behind the player in every open place.
+    const far = Math.min(3, Math.max(0, -z - 7) * 0.5 * (0.35 + wave) + (z < -3 ? Math.max(0, Math.abs(x) - 9) * 0.35 : 0));
+    if (terrain === "hills") return Math.round(Math.min(3.4, free * 0.9) * wave + far);
+    if (terrain === "slope") return Math.round(Math.min(free * 1.2, Math.max(0, -z * 0.8 - x * 0.25)) + far * 0.6);
+    return Math.round(far);
   };
   const inside = (x: number, z: number) => terrain !== "sky" || Math.hypot(x, z + 1) < 4.7;
 
-  for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) {
+  const open = terrain !== "sky" && terrain !== "underground";
+  const [wide, back, front] = open ? [14, 14, 10] : [5, 5, 5];
+  for (let x = -wide; x <= wide; x++) for (let z = -back; z <= front; z++) {
     if (!inside(x, z)) continue;
     if (terrain === "water" && calm(x, z) > 0) { put(x, -3, z, look.side); continue; }
     const top = height(x, z);
     put(x, top - 1, z, terrain === "water" ? OAK : look.top);
-    if (look.top.startsWith("grass") && terrain !== "water" && calm(x, z) > 0 && (x * 5 + z * 11 + 60) % 4 === 0) plants.push([x, top, z]);
+    if (look.top.startsWith("grass") && terrain !== "water" && calm(x, z) > 0 && (((x * 37 + z * 91 + x * z * 13) % 7) + 7) % 7 < 2) plants.push([x, top, z]);
     const under = terrain === "sky" ? Math.round(4 - Math.hypot(x, z + 1) * 0.8) : top + 1;
     for (let y = 1; y <= under; y++) put(x, top - 1 - y, z, look.side);
   }
@@ -243,28 +264,35 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   }
 
   const free = (x: number, z: number) => inside(x, z) && terrain !== "water";
-  const tree = (x: number, z: number, log: string, leaf: string, tall: number) => {
+  // "crown" is the width of the leaves on every level, from the lowest one.
+  const tree = (x: number, z: number, log: string, leaf: string, tall: number, crown = [2, 2, 1, 0]) => {
     const y = height(x, z);
-    const [bark, green] = [`log:${log}`, `leaves:${leaf}`];
-    fill(x, y, z, x, y + tall, z, bark);
-    fill(x - 1, y + tall, z - 1, x + 1, y + tall, z + 1, green);
-    put(x, y + tall + 1, z, green);
+    crown.forEach((r, level) => {
+      for (let i = -r; i <= r; i++) for (let k = -r; k <= r; k++) {
+        const corner = Math.abs(i) === r && Math.abs(k) === r;
+        if (r && corner && (r > 1 || level === crown.length - 1 || (x + i + k + level) % 2)) continue;
+        put(x + i, y + tall - 1 + level, z + k, `leaves:${leaf}`);
+      }
+    });
+    fill(x, y, z, x, y + tall, z, `log:${log}`);
   };
-  ([[-4, 2], [4, 1], [5, -1]] as const).forEach(([x, z], i) => {
+  (open ? [[-8, -2], [9, -3], [-6, -8], [2, -9], [8, -9], [-12, -7], [13, -6], [-1, -12], [5, 3], [-7, 4]] : [[-4, 2], [4, 1], [5, -1]]).forEach(([x, z], i) => {
     if (!free(x, z)) return;
+    // Only small things grow next to the camera.
+    if (open && z > 0) { if (look.prop === "cactus") put(x, 0, z, "cactus"); else if (look.top.startsWith("grass")) put(x, 0, z, `leaves:${look.top.split(":")[1]}`); return; }
     const y = height(x, z);
     switch (look.prop) {
-      case "oak": tree(x, z, "#8a6a40", "#59ae30", 2 + (i % 2)); break;
-      case "spruce": tree(x, z, "#5a4026", options.biome === "snow" ? "#dfeaf0" : "#4a7a50", 3); break;
-      case "acacia": tree(x, z, "#8f8078", "#96a53a", 3); break;
-      case "jungle": tree(x, z, "#75602f", "#3fae28", 4); break;
-      case "cherry": tree(x, z, "#543844", "#ffc2dd", 2); break;
+      case "oak": tree(x, z, "#8a6a40", options.biome === "swamp" ? "#6a7039" : "#59ae30", 3 + (i % 2)); break;
+      case "spruce": tree(x, z, "#5a4026", options.biome === "snow" ? "#dfeaf0" : "#4a7a50", 3, [2, 1, 2, 1, 1, 0]); break;
+      case "acacia": tree(x, z, "#8f8078", "#96a53a", 4, [0, 3, 1]); break;
+      case "jungle": tree(x, z, "#75602f", "#3fae28", 6); break;
+      case "cherry": tree(x, z, "#543844", "#ffc2dd", 3, [2, 3, 2, 1]); break;
       case "cactus": fill(x, y, z, x, y + 1 + (i % 2), z, "cactus"); break;
-      case "fungus": fill(x, y, z, x, y + 2, z, "log:#8a3a58"); fill(x - 1, y + 3, z, x + 1, y + 3, z, "wool:#8c1717"); break;
+      case "fungus": tree(x, z, "#8a3a58", "#a31c1c", 4, [2, 2, 1]); put(x + 1, y + 3, z + 1, "glow"); break;
       case "chorus": fill(x, y, z, x, y + 2, z, "wool:#7b5580"); put(x + (i % 2 ? 1 : -1), y + 2, z, "wool:#7b5580"); put(x, y + 3, z, "wool:#c9a3cd"); break;
-      case "mesa": put(x, y, z, "terra:#a35328"); put(x, y + 1, z, "terra:#d1b1a1"); put(x, y + 2, z, "terra:#8f3d2e"); break;
-      case "coral": put(x, y, z, ["wool:#e0529c", "wool:#e8d23a", "wool:#3b57d6"][i]); break;
-      case "bush": put(x, y, z, "leaves:#59ae30"); break;
+      case "mesa": fill(x - 1, y, z - 1, x + 1, y, z, "terra:#a35328"); fill(x - 1, y + 1, z - 1, x, y + 1, z, "terra:#d1b1a1"); fill(x, y + 2, z - 1, x, y + 3, z, "terra:#8f3d2e"); break;
+      case "coral": put(x, y, z, ["wool:#e0529c", "wool:#e8d23a", "wool:#3b57d6"][i % 3]); break;
+      case "bush": if (i % 3) put(x, y, z, "leaves:#59ae30"); else tree(x, z, "#8a6a40", "#59ae30", 3); break;
       case "spikes": put(x, y, z, "terra:#93705a"); break;
     }
   });
@@ -298,7 +326,9 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   solid.forEach(([x, y, z, kind]) => kinds.set(kind, [...(kinds.get(kind) ?? []), [x, y, z]]));
   kinds.forEach((spots, kind) => {
     const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(B, B, B), blockMaterials(kind, light), spots.length);
-    spots.forEach(([x, y, z], i) => { blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B)); blocks.setColorAt(i, shade.setScalar(0.93 + (((x * 7 + y * 13 + z * 23) % 5) + 5) % 5 * 0.025)); });
+    spots.forEach(([x, y, z], i) => { blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B)); const high = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => cubes.get(`${x + a},${y + 1},${z + b}`)?.[3]).length;
+      // Corners next to taller blocks are darker, like in the game.
+      blocks.setColorAt(i, shade.setScalar((0.95 + ((((x * 7 + y * 13 + z * 23) % 5) + 5) % 5) * 0.0125) * (1 - high * 0.07))); });
     world.add(blocks);
   });
 
@@ -316,7 +346,9 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
 
   if (terrain === "water") {
     const lava = options.biome === "nether";
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(11 * B, 11 * B), new THREE.MeshBasicMaterial({ map: waterTexture(lava), color: options.biome === "swamp" ? "#8f9a62" : options.biome === "end" ? "#5a4a80" : "#ffffff", transparent: !lava, opacity: lava ? 1 : 0.74 }));
+    const surface = waterTexture(lava);
+    surface.repeat.set(44, 44);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(44 * B, 44 * B), new THREE.MeshBasicMaterial({ map: surface, color: options.biome === "swamp" ? "#8f9a62" : options.biome === "end" ? "#5a4a80" : "#ffffff", transparent: !lava, opacity: lava ? 1 : 0.74 }));
     water.rotation.x = -Math.PI / 2;
     water.position.y = -4;
     world.add(water);
@@ -339,26 +371,29 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   // bubble column on soul sand; closing the trapdoor on top teleports the target.
   if (options.puller) {
     const chamber = new THREE.Group();
-    chamber.position.set(3.4 * B, 0, -3.4 * B);
-    chamber.rotation.y = -0.3;
+    chamber.position.set(3.6 * B, 0, -3.4 * B);
     const piece = (kind: string, size: [number, number, number], position: [number, number, number]) => { const mesh = slab(kind, size, position, light); chamber.add(mesh); return mesh; };
-    piece("bricks", [22, 6, 22], [0, 3, 0]);
-    piece("soulsand", [15, 3, 15], [0, 7, 0]);
-    [[-9.5, -9.5], [9.5, -9.5], [-9.5, 9.5], [9.5, 9.5]].forEach(([x, z]) => piece("log:#6b4a2a", [3, 38, 3], [x, 25, z]));
-    [-9.5, 9.5].forEach((side) => { piece("planks:#7a5530", [16, 3, 3], [0, 42.5, side]); piece("planks:#7a5530", [3, 3, 16], [side, 42.5, 0]); });
+    // A stone step, one block of soul sand, two blocks of water and a trapdoor.
+    piece("bricks", [48, 8, 48], [0, 4, 0]);
+    piece("polished", [20, 2, 20], [0, 9, 0]);
+    piece("soulsand", [16, 8, 16], [0, 12, 0]);
+    [[-21, -21], [21, -21], [-21, 21], [21, 21]].forEach(([x, z]) => { piece("log:#6b4a2a", [4, 50, 4], [x, 33, z]); piece("glow", [5, 6, 5], [x, 53, z]); });
+    [-21, 21].forEach((side) => { piece("planks:#7a5530", [38, 3, 3], [0, 55, side]); piece("planks:#7a5530", [3, 3, 38], [side, 55, 0]); });
+    // Around the trapdoor stands a frame of planks on the glass.
+    [-9.6, 9.6].forEach((side) => { piece("planks:#8a6237", [22, 3, 3], [0, 47, side]); piece("planks:#8a6237", [3, 3, 16], [side, 47, 0]); });
     const flow = waterTexture(false);
     flow.repeat.set(1, 2.1);
     const column = new THREE.Mesh(new THREE.BoxGeometry(15, 32, 15), new THREE.MeshBasicMaterial({ map: flow, transparent: true, opacity: 0.55, depthWrite: false }));
-    column.position.y = 24.5;
+    column.position.y = 31.5;
     chamber.add(column);
     const pane = paneTexture();
     pane.wrapT = THREE.RepeatWrapping;
     pane.repeat.set(1, 2);
     const glass = new THREE.MeshBasicMaterial({ map: pane, transparent: true, opacity: 0.6, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false });
-    [[0, 9.3, 0], [0, -9.3, 0], [9.3, 0, Math.PI / 2], [-9.3, 0, Math.PI / 2]].forEach(([x, z, turn]) => { const sheet = new THREE.Mesh(new THREE.PlaneGeometry(16, 34), glass); sheet.position.set(x, 24, z); sheet.rotation.y = turn; chamber.add(sheet); });
+    [[0, 8.5, 0], [0, -8.5, 0], [8.5, 0, Math.PI / 2], [-8.5, 0, Math.PI / 2]].forEach(([x, z, turn]) => { const sheet = new THREE.Mesh(new THREE.PlaneGeometry(17, 32), glass); sheet.position.set(x, 31, z); sheet.rotation.y = turn; chamber.add(sheet); });
 
     const hatch = new THREE.Group();
-    hatch.position.set(0, 45, -8);
+    hatch.position.set(0, 50, -8);
     const wood = new THREE.MeshLambertMaterial({ map: hatchTexture(), alphaTest: 0.5, side: THREE.DoubleSide });
     const rim = new THREE.MeshLambertMaterial({ color: "#5a3f1f" });
     const lid = new THREE.Mesh(new THREE.BoxGeometry(16, 2.6, 16), [rim, rim, wood, wood, rim, rim]);
@@ -368,40 +403,46 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
 
     const pearl = voxels(PEARL, PEARL_INK, 1.05, 1.6);
     chamber.add(pearl);
-    const bubbles = Array.from({ length: 12 }, (_, i) => { const bubble = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#e9faff", transparent: true, opacity: 0.85 })); bubble.position.set(((i * 5) % 12) - 5.5, 9, ((i * 7) % 12) - 5.5); chamber.add(bubble); return bubble; });
+    const bubbles = Array.from({ length: 12 }, (_, i) => { const bubble = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#e9faff", transparent: true, opacity: 0.85 })); bubble.position.set(((i * 5) % 12) - 5.5, 16, ((i * 7) % 12) - 5.5); chamber.add(bubble); return bubble; });
     // When the pearl breaks, the target is gone in a cloud of purple sparks.
-    const sparks = Array.from({ length: 34 }, (_, i) => { const spark = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial({ color: ["#d58bff", "#9a3fe0", "#5c1f96"][i % 3] })); world.add(spark); return spark; });
-    const CLOSE = 7000;
+    const sparks = Array.from({ length: 60 }, (_, i) => { const spark = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial({ color: ["#d58bff", "#9a3fe0", "#5c1f96"][i % 3] })); world.add(spark); return spark; });
+    const CLOSE = 6000;
+    const LAND: [number, number] = [2.3 * B, -1.1 * B];
     engine.tick.push((time) => {
-      const t = time % 9600;
-      const shut = Math.min(1, Math.max(0, (t - CLOSE) / 180)) - Math.min(1, Math.max(0, (t - 8700) / 400));
+      const t = time % CYCLE;
+      const shut = Math.min(1, Math.max(0, (t - CLOSE) / 180)) - Math.min(1, Math.max(0, (t - 9600) / 400));
       hatch.rotation.x = -1.4 * (1 - shut);
       flow.offset.y = -((time / 2600) % 1);
-      pearl.visible = t < CLOSE + 180 || t > 9200;
-      pearl.position.y = 30 + Math.sin(time / 420) * 2.6;
+      pearl.visible = t < CLOSE + 180 || t > 10100;
+      pearl.position.y = 33 + Math.sin(time / 420) * 2.6;
       pearl.rotation.y = time / 1300;
-      bubbles.forEach((bubble, i) => { bubble.position.y = 9 + ((time / 45 + i * 3.1) % 31); });
+      bubbles.forEach((bubble, i) => { bubble.position.y = 16 + ((time / 45 + i * 3.1) % 30); });
       const age = (t - CLOSE - 150) / 1100;
-      target.root.visible = !(age > 0.12 && t < 9000);
+      // Gone from the stand, and a moment later in front of the chamber.
+      const moved = age > 0.12 && t < 10200;
+      target.root.visible = !(age > 0.12 && age < 0.45);
+      target.root.position.set(moved ? LAND[0] : 0, moved ? 0 : 5, moved ? LAND[1] : 0);
+      under.visible = !moved;
       sparks.forEach((spark, i) => {
-        spark.visible = age > 0 && age < 1;
+        const second = i % 2;
+        const own = second ? age - 0.35 : age;
+        spark.visible = own > 0 && own < 1;
         const turn = i * 2.4;
-        const far = 3 + age * (7 + (i % 5) * 2.4);
-        spark.position.set(Math.cos(turn) * far, ((i * 11) % 32) + age * 9, Math.sin(turn) * far);
-        spark.scale.setScalar(Math.max(0.05, 1 - age));
+        const far = 3 + own * (7 + (i % 5) * 2.4);
+        spark.position.set((second ? LAND[0] : 0) + Math.cos(turn) * far, ((i * 11) % 32) + own * 9, (second ? LAND[1] : 0) + Math.sin(turn) * far);
+        spark.scale.setScalar(Math.max(0.05, 1 - own));
       });
     });
     world.add(chamber);
 
     const friend = player(friendMap ?? map, friendMap ? false : slim, null, glints);
-    friend.root.position.set(2 * B, 0, -2.6 * B);
-    friend.root.rotation.y = 1.25;
-    const under = shadow(18);
-    friend.root.add(under);
+    friend.root.position.set(3.6 * B - 17, 8, -3.4 * B + 5);
+    friend.root.rotation.y = 1.2;
+    friend.root.add(shadow(18));
     world.add(friend.root);
     engine.tick.push((time) => {
-      const t = time % 9600;
-      friend.rightArm.rotation.x = (t > 6750 && t < 7300 ? -1.5 : -2.4) + Math.sin(time / 600) * 0.08;
+      const t = time % CYCLE;
+      friend.rightArm.rotation.x = (t > 5750 && t < 6300 ? -1.5 : -2.4) + Math.sin(time / 600) * 0.08;
       friend.head.rotation.x = -0.25;
     });
   }
@@ -410,13 +451,26 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   if (terrain !== "underground" && !["nether", "end", "caves"].includes(options.biome)) {
     const cloud = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, fog: false });
     const drift = new THREE.Group();
-    [[-150, 78, -210, 60, 22], [-122, 78, -196, 40, 18], [20, 90, -230, 74, 26], [58, 90, -214, 36, 20], [170, 74, -200, 56, 20]].forEach(([x, y, z, w, d]) => { const puff = new THREE.Mesh(new THREE.BoxGeometry(w, 7, d), cloud); puff.position.set(x, y, z); drift.add(puff); });
+    [[-190, 120, -290, 70, 26], [-150, 120, -270, 46, 20], [20, 140, -310, 84, 30], [70, 140, -290, 44, 24], [210, 116, -280, 66, 24]].forEach(([x, y, z, w, d]) => { const puff = new THREE.Mesh(new THREE.BoxGeometry(w, 7, d), cloud); puff.position.set(x, y, z); drift.add(puff); });
     world.add(drift);
     engine.tick.push((time) => { drift.position.x = Math.sin(time / 40000) * 60; });
   }
 
-  scene.background = new THREE.Color(look.sky);
-  scene.fog = new THREE.Fog(look.sky, 190, 380);
+  // The sky is darker above and pale at the horizon, where the land fades into it.
+  const night = ["nether", "end", "caves"].includes(options.biome) || terrain === "underground";
+  const horizon = new THREE.Color(terrain === "underground" ? "#121016" : look.sky).lerp(new THREE.Color("#ffffff"), night ? 0.02 : 0.42);
+  const zenith = new THREE.Color(terrain === "underground" ? "#0a090c" : look.sky).multiplyScalar(night ? 0.55 : 0.78);
+  const dome = new THREE.SphereGeometry(520, 24, 24);
+  const heights = dome.attributes.position;
+  const colors = new Float32Array(heights.count * 3);
+  for (let i = 0; i < heights.count; i++) horizon.clone().lerp(zenith, Math.min(1, Math.max(0, heights.getY(i) / 330))).toArray(colors, i * 3);
+  dome.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  world.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })));
+  if (!night) {
+    [[46, "#fff6c9", 0.35], [32, "#fffbe6", 1]].forEach(([size, color, opacity], i) => { const disc = new THREE.Mesh(new THREE.PlaneGeometry(size as number, size as number), new THREE.MeshBasicMaterial({ color: color as string, transparent: true, opacity: opacity as number, fog: false, depthWrite: false })); disc.position.set(150, 170, -400 + i); world.add(disc); });
+  }
+  scene.background = horizon;
+  scene.fog = new THREE.Fog(horizon, terrain === "underground" ? 190 : 170, terrain === "underground" ? 380 : 330);
   world.add(new THREE.HemisphereLight(look.light, "#8a7f78", 2.2 * dim));
   const sun = new THREE.DirectionalLight(look.light, 2.2 * dim);
   sun.position.set(60, 110, 90);
@@ -472,17 +526,17 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     const scene = new THREE.Scene();
     const world = new THREE.Group();
     scene.add(world);
-    const camera = new THREE.PerspectiveCamera(42, 1, 1, 600);
+    const camera = new THREE.PerspectiveCamera(42, 1, 1, 900);
     camera.position.set(-14, 44, 92);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(12, 19, -10);
     controls.enablePan = false;
     controls.minDistance = 60;
-    controls.maxDistance = 190;
+    controls.maxDistance = 135;
     controls.maxPolarAngle = Math.PI * 0.52;
     // The building stands behind the target, so the camera stays in front of it.
-    controls.minAzimuthAngle = -1.3;
-    controls.maxAzimuthAngle = 1.3;
+    controls.minAzimuthAngle = -1;
+    controls.maxAzimuthAngle = 1;
     if (studio) {
       camera.position.set(-27, 24, 76);
       controls.target.set(0, 7, 0);

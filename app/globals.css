@@ -331,7 +331,7 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-lamp { position: relative; width: 82px; height: 82px; cursor: pointer; perspective: 420px; -webkit-tap-highlight-color: transparent; }
 .tm-lamp-scene { position: absolute; left: 50%; top: 53%; display: block; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(-33deg); transition: transform 0.25s; }
 .tm-lamp:hover .tm-lamp-scene { transform: rotateX(-22deg) rotateY(-26deg); }
-.tm-lamp-glow { position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(rgb(255 205 100 / 55%), rgb(255 176 60 / 16%) 40%, transparent 66%); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.tm-lamp-glow { position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(rgb(255 214 120 / 60%), rgb(255 170 60 / 20%) 34%, transparent 62%); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .tm-lamp[data-lit="true"] .tm-lamp-glow { opacity: 1; }
 .tm-lever-stick { transform: translateZ(var(--out)) rotateX(58deg); transition: transform 0.14s cubic-bezier(0.5, 0, 0.8, 0.6); }
 .tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-46deg); }
@@ -406,11 +406,63 @@ html[data-perf="low"] .tm-btn { background: var(--c700); }
 html[data-perf="low"] .tm-legend-title { background: none; color: var(--accent) !important; }
 html[data-perf="low"] .tm-legend-hero::after { display: none; }
 
-/* The three styles of the staff have their own frames. */
-html[data-theme="ad_command"] .tm-panel { border: 2px solid; border-image: repeating-linear-gradient(90deg, var(--c500) 0 14px, var(--c800) 14px 20px, var(--glow2) 20px 26px) 2; }
-html[data-theme="ad_bedrock"] .tm-panel { border: 3px solid; border-color: var(--c500) var(--c800) var(--c900) var(--c600); border-radius: 3px; box-shadow: inset 0 0 0 3px rgb(0 0 0 / 35%), 0 18px 50px rgb(0 0 0 / 55%); }
-html[data-theme="ad_wither"] .tm-panel { border-color: color-mix(in srgb, #ffd76a 45%, transparent); box-shadow: inset 0 0 40px rgb(255 215 106 / 6%), 0 0 34px color-mix(in srgb, var(--c600) 35%, transparent); }
-html[data-theme="ad_wither"]:not([data-mode="light"]) { --accent: #ffd76a; }
+/* Styles of a rank: a moving frame, a shining title, their own buttons and sky. */
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) { --f1: var(--c500); --f2: var(--glow2); --f3: var(--c200); --b1: var(--c500); --b2: var(--c800); --bt: #fff; --sky: none; }
+html[data-theme="tc_legend"] { --f1: #ffb52e; --f2: #7d1a10; --f3: #fff1c2; --b1: #ffd257; --b2: #c26a08; --bt: #2b1200; --sky: radial-gradient(circle at 15% 110%, rgb(255 120 20 / 34%), transparent 42%), radial-gradient(circle at 85% 110%, rgb(255 200 60 / 26%), transparent 42%); }
+html[data-theme="tc_netherite"] { --f1: #6b5f63; --f2: #d9a441; --f3: #cfc4c8; --b1: #5a4f53; --b2: #2a2326; --bt: #ffe6ad; --sky: repeating-linear-gradient(115deg, transparent 0 120px, rgb(150 92 255 / 7%) 150px 170px, transparent 200px 300px); }
+html[data-theme="tc_void"] { --f1: #6a3dff; --f2: #ff4fd0; --f3: #c9b8ff; --b1: #7c4dff; --b2: #b3149a; --sky: radial-gradient(circle at 50% 120%, rgb(255 60 200 / 30%), transparent 48%), radial-gradient(circle at 90% -10%, rgb(90 60 255 / 34%), transparent 45%); }
+html[data-theme="tc_circuit"] { --f1: #ff2b2b; --f2: #ffd21f; --f3: #ffb3a8; --b1: #ff3b26; --b2: #7a0d08; --bt: #fff4c9; --sky: repeating-linear-gradient(90deg, transparent 0 78px, rgb(255 60 40 / 16%) 78px 80px); }
+html[data-theme="tc_beacon"] { --f1: #35f0e4; --f2: #3b6bff; --f3: #ffffff; --b1: #45f3e8; --b2: #1370c4; --bt: #00252b; --sky: linear-gradient(90deg, transparent 46%, rgb(120 255 245 / 16%) 49% 51%, transparent 54%), radial-gradient(circle at 50% 110%, rgb(60 230 230 / 30%), transparent 45%); }
+html[data-theme="tc_dragon"] { --f1: #d13bff; --f2: #1a0626; --f3: #f3c2ff; --b1: #b92bff; --b2: #3b0a5c; --sky: radial-gradient(ellipse at 20% 115%, rgb(200 60 255 / 34%), transparent 45%), radial-gradient(ellipse at 80% -15%, rgb(120 20 200 / 36%), transparent 45%); }
+html[data-theme="ad_command"] { --f1: #ff9d3d; --f2: #8a3df0; --f3: #ffe0b8; --b1: #ff9d3d; --b2: #a3400c; --bt: #240c00; --sky: radial-gradient(circle at 10% 0%, rgb(255 150 50 / 26%), transparent 40%), radial-gradient(circle at 90% 100%, rgb(140 60 240 / 30%), transparent 45%); }
+html[data-theme="ad_bedrock"] { --f1: #9aa3b2; --f2: #ff3b3b; --f3: #ffffff; --b1: #8f99aa; --b2: #353b47; --sky: radial-gradient(circle at 50% 115%, rgb(255 50 50 / 22%), transparent 42%); }
+html[data-theme="ad_wither"] { --f1: #ffd76a; --f2: #35206b; --f3: #ffffff; --b1: #5c3fae; --b2: #1d1140; --bt: #ffe9a8; --sky: radial-gradient(circle at 50% 118%, rgb(255 215 106 / 34%), transparent 46%), radial-gradient(circle at 50% -20%, rgb(90 60 190 / 40%), transparent 50%); }
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) body { background: var(--sky) fixed, var(--pattern) fixed, radial-gradient(ellipse at 50% 0%, var(--glow) 0%, var(--background) 55%) fixed; }
+html[data-theme="ad_wither"] body { background: var(--sky) fixed, radial-gradient(ellipse at 50% 0%, var(--glow) 0%, var(--background) 55%) fixed; }
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) .tm-panel { border: 2px solid transparent; background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 90%, var(--f1)), var(--background)) padding-box, conic-gradient(from var(--tm-angle), var(--f2), var(--f1), var(--f3), var(--f1), var(--f2), var(--background), var(--f2)) border-box; box-shadow: 0 0 26px color-mix(in srgb, var(--f1) 26%, transparent), 0 18px 50px rgb(0 0 0 / 45%); }
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) :is(h1, h2) { background: linear-gradient(100deg, var(--f1), var(--f3) 30%, var(--f1) 50%, var(--f3) 75%, var(--f1)); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(2px 2px 0 color-mix(in srgb, var(--f2) 75%, #000)); }
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) .tm-btn { background: linear-gradient(180deg, var(--b1), var(--b2)); border-color: var(--f3); color: var(--bt); box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 0 18px color-mix(in srgb, var(--b1) 55%, transparent); }
+html:is([data-theme^="tc_"], [data-theme^="ad_"]) .tm-chip[aria-pressed="true"] { background: var(--b2); border-color: var(--f3); }
+/* Staff: warning tape over every panel, so a moderator always sees the mode. */
+html[data-theme^="ad_"] .tm-panel { border-radius: 4px; border-width: 3px; }
+html[data-theme^="ad_"] .tm-panel::before { inset: 0 0 auto; height: 5px; background: repeating-linear-gradient(135deg, var(--f1) 0 10px, #0c0a0d 10px 20px); }
+html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2) { background-image: linear-gradient(100deg, var(--c100), var(--c400), var(--c100)); filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]):is([data-theme^="tc_"], [data-theme^="ad_"]) main .tm-panel { animation: tm-rise 0.45s ease both, tm-spin 9s linear infinite; }
+  html:not([data-motion="off"]):is([data-theme^="tc_"], [data-theme^="ad_"]) :is(h1, h2) { animation: tm-shine 6s linear infinite; }
+}
+
+/* A style of a rank in Settings */
+.tm-banner { position: relative; overflow: hidden; padding: 0.7rem 0.9rem; text-align: left; color: #fff; cursor: pointer; border: 2px solid var(--a); border-radius: 10px; background: linear-gradient(110deg, var(--b), color-mix(in srgb, var(--a) 70%, #000) 45%, var(--b) 80%); background-size: 220% 100%; box-shadow: 0 0 14px color-mix(in srgb, var(--a) 40%, transparent); }
+.tm-banner[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+.tm-banner:hover { filter: brightness(1.2); }
+@media (prefers-reduced-motion: no-preference) { .tm-banner { animation: tm-shine 7s linear infinite; } }
+
+/* Games of the chat bot */
+.tm-game { padding: 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c500) 40%, transparent); background: color-mix(in srgb, var(--color-black) 45%, transparent); }
+.tm-ttt { display: grid; grid-template-columns: repeat(3, 58px); gap: 5px; }
+.tm-ttt button { height: 58px; padding: 10px; border: 3px solid; border-color: #6d6d73 #2c2c30 #2c2c30 #6d6d73; background: #48484e; cursor: pointer; }
+.tm-ttt button:not(:disabled):hover { background: #5c5c64; }
+.tm-ttt button[data-hit] { background: #8a6a12; border-color: #ffe28a #a8741a #a8741a #ffe28a; }
+.tm-ttt[data-over] button:not([data-hit]) { opacity: 0.55; }
+.tm-mark { display: block; height: 100%; }
+.tm-mines { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; max-width: 250px; }
+/* The pixel font draws 2 like 8 and 5 like S. */
+.tm-game .tm-chip, .tm-num, .tm-mines button { font-family: Verdana, Arial, sans-serif; }
+.tm-mines button { aspect-ratio: 1; padding: 3px; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; border: 3px solid; }
+.tm-mines [data-cell="closed"] { background: #7f7f86; border-color: #b4b4bb #4c4c52 #4c4c52 #b4b4bb; }
+.tm-mines [data-cell="closed"]:hover { background: #94949c; }
+.tm-mines [data-cell="open"] { background: #2b2422; border-color: #1c1715; cursor: default; }
+.tm-mines [data-cell="tnt"] { padding: 0; background: #5c1212; border-color: #ff5a41; }
+.tm-mines[data-over="lose"] [data-cell="tnt"] { animation: tm-hop 0.3s steps(3) 2; }
+.tm-lamps { display: grid; grid-template-columns: repeat(2, 84px); gap: 8px; }
+.tm-lamps button { height: 84px; cursor: pointer; transition: transform 0.08s; }
+.tm-lamps button > span { display: block; height: 100%; }
+.tm-lamps[data-busy] button { cursor: default; }
+.tm-lamps:not([data-busy]) button:active { transform: scale(0.95); }
+.tm-lamps button[data-lit] { box-shadow: 0 0 26px 6px rgb(255 214 120 / 65%); }
+@media (prefers-reduced-motion: no-preference) { .tm-mark { animation: tm-stamp 0.18s ease-out; } }
+@keyframes tm-stamp { from { transform: scale(1.7); opacity: 0; } }
 
 /* Set before the first paint while the chosen language is still loading. */
 html[data-wait] body { visibility: hidden; }
@@ -458,13 +510,11 @@ img.tm-bot { image-rendering: pixelated; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .tm-bot[data-bot="soul"] { animation: tm-float 4s ease-in-out infinite; }
-  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 32px 20px; }
-  .tm-soul-heart { animation: tm-beat 1.4s ease-in-out infinite; transform-origin: 54px 52px; }
-  .tm-bell { animation: tm-bell 2.4s ease-in-out infinite; transform-origin: 32px 55px; }
+  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 60px 40px; }
+  .tm-bell { animation: tm-bell 2.4s ease-in-out infinite; transform-origin: 60px 78px; }
 }
-@keyframes tm-soul { from { transform: scale(0.98, 1) skewX(-1.5deg); } to { transform: scale(1.02, 1.04) skewX(1.5deg); } }
+@keyframes tm-soul { from { transform: skewX(-0.8deg); } to { transform: scale(1.01, 1.01) skewX(0.8deg); } }
 @keyframes tm-bell { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(9deg); } 80% { transform: rotate(-9deg); } }
-@keyframes tm-beat { 0%, 60%, 100% { transform: scale(1); } 15%, 40% { transform: scale(1.16); } }
 @keyframes tm-hop { 50% { transform: translateY(-5px); } }
 @keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: no-preference) { .tm-blink { animation: tm-blink 5s steps(1) infinite; } }

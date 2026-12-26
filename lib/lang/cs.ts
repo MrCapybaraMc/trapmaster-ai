@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|TNT pole
+Lampy redstone|Redstone lampy
+Gry|Hry
+Łatwy|Lehká
+Średni|Střední
+Trudny|Těžká
+Ty|Ty
+Remisy|Remízy
+Nowa gra|Nová hra
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Odkryj všechna pole bez TNT. Číslo říká, kolik TNT leží vedle.
+Flaga|Vlajka
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Zapamatuj si pořadí lamp a zopakuj ho. Každé kolo přibude jedna.
+Lampa|Lampa
+Runda|Kolo
+Rekord|Rekord
+Patrz…|Dívej se…
+Zamknij grę|Zavřít hru
+Ranking|Žebříček
+Charakter postaci|Povaha postavy
+Włączony|Zapnuto
+Wyłączony|Vypnuto
+Każda postać mówi po swojemu i poleca inne trapy.|Každá postava mluví po svém a doporučuje jiné pasti.
+Kółko i krzyżyk: najwięcej punktów|Piškvorky: nejvíc bodů
+Pole TNT: najwięcej wygranych|TNT pole: nejvíc výher
+Lampy redstone: najdłuższa seria|Redstone lampy: nejdelší série
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Žebříček nejlepších hodnocení počítá s počtem hlasů, takže jedna desítka nestačí. V piškvorkách dává výhra 1, 2 nebo 5 bodů podle obtížnosti. Čas se počítá, jen když je karta otevřená na obrazovce.
 O mnie|O mně
 Baner|Banner
 Lawa|Láva

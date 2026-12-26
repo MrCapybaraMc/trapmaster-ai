@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Champ de TNT
+Lampy redstone|Lampes de redstone
+Gry|Jeux
+Łatwy|Facile
+Średni|Moyen
+Trudny|Difficile
+Ty|Toi
+Remisy|Nuls
+Nowa gra|Nouvelle partie
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Ouvre toutes les cases sans TNT. Le chiffre indique combien de TNT se trouve à côté.
+Flaga|Drapeau
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Retiens l'ordre des lampes et répète-le. Une lampe de plus à chaque manche.
+Lampa|Lampe
+Runda|Manche
+Rekord|Record
+Patrz…|Regarde…
+Zamknij grę|Fermer le jeu
+Ranking|Classement
+Charakter postaci|Caractère du personnage
+Każda postać mówi po swojemu i poleca inne trapy.|Chaque personnage parle à sa façon et conseille d'autres pièges.
+Kółko i krzyżyk: najwięcej punktów|Morpion : le plus de points
+Pole TNT: najwięcej wygranych|Champ de TNT : le plus de victoires
+Lampy redstone: najdłuższa seria|Lampes de redstone : la plus longue série
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Le classement des mieux notés tient compte du nombre de votes, un seul dix ne suffit donc pas. Au morpion, une victoire donne 1, 2 ou 5 points selon le niveau. Le temps ne compte que si l'onglet est ouvert à l'écran.
 // One line per interface string: pl|fr
 Strona główna|Accueil
 Statystyki|Statistiques

@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Campo de TNT
+Lampy redstone|Lámparas de redstone
+Gry|Juegos
+Łatwy|Fácil
+Średni|Medio
+Trudny|Difícil
+Ty|Tú
+Remisy|Empates
+Nowa gra|Nueva partida
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Descubre todas las casillas sin TNT. El número indica cuánta TNT hay al lado.
+Flaga|Bandera
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memoriza el orden de las lámparas y repítelo. Cada ronda se añade una.
+Lampa|Lámpara
+Runda|Ronda
+Rekord|Récord
+Patrz…|Mira…
+Zamknij grę|Cerrar el juego
+Ranking|Clasificación
+Charakter postaci|Carácter del personaje
+Każda postać mówi po swojemu i poleca inne trapy.|Cada personaje habla a su manera y recomienda otras trampas.
+Kółko i krzyżyk: najwięcej punktów|Tres en raya: más puntos
+Pole TNT: najwięcej wygranych|Campo de TNT: más victorias
+Lampy redstone: najdłuższa seria|Lámparas de redstone: racha más larga
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La lista de mejor valoradas tiene en cuenta el número de votos, así que un solo diez no basta. En tres en raya una victoria da 1, 2 o 5 puntos según el nivel. El tiempo cuenta solo con la pestaña abierta en pantalla.
 // One line per interface string: pl|es
 Strona główna|Inicio
 Statystyki|Estadísticas

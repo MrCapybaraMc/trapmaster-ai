@@ -1,41 +1,22 @@
 // Every site style. This file is downloaded only when somebody leaves the default
 // style, switches to light mode or opens Settings.
 type Hsl = { h: number; s: number };
-type Pattern = "none" | "grid" | "planks" | "stripes" | "scan" | "rings" | "stars" | "dusk" | "command" | "bedrock" | "wither";
+type Pattern = "none" | "grid" | "planks" | "stripes" | "scan" | "pixels" | "waves" | "lava" | "rings" | "stars" | "dusk" | "command" | "bedrock" | "wither";
 type Theme = { name: string; base: Hsl | string[]; second?: number; pattern?: Pattern; creator?: boolean; staff?: boolean; tile?: string };
 
 const hex = (list: string) => list.split(" ").map((c) => "#" + c);
 
 export const THEMES: Record<string, Theme> = {
   red: { name: "Czarno-czerwony", base: hex("fef2f2 fee2e2 fecaca fca5a5 f87171 ef4444 c81e1e a31616 7f1d1d 5c1212 2b0707") },
-  green: { name: "Czarno-zielony", base: { h: 142, s: 70 } },
-  purple: { name: "Czarno-fioletowy", base: { h: 271, s: 85 } },
-  blue: { name: "Czarno-niebieski", base: { h: 217, s: 88 } },
-  gold: { name: "Czarno-złoty", base: { h: 40, s: 92 } },
-  pink: { name: "Czarno-różowy", base: { h: 330, s: 80 } },
-  mono: { name: "Czarno-biały", base: { h: 240, s: 4 } },
-  obsidian: { name: "Obsydian", base: { h: 262, s: 38 }, second: 285, pattern: "stripes" },
-  nether: { name: "Nether", base: { h: 6, s: 75 }, second: 24, pattern: "planks" },
-  crimson: { name: "Szkarłatny las", base: { h: 348, s: 72 }, second: 320, pattern: "rings" },
-  warped: { name: "Wypaczony las", base: { h: 174, s: 68 }, second: 340, pattern: "rings" },
+  green: { name: "Czarno-zielony", base: { h: 138, s: 68 }, second: 96, pattern: "pixels" },
+  purple: { name: "Czarno-fioletowy", base: { h: 270, s: 85 }, second: 318, pattern: "rings" },
+  blue: { name: "Czarno-niebieski", base: { h: 214, s: 90 }, second: 188, pattern: "waves" },
+  gold: { name: "Czarno-złoty", base: { h: 42, s: 92 }, second: 20, pattern: "stripes" },
+  pink: { name: "Czarno-różowy", base: { h: 332, s: 84 }, second: 282, pattern: "dusk" },
+  mono: { name: "Czarno-biały", base: { h: 230, s: 5 }, pattern: "grid" },
+  nether: { name: "Nether", base: { h: 8, s: 82 }, second: 26, pattern: "lava" },
   end: { name: "End", base: { h: 58, s: 42 }, second: 280, pattern: "stars" },
-  chorus: { name: "Chorus", base: { h: 295, s: 45 }, second: 260, pattern: "stars" },
-  deepslate: { name: "Łupek", base: { h: 215, s: 12 }, pattern: "planks" },
   sculk: { name: "Sculk", base: { h: 188, s: 85 }, second: 215, pattern: "stars" },
-  redstone: { name: "Redstone", base: { h: 0, s: 95 }, pattern: "grid" },
-  lapis: { name: "Lapis", base: { h: 226, s: 78 }, pattern: "grid" },
-  emerald: { name: "Szmaragd", base: { h: 150, s: 80 }, second: 165, pattern: "stripes" },
-  amethyst: { name: "Ametyst", base: { h: 268, s: 60 }, second: 300, pattern: "stripes" },
-  copper: { name: "Miedź", base: { h: 18, s: 58 }, second: 165, pattern: "scan" },
-  honey: { name: "Miód", base: { h: 36, s: 90 }, second: 28, pattern: "rings" },
-  ocean: { name: "Ocean", base: { h: 199, s: 80 }, second: 185, pattern: "rings" },
-  ice: { name: "Lód", base: { h: 204, s: 55 }, second: 190, pattern: "stripes" },
-  cherry: { name: "Wiśniowy gaj", base: { h: 340, s: 75 }, second: 100, pattern: "dusk" },
-  mangrove: { name: "Namorzyny", base: { h: 9, s: 48 }, second: 95, pattern: "planks" },
-  sandstone: { name: "Piaskowiec", base: { h: 43, s: 48 }, second: 25, pattern: "planks" },
-  sunset: { name: "Zachód słońca", base: { h: 22, s: 90 }, second: 325, pattern: "dusk" },
-  toxic: { name: "Trucizna", base: { h: 84, s: 80 }, second: 140, pattern: "scan" },
-  soul: { name: "Ogień dusz", base: { h: 184, s: 72 }, second: 28, pattern: "dusk" },
   tc_legend: { name: "Legenda", base: { h: 32, s: 95 }, second: 0, pattern: "dusk", creator: true },
   tc_netherite: { name: "Netherite Elite", base: { h: 340, s: 14 }, second: 25, pattern: "stripes", creator: true },
   tc_void: { name: "Pustka", base: { h: 252, s: 90 }, second: 315, pattern: "stars", creator: true },
@@ -56,6 +37,9 @@ const PATTERNS: Record<Pattern, string> = {
   scan: `repeating-linear-gradient(0deg, ${line} 0 1px, transparent 1px 4px)`,
   rings: `repeating-radial-gradient(circle at 50% 115%, ${line} 0 3px, transparent 3px 52px)`,
   stars: [[12, 18], [28, 64], [41, 31], [57, 79], [66, 12], [79, 46], [91, 72], [8, 88], [50, 50], [35, 8]].map(([x, y], i) => `radial-gradient(circle at ${x}% ${y}%, var(--c${i % 2 ? 300 : 400}) 0 ${1 + (i % 3)}px, transparent ${2 + (i % 3)}px)`).join(", "),
+  pixels: `conic-gradient(${line} 25%, transparent 0 50%, ${line} 0 75%, transparent 0) 0 0 / 96px 96px, conic-gradient(transparent 25%, ${line} 0 50%, transparent 0) 0 0 / 32px 32px`,
+  waves: `radial-gradient(circle at 50% 100%, transparent 19px, ${line} 20px 23px, transparent 24px) 0 0 / 60px 30px, linear-gradient(0deg, color-mix(in srgb, var(--glow2) 70%, transparent), transparent 40%)`,
+  lava: `radial-gradient(ellipse at 20% 112%, color-mix(in srgb, var(--c500) 38%, transparent), transparent 40%), radial-gradient(ellipse at 78% 116%, color-mix(in srgb, var(--c300) 30%, transparent), transparent 42%), repeating-linear-gradient(0deg, ${line} 0 3px, transparent 3px 32px)`,
   dusk: "linear-gradient(0deg, color-mix(in srgb, var(--glow2) 60%, transparent), transparent 45%)",
   command: `radial-gradient(circle at 50% 50%, ${line} 0 5px, transparent 6px) 0 0 / 64px 64px, linear-gradient(${line}, ${line}) 0 31px / 64px 2px, linear-gradient(${line}, ${line}) 31px 0 / 2px 64px`,
   bedrock: `conic-gradient(from 45deg at 30% 40%, ${line} 25%, transparent 0 50%, ${line} 0 75%, transparent 0) 0 0 / 48px 48px, conic-gradient(from 0deg at 70% 60%, transparent 25%, ${line} 0 50%, transparent 0) 0 0 / 80px 80px`,

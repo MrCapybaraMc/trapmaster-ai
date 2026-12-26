@@ -123,6 +123,8 @@ export default function SiteSettings() {
     const cursorTest = trial && trial.what !== "site";
     try {
       let vars: Record<string, string> = {};
+      // A style that no longer exists becomes the default one.
+      if (next.theme !== "red" && next.theme !== "skin" && !(await loadLooks()).THEMES[next.theme]) { next = { ...next, theme: "red" }; root.dataset.theme = "red"; localStorage.setItem(KEYS.theme, "red"); setPrefs((now) => ({ ...now, theme: "red" })); }
       if (siteTest || next.theme !== "red" || next.mode === "light") {
         const themes = await loadLooks();
         const wanted = siteTest ? trial.nick : next.theme === "skin" ? skin : "";
@@ -248,9 +250,15 @@ export default function SiteSettings() {
   const themeButton = ([key, theme]: [string, Looks["THEMES"][string]]) => {
     const color = Array.isArray(theme.base) ? theme.base[5] : `hsl(${theme.base.h} ${theme.base.s}% 52%)`;
     const second = theme.second === undefined ? "#0a0506" : `hsl(${theme.second} 70% 40%)`;
+    // Styles of a rank are shown as big moving banners.
+    if (theme.creator || theme.staff) return (
+      <button key={key} type="button" className="tm-banner" data-banner={key} aria-pressed={prefs.theme === key} onClick={() => change("theme", key)} style={{ "--a": color, "--b": second } as React.CSSProperties}>
+        <span className="block text-base">{theme.name}</span><span className="block text-[10px] opacity-80">{theme.creator ? "Tylko dla Trap Creators" : "Tylko dla administracji"}</span>
+      </button>
+    );
     return (
       <button key={key} type="button" className="tm-chip flex items-center gap-2" aria-pressed={prefs.theme === key} onClick={() => change("theme", key)}>
-        <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: `linear-gradient(135deg, ${color} 55%, ${second} 55%)` }} /><span className="text-left"><span className="block">{theme.name}</span>{(theme.creator || theme.staff) && <span className="block text-[10px] opacity-70">{theme.creator ? "Tylko dla Trap Creators" : "Tylko dla administracji"}</span>}</span>
+        <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: `linear-gradient(135deg, ${color} 55%, ${second} 55%)` }} /><span>{theme.name}</span>
       </button>
     );
   };
@@ -291,7 +299,7 @@ export default function SiteSettings() {
             {/* Nobody hears about looks they cannot have. */}
             {creator && <>
               <p className="mb-2 text-sm text-white/60">Style Trap Creators</p>
-              <div className="mb-4 flex flex-wrap gap-2">
+              <div className="mb-4 grid grid-cols-2 gap-2">
                 {all.filter(([, t]) => t.creator).map(themeButton)}
                 <button type="button" className="tm-chip flex items-center gap-2" disabled={!mc} aria-pressed={prefs.theme === "skin"} onClick={() => change("theme", "skin")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -303,7 +311,7 @@ export default function SiteSettings() {
             </>}
             {staff && <>
               <p className="mb-2 text-sm text-white/60">Style administracji</p>
-              <div className="mb-4 flex flex-wrap gap-2">{all.filter(([, t]) => t.staff).map(themeButton)}</div>
+              <div className="mb-4 grid gap-2">{all.filter(([, t]) => t.staff).map(themeButton)}</div>
             </>}
           </>}
           {tab === 3 && (

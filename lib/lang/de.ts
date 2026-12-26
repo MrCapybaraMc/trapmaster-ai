@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|TNT-Feld
+Lampy redstone|Redstone-Lampen
+Gry|Spiele
+Łatwy|Leicht
+Średni|Mittel
+Trudny|Schwer
+Ty|Du
+Remisy|Unentschieden
+Nowa gra|Neues Spiel
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Öffne alle Felder ohne TNT. Die Zahl zeigt, wie viel TNT daneben liegt.
+Flaga|Flagge
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Merke dir die Reihenfolge der Lampen und wiederhole sie. Jede Runde kommt eine dazu.
+Lampa|Lampe
+Runda|Runde
+Rekord|Rekord
+Patrz…|Schau hin…
+Zamknij grę|Spiel schließen
+Ranking|Rangliste
+Charakter postaci|Charakter der Figur
+Każda postać mówi po swojemu i poleca inne trapy.|Jede Figur spricht auf ihre Art und empfiehlt andere Fallen.
+Kółko i krzyżyk: najwięcej punktów|Tic-Tac-Toe: meiste Punkte
+Pole TNT: najwięcej wygranych|TNT-Feld: meiste Siege
+Lampy redstone: najdłuższa seria|Redstone-Lampen: längste Serie
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Die Bestenliste berücksichtigt die Zahl der Stimmen, eine einzelne Zehn reicht also nicht. Bei Tic-Tac-Toe gibt ein Sieg je nach Stufe 1, 2 oder 5 Punkte. Zeit zählt nur, wenn der Tab auf dem Bildschirm offen ist.
 // One line per interface string: pl|de
 Strona główna|Startseite
 Statystyki|Statistiken

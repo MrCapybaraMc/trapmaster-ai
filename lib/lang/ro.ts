@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Câmp de TNT
+Lampy redstone|Lămpi de redstone
+Gry|Jocuri
+Łatwy|Ușor
+Średni|Mediu
+Trudny|Greu
+Ty|Tu
+Remisy|Remize
+Nowa gra|Joc nou
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Deschide toate pătratele fără TNT. Numărul arată cât TNT este alături.
+Flaga|Steag
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Ține minte ordinea lămpilor și repet-o. La fiecare rundă se adaugă una.
+Lampa|Lampă
+Runda|Runda
+Rekord|Record
+Patrz…|Privește…
+Zamknij grę|Închide jocul
+Ranking|Clasament
+Charakter postaci|Caracterul personajului
+Włączony|Pornit
+Wyłączony|Oprit
+Każda postać mówi po swojemu i poleca inne trapy.|Fiecare personaj vorbește în felul lui și recomandă alte capcane.
+Kółko i krzyżyk: najwięcej punktów|X și 0: cele mai multe puncte
+Pole TNT: najwięcej wygranych|Câmp de TNT: cele mai multe victorii
+Lampy redstone: najdłuższa seria|Lămpi de redstone: cea mai lungă serie
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Clasamentul celor mai bune note ține cont de numărul de voturi, deci un singur zece nu ajunge. La X și 0 o victorie aduce 1, 2 sau 5 puncte, în funcție de nivel. Timpul contează doar cu fila deschisă pe ecran.
 O mnie|Despre mine
 Baner|Banner
 Lawa|Lavă

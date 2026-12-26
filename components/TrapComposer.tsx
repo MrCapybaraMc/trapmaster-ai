@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
 import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, WHERE, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
 
@@ -62,8 +62,14 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   const [authorName, setAuthorName] = useState(editing?.author_name ?? "");
   const [dynamic, setDynamic] = useState(editing?.dynamic_description ?? false);
   const [variants, setVariants] = useState<Variant[]>(editing?.variants?.length ? editing.variants : [emptyVariant]);
+  const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const editedId = editing?.id;
+  useEffect(() => {
+    if (editedId) void db.rpc("tm_get_trap_note", { p_trap: editedId }).then(({ data }) => setNote((data as string | null) ?? ""));
+  }, [db, editedId]);
 
   async function upload(bucket: string, file: File) {
     const name = file.name.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80);
@@ -110,10 +116,14 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         dynamic_description: dynamic, variants: dynamic ? variants.filter((v) => v.text.trim()) : [],
         updated_by: userId, published: true,
       };
+      const id = editing?.id ?? crypto.randomUUID();
       const { error } = editing
         ? await db.from("traps").update(payload).eq("id", editing.id)
-        : await db.from("traps").insert({ ...payload, created_by: userId });
+        : await db.from("traps").insert({ ...payload, id, created_by: userId });
       if (error) throw new Error(error.message);
+      const { error: noteError } = await db.rpc("tm_set_trap_note", { p_trap: id, p_note: note });
+      // The trap itself is already saved, so sending the form again would double it.
+      if (noteError) window.alert(`Trap zapisany, ale notka dla bota nie: ${noteError.message}`);
       onDone();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Nie udało się zapisać.");
@@ -218,6 +228,12 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
       )}
 
       <textarea className="tm-input" rows={3} placeholder="Instrukcja budowy (opcjonalnie)" value={instructions} onChange={(e) => setInstructions(e.target.value)} />
+
+      <label className="grid gap-2 rounded-xl border border-dashed border-red-400/40 p-4">
+        <span className="font-bold">🤖 Notka tylko dla bota (opcjonalnie)</span>
+        <span className="text-xs text-white/60">Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy poleci ten trap. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.</span>
+        <textarea className="tm-input" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
 
       <div className="grid gap-3 md:grid-cols-2">
         <select className="tm-input" value={authorId} onChange={(e) => setAuthorId(e.target.value)}>

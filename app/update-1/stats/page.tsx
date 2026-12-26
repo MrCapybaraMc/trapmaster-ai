@@ -6,9 +6,10 @@ import { skinHead } from "@/lib/socials";
 import { createClient } from "@/lib/supabase/client";
 
 type Row = { name: string; mc: string | null; value: number; n: number | null };
-type Unit = "count" | "time" | "score" | "wins";
+type Unit = "count" | "time" | "score" | "wins" | "points" | "rounds";
 const GROUPS: [string, [string, string, Unit][]][] = [
-  ["Gracze", [["p_downloads", "Najwięcej pobranych trapów", "count"], ["p_time", "Najwięcej czasu na stronie", "time"], ["p_bot", "Najwięcej wiadomości do Zapadka", "count"], ["p_ttt", "Najwięcej wygranych w kółko i krzyżyk", "wins"]]],
+  ["Gracze", [["p_downloads", "Najwięcej pobranych trapów", "count"], ["p_time", "Najwięcej czasu na stronie", "time"], ["p_bot", "Najwięcej wiadomości do Zapadka", "count"]]],
+  ["Gry", [["p_ttt", "Kółko i krzyżyk: najwięcej punktów", "points"], ["p_mines", "Pole TNT: najwięcej wygranych", "wins"], ["p_lamps", "Lampy redstone: najdłuższa seria", "rounds"]]],
   ["Trapy", [["t_best", "Najlepiej oceniane", "score"], ["t_rated", "Najczęściej oceniane", "count"], ["t_downloads", "Najczęściej pobierane", "count"], ["t_searched", "Najczęściej wyszukiwane", "count"]]],
   ["Trap Creators", [["c_traps", "Najwięcej wstawionych trapów", "count"], ["c_downloads", "Najwięcej pobrań", "count"], ["c_best", "Najlepsze opinie o twórcy", "score"], ["c_trap_best", "Najlepiej oceniane trapy twórcy", "score"]]],
 ];
@@ -17,6 +18,8 @@ const TOTALS = [["total_accounts", "Liczba kont"], ["site_visits", "Łączna lic
 function show(row: Row, unit: Unit) {
   if (unit === "time") { const minutes = Math.floor(row.value / 60); return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`; }
   if (unit === "score") return `${Number(row.value).toFixed(1)}/10 (${row.n})`;
+  if (unit === "points") return `${row.value} (${row.n} W)`;
+  if (unit === "rounds") return String(row.value);
   if (unit === "wins") return `${row.value} / ${row.n}`;
   return String(row.value);
 }
@@ -29,9 +32,10 @@ export default function RankingsPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    void Promise.all([db.rpc("tm_rankings"), db.rpc("tm_public_stats", {})]).then(([ranks, stats]) => {
+    void Promise.all([db.rpc("tm_rankings"), db.rpc("tm_public_stats", {}), db.rpc("tm_game_rankings")]).then(([ranks, stats, games]) => {
       if (ranks.error) setMessage(ranks.error.message);
-      setBoards((ranks.data ?? {}) as Record<string, Row[]>);
+      // The old board of wins never shows up in place of the points.
+      setBoards({ ...(ranks.data ?? {}), p_ttt: [], ...(games.data ?? {}) } as Record<string, Row[]>);
       setTotals((stats.data ?? {}) as Record<string, unknown>);
     });
   }, [db]);
@@ -74,7 +78,7 @@ export default function RankingsPage() {
             );
           })}
         </section>
-        <p className="mt-6 text-sm text-white/60">Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk widać wygrane i wszystkie gry. Czas liczy się tylko, gdy karta jest otwarta na ekranie.</p>
+        <p className="mt-6 text-sm text-white/60">Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.</p>
       </div>
     </main>
   );

@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|TNT-veld
+Lampy redstone|Redstonelampen
+Gry|Spellen
+Łatwy|Makkelijk
+Średni|Gemiddeld
+Trudny|Moeilijk
+Ty|Jij
+Remisy|Gelijk
+Nowa gra|Nieuw spel
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Open alle vakjes zonder TNT. Het getal zegt hoeveel TNT ernaast ligt.
+Flaga|Vlag
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Onthoud de volgorde van de lampen en herhaal die. Elke ronde komt er een bij.
+Lampa|Lamp
+Runda|Ronde
+Rekord|Record
+Patrz…|Kijk…
+Zamknij grę|Spel sluiten
+Ranking|Ranglijst
+Charakter postaci|Karakter van het personage
+Włączony|Aan
+Wyłączony|Uit
+Każda postać mówi po swojemu i poleca inne trapy.|Elk personage praat op zijn eigen manier en raadt andere vallen aan.
+Kółko i krzyżyk: najwięcej punktów|Boter-kaas-en-eieren: meeste punten
+Pole TNT: najwięcej wygranych|TNT-veld: meeste overwinningen
+Lampy redstone: najdłuższa seria|Redstonelampen: langste reeks
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|De lijst met beste beoordelingen houdt rekening met het aantal stemmen, dus één tien is niet genoeg. Bij boter-kaas-en-eieren levert winst 1, 2 of 5 punten op, afhankelijk van het niveau. Tijd telt alleen als het tabblad op het scherm open is.
 O mnie|Over mij
 Baner|Banner
 Lawa|Lava

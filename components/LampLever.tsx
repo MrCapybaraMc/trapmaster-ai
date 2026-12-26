@@ -4,13 +4,13 @@ import type { CSSProperties, ReactNode } from "react";
 // game's proportions: a 6×8×3 cobblestone base and a 2×2×10 stick that points
 // up when off and down when on. Lit = light mode.
 // One quarter of the lamp face, seen from the outer corner; the rest mirrors it.
-const QUARTER = ["kgffgffg", "gfkkkkkk", "fkacbbka", "fkcbbkab", "gkbbkabb", "fkbkabbc", "fkkabbcc", "gkabbccd"];
+const QUARTER = ["kkkkkkkk", "kgffffff", "kfaabbbn", "kfabbbnb", "kfbbbnbb", "kfbbnbbc", "kfbnbbcd", "kfnbbcdd"];
 const HALF = QUARTER.map((row) => row + [...row].reverse().join(""));
 const FACE = [...HALF, ...[...HALF].reverse()];
 const BASE = ["dllldd", "lmmgmd", "mgmmld", "lmdmgd", "mmlmmd", "gmmgld", "lmgmmd", "dddddd"];
 const STONE: Record<string, string> = { l: "#b4b4b4", m: "#8b8b8b", g: "#6f6f6f", d: "#4d4d4d" };
-const OFF: Record<string, string> = { k: "#3b2114", f: "#5d3720", g: "#6e4427", a: "#7a4b2a", b: "#8f5d35", c: "#a87245", d: "#c99561" };
-const ON: Record<string, string> = { k: "#a35a20", f: "#c9772a", g: "#dd8c36", a: "#ffbe58", b: "#ffd57f", c: "#ffeab0", d: "#ffffff" };
+const OFF: Record<string, string> = { k: "#2b170d", f: "#54301b", g: "#7a4a2a", n: "#46271a", a: "#6b3f26", b: "#80502f", c: "#a06a3e", d: "#c48f5a" };
+const ON: Record<string, string> = { k: "#7a3f16", f: "#b96a25", g: "#e59a45", n: "#d98a2e", a: "#ffb950", b: "#ffd074", c: "#ffe9a6", d: "#fffdf0" };
 const STICK = ["#b08a55", "#8f6a3c", "#a87f4b", "#7d5a31", "#9c7443", "#84602f", "#a87f4b", "#8f6a3c", "#b08a55", "#d0ab74"];
 const U = 3;
 
@@ -20,6 +20,8 @@ export function Pixels({ rows, ink }: { rows: string[]; ink: Record<string, stri
   rows.forEach((row, y) => { for (const run of row.matchAll(/(.)\1*/g)) paths[run[1]] = `${paths[run[1]] ?? ""}M${run.index} ${y}h${run[0].length}v1.04h-${run[0].length}z`; });
   return <svg viewBox={`0 0 ${rows[0].length} ${rows.length}`} className="tm-pixel block h-full w-full">{Object.entries(paths).filter(([key]) => ink[key]).map(([key, d]) => <path key={key} d={d} fill={ink[key]} />)}</svg>;
 }
+
+export const LampFace = ({ lit }: { lit: boolean }) => <Pixels rows={FACE} ink={lit ? ON : OFF} />;
 
 type Faces = Record<"front" | "side" | "top", ReactNode>;
 function Box({ size: [w, h, d], z = 0, faces, lit }: { size: [number, number, number]; z?: number; faces: Faces; lit?: boolean }) {

@@ -1,5 +1,29 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Поле TNT
+Lampy redstone|Лампи з редстоуну
+Gry|Ігри
+Łatwy|Легко
+Średni|Середньо
+Trudny|Важко
+Ty|Ти
+Remisy|Нічиї
+Nowa gra|Нова гра
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Відкрий усі плитки без TNT. Число показує, скільки TNT поруч.
+Flaga|Прапорець
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Запам'ятай порядок ламп і повтори його. Щораунду додається одна.
+Lampa|Лампа
+Runda|Раунд
+Rekord|Рекорд
+Patrz…|Дивись…
+Zamknij grę|Закрити гру
+Ranking|Рейтинг
+Charakter postaci|Характер персонажа
+Każda postać mówi po swojemu i poleca inne trapy.|Кожен персонаж говорить по-своєму й радить інші пастки.
+Kółko i krzyżyk: najwięcej punktów|Хрестики-нулики: найбільше очок
+Pole TNT: najwięcej wygranych|Поле TNT: найбільше перемог
+Lampy redstone: najdłuższa seria|Лампи з редстоуну: найдовша серія
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Рейтинг найкращих оцінок враховує кількість голосів, тож однієї десятки замало. У хрестиках-нуликах перемога дає 1, 2 або 5 очок залежно від рівня. Час рахується лише тоді, коли вкладка відкрита на екрані.
 // One line per interface string: pl|uk
 Strona główna|Головна
 Statystyki|Статистика

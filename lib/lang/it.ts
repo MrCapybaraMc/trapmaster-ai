@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Campo di TNT
+Lampy redstone|Lampade di redstone
+Gry|Giochi
+Łatwy|Facile
+Średni|Medio
+Trudny|Difficile
+Ty|Tu
+Remisy|Pareggi
+Nowa gra|Nuova partita
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Scopri tutte le caselle senza TNT. Il numero dice quanta TNT c'è accanto.
+Flaga|Bandiera
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memorizza l'ordine delle lampade e ripetilo. A ogni turno se ne aggiunge una.
+Lampa|Lampada
+Runda|Turno
+Rekord|Record
+Patrz…|Guarda…
+Zamknij grę|Chiudi il gioco
+Ranking|Classifica
+Charakter postaci|Carattere del personaggio
+Włączony|Attivo
+Wyłączony|Disattivo
+Każda postać mówi po swojemu i poleca inne trapy.|Ogni personaggio parla a modo suo e consiglia trappole diverse.
+Kółko i krzyżyk: najwięcej punktów|Tris: più punti
+Pole TNT: najwięcej wygranych|Campo di TNT: più vittorie
+Lampy redstone: najdłuższa seria|Lampade di redstone: serie più lunga
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La classifica dei più votati tiene conto del numero di voti, quindi un solo dieci non basta. A tris una vittoria vale 1, 2 o 5 punti secondo il livello. Il tempo conta solo con la scheda aperta sullo schermo.
 O mnie|Su di me
 Baner|Banner
 Lawa|Lava

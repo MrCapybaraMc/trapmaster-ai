@@ -1,5 +1,31 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|Campo de TNT
+Lampy redstone|Lâmpadas de redstone
+Gry|Jogos
+Łatwy|Fácil
+Średni|Médio
+Trudny|Difícil
+Ty|Tu
+Remisy|Empates
+Nowa gra|Novo jogo
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Abre todas as casas sem TNT. O número diz quanta TNT está ao lado.
+Flaga|Bandeira
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Memoriza a ordem das lâmpadas e repete-a. Em cada ronda junta-se mais uma.
+Lampa|Lâmpada
+Runda|Ronda
+Rekord|Recorde
+Patrz…|Olha…
+Zamknij grę|Fechar o jogo
+Ranking|Classificação
+Charakter postaci|Personalidade da personagem
+Włączony|Ligado
+Wyłączony|Desligado
+Każda postać mówi po swojemu i poleca inne trapy.|Cada personagem fala à sua maneira e recomenda armadilhas diferentes.
+Kółko i krzyżyk: najwięcej punktów|Jogo do galo: mais pontos
+Pole TNT: najwięcej wygranych|Campo de TNT: mais vitórias
+Lampy redstone: najdłuższa seria|Lâmpadas de redstone: maior sequência
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|A lista dos mais bem avaliados considera o número de votos, por isso um único dez não chega. No jogo do galo uma vitória dá 1, 2 ou 5 pontos, conforme o nível. O tempo só conta com o separador aberto no ecrã.
 O mnie|Sobre mim
 Baner|Banner
 Lawa|Lava

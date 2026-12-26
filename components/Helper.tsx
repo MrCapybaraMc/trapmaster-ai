@@ -6,12 +6,14 @@ import { say, type HelperKey, type Lang } from "../lib/helperTexts";
 import { BUILTIN_SCHEMATICS } from "../lib/schematics";
 import { dictionary } from "../lib/translations";
 import BotFace, { BOTS, botAllowed, type Mood } from "./BotFace";
+import BotGames, { GAMES, type Game, type Result } from "./BotGames";
 import Logo from "./Logo";
+import { likedFirst, personaLine } from "../lib/personas";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
 // site map and the published traps. No outside AI service, no cost, no keys.
-type Line = { mine?: boolean; text?: string; key?: HelperKey; links?: [string, string][] };
+type Line = { mine?: boolean; text?: string; key?: HelperKey; turn?: number; links?: [string, string][] };
 
 const PAGES: [RegExp, string, string][] = [
   [/schemat|schematic|pobra|download|herunter|descarg|télécharg|schém|схем|завантаж|trapy|traps|fallen|trampas|pièges|пастк/i, "/update-1", "Trapy"],
@@ -25,26 +27,6 @@ const PAGES: [RegExp, string, string][] = [
   [/ogłosz|oglosz|announce|ankünd|anunci|annonce|оголош/i, "/ogloszenia", "Ogłoszenia"],
   [/aktualiz|update|nowo|novedad|оновл/i, "/aktualizacje", "Aktualizacje"],
 ];
-
-const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-const winner = (board: string[]) => LINES.map(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c] ? board[a] : "").find(Boolean) ?? "";
-const empty = (board: string[]) => board.flatMap((v, i) => (v ? [] : [i]));
-
-function score(board: string[], turn: "X" | "O"): number {
-  const won = winner(board);
-  if (won) return won === "O" ? 1 : -1;
-  const free = empty(board);
-  if (!free.length) return 0;
-  const results = free.map((i) => { const next = [...board]; next[i] = turn; return score(next, turn === "O" ? "X" : "O"); });
-  return turn === "O" ? Math.max(...results) : Math.min(...results);
-}
-
-function reply(board: string[]) {
-  const free = empty(board);
-  // Now and then pick any square, so that the player can win.
-  if (Math.random() < 0.25) return free[Math.floor(Math.random() * free.length)];
-  return free.map((i) => { const next = [...board]; next[i] = "O"; return [score(next, "X"), i] as const; }).sort((a, b) => b[0] - a[0])[0][1];
-}
 
 const BIOME_WORDS: [RegExp, string][] = [
   [/pustyn|desert|wüste|desierto|désert/, "desert"], [/równin|rownin|plains/, "plains"], [/tajg|taiga/, "taiga"], [/śnie|snieg|snow/, "snow"], [/sawann|savanna/, "savanna"],
@@ -66,8 +48,8 @@ function selectionFrom(q: string): Selection | null {
 }
 
 // How the chat looks. Kept in this browser only, so nobody else sees it.
-type Look = { bot: string; name: string; style: string; size: string; color: string };
-const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "" };
+type Look = { bot: string; name: string; style: string; size: string; color: string; persona: string };
+const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "", persona: "on" };
 const LOOK_KEY = "trapmasters-bot";
 const STYLES = [["classic", "Klasyczny"], ["redstone", "Redstone"], ["game", "Czat z gry"], ["book", "Książka"], ["terminal", "Terminal"]];
 const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
@@ -80,10 +62,10 @@ export default function Helper() {
   const [, redraw] = useState(0);
   const [input, setInput] = useState("");
   const [lines, setLines] = useState<Line[]>([{ key: "hello" }]);
-  const [board, setBoard] = useState<string[] | null>(null);
+  const [game, setGame] = useState<Game | null>(null);
+  const turn = useRef(0);
   const [mood, setMood] = useState<Mood>("idle");
   const [ranked, setRanked] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [look, setLook] = useState<Look>(PLAIN);
   const [editing, setEditing] = useState(false);
   const [rank, setRank] = useState({ creator: false, staff: false });
@@ -151,13 +133,19 @@ export default function Helper() {
     return () => window.clearInterval(timer);
   }, [open, learn]);
 
-  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [lines, board, open]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [lines, game, open]);
 
-  function answer(question: string): Line[] {
+  const bot = botAllowed(look.bot, rank, skin) ? look.bot : "robot";
+  const voice = bot === "mine" ? "robot" : bot;
+
+  function answer(question: string, noted: Trap[]): Line[] {
     const q = question.toLowerCase();
-    if (/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик|zagra|\bgra(my)?\b|\bplay\b/.test(q)) {
-      void newGame();
-      return [{ key: "play" }, { key: ranked ? "ranked" : "guest" }];
+    const wants: [RegExp, Game][] = [[/saper|min(y|ami|es)\b|pole tnt|sweeper/, "mines"], [/lampy redstone|pami[eę][cć]|memory|simon|lamps/, "lamps"], [/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик/, "ttt"], [/zagra|\bgra(my|j)?\b|\bgry\b|\bplay\b|\bgames?\b/, "ttt"]];
+    const chosenGame = wants.find(([pattern]) => pattern.test(q));
+    if (chosenGame) {
+      setMood("idle");
+      setGame(chosenGame[1]);
+      return [{ key: ranked ? "ranked" : "guest" }];
     }
     const out: Line[] = [];
     const chosen = selectionFrom(q);
@@ -169,7 +157,9 @@ export default function Helper() {
       if (chosen.totems === "yes") out.push({ key: "totems" });
       if (chosen.armor.startsWith("Netherite")) out.push({ key: "netherite" });
       if (chosen.feather === "yes") out.push({ key: "feather" });
-      const fit = traps.current.filter((t) => t.collection === "traps" && trapMatches(t, chosen)).slice(0, 3);
+      // Traps whose hidden note fits come first, then what this character likes.
+      const fits = likedFirst(bot, traps.current.filter((t) => t.collection === "traps" && trapMatches(t, chosen)));
+      const fit = [...fits.filter((t) => noted.includes(t)), ...fits.filter((t) => !noted.includes(t))].slice(0, 3);
       const query = new URLSearchParams(chosen).toString();
       if (fit.length) {
         out.push({ key: "recommend" });
@@ -178,7 +168,10 @@ export default function Helper() {
       } else out.push({ key: "none", links: [[`/update-1?${query}`, "Trapy"]] });
       return out;
     }
-    if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy" }];
+    const list = (found: Trap[]): Line[] => [{ key: "recommend", turn: turn.current }, ...found.slice(0, 3).map((t) => ({ text: `• ${t.title}: ${t.description.slice(0, 220)}` })), { links: [["/update-1", "Trapy"]] }];
+    if (noted.length) return list(noted);
+    if (/polec|najleps|jaki trap|co wybra|recommend|suggest|best trap|which trap|empfiehl|recomiend|conseil|порад/.test(q) && traps.current.length) return [...list(likedFirst(bot, traps.current.filter((t) => t.collection === "traps"))), { key: "strategy", turn: turn.current }];
+    if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy", turn: turn.current }];
     if (/capybar|kapibar|serwer|server|\bip\b|lifesteal/.test(q)) return [{ key: "capybara", links: [["/capybarasmp", "CapybarasSMP"]] }];
     if (/discord|dc\b/.test(q)) return [{ key: "here", links: [["https://discord.gg/sJaBPzx36", "Discord TrapMasters"], ["https://discord.gg/YPbJNKRJZp", "Discord CapybarasSMP"]] }];
     if (/ustawie|motyw|kolor|język|jezyk|czcion|setting|theme|language|einstell|ajustes|réglage|налаштув/.test(q)) return [{ text: "⚙️ ↘" }];
@@ -191,56 +184,32 @@ export default function Helper() {
     return pages.length ? [{ key: "here", links: pages }] : [{ key: "unknown" }];
   }
 
-  function ask(text: string) {
-    if (!text.trim()) return;
-    const answers = answer(text.trim());
-    setLines((all) => [...all, { mine: true, text: text.trim() }, ...answers].slice(-40));
+  async function ask(text: string) {
+    const question = text.trim();
+    if (!question) return;
+    turn.current++;
+    setLines((all) => [...all, { mine: true, text: question }].slice(-40));
     setInput("");
     setMood("think");
-    window.setTimeout(() => setMood("idle"), 900);
+    // The database compares the question with the hidden notes and sends back only ids.
+    const { data } = await db.rpc("tm_bot_find_traps", { p_question: question });
+    const noted = ((data ?? []) as { trap_id: string }[]).flatMap(({ trap_id }) => traps.current.filter((t) => t.id === trap_id));
+    const answers = answer(question, noted);
+    setLines((all) => [...all, ...answers].slice(-40));
+    window.setTimeout(() => setMood((now) => (now === "think" ? "idle" : now)), 700);
     if (ranked) void db.rpc("tm_log_bot_message").then(() => {});
   }
 
-  function finish(result: "win" | "lose" | "draw") {
+  function finish(result: Result) {
+    turn.current++;
     setMood(result === "win" ? "lose" : result === "lose" ? "win" : "idle");
-    setLines((all) => [...all, { key: result }]);
-  }
-
-  // Accounts play against the database, so a win in the ranking is a real one.
-  // Guests play right here in the browser.
-  async function newGame() {
-    setMood("idle");
-    if (ranked) {
-      const { error } = await db.rpc("tm_ttt_play", { p_cell: null });
-      if (error) setRanked(false);
-    }
-    setBoard(Array(9).fill(""));
-  }
-
-  async function move(index: number) {
-    if (!board || busy || board[index] || winner(board) || !empty(board).length) return;
-    const next = [...board];
-    next[index] = "X";
-    if (ranked) {
-      setBusy(true);
-      setBoard(next);
-      const { data, error } = await db.rpc("tm_ttt_play", { p_cell: index + 1 });
-      setBusy(false);
-      if (error || !data) { setBoard(board); setLines((all) => [...all, { text: error?.message ?? "?" }]); return; }
-      const answer = data as { board: string; result: "" | "win" | "lose" | "draw" };
-      setBoard([...answer.board].map((cell) => (cell === "-" ? "" : cell)));
-      if (answer.result) finish(answer.result);
-      return;
-    }
-    if (!winner(next) && empty(next).length) next[reply(next)] = "O";
-    setBoard(next);
-    const won = winner(next);
-    if (won || !empty(next).length) finish(won === "X" ? "win" : won === "O" ? "lose" : "draw");
+    setLines((all) => [...all, { key: result, turn: turn.current }].slice(-40));
   }
 
   const tr = (text: string) => dictionary(lang).get(text) ?? text;
-  const bot = botAllowed(look.bot, rank, skin) ? look.bot : "robot";
-  const name = (creator && look.name.trim()) || say(lang, "title");
+  const acting = look.persona !== "off";
+  const name = (creator && look.name.trim()) || (acting && voice !== "robot" ? tr(BOTS[voice].name) : say(lang, "title"));
+  const talk = (key: HelperKey, count = 0) => (acting && personaLine(voice, lang, key, count)) || say(lang, key);
   const face = (key: string, label: string) => (
     <button key={key} type="button" aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px]" onClick={() => restyle({ bot: key })}>
       <BotFace bot={key} skin={skin} className="h-11 w-11" />{tr(label)}
@@ -264,6 +233,9 @@ export default function Helper() {
               {creator && <><p>{tr("Tylko dla Trap Creators")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name))}{skin && face("mine", "Mój skin")}</div></>}
               {staff && !creator && <><p>{tr("Tylko dla administracji")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.staff).map(([key, b]) => face(key, b.name))}</div></>}
               {creator && <label className="grid gap-1">{tr("Nazwa bota (widzisz ją tylko Ty)")}<input className="tm-input" maxLength={20} value={look.name} placeholder="Zapadek" onChange={(e) => restyle({ name: e.target.value })} /></label>}
+              <p>{tr("Charakter postaci")}</p>
+              <div className="flex flex-wrap gap-1">{[["on", "Włączony"], ["off", "Wyłączony"]].map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look.persona === value} onClick={() => restyle({ persona: value })}>{tr(label)}</button>)}</div>
+              <p className="text-xs opacity-70">{tr("Każda postać mówi po swojemu i poleca inne trapy.")}</p>
               <p>{tr("Styl czatu")}</p>{chips("style", STYLES)}
               <p>{tr("Rozmiar czatu")}</p>{chips("size", SIZES)}
               <p>{tr("Kolor moich wiadomości")}</p>
@@ -274,28 +246,31 @@ export default function Helper() {
           {!editing && <><div className="flex-1 space-y-2 overflow-y-auto pr-1" aria-live="polite">
             {lines.map((line, i) => (
               <div key={i} className="tm-bubble" data-mine={!!line.mine}>
-                {line.key ? say(lang, line.key).replace("Zapadek", name) : line.text}
+                {line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text}
                 {line.links?.map(([href, label]) => (
                   <a key={href} href={href} className="tm-chip mr-1 mt-1 inline-block" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{say(lang, "open")}: {dictionary(lang).get(label) ?? label}</a>
                 ))}
               </div>
             ))}
-            {board && (
-              <div>
-                <div className="grid w-40 grid-cols-3 gap-1">
-                  {board.map((cell, i) => <button key={i} type="button" aria-label={`${i + 1} ${cell}`} className="tm-ghost h-12 text-xl font-bold" onClick={() => void move(i)}>{cell}</button>)}
+            {game && (
+              <div className="tm-game">
+                <div className="mb-2 flex flex-wrap gap-1">
+                  {GAMES.map(([key, icon, label]) => <button key={key} type="button" className="tm-chip !text-[11px]" aria-pressed={game === key} onClick={() => setGame(key)}>{icon} {tr(label)}</button>)}
+                  <button type="button" className="tm-chip !text-[11px]" aria-label={tr("Zamknij grę")} onClick={() => setGame(null)}>✕</button>
                 </div>
-                <button type="button" className="tm-chip mt-2" onClick={() => void newGame()}>{say(lang, "again")}</button>
+                <BotGames key={game} game={game} db={db} ranked={ranked} tr={tr} onEnd={finish} onError={(text) => setLines((all) => [...all, { text }])} />
+                <a href="/update-1/stats" className="mt-2 inline-block text-xs underline">🏆 {tr("Ranking")}</a>
               </div>
             )}
             <div ref={end} />
           </div>
           <div className="my-2 flex shrink-0 gap-1 overflow-x-auto pb-1">
-            {(["chipWhere", "chipTrap", "chipStrategy", "chipGame"] as const).map((key) => (
-              <button key={key} type="button" className="tm-chip shrink-0 !text-[11px]" onClick={() => ask(say(lang, key))}>{say(lang, key)}</button>
+            <button type="button" className="tm-chip shrink-0 !text-[11px]" aria-pressed={!!game} onClick={() => { setMood("idle"); setGame(game ? null : "ttt"); }}>🎮 {tr("Gry")}</button>
+            {(["chipWhere", "chipTrap", "chipStrategy"] as const).map((key) => (
+              <button key={key} type="button" className="tm-chip shrink-0 !text-[11px]" onClick={() => void ask(say(lang, key))}>{say(lang, key)}</button>
             ))}
           </div>
-          <form className="flex gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(input); }}>
+          <form className="flex gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); void ask(input); }}>
             <input className="tm-input" maxLength={300} value={input} placeholder={say(lang, "input")} onChange={(e) => setInput(e.target.value)} />
             <button className="tm-btn">{say(lang, "send")}</button>
           </form></>}

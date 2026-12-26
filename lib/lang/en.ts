@@ -1,5 +1,33 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Pole TNT|TNT field
+Lampy redstone|Redstone lamps
+Gry|Games
+Łatwy|Easy
+Średni|Medium
+Trudny|Hard
+Ty|You
+Remisy|Draws
+Nowa gra|New game
+Odkryj wszystkie płytki bez TNT. Liczba mówi, ile TNT leży obok.|Open every tile without TNT. A number tells how much TNT is next to it.
+Flaga|Flag
+Zapamiętaj kolejność lamp i powtórz ją. Co rundę dochodzi jedna.|Remember the order of the lamps and repeat it. Every round adds one.
+Lampa|Lamp
+Runda|Round
+Rekord|Best
+Patrz…|Watch…
+Zamknij grę|Close the game
+Ranking|Ranking
+Charakter postaci|Character's personality
+Włączony|On
+Wyłączony|Off
+Każda postać mówi po swojemu i poleca inne trapy.|Every character talks its own way and recommends different traps.
+🤖 Notka tylko dla bota (opcjonalnie)|🤖 Note only for the bot (optional)
+Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy poleci ten trap. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.|Players will not see it. The bot compares it with a player's question and then recommends this trap. For example: good in mines, for greedy players, cheap, no puller. Only people who can edit the trap can read and change it.
+Kółko i krzyżyk: najwięcej punktów|Tic tac toe: most points
+Pole TNT: najwięcej wygranych|TNT field: most wins
+Lampy redstone: najdłuższa seria|Redstone lamps: longest streak
+Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|The best-rated ranking takes the number of votes into account, so a single ten is not enough. In tic tac toe a win gives 1, 2 or 5 points, depending on the level. Time counts only while the tab is open on the screen.
 // One line per interface string: pl|en
 Strona główna|Home
 Statystyki|Stats
