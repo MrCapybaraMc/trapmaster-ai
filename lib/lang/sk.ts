@@ -388,6 +388,67 @@ Klasyczny|Klasický
 Czat z gry|Herný čet
 Książka|Kniha
 Mały|Malý
+Przejścia między stronami|Prechody medzi stránkami
+Zapadnia|Padacie dvere
+Przesunięcie|Posunutie
+Zanikanie|Prelínanie
+Bez przejść|Bez prechodov
+Rodzaj ognia|Druh ohňa
+Latarnie|Lampáše
+Pnącza|Popínavé rastliny
+Świetliki|Svetlušky
+Płatki wiśni|Čerešňové kvety
+Dźwięk kliknięcia|Zvuk kliknutia
+Klik|Klik
+Drewno|Drevo
+Pękająca wędka|Praskajúca udica
+Doświadczenie|Skúsenosti
+Podniesienie przedmiotu|Zdvihnutie predmetu
+Blok dźwiękowy|Hrací blok
+Skrzynia|Truhlica
+Kowadło|Nákova
+Style Trap Creators|Štýly Trap Creators
+Style administracji|Štýly administrácie
+Tylko dla administracji|Len pre administráciu
+Blok poleceń|Príkazový blok
+Strzała|Šíp
+Wędka|Udica
+Pochodnia|Fakľa
+Miecz z netherytu|Netheritový meč
+Korona|Koruna
+Zaklęty miecz|Očarovaný meč
+＋ Dodaj siebie|＋ Pridať seba
+Edytuj swoją kartę|Upraviť svoju kartu
+Zwiń|Zbaliť
+Pokaż wszystkich|Zobraziť všetkých
+Włącz przesuwanie|Zapnúť posúvanie
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Tvoja hodnosť ti umožňuje pridať vlastnú kartu. Zadaj nick v Minecrafte a skin sa načíta sám.
+Powiadomienia o opiniach: włączone|Oznámenia o recenziách: zapnuté
+Powiadomienia o opiniach: wyłączone|Oznámenia o recenziách: vypnuté
+Nowa opinia o Tobie|Nová recenzia o tebe
+Nowa opinia o Twoim trapie|Nová recenzia tvojej pasce
+Nowa opinia o trapie|Nová recenzia pasce
+Nowa opinia o stronie|Nová recenzia webu
+Nowa opinia o Trap Creatorze|Nová recenzia Trap Creatora
+Start strony|Spustenie webu
+Startujemy już niedługo|Čoskoro spúšťame
+dni|dní
+godz.|hod.
+sek|s
+Administracja ogłosi datę startu.|Administrácia oznámi dátum spustenia.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Web sa otvorí sám, keď odpočet dôjde na nulu.
+Logowanie dla administracji|Prihlásenie administrácie
+Strona jest otwarta dla wszystkich.|Web je otvorený pre všetkých.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Web je zatvorený. Vstúpi len administrácia a Trap Creators.
+Zaplanowany start:|Plánované spustenie:
+🚀 Uruchom stronę teraz|🚀 Spustiť web teraz
+Data i godzina startu|Dátum a čas spustenia
+Zamknij do tej daty|Zatvoriť do tohto dátumu
+Zamknij bez daty|Zatvoriť bez dátumu
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Zatvoriť web pre všetkých okrem administrácie a Trap Creators?
+Start zaplanowany.|Spustenie naplánované.
+Strona działa dla wszystkich.|Web funguje pre všetkých.
+Wybierz datę w przyszłości.|Vyber dátum v budúcnosti.
 `;
 
 export const helper = {

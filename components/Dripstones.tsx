@@ -1,3 +1,5 @@
+import { Pixels } from "./LampLever";
+
 // Pixel-art decorations. Which ones show, their kind and place is chosen in
 // Settings (html data attributes). The stone colours come from --d0 … --d4.
 
@@ -79,40 +81,99 @@ function Pillar({ side }: { side: "left" | "right" }) {
   );
 }
 
+// A corner web: threads from the corner and sagging rings between them.
+const WEB = (() => {
+  const dots = new Set<string>();
+  const put = (x: number, y: number) => { if (x >= 0 && y >= 0) dots.add(`M${Math.round(x)} ${Math.round(y)}h1v1h-1z`); };
+  const spokes = [0, 20, 43, 67, 90].map((a) => (a * Math.PI) / 180);
+  spokes.forEach((a, i) => { for (let r = 0; r < [38, 33, 36, 31, 38][i]; r += 0.6) put(Math.cos(a) * r, Math.sin(a) * r); });
+  [7, 13, 20, 28].forEach((r) => spokes.slice(1).forEach((to, i) => {
+    const from = spokes[i];
+    for (let t = 0; t <= 1; t += 0.03) { const a = from + (to - from) * t; const sag = r * (1 - 0.2 * Math.sin(t * Math.PI)); put(Math.cos(a) * sag, Math.sin(a) * sag); }
+  }));
+  return [...dots].join("");
+})();
 function Web({ flip }: { flip?: boolean }) {
-  const dots = [];
-  for (let i = 0; i < 24; i++) {
-    dots.push([i, i], [i, 0], [0, i], [i, Math.floor(i / 2)], [Math.floor(i / 2), i]);
-    for (const r of [8, 15, 22]) { const y = Math.round(Math.sqrt(Math.max(0, r * r - i * i))); if (i <= r) dots.push([i, y]); }
-  }
-  return (
-    <svg className="tm-pixel" viewBox="0 0 24 24" style={{ position: "absolute", top: 0, [flip ? "right" : "left"]: 0, width: "clamp(70px,12vw,160px)", transform: flip ? "scaleX(-1)" : undefined, opacity: 0.45 }}>
-      <path d={dots.map(([x, y]) => `M${x} ${y}h.9v.9h-.9z`).join("")} fill="var(--web)" />
-    </svg>
-  );
+  return <svg className="tm-pixel tm-web" viewBox="0 0 40 40" style={{ [flip ? "right" : "left"]: 0, transform: flip ? "scaleX(-1)" : undefined }}><path d={WEB} fill="var(--web)" /></svg>;
 }
+
+// Eight frames of a pixel flame. Its outline sways and breathes, the colour comes
+// from how deep inside the flame a pixel is.
+const FRAMES = 8;
+const FIRE = (() => {
+  const paths = ["", "", "", ""];
+  for (let f = 0; f < FRAMES; f++) {
+    const turn = (f / FRAMES) * Math.PI * 2;
+    for (let y = 0; y < 20; y++) {
+      const u = y / 20;
+      const middle = 5.5 + Math.sin(turn - y * 0.42) * u * 1.9;
+      const wide = 5 * (u < 0.22 ? 0.62 + u * 1.75 : ((1 - u) / 0.78) ** 0.9) + Math.sin(turn * 2 - y * 0.9) * 0.55 * (u + 0.25);
+      for (let x = 0; x < 12; x++) {
+        const deep = 1 - Math.abs(x - middle) / wide;
+        if (deep <= 0) continue;
+        const heat = deep * 0.72 + (1 - u) * 0.42;
+        paths[heat > 0.88 ? 0 : heat > 0.66 ? 1 : heat > 0.44 ? 2 : 3] += `M${f * 12 + x} ${19 - y}h1v1h-1z`;
+      }
+    }
+  }
+  return paths;
+})();
+const HOLDER = [".aabbcc.", ".abbccd.", "iiiiiiii", "ijjjjjjl", ".abbccd.", "..bbcd..", "..abcd..", "..bbcd..", "..abdd..", "..bbcd..", "..abcd..", "iiiiiiii", "ijjjjjjl", "..bcdd..", "..bbcd..", "...cd..."];
+const HOLDER_INK = { a: "#c0935a", b: "#96693a", c: "#75502b", d: "#4a311a", i: "#a3a6b2", j: "#6d707c", l: "#3c3e47" };
 
 function Torch({ side }: { side: "left" | "right" }) {
   return (
-    <svg className="tm-torch tm-pixel" viewBox="0 0 8 20" style={{ [side]: 6 }}>
-      <g className="tm-flame"><rect x="2" y="2" width="4" height="6" fill="#ff7a18" /><rect x="3" y="0" width="2" height="3" fill="#ffb02e" /><rect x="3" y="4" width="2" height="3" fill="#fff1a8" /></g>
-      <rect x="3" y="8" width="2" height="12" fill="#7a5230" /><rect x="3" y="8" width="1" height="12" fill="#9c6b3f" />
-    </svg>
+    <div className="tm-torch" style={{ [side]: "var(--torch-gap)" }}>
+      <span className="tm-halo" />
+      {[0, 1, 2, 3].map((i) => <span key={i} className="tm-spark" style={{ left: `${28 + ((i * 17) % 40)}%`, animationDelay: `${i * 0.73}s`, "--drift": `${[9, -7, 5, -11][i]}px` } as React.CSSProperties} />)}
+      <svg className="tm-pixel tm-fire" viewBox="0 0 12 20"><g className="tm-fire-strip">{FIRE.map((d, i) => <path key={i} d={d} fill={`var(--f${i})`} />)}</g></svg>
+      <span className="tm-holder"><Pixels rows={HOLDER} ink={HOLDER_INK} /></span>
+    </div>
   );
+}
+
+const LANTERN = ["....kk....", "...k..k...", "..kkkkkk..", ".kmmmmmmk.", ".kbBBBBbk.", ".kBwWWwBk.", ".kBWWWWBk.", ".kBwWWwBk.", ".kbBwwBbk.", ".kbbBBbbk.", ".kmmmmmmk.", "..kkkkkk.."];
+const LANTERN_INK = { k: "#2a2d38", m: "#525768", b: "#d9731a", B: "#ffab33", w: "#ffd97a", W: "#fff7d6" };
+function Lantern({ left, drop, delay }: { left: string; drop: number; delay: number }) {
+  return <div className="tm-lantern" style={{ left, animationDelay: `${delay}s` }}><span className="tm-chain" style={{ height: `${drop}vh` }} /><span className="tm-halo" /><span className="block"><Pixels rows={LANTERN} ink={LANTERN_INK} /></span></div>;
+}
+
+// Hanging vines: a thin stem with leaves on alternating sides.
+const VINES = (() => {
+  const paths = ["", "", ""];
+  [[3, 44], [9, 26], [15, 58], [22, 34], [28, 18], [34, 40], [41, 12], [47, 24]].forEach(([x, length], v) => {
+    for (let y = 0; y < length; y++) {
+      const bend = x + Math.round(Math.sin(y / 7 + v) * 1.2);
+      paths[2] += `M${bend} ${y}h1v1h-1z`;
+      if (y % 4 === v % 4 && y < length - 1) { const way = (y >> 2) % 2 ? 1 : -3; paths[0] += `M${bend + way} ${y}h3v1h-3z`; paths[1] += `M${bend + way + (way > 0 ? 0 : 1)} ${y + 1}h2v1h-2z`; }
+    }
+  });
+  return paths;
+})();
+const Vines = ({ flip }: { flip?: boolean }) => <svg className="tm-pixel tm-vines" viewBox="0 0 52 60" style={{ [flip ? "right" : "left"]: 0, transform: flip ? "scaleX(-1)" : undefined }}>{VINES.map((d, i) => <path key={i} d={d} fill={["#5fa83c", "#3f7d2a", "#2c5a20"][i]} />)}</svg>;
+
+// Small things that float over the page; each has its own place, size and pace.
+function Drift({ kind, count }: { kind: string; count: number }) {
+  return Array.from({ length: count }, (_, i) => <span key={i} className={kind} style={{ left: `${(i * 61.8) % 100}%`, top: kind === "tm-firefly" ? `${12 + ((i * 37) % 76)}%` : undefined, animationDelay: `${-((i * 2.7) % 13)}s`, "--pace": `${9 + ((i * 5) % 8)}s`, "--size": `${3 + (i % 3) * 1.5}px`, "--drift": `${((i * 29) % 90) - 45}px` } as React.CSSProperties} />);
 }
 
 export default function Dripstones() {
   return (
     <div className="tm-deco" aria-hidden="true">
+      <div data-deco="vines"><Vines /><Vines flip /></div>
       <div data-deco="dripstones">
         <div data-drip="corners"><Corner /><Corner right /><Corner floor /><Corner right floor /></div>
         <div data-drip="ceiling" className="tm-ceiling">{[0, 1, 2, 3].map((i) => <Stone key={i} paths={CEILING} box="0 0 160 28" className="tm-ceiling-part" />)}</div>
         <div data-drip="pillars"><Pillar side="left" /><Pillar side="right" /></div>
       </div>
       <div data-deco="cobwebs"><Web /><Web flip /></div>
+      <div data-deco="lanterns"><Lantern left="13%" drop={9} delay={0} /><Lantern left="87%" drop={15} delay={-2.2} /></div>
       <div data-deco="torches"><Torch side="left" /><Torch side="right" /></div>
       <div data-deco="lava">{[4, 9, 91, 96].map((left, i) => <span key={left} className="tm-drop" style={{ left: `${left}%`, animationDelay: `${i * 1.3}s` }} />)}</div>
-      <div data-deco="embers">{Array.from({ length: 18 }, (_, i) => <span key={i} className="tm-ember" style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i * 1.7) % 9}s` }} />)}</div>
+      <div data-deco="embers"><Drift kind="tm-ember" count={18} /></div>
+      <div data-deco="snow"><Drift kind="tm-snow" count={26} /></div>
+      <div data-deco="petals"><Drift kind="tm-petal" count={18} /></div>
+      <div data-deco="fireflies"><Drift kind="tm-firefly" count={14} /></div>
     </div>
   );
 }

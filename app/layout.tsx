@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Geist, Geist_Mono, Nunito, Pixelify_Sans, Press_Start_2P, VT323 } from "next/font/google";
 import SiteText from "../components/SiteText";
 import Footer from "../components/Footer";
 import Helper from "../components/Helper";
 import QuickSearch from "../components/QuickSearch";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import "./globals.css";
 import SiteSettings from "../components/SiteSettings";
 import AccountBanGuard from "../components/AccountBanGuard";
 import Dripstones from "../components/Dripstones";
 import Tracker from "../components/Tracker";
+import LaunchGate from "../components/Launch";
 
 // Applies the saved look before the first paint, so the page never flashes red.
-const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
+const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["vines"],["lanterns"],["snow"],["petals"],["fireflies"],["torchkind"],["travel"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,8 @@ export const metadata: Metadata = {
   description: "TRAPMASTERS - darmowe trapy i schematy Minecraft",
 };
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0a0506" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,7 +60,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <AccountBanGuard>{children}</AccountBanGuard>
+        <AccountBanGuard><LaunchGate><ViewTransition default="tm-page">{children}</ViewTransition></LaunchGate></AccountBanGuard>
         <Footer />
         <SiteSettings />
         <Helper />

@@ -539,4 +539,65 @@ Klasyczny|Klassisch
 Czat z gry|Spielchat
 Książka|Buch
 Mały|Klein
+Przejścia między stronami|Seitenübergänge
+Zapadnia|Falltür
+Przesunięcie|Schieben
+Zanikanie|Überblenden
+Bez przejść|Keine Übergänge
+Rodzaj ognia|Art des Feuers
+Latarnie|Laternen
+Pnącza|Ranken
+Świetliki|Glühwürmchen
+Płatki wiśni|Kirschblüten
+Dźwięk kliknięcia|Klickgeräusch
+Klik|Klick
+Drewno|Holz
+Pękająca wędka|Brechende Angel
+Doświadczenie|Erfahrung
+Podniesienie przedmiotu|Gegenstand aufheben
+Blok dźwiękowy|Notenblock
+Skrzynia|Truhe
+Kowadło|Amboss
+Style Trap Creators|Trap-Creators-Stile
+Style administracji|Team-Stile
+Tylko dla administracji|Nur für das Team
+Blok poleceń|Befehlsblock
+Strzała|Pfeil
+Wędka|Angel
+Pochodnia|Fackel
+Miecz z netherytu|Netheritschwert
+Korona|Krone
+Zaklęty miecz|Verzaubertes Schwert
+＋ Dodaj siebie|＋ Dich eintragen
+Edytuj swoją kartę|Deine Karte bearbeiten
+Zwiń|Einklappen
+Pokaż wszystkich|Alle anzeigen
+Włącz przesuwanie|Laufband einschalten
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Mit deinem Rang kannst du deine eigene Karte anlegen. Gib deinen Minecraft-Namen ein, der Skin wird automatisch geladen.
+Powiadomienia o opiniach: włączone|Benachrichtigungen über Bewertungen: an
+Powiadomienia o opiniach: wyłączone|Benachrichtigungen über Bewertungen: aus
+Nowa opinia o Tobie|Neue Bewertung über dich
+Nowa opinia o Twoim trapie|Neue Bewertung deiner Falle
+Nowa opinia o trapie|Neue Bewertung einer Falle
+Nowa opinia o stronie|Neue Bewertung der Website
+Nowa opinia o Trap Creatorze|Neue Bewertung eines Trap Creators
+Start strony|Start der Website
+Startujemy już niedługo|Wir starten bald
+dni|Tage
+godz.|Std.
+sek|Sek.
+Administracja ogłosi datę startu.|Das Team gibt das Startdatum bekannt.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Die Website öffnet sich von selbst, wenn der Zähler null erreicht.
+Logowanie dla administracji|Team-Anmeldung
+Strona jest otwarta dla wszystkich.|Die Website ist für alle offen.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Die Website ist geschlossen. Nur Team und Trap Creators haben Zugang.
+Zaplanowany start:|Geplanter Start:
+🚀 Uruchom stronę teraz|🚀 Website jetzt starten
+Data i godzina startu|Datum und Uhrzeit des Starts
+Zamknij do tej daty|Bis zu diesem Datum schließen
+Zamknij bez daty|Ohne Datum schließen
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Website für alle außer Team und Trap Creators schließen?
+Start zaplanowany.|Start geplant.
+Strona działa dla wszystkich.|Die Website läuft für alle.
+Wybierz datę w przyszłości.|Wähle ein Datum in der Zukunft.
 `;

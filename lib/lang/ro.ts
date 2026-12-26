@@ -388,6 +388,67 @@ Klasyczny|Clasic
 Czat z gry|Chat din joc
 Książka|Carte
 Mały|Mic
+Przejścia między stronami|Tranziții între pagini
+Zapadnia|Trapă
+Przesunięcie|Glisare
+Zanikanie|Estompare
+Bez przejść|Fără tranziții
+Rodzaj ognia|Tipul focului
+Latarnie|Felinare
+Pnącza|Liane
+Świetliki|Licurici
+Płatki wiśni|Petale de cireș
+Dźwięk kliknięcia|Sunet la clic
+Klik|Clic
+Drewno|Lemn
+Pękająca wędka|Undiță care se rupe
+Doświadczenie|Experiență
+Podniesienie przedmiotu|Ridicarea obiectului
+Blok dźwiękowy|Bloc muzical
+Skrzynia|Cufăr
+Kowadło|Nicovală
+Style Trap Creators|Stiluri Trap Creators
+Style administracji|Stilurile echipei
+Tylko dla administracji|Doar pentru echipă
+Blok poleceń|Bloc de comandă
+Strzała|Săgeată
+Wędka|Undiță
+Pochodnia|Torță
+Miecz z netherytu|Sabie de netherit
+Korona|Coroană
+Zaklęty miecz|Sabie fermecată
+＋ Dodaj siebie|＋ Adaugă-te
+Edytuj swoją kartę|Editează-ți cardul
+Zwiń|Restrânge
+Pokaż wszystkich|Arată pe toți
+Włącz przesuwanie|Pornește derularea
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Rangul tău îți permite să-ți adaugi cardul. Scrie numele de Minecraft și skinul se încarcă singur.
+Powiadomienia o opiniach: włączone|Notificări despre recenzii: pornite
+Powiadomienia o opiniach: wyłączone|Notificări despre recenzii: oprite
+Nowa opinia o Tobie|Recenzie nouă despre tine
+Nowa opinia o Twoim trapie|Recenzie nouă a capcanei tale
+Nowa opinia o trapie|Recenzie nouă a unei capcane
+Nowa opinia o stronie|Recenzie nouă a site-ului
+Nowa opinia o Trap Creatorze|Recenzie nouă a unui Trap Creator
+Start strony|Lansarea site-ului
+Startujemy już niedługo|Lansăm în curând
+dni|zile
+godz.|ore
+sek|sec
+Administracja ogłosi datę startu.|Echipa va anunța data lansării.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Site-ul se deschide singur când cronometrul ajunge la zero.
+Logowanie dla administracji|Autentificare echipă
+Strona jest otwarta dla wszystkich.|Site-ul este deschis pentru toți.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Site-ul este închis. Intră doar echipa și Trap Creators.
+Zaplanowany start:|Lansare planificată:
+🚀 Uruchom stronę teraz|🚀 Lansează site-ul acum
+Data i godzina startu|Data și ora lansării
+Zamknij do tej daty|Închide până la această dată
+Zamknij bez daty|Închide fără dată
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Închizi site-ul pentru toți în afară de echipă și Trap Creators?
+Start zaplanowany.|Lansare planificată.
+Strona działa dla wszystkich.|Site-ul funcționează pentru toți.
+Wybierz datę w przyszłości.|Alege o dată din viitor.
 `;
 
 export const helper = {

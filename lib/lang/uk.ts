@@ -539,4 +539,65 @@ Klasyczny|Класичний
 Czat z gry|Ігровий чат
 Książka|Книга
 Mały|Малий
+Przejścia między stronami|Переходи між сторінками
+Zapadnia|Люк
+Przesunięcie|Зсув
+Zanikanie|Згасання
+Bez przejść|Без переходів
+Rodzaj ognia|Вид вогню
+Latarnie|Ліхтарі
+Pnącza|Ліани
+Świetliki|Світлячки
+Płatki wiśni|Пелюстки вишні
+Dźwięk kliknięcia|Звук кліку
+Klik|Клік
+Drewno|Дерево
+Pękająca wędka|Вудка, що ламається
+Doświadczenie|Досвід
+Podniesienie przedmiotu|Підбирання предмета
+Blok dźwiękowy|Нотний блок
+Skrzynia|Скриня
+Kowadło|Ковадло
+Style Trap Creators|Стилі Trap Creators
+Style administracji|Стилі адміністрації
+Tylko dla administracji|Лише для адміністрації
+Blok poleceń|Командний блок
+Strzała|Стріла
+Wędka|Вудка
+Pochodnia|Смолоскип
+Miecz z netherytu|Незеритовий меч
+Korona|Корона
+Zaklęty miecz|Зачарований меч
+＋ Dodaj siebie|＋ Додати себе
+Edytuj swoją kartę|Редагувати свою картку
+Zwiń|Згорнути
+Pokaż wszystkich|Показати всіх
+Włącz przesuwanie|Увімкнути рух
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Твій ранг дозволяє додати власну картку. Введи нік Minecraft, і скін завантажиться автоматично.
+Powiadomienia o opiniach: włączone|Сповіщення про відгуки: увімкнено
+Powiadomienia o opiniach: wyłączone|Сповіщення про відгуки: вимкнено
+Nowa opinia o Tobie|Новий відгук про тебе
+Nowa opinia o Twoim trapie|Новий відгук про твою пастку
+Nowa opinia o trapie|Новий відгук про пастку
+Nowa opinia o stronie|Новий відгук про сайт
+Nowa opinia o Trap Creatorze|Новий відгук про Trap Creator
+Start strony|Запуск сайту
+Startujemy już niedługo|Скоро відкриття
+dni|днів
+godz.|год
+sek|сек
+Administracja ogłosi datę startu.|Адміністрація оголосить дату запуску.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Сайт відкриється сам, коли лічильник дійде до нуля.
+Logowanie dla administracji|Вхід для адміністрації
+Strona jest otwarta dla wszystkich.|Сайт відкритий для всіх.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Сайт закритий. Заходять лише адміністрація та Trap Creators.
+Zaplanowany start:|Запланований запуск:
+🚀 Uruchom stronę teraz|🚀 Запустити сайт зараз
+Data i godzina startu|Дата й час запуску
+Zamknij do tej daty|Закрити до цієї дати
+Zamknij bez daty|Закрити без дати
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Закрити сайт для всіх, крім адміністрації та Trap Creators?
+Start zaplanowany.|Запуск заплановано.
+Strona działa dla wszystkich.|Сайт працює для всіх.
+Wybierz datę w przyszłości.|Вибери дату в майбутньому.
 `;

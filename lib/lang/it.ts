@@ -388,6 +388,67 @@ Klasyczny|Classico
 Czat z gry|Chat di gioco
 Książka|Libro
 Mały|Piccolo
+Przejścia między stronami|Transizioni tra pagine
+Zapadnia|Botola
+Przesunięcie|Scorrimento
+Zanikanie|Dissolvenza
+Bez przejść|Nessuna transizione
+Rodzaj ognia|Tipo di fuoco
+Latarnie|Lanterne
+Pnącza|Rampicanti
+Świetliki|Lucciole
+Płatki wiśni|Petali di ciliegio
+Dźwięk kliknięcia|Suono del clic
+Klik|Clic
+Drewno|Legno
+Pękająca wędka|Canna da pesca che si rompe
+Doświadczenie|Esperienza
+Podniesienie przedmiotu|Raccolta oggetto
+Blok dźwiękowy|Blocco sonoro
+Skrzynia|Baule
+Kowadło|Incudine
+Style Trap Creators|Stili Trap Creators
+Style administracji|Stili dello staff
+Tylko dla administracji|Solo per lo staff
+Blok poleceń|Blocco comandi
+Strzała|Freccia
+Wędka|Canna da pesca
+Pochodnia|Torcia
+Miecz z netherytu|Spada di netherite
+Korona|Corona
+Zaklęty miecz|Spada incantata
+＋ Dodaj siebie|＋ Aggiungiti
+Edytuj swoją kartę|Modifica la tua scheda
+Zwiń|Comprimi
+Pokaż wszystkich|Mostra tutti
+Włącz przesuwanie|Attiva lo scorrimento
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Il tuo grado ti permette di aggiungere la tua scheda. Scrivi il nome Minecraft e la skin si carica da sola.
+Powiadomienia o opiniach: włączone|Notifiche sulle recensioni: attive
+Powiadomienia o opiniach: wyłączone|Notifiche sulle recensioni: disattivate
+Nowa opinia o Tobie|Nuova recensione su di te
+Nowa opinia o Twoim trapie|Nuova recensione della tua trappola
+Nowa opinia o trapie|Nuova recensione di una trappola
+Nowa opinia o stronie|Nuova recensione del sito
+Nowa opinia o Trap Creatorze|Nuova recensione di un Trap Creator
+Start strony|Lancio del sito
+Startujemy już niedługo|Apriamo presto
+dni|giorni
+godz.|ore
+sek|sec
+Administracja ogłosi datę startu.|Lo staff annuncerà la data di apertura.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Il sito si aprirà da solo quando il timer arriverà a zero.
+Logowanie dla administracji|Accesso staff
+Strona jest otwarta dla wszystkich.|Il sito è aperto a tutti.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Il sito è chiuso. Entrano solo staff e Trap Creators.
+Zaplanowany start:|Apertura prevista:
+🚀 Uruchom stronę teraz|🚀 Apri il sito adesso
+Data i godzina startu|Data e ora di apertura
+Zamknij do tej daty|Chiudi fino a questa data
+Zamknij bez daty|Chiudi senza data
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Chiudere il sito a tutti tranne staff e Trap Creators?
+Start zaplanowany.|Apertura programmata.
+Strona działa dla wszystkich.|Il sito funziona per tutti.
+Wybierz datę w przyszłości.|Scegli una data futura.
 `;
 
 export const helper = {

@@ -388,6 +388,67 @@ Klasyczny|Klasik
 Czat z gry|Oyun sohbeti
 Książka|Kitap
 Mały|Küçük
+Przejścia między stronami|Sayfa geçişleri
+Zapadnia|Tuzak kapısı
+Przesunięcie|Kaydırma
+Zanikanie|Solma
+Bez przejść|Geçiş yok
+Rodzaj ognia|Ateş türü
+Latarnie|Fenerler
+Pnącza|Sarmaşıklar
+Świetliki|Ateş böcekleri
+Płatki wiśni|Kiraz yaprakları
+Dźwięk kliknięcia|Tıklama sesi
+Klik|Tık
+Drewno|Odun
+Pękająca wędka|Kırılan olta
+Doświadczenie|Deneyim
+Podniesienie przedmiotu|Eşya alma
+Blok dźwiękowy|Nota bloğu
+Skrzynia|Sandık
+Kowadło|Örs
+Style Trap Creators|Trap Creators stilleri
+Style administracji|Yönetim stilleri
+Tylko dla administracji|Yalnızca yönetim
+Blok poleceń|Komut bloğu
+Strzała|Ok
+Wędka|Olta
+Pochodnia|Meşale
+Miecz z netherytu|Netherit kılıç
+Korona|Taç
+Zaklęty miecz|Büyülü kılıç
+＋ Dodaj siebie|＋ Kendini ekle
+Edytuj swoją kartę|Kartını düzenle
+Zwiń|Daralt
+Pokaż wszystkich|Herkesi göster
+Włącz przesuwanie|Kayan sırayı aç
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Rütben kendi kartını eklemene izin verir. Minecraft adını yaz, skin otomatik yüklenir.
+Powiadomienia o opiniach: włączone|Yorum bildirimleri: açık
+Powiadomienia o opiniach: wyłączone|Yorum bildirimleri: kapalı
+Nowa opinia o Tobie|Hakkında yeni yorum
+Nowa opinia o Twoim trapie|Tuzağın için yeni yorum
+Nowa opinia o trapie|Bir tuzak için yeni yorum
+Nowa opinia o stronie|Site için yeni yorum
+Nowa opinia o Trap Creatorze|Bir Trap Creator için yeni yorum
+Start strony|Site açılışı
+Startujemy już niedługo|Çok yakında açılıyoruz
+dni|gün
+godz.|saat
+sek|sn
+Administracja ogłosi datę startu.|Yönetim açılış tarihini duyuracak.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Sayaç sıfıra ulaşınca site kendiliğinden açılır.
+Logowanie dla administracji|Yönetim girişi
+Strona jest otwarta dla wszystkich.|Site herkese açık.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Site kapalı. Yalnızca yönetim ve Trap Creators girebilir.
+Zaplanowany start:|Planlanan açılış:
+🚀 Uruchom stronę teraz|🚀 Siteyi şimdi aç
+Data i godzina startu|Açılış tarihi ve saati
+Zamknij do tej daty|Bu tarihe kadar kapat
+Zamknij bez daty|Tarihsiz kapat
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Site, yönetim ve Trap Creators dışında herkese kapatılsın mı?
+Start zaplanowany.|Açılış planlandı.
+Strona działa dla wszystkich.|Site herkes için çalışıyor.
+Wybierz datę w przyszłości.|Gelecekte bir tarih seç.
 `;
 
 export const helper = {

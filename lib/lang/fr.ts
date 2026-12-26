@@ -539,4 +539,65 @@ Klasyczny|Classique
 Czat z gry|Chat du jeu
 Książka|Livre
 Mały|Petit
+Przejścia między stronami|Transitions entre pages
+Zapadnia|Trappe
+Przesunięcie|Glissement
+Zanikanie|Fondu
+Bez przejść|Sans transition
+Rodzaj ognia|Type de feu
+Latarnie|Lanternes
+Pnącza|Lianes
+Świetliki|Lucioles
+Płatki wiśni|Pétales de cerisier
+Dźwięk kliknięcia|Son du clic
+Klik|Clic
+Drewno|Bois
+Pękająca wędka|Canne à pêche qui casse
+Doświadczenie|Expérience
+Podniesienie przedmiotu|Ramassage d'objet
+Blok dźwiękowy|Bloc musical
+Skrzynia|Coffre
+Kowadło|Enclume
+Style Trap Creators|Styles Trap Creators
+Style administracji|Styles de l'équipe
+Tylko dla administracji|Réservé à l'équipe
+Blok poleceń|Bloc de commande
+Strzała|Flèche
+Wędka|Canne à pêche
+Pochodnia|Torche
+Miecz z netherytu|Épée en netherite
+Korona|Couronne
+Zaklęty miecz|Épée enchantée
+＋ Dodaj siebie|＋ T'ajouter
+Edytuj swoją kartę|Modifier ta carte
+Zwiń|Replier
+Pokaż wszystkich|Tout afficher
+Włącz przesuwanie|Activer le défilement
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Ton rang te permet d'ajouter ta propre carte. Entre ton pseudo Minecraft et le skin se charge tout seul.
+Powiadomienia o opiniach: włączone|Notifications d'avis : activées
+Powiadomienia o opiniach: wyłączone|Notifications d'avis : désactivées
+Nowa opinia o Tobie|Nouvel avis sur toi
+Nowa opinia o Twoim trapie|Nouvel avis sur ton piège
+Nowa opinia o trapie|Nouvel avis sur un piège
+Nowa opinia o stronie|Nouvel avis sur le site
+Nowa opinia o Trap Creatorze|Nouvel avis sur un Trap Creator
+Start strony|Lancement du site
+Startujemy już niedługo|Ouverture très bientôt
+dni|jours
+godz.|heures
+sek|s
+Administracja ogłosi datę startu.|L'équipe annoncera la date d'ouverture.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Le site s'ouvrira tout seul quand le compteur arrivera à zéro.
+Logowanie dla administracji|Connexion de l'équipe
+Strona jest otwarta dla wszystkich.|Le site est ouvert à tous.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Le site est fermé. Seuls l'équipe et les Trap Creators entrent.
+Zaplanowany start:|Ouverture prévue :
+🚀 Uruchom stronę teraz|🚀 Ouvrir le site maintenant
+Data i godzina startu|Date et heure d'ouverture
+Zamknij do tej daty|Fermer jusqu'à cette date
+Zamknij bez daty|Fermer sans date
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Fermer le site à tous sauf l'équipe et les Trap Creators ?
+Start zaplanowany.|Ouverture planifiée.
+Strona działa dla wszystkich.|Le site fonctionne pour tous.
+Wybierz datę w przyszłości.|Choisis une date future.
 `;

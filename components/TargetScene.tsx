@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { armorMaterials, blockMaterials, pixelCanvas, tuftTexture, waterTexture, type Piece } from "../lib/blocks";
+import { armorMaterials, blockMaterials, hatchTexture, paneTexture, pixelCanvas, tuftTexture, waterTexture, type Piece } from "../lib/blocks";
 
 // The chosen player in the chosen place. One block is 16 units, like in the game.
 export type SceneOptions = {
@@ -14,6 +14,8 @@ export type SceneOptions = {
   biome: string;
   terrain: string;
   place: string;
+  // Only the player on a block of their armour's metal, turning slowly.
+  studio?: boolean;
 };
 type Engine = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; world: THREE.Group; draw: () => void; tick: ((time: number) => void)[] };
 
@@ -56,14 +58,14 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
   if (armor) {
     let shine: THREE.MeshBasicMaterial | null = null;
     if (armor !== "plain") {
+      // Thin slanted streaks, like on enchanted items.
       const glint = pixelTexture(32, (c) => {
-        const g = c.createLinearGradient(0, 0, 32, 32);
-        g.addColorStop(0, "#000"); g.addColorStop(0.35, "#5b2bb0"); g.addColorStop(0.5, "#000"); g.addColorStop(0.75, "#3a1c86"); g.addColorStop(1, "#000");
-        c.fillStyle = g; c.fillRect(0, 0, 32, 32);
+        c.fillStyle = "#000"; c.fillRect(0, 0, 32, 32);
+        for (let y = 0; y < 32; y++) [[0, "#6a35c9", 3], [9, "#2f1766", 6], [21, "#8a4df0", 2], [26, "#2a145c", 4]].forEach(([x, color, wide]) => { c.fillStyle = color as string; for (let i = 0; i < (wide as number); i++) c.fillRect(((x as number) + i + y) % 32, y, 1, 1); });
       });
       glint.wrapS = glint.wrapT = THREE.RepeatWrapping;
       glints.push(glint);
-      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.4, depthWrite: false });
+      shine = new THREE.MeshBasicMaterial({ map: glint, blending: THREE.AdditiveBlending, transparent: true, opacity: armor === "netherite" ? 0.3 : 0.24, depthWrite: false });
     }
     const metal = armor === "netherite" ? "netherite" : "diamond";
     const wear = (part: THREE.Group, piece: Piece, size: [number, number, number], grow: number, y: number) => {
@@ -99,10 +101,37 @@ function voxels(rows: string[], ink: Record<string, string>, size: number, depth
   });
   return mesh;
 }
-const TOTEM = ["...yyyy...", "..yYYYYy..", "..YgYYgY..", "..YYooYY..", ".yyYYYYyy.", "yYoyYYyoYy", "yo.yggy.oy", "...yYYy...", "...yYYy...", "...oYYo...", "....oo...."];
-const TOTEM_INK = { y: "#f0cf52", Y: "#fbe98a", o: "#b98a1e", g: "#2fa85a" };
+// Half of the totem; the other half mirrors it.
+const TOTEM = ["....ddd", "...dYYY", "..dYyyy", "..dygGy", "..dyggy", "..dyyyo", "ddddyyy", "dYyyddd", "dyyyYYy", ".dooyyg", "..ddyyG", "....dyy", "....dyo", "....doy", ".....dd"].map((row) => row + [...row].reverse().join(""));
+const TOTEM_INK = { d: "#8a5f14", o: "#c4922a", y: "#f0cb4e", Y: "#fff3a6", g: "#1f8f4a", G: "#59e08a" };
 const PEARL = ["..kkkk..", ".kllEEk.", "klwEEEEk", "klEEEEek", "kEEEEeek", "kEEEeeek", ".kEeeek.", "..kkkk.."];
 const PEARL_INK = { k: "#0a332e", l: "#8fe3cd", w: "#e9fff8", E: "#2b9c88", e: "#12594e" };
+
+type Model = ReturnType<typeof player>;
+function hold(model: Model, totems: number) {
+  ([[model.rightArm, -1], [model.leftArm, 1]] as const).slice(0, totems).forEach(([part, side]) => {
+    const item = voxels(TOTEM, TOTEM_INK, 0.66, 1.6);
+    item.position.set(side * 0.6, -10.5, 4.9);
+    part.add(item);
+    part.rotation.x = -0.5;
+    item.rotation.x = 0.5;
+  });
+}
+const breathe = (model: Model, glints: THREE.Texture[]) => (time: number) => {
+  const sway = Math.sin(time / 700) * 0.045;
+  model.rightArm.rotation.z = -0.06 - sway;
+  model.leftArm.rotation.z = 0.06 + sway;
+  model.head.rotation.y = Math.sin(time / 1900) * 0.22;
+  glints.forEach((g) => g.offset.set((time / 9000) % 1, (time / 7600) % 1));
+};
+// A soft round shadow, made of pixels like everything else.
+function shadow(size: number) {
+  const map = pixelTexture(12, (c) => { for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) { const r = Math.hypot(x - 5.5, y - 5.5); if (r < 6) { c.fillStyle = `rgba(0,0,0,${(0.42 * (1 - r / 6.4)).toFixed(2)})`; c.fillRect(x, y, 1, 1); } } });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.2;
+  return mesh;
+}
 
 const OAK = "planks:#c29d62";
 
@@ -127,6 +156,22 @@ const LOOKS: Record<string, Look> = {
 
 function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: boolean, friendMap: THREE.Texture | null) {
   const { world, scene } = engine;
+  if (options.studio) {
+    const glints: THREE.Texture[] = [];
+    const model = player(map, slim, options.armor, glints);
+    hold(model, options.totems);
+    world.add(model.root);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(B, B, B), blockMaterials(options.armor === "netherite" ? "netheriteblock" : "diamondblock", new THREE.Color("#ffffff")));
+    stand.position.y = -B / 2;
+    world.add(stand, new THREE.HemisphereLight("#ffffff", "#77707c", 2.4));
+    const lamp = new THREE.DirectionalLight("#fff4e4", 2.2);
+    lamp.position.set(50, 90, 80);
+    world.add(lamp);
+    engine.tick.push(breathe(model, glints));
+    scene.background = null;
+    scene.fog = null;
+    return;
+  }
   const look = LOOKS[options.biome] ?? LOOKS.plains;
   const terrain = options.terrain || (options.biome === "caves" ? "underground" : "flat");
   const plants: [number, number, number][] = [];
@@ -215,11 +260,12 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   const dim = terrain === "underground" ? 0.78 : 1;
   const light = new THREE.Color(look.light).lerp(new THREE.Color("#ffffff"), 0.6).multiplyScalar(dim);
   const at = new THREE.Matrix4();
+  const shade = new THREE.Color();
   const kinds = new Map<string, [number, number, number][]>();
   solid.forEach(([x, y, z, kind]) => kinds.set(kind, [...(kinds.get(kind) ?? []), [x, y, z]]));
   kinds.forEach((spots, kind) => {
     const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(B, B, B), blockMaterials(kind, light), spots.length);
-    spots.forEach(([x, y, z], i) => blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B)));
+    spots.forEach(([x, y, z], i) => { blocks.setMatrixAt(i, at.makeTranslation(x * B, y * B + B / 2, z * B)); blocks.setColorAt(i, shade.setScalar(0.93 + (((x * 7 + y * 13 + z * 23) % 5) + 5) % 5 * 0.025)); });
     world.add(blocks);
   });
 
@@ -248,22 +294,9 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
   const glints: THREE.Texture[] = [];
   const target = player(map, slim, options.armor, glints);
   world.add(target.root);
-  const totem = (part: THREE.Group, side: number) => {
-    const item = voxels(TOTEM, TOTEM_INK, 0.85, 1.2);
-    item.position.set(side * 0.6, -10.5, 4.6);
-    part.add(item);
-    part.rotation.x = -0.5;
-    item.rotation.x = 0.5;
-  };
-  if (options.totems > 0) totem(target.rightArm, -1);
-  if (options.totems > 1) totem(target.leftArm, 1);
-  engine.tick.push((time) => {
-    const sway = Math.sin(time / 700) * 0.045;
-    target.rightArm.rotation.z = -0.06 - sway;
-    target.leftArm.rotation.z = 0.06 + sway;
-    target.head.rotation.y = Math.sin(time / 1900) * 0.22;
-    glints.forEach((g) => g.offset.set((time / 5200) % 1, (time / 7600) % 1));
-  });
+  hold(target, options.totems);
+  world.add(shadow(20));
+  engine.tick.push(breathe(target, glints));
 
   // The puller: a friend at the target's pearl chamber. The pearl floats in a
   // bubble column on soul sand; closing the trapdoor on top teleports the target.
@@ -271,41 +304,89 @@ function build(engine: Engine, options: SceneOptions, map: THREE.Texture, slim: 
     const chamber = new THREE.Group();
     chamber.position.set(3.4 * B, 0, -3.4 * B);
     chamber.rotation.y = -0.3;
-    const box = (size: [number, number, number], color: string, position: [number, number, number], opacity = 1) => {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), new THREE.MeshLambertMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity === 1 }));
+    // Pieces of real blocks: the picture keeps its size, whatever the piece is.
+    const piece = (kind: string, [w, h, d]: [number, number, number], position: [number, number, number]) => {
+      const geometry = new THREE.BoxGeometry(w, h, d);
+      const uv = geometry.attributes.uv as THREE.BufferAttribute;
+      [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]].forEach(([a, b], side) => { for (let k = side * 4; k < side * 4 + 4; k++) uv.setXY(k, (uv.getX(k) * a) / B, (uv.getY(k) * b) / B); });
+      const materials = blockMaterials(kind, light);
+      materials.forEach(({ map: picture }) => { if (picture) picture.wrapS = picture.wrapT = THREE.RepeatWrapping; });
+      const mesh = new THREE.Mesh(geometry, materials);
       mesh.position.set(...position);
       chamber.add(mesh);
       return mesh;
     };
-    box([20, 5, 20], "#4c3a30", [0, 2.5, 0]);
-    box([15, 38, 15], "#3f8df0", [0, 24, 0], 0.45);
-    [[-9, -9], [9, -9], [-9, 9], [9, 9]].forEach(([x, z]) => box([2, 42, 2], "#5b4426", [x, 23, z]));
-    [-9, 9].forEach((side) => { box([18, 38, 0.6], "#dff6ff", [0, 24, side], 0.16); box([0.6, 38, 18], "#dff6ff", [side, 24, 0], 0.16); });
+    piece("bricks", [22, 6, 22], [0, 3, 0]);
+    piece("soulsand", [15, 3, 15], [0, 7, 0]);
+    [[-9.5, -9.5], [9.5, -9.5], [-9.5, 9.5], [9.5, 9.5]].forEach(([x, z]) => piece("log:#6b4a2a", [3, 38, 3], [x, 25, z]));
+    [-9.5, 9.5].forEach((side) => { piece("planks:#7a5530", [16, 3, 3], [0, 42.5, side]); piece("planks:#7a5530", [3, 3, 16], [side, 42.5, 0]); });
+    const flow = waterTexture(false);
+    flow.repeat.set(1, 2.1);
+    const column = new THREE.Mesh(new THREE.BoxGeometry(15, 32, 15), new THREE.MeshBasicMaterial({ map: flow, transparent: true, opacity: 0.55, depthWrite: false }));
+    column.position.y = 24.5;
+    chamber.add(column);
+    const pane = paneTexture();
+    pane.wrapT = THREE.RepeatWrapping;
+    pane.repeat.set(1, 2);
+    const glass = new THREE.MeshBasicMaterial({ map: pane, transparent: true, opacity: 0.6, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false });
+    [[0, 9.3, 0], [0, -9.3, 0], [9.3, 0, Math.PI / 2], [-9.3, 0, Math.PI / 2]].forEach(([x, z, turn]) => { const sheet = new THREE.Mesh(new THREE.PlaneGeometry(16, 34), glass); sheet.position.set(x, 24, z); sheet.rotation.y = turn; chamber.add(sheet); });
+
     const hatch = new THREE.Group();
-    hatch.position.set(0, 44, -9);
-    const lid = new THREE.Mesh(new THREE.BoxGeometry(18, 2.4, 18), new THREE.MeshLambertMaterial({ color: "#8a6237", map: pixelTexture(16, (c) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 4 === 3 ? "#9a9a9a" : i % 2 ? "#ffffff" : "#e4e4e4"; c.fillRect(0, i, 16, 1); } }) }));
-    lid.position.set(0, 0, 9);
+    hatch.position.set(0, 45, -8);
+    const wood = new THREE.MeshLambertMaterial({ map: hatchTexture(), alphaTest: 0.5, side: THREE.DoubleSide });
+    const rim = new THREE.MeshLambertMaterial({ color: "#5a3f1f" });
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(16, 2.6, 16), [rim, rim, wood, wood, rim, rim]);
+    lid.position.set(0, 0, 8);
     hatch.add(lid);
-    hatch.rotation.x = -1.35;
     chamber.add(hatch);
-    const pearl = voxels(PEARL, PEARL_INK, 1.05, 2.2);
+
+    const pearl = voxels(PEARL, PEARL_INK, 1.05, 1.6);
     chamber.add(pearl);
-    const bubbles = Array.from({ length: 9 }, (_, i) => box([1.1, 1.1, 1.1], "#e6f8ff", [((i * 5) % 11) - 5, 8, ((i * 7) % 11) - 5], 0.8));
+    const bubbles = Array.from({ length: 12 }, (_, i) => { const bubble = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#e9faff", transparent: true, opacity: 0.85 })); bubble.position.set(((i * 5) % 12) - 5.5, 9, ((i * 7) % 12) - 5.5); chamber.add(bubble); return bubble; });
+    // When the pearl breaks, the target is gone in a cloud of purple sparks.
+    const sparks = Array.from({ length: 34 }, (_, i) => { const spark = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshBasicMaterial({ color: ["#d58bff", "#9a3fe0", "#5c1f96"][i % 3] })); world.add(spark); return spark; });
+    const CLOSE = 7000;
     engine.tick.push((time) => {
-      pearl.position.y = 32 + Math.sin(time / 420) * 2.6;
+      const t = time % 9600;
+      const shut = Math.min(1, Math.max(0, (t - CLOSE) / 180)) - Math.min(1, Math.max(0, (t - 8700) / 400));
+      hatch.rotation.x = -1.4 * (1 - shut);
+      flow.offset.y = -((time / 2600) % 1);
+      pearl.visible = t < CLOSE + 180 || t > 9200;
+      pearl.position.y = 30 + Math.sin(time / 420) * 2.6;
       pearl.rotation.y = time / 1300;
-      bubbles.forEach((bubble, i) => { bubble.position.y = 7 + ((time / 45 + i * 4.3) % 34); });
+      bubbles.forEach((bubble, i) => { bubble.position.y = 9 + ((time / 45 + i * 3.1) % 31); });
+      const age = (t - CLOSE - 150) / 1100;
+      target.root.visible = !(age > 0.12 && t < 9000);
+      sparks.forEach((spark, i) => {
+        spark.visible = age > 0 && age < 1;
+        const turn = i * 2.4;
+        const far = 3 + age * (7 + (i % 5) * 2.4);
+        spark.position.set(Math.cos(turn) * far, ((i * 11) % 32) + age * 9, Math.sin(turn) * far);
+        spark.scale.setScalar(Math.max(0.05, 1 - age));
+      });
     });
     world.add(chamber);
 
     const friend = player(friendMap ?? map, friendMap ? false : slim, null, glints);
     friend.root.position.set(2 * B, 0, -2.6 * B);
     friend.root.rotation.y = 1.25;
+    const under = shadow(18);
+    friend.root.add(under);
     world.add(friend.root);
     engine.tick.push((time) => {
-      friend.rightArm.rotation.x = -2.2 + Math.sin(time / 600) * 0.14;
+      const t = time % 9600;
+      friend.rightArm.rotation.x = (t > 6750 && t < 7300 ? -1.5 : -2.4) + Math.sin(time / 600) * 0.08;
       friend.head.rotation.x = -0.25;
     });
+  }
+
+  // Flat square clouds over places with a daytime sky.
+  if (terrain !== "underground" && !["nether", "end", "caves"].includes(options.biome)) {
+    const cloud = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, fog: false });
+    const drift = new THREE.Group();
+    [[-150, 78, -210, 60, 22], [-122, 78, -196, 40, 18], [20, 90, -230, 74, 26], [58, 90, -214, 36, 20], [170, 74, -200, 56, 20]].forEach(([x, y, z, w, d]) => { const puff = new THREE.Mesh(new THREE.BoxGeometry(w, 7, d), cloud); puff.position.set(x, y, z); drift.add(puff); });
+    world.add(drift);
+    engine.tick.push((time) => { drift.position.x = Math.sin(time / 40000) * 60; });
   }
 
   scene.background = new THREE.Color(look.sky);
@@ -351,15 +432,15 @@ async function loadSkin(url: string) {
   return { map, slim };
 }
 
-export default function TargetScene(options: SceneOptions) {
+export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px] md:h-[520px]", ...options }: SceneOptions & { onPick?: () => void; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
-  const { skin, armor, totems, puller, biome, terrain, place } = options;
+  const { skin, armor, totems, puller, biome, terrain, place, studio = false } = options;
 
   useEffect(() => {
     const element = host.current!;
     const low = document.documentElement.dataset.perf === "low";
-    const renderer = new THREE.WebGLRenderer({ antialias: !low });
+    const renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: studio });
     renderer.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio));
     element.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
@@ -376,6 +457,17 @@ export default function TargetScene(options: SceneOptions) {
     // The building stands behind the target, so the camera stays in front of it.
     controls.minAzimuthAngle = -1.3;
     controls.maxAzimuthAngle = 1.3;
+    if (studio) {
+      camera.position.set(-26, 30, 62);
+      controls.target.set(0, 13, 0);
+      controls.enableZoom = false;
+      controls.minAzimuthAngle = -Infinity;
+      controls.maxAzimuthAngle = Infinity;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 2.4;
+    }
+    // One finger over the picture still scrolls a phone up and down.
+    renderer.domElement.style.touchAction = "pan-y";
     const tick: Engine["tick"] = [];
     const draw = () => { const now = performance.now(); tick.forEach((step) => step(now)); renderer.render(scene, camera); };
     engine.current = { renderer, scene, world, draw, tick };
@@ -405,7 +497,7 @@ export default function TargetScene(options: SceneOptions) {
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [studio]);
 
   useEffect(() => {
     let stopped = false;
@@ -415,11 +507,11 @@ export default function TargetScene(options: SceneOptions) {
     ]).then(([own, friend]) => {
       if (stopped || !engine.current) return;
       clear(engine.current);
-      build(engine.current, { skin, armor, totems, puller, biome, terrain, place }, own.map, own.slim, friend?.map ?? null);
+      build(engine.current, { skin, armor, totems, puller, biome, terrain, place, studio }, own.map, own.slim, friend?.map ?? null);
       engine.current.draw();
     }).catch((error) => console.error("Nie udało się zbudować podglądu:", error));
     return () => { stopped = true; };
-  }, [skin, armor, totems, puller, biome, terrain, place]);
+  }, [skin, armor, totems, puller, biome, terrain, place, studio]);
 
-  return <div ref={host} className="h-[420px] w-full overflow-hidden rounded-2xl md:h-[520px]" />;
+  return <div ref={host} onClick={onPick} className={`w-full overflow-hidden rounded-2xl ${className}`} />;
 }

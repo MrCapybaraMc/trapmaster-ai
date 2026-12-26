@@ -3,7 +3,9 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "../lib/supabase/client";
 import { LANGUAGES } from "../lib/translations";
+import { SOUNDS, playSound } from "../lib/sounds";
 import LampLever from "./LampLever";
+import { LaunchControl } from "./Launch";
 
 type Looks = typeof import("../lib/themes");
 const loadLooks = () => import("../lib/themes");
@@ -11,17 +13,17 @@ const loadLooks = () => import("../lib/themes");
 const KEYS = {
   language: "trapmasters-language", theme: "trapmasters-theme", mode: "trapmasters-mode", accent: "trapmasters-accent", font: "trapmasters-font",
   text: "trapmasters-text", panels: "trapmasters-panels", corners: "trapmasters-corners", motion: "trapmasters-motion", perf: "trapmasters-perf", cursor: "trapmasters-cursor",
-  dripstones: "trapmasters-effects", dripkind: "trapmasters-dripkind", drip: "trapmasters-drip", cobwebs: "trapmasters-cobwebs", torches: "trapmasters-torches", lava: "trapmasters-lava", embers: "trapmasters-embers",
-  sound: "trapmasters_music_enabled", sfx: "trapmasters-sfx", volume: "trapmasters-volume",
+  dripstones: "trapmasters-effects", dripkind: "trapmasters-dripkind", drip: "trapmasters-drip", cobwebs: "trapmasters-cobwebs", vines: "trapmasters-vines", lanterns: "trapmasters-lanterns", snow: "trapmasters-snow", petals: "trapmasters-petals", fireflies: "trapmasters-fireflies", torchkind: "trapmasters-torchkind", travel: "trapmasters-travel", torches: "trapmasters-torches", lava: "trapmasters-lava", embers: "trapmasters-embers",
+  sound: "trapmasters_music_enabled", sfx: "trapmasters-sfx", click: "trapmasters-click", volume: "trapmasters-volume",
 } as const;
 type Key = keyof typeof KEYS;
 type Prefs = Record<Key, string>;
 
 const DEFAULTS: Prefs = {
   language: "en", theme: "red", mode: "dark", accent: "red", font: "pixel", text: "normal", panels: "solid", corners: "round", motion: "on", perf: "normal", cursor: "none",
-  dripstones: "on", dripkind: "stone", drip: "corners", cobwebs: "off", torches: "off", lava: "on", embers: "on", sound: "false", sfx: "on", volume: "60",
+  dripstones: "on", dripkind: "stone", drip: "corners", cobwebs: "off", vines: "off", lanterns: "off", snow: "off", petals: "off", fireflies: "off", torchkind: "fire", travel: "hatch", torches: "off", lava: "on", embers: "on", sound: "false", sfx: "on", click: "click", volume: "60",
 };
-const ATTRIBUTES: Key[] = ["theme", "mode", "accent", "font", "text", "panels", "corners", "motion", "perf", "dripstones", "dripkind", "drip", "cobwebs", "torches", "lava", "embers"];
+const ATTRIBUTES: Key[] = ["theme", "mode", "accent", "font", "text", "panels", "corners", "motion", "perf", "dripstones", "dripkind", "drip", "cobwebs", "vines", "lanterns", "snow", "petals", "fireflies", "torchkind", "travel", "torches", "lava", "embers"];
 
 type Option = [string, string];
 const SHOW: Option[] = [["on", "Pokaż"], ["off", "Ukryj"]];
@@ -37,6 +39,7 @@ const TABS: [string, [Key, string, Option[]][]][] = [
     ["font", "Czcionka", [["pixel", "Pikselowa"], ["retro", "Retro 8-bit"], ["terminal", "Terminal"], ["round", "Zaokrąglona"], ["gothic", "Gotycka"], ["code", "Kod"], ["plain", "Zwykła"]]],
     ["text", "Rozmiar tekstu", [["normal", "Normalny"], ["large", "Duży"]]],
     ["motion", "Animacje", SWITCH],
+    ["travel", "Przejścia między stronami", [["hatch", "Zapadnia"], ["portal", "Portal"], ["slide", "Przesunięcie"], ["fade", "Zanikanie"], ["off", "Bez przejść"]]],
   ]],
   ["Ozdoby", [
     ["dripstones", "Dripstone", SHOW],
@@ -44,51 +47,51 @@ const TABS: [string, [Key, string, Option[]][]][] = [
     ["drip", "Układ dripstone", [["corners", "Rogi"], ["ceiling", "Cały sufit"], ["pillars", "Filary"]]],
     ["cobwebs", "Pajęczyny", SHOW],
     ["torches", "Pochodnie", SHOW],
+    ["torchkind", "Rodzaj ognia", [["fire", "Zwykły"], ["soul", "Ogień dusz"], ["redstone", "Redstone"]]],
+    ["lanterns", "Latarnie", SHOW],
+    ["vines", "Pnącza", SHOW],
     ["lava", "Kapiąca lawa", SHOW],
     ["embers", "Iskry", SHOW],
+    ["fireflies", "Świetliki", SHOW],
+    ["snow", "Śnieg", SHOW],
+    ["petals", "Płatki wiśni", SHOW],
   ]],
   ["Kursor", []],
   ["Dźwięk i język", [
     ["language", "Język / Language", LANGUAGES.map(([v, t]) => [v, t] as Option)],
     ["sfx", "Dźwięki kliknięć", SWITCH],
+    ["click", "Dźwięk kliknięcia", SOUNDS],
     ["sound", "Muzyka", [["true", "Włączona"], ["false", "Wyłączona"]]],
   ]],
 ];
 
-// A short square-wave "block" click, generated on the spot so nothing is downloaded.
-function useClickSounds(enabled: boolean, volume: number) {
+function useClickSounds(enabled: boolean, volume: number, kind: string) {
   const audio = useRef<AudioContext | null>(null);
+  const play = useCallback((which: string) => {
+    if (!volume) return;
+    const context = (audio.current ??= new AudioContext());
+    void context.resume();
+    playSound(context, which, volume);
+  }, [volume]);
   useEffect(() => {
     document.querySelectorAll<HTMLMediaElement>("audio,video").forEach((m) => { m.volume = volume; });
     const onPlay = (event: Event) => { (event.target as HTMLMediaElement).volume = volume; };
     const onClick = (event: MouseEvent) => {
       const target = (event.target as Element).closest("button,a,summary,[role=button]");
-      if (!enabled || !volume || !target) return;
-      const context = (audio.current ??= new AudioContext());
-      void context.resume();
-      const now = context.currentTime;
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      // The lever clunks lower than ordinary buttons.
-      const [from, to, length] = target.classList.contains("tm-lamp") ? [210, 70, 0.13] : [520, 180, 0.07];
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(from, now);
-      oscillator.frequency.exponentialRampToValueAtTime(to, now + length);
-      gain.gain.setValueAtTime(0.08 * volume, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + length + 0.02);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(now);
-      oscillator.stop(now + length + 0.03);
+      // Choosing a sound plays that sound instead.
+      if (enabled && target && !target.closest("[data-quiet]")) play(target.classList.contains("tm-lamp") ? "lever" : kind);
     };
     document.addEventListener("play", onPlay, true);
     document.addEventListener("click", onClick, true);
     return () => { document.removeEventListener("play", onPlay, true); document.removeEventListener("click", onClick, true); };
-  }, [enabled, volume]);
+  }, [enabled, volume, kind, play]);
+  return play;
 }
 
 const GEAR = ["....###....", ".##.###.##.", ".#########.", "..##...##..", "###.....###", "###.....###", "###.....###", "..##...##..", ".#########.", ".##.###.##.", "....###...."];
 
 type Test = { nick: string; what: "cursor" | "site" | "both" };
+const STAFF = ["owner", "headadmin", "admin"];
 const TEST_KEY = "trapmasters-look-test";
 
 export default function SiteSettings() {
@@ -104,10 +107,11 @@ export default function SiteSettings() {
   const [note, setNote] = useState("");
   const [cursors, setCursors] = useState<Record<string, string>>({});
   const run = useRef(0);
-  useClickSounds(prefs.sfx === "on", Number(prefs.volume) / 100);
+  const play = useClickSounds(prefs.sfx === "on", Number(prefs.volume) / 100, prefs.click);
 
   const owner = !!roles?.includes("owner");
   const creator = owner || !!roles?.includes("trapcreator");
+  const staff = !!roles?.some((r) => STAFF.includes(r));
 
   // Styles and cursors are downloaded here, and only when something other than
   // the default is chosen.
@@ -135,12 +139,14 @@ export default function SiteSettings() {
       const wantsHead = cursorTest || next.cursor === "head";
       const nick = cursorTest ? trial.nick : skin;
       let image = "";
+      let hot = "";
       if (wantsHead ? nick : next.cursor !== "none") {
         const themes = await loadLooks();
         image = wantsHead ? await themes.headCursor(nick) : themes.cursorImage(next.cursor);
+        hot = wantsHead ? await themes.headCursor(nick, true) : themes.cursorImage(next.cursor, true);
       }
       if (turn !== run.current) return;
-      if (image) { root.style.setProperty("--cursor", `url(${image}) 1 1`); root.dataset.cursor = "on"; } else delete root.dataset.cursor;
+      if (image) { root.style.setProperty("--cursor", `url(${image}) 1 1`); root.style.setProperty("--cursor-hot", `url(${hot}) 1 1`); root.dataset.cursor = "on"; } else delete root.dataset.cursor;
     } catch { if (cursorTest) setNote("Nie udało się pobrać skina dla tego nicku."); }
   }, []);
 
@@ -175,11 +181,14 @@ export default function SiteSettings() {
       if (nick) localStorage.setItem("trapmasters-my-skin", nick); else localStorage.removeItem("trapmasters-my-skin");
       // Creator-only looks go away together with the rank, and a test with the owner account.
       const allowed = mine.some((r) => r === "trapcreator" || r === "owner");
+      const helps = mine.some((r) => STAFF.includes(r));
       if (!mine.includes("owner") && sessionStorage.getItem(TEST_KEY)) { sessionStorage.removeItem(TEST_KEY); setTest(null); trial = null; }
       setPrefs((now) => {
         const next = { ...now };
         if (!allowed && (next.theme.startsWith("tc_") || next.theme === "skin")) next.theme = "red";
         if (!allowed && (next.cursor.startsWith("tc_") || next.cursor === "head")) next.cursor = "none";
+        if (!helps && next.theme.startsWith("ad_")) next.theme = "red";
+        if (!helps && next.cursor.startsWith("ad_")) next.cursor = "none";
         if (next.theme !== now.theme) localStorage.setItem(KEYS.theme, next.theme);
         if (next.cursor !== now.cursor) localStorage.setItem(KEYS.cursor, next.cursor);
         if (next.theme !== now.theme || next.cursor !== now.cursor || nick !== skin) queueMicrotask(() => void paint(next, trial, nick));
@@ -211,6 +220,7 @@ export default function SiteSettings() {
     setPrefs(next);
     localStorage.setItem(KEYS[key], value);
     void paint(next, test, mc);
+    if (key === "click") play(value);
     // Other components listen for these.
     if (key === "language") window.dispatchEvent(new CustomEvent("trapmasters-language-change", { detail: value }));
     if (key === "sound") window.dispatchEvent(new CustomEvent("trapmasters-music-change", { detail: value === "true" }));
@@ -240,7 +250,7 @@ export default function SiteSettings() {
     const second = theme.second === undefined ? "#0a0506" : `hsl(${theme.second} 70% 40%)`;
     return (
       <button key={key} type="button" className="tm-chip flex items-center gap-2" aria-pressed={prefs.theme === key} onClick={() => change("theme", key)}>
-        <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: `linear-gradient(135deg, ${color} 55%, ${second} 55%)` }} /><span>{theme.name}</span>
+        <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: `linear-gradient(135deg, ${color} 55%, ${second} 55%)` }} /><span className="text-left"><span className="block">{theme.name}</span>{(theme.creator || theme.staff) && <span className="block text-[10px] opacity-70">{theme.creator ? "Tylko dla Trap Creators" : "Tylko dla administracji"}</span>}</span>
       </button>
     );
   };
@@ -254,18 +264,18 @@ export default function SiteSettings() {
   );
 
   const all = looks ? Object.entries(looks.THEMES) : [];
-  const tabs = owner ? [...TABS.map(([name]) => name), "Test (Owner)"] : TABS.map(([name]) => name);
+  const tabs = owner ? [...TABS.map(([name]) => name), "Test (Owner)", "Start strony"] : TABS.map(([name]) => name);
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100]">
+    <div className="tm-corner fixed bottom-5 right-5 z-[100]">
       {open && (
-        <div className="tm-panel mb-3 max-h-[75vh] w-[26rem] max-w-[90vw] overflow-y-auto p-5 text-white">
+        <div className="tm-panel tm-sheet mb-3 max-h-[75vh] w-[26rem] max-w-[90vw] overflow-y-auto p-5 text-white">
           <h2 className="mb-3 text-lg font-bold">Ustawienia</h2>
           <div className="mb-4 flex flex-wrap gap-2 border-b border-white/10 pb-3">
             {tabs.map((name, i) => <button key={name} type="button" className="tm-chip" aria-pressed={tab === i} onClick={() => setTab(i)}>{name}</button>)}
           </div>
           {TABS[tab]?.[1].map(([key, label, options]) => (
-            <div key={key} className="mb-4">
+            <div key={key} className="mb-4" data-quiet={key === "click" || undefined}>
               <p className="mb-2 text-sm text-white/60">{label}</p>
               <div className="flex flex-wrap gap-2">
                 {options.map(([value, text]) => (
@@ -277,22 +287,30 @@ export default function SiteSettings() {
           {tab === 0 && <>
             {!looks && <p className="text-sm text-white/60">Ładowanie...</p>}
             <p className="mb-2 text-sm text-white/60">Styl strony</p>
-            <div className="mb-4 flex flex-wrap gap-2">{all.filter(([, t]) => !t.creator).map(themeButton)}</div>
-            <p className="mb-2 text-sm text-white/60">Tylko dla Trap Creators</p>
-            {creator ? (
+            <div className="mb-4 flex flex-wrap gap-2">{all.filter(([, t]) => !t.creator && !t.staff).map(themeButton)}</div>
+            {/* Nobody hears about looks they cannot have. */}
+            {creator && <>
+              <p className="mb-2 text-sm text-white/60">Style Trap Creators</p>
               <div className="mb-4 flex flex-wrap gap-2">
                 {all.filter(([, t]) => t.creator).map(themeButton)}
-                <button type="button" className="tm-chip" disabled={!mc} aria-pressed={prefs.theme === "skin"} onClick={() => change("theme", "skin")}>Kolory mojego skina</button>
+                <button type="button" className="tm-chip flex items-center gap-2" disabled={!mc} aria-pressed={prefs.theme === "skin"} onClick={() => change("theme", "skin")}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {mc && <img src={`https://mc-heads.net/avatar/${mc}/24`} alt="" className="h-6 w-6 [image-rendering:pixelated]" />}
+                  <span className="text-left"><span className="block">Kolory mojego skina</span><span className="block text-[10px] opacity-70">Tylko dla Trap Creators</span></span>
+                </button>
                 {!mc && <p className="text-xs text-white/60">Ustaw nick Minecraft na swojej karcie w zakładce Trap Creators.</p>}
               </div>
-            ) : <p className="mb-4 text-xs text-white/60">6 stylów i styl z kolorów skina czekają na Trap Creators.</p>}
+            </>}
+            {staff && <>
+              <p className="mb-2 text-sm text-white/60">Style administracji</p>
+              <div className="mb-4 flex flex-wrap gap-2">{all.filter(([, t]) => t.staff).map(themeButton)}</div>
+            </>}
           </>}
           {tab === 3 && (
             <div className="mb-4 grid gap-2">
               <p className="text-sm text-white/60">Kursor działa tylko na tej stronie.</p>
               {cursorCard("none", "Zwykły kursor", "Dla każdego")}
-              {looks?.CURSORS.filter(([, , only]) => !only).map(([key, name]) => cursorCard(key, name, "Dla każdego"))}
-              {looks?.CURSORS.filter(([, , only]) => only).map(([key, name]) => cursorCard(key, name, "Tylko dla Trap Creators", !creator))}
+              {looks?.CURSORS.filter(([, , rank]) => !rank || (rank === "creator" ? creator : staff)).map(([key, name, rank]) => cursorCard(key, name, rank === "creator" ? "Tylko dla Trap Creators" : rank ? "Tylko dla administracji" : "Dla każdego"))}
               {creator && cursorCard("head", "Główka mojego skina", mc ? <><span>Tylko dla:</span> <span data-noedit>{mc}</span></> : "Ustaw nick Minecraft na swojej karcie w zakładce Trap Creators.", !mc)}
             </div>
           )}
@@ -312,6 +330,7 @@ export default function SiteSettings() {
               {note && <p role="alert" className="text-sm">{note}</p>}
             </form>
           )}
+          {tab === 6 && owner && <LaunchControl />}
           <div className="border-t border-white/10 pt-3 text-sm">
             {email && <p data-noedit className="mb-2 break-all text-white/60">{email}</p>}
             <a href={email ? "/account" : "/login"} className="tm-btn block text-center">{email ? "Personalizuj konto" : "Zaloguj się"}</a>

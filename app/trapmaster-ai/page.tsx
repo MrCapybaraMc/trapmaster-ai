@@ -5,12 +5,11 @@ import Logo from "@/components/Logo";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { SkinViewer, IdleAnimation } from "skinview3d";
 import BgVideo from "@/components/BgVideo";
 import { createClient } from "@/lib/supabase/client";
 import { WHERE } from "@/lib/traps";
+import { METAL_TILE, chestplate, type Metal } from "@/lib/armorArt";
 
-// The 3D engine is downloaded only for the second screen.
 const TargetScene = dynamic(() => import("@/components/TargetScene"), { ssr: false });
 
 const DEFAULT_SKIN = "/skins/zenek.png";
@@ -73,57 +72,7 @@ const choiceFonts = {
   feather: "Georgia, serif",
 };
 
-function PlayerViewer({
-  skinUrl,
-  onSkinClick,
-}: {
-  skinUrl: string;
-  onSkinClick: () => void;
-}) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const viewerRef = useRef<SkinViewer | null>(null);
-
-  useEffect(() => {
-    if (!canvasRef.current) return;
-
-    const viewer = new SkinViewer({
-      canvas: canvasRef.current,
-      width: 360,
-      height: 390,
-    });
-
-    viewerRef.current = viewer;
-    viewer.animation = new IdleAnimation();
-    viewer.controls.enableRotate = true;
-    viewer.controls.enableZoom = false;
-    viewer.controls.enablePan = false;
-    viewer.controls.autoRotate = true;
-    viewer.controls.autoRotateSpeed = 2;
-    viewer.camera.position.set(25, 15, 40);
-
-    return () => {
-      viewer.dispose();
-      viewerRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!viewerRef.current || !skinUrl) return;
-
-    viewerRef.current.loadSkin(skinUrl).catch((error) => {
-      console.error("Nie udało się załadować skina:", error);
-    });
-  }, [skinUrl]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      onClick={onSkinClick}
-      className="h-[390px] w-full max-w-[360px] cursor-pointer"
-      title="Kliknij trzy razy szybko"
-    />
-  );
-}
+const metalOf = (option: string): Metal => (option === armorOptions[2] ? "netherite" : option === armorOptions[1] ? "plain" : "diamond");
 
 export default function TrapmasterAIPage() {
   const router = useRouter();
@@ -476,7 +425,7 @@ export default function TrapmasterAIPage() {
             </div>
             <aside className="h-fit rounded-3xl border border-purple-400/25 bg-panel/80 p-5 backdrop-blur-md lg:sticky lg:top-6">
               <h2 data-noedit className="mb-3 text-center text-2xl font-bold">{nickname}</h2>
-              <TargetScene skin={skinUrl} armor={armor === armorOptions[2] ? "netherite" : armor === armorOptions[1] ? "plain" : "diamond"}
+              <TargetScene skin={skinUrl} armor={metalOf(armor)}
                 totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={puller} {...where} />
               <p className="mt-3 text-center text-xs text-white/60">Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.</p>
               {puller && <p className="mt-2 text-center text-xs text-white/60">Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.</p>}
@@ -503,11 +452,14 @@ export default function TrapmasterAIPage() {
                     <button
                       key={option}
                       onClick={() => selectArmor(option)}
-                      style={{ fontFamily: armorFonts[option] }}
-                      className={`flex min-h-[76px] items-center justify-between rounded-2xl border p-4 text-left transition duration-300 ${color.border} ${color.background} ${selected ? `${color.glow} scale-[1.02]` : "opacity-85 hover:opacity-100"}`}
+                      style={{ fontFamily: armorFonts[option], "--tile": METAL_TILE[metalOf(option)] } as React.CSSProperties}
+                      data-metal={metalOf(option)}
+                      className={`tm-metal flex min-h-[84px] items-center gap-4 rounded-2xl border p-4 text-left transition duration-300 ${color.border} ${selected ? `${color.glow} scale-[1.02]` : "opacity-85 hover:opacity-100"}`}
                     >
-                      <span className={`pr-3 text-sm font-semibold ${color.text}`}>{armorLabel(option)}</span>
-                      <span className={`h-5 w-5 shrink-0 rounded-full border border-white/30 ${color.dot}`} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={chestplate(metalOf(option))} alt="" className="h-12 w-12 shrink-0 drop-shadow-[0_4px_6px_rgba(0,0,0,.6)] [image-rendering:pixelated]" />
+                      <span className="text-sm font-semibold text-[#fff] [text-shadow:0_2px_4px_#000]">{armorLabel(option)}</span>
+                      <span className={`ml-auto h-5 w-5 shrink-0 rounded-full border-2 border-[#fff]/60 ${selected ? color.dot : "bg-[#000]/40"}`} />
                     </button>
                   );
                 })}
@@ -617,8 +569,8 @@ export default function TrapmasterAIPage() {
               <p className="mt-1 text-xs text-white/60">{isEnglish ? "Drag to rotate the character." : "Przeci\u0105gnij, aby obr\u00F3ci\u0107 posta\u0107."}</p>
             </div>
 
-            <div className={`mt-4 flex justify-center overflow-hidden rounded-2xl border-2 transition-all duration-500 ${selectedColor.border} ${selectedColor.background} ${selectedColor.glow}`}>
-              <PlayerViewer skinUrl={skinUrl} onSkinClick={handleSkinClick} />
+            <div className={`tm-metal mt-4 flex justify-center overflow-hidden rounded-2xl border-2 transition-all duration-500 ${selectedColor.border} ${selectedColor.glow}`} data-metal={metalOf(armor)} style={{ "--tile": METAL_TILE[metalOf(armor)] } as React.CSSProperties}>
+              <TargetScene studio onPick={handleSkinClick} className="h-[340px] cursor-pointer sm:h-[400px]" skin={skinUrl} armor={metalOf(armor)} totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={false} biome="" terrain="" place="" />
             </div>
 
             <p className="mt-3 text-center text-xs text-white/60">

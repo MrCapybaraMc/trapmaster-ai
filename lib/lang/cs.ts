@@ -388,6 +388,67 @@ Klasyczny|Klasický
 Czat z gry|Herní chat
 Książka|Kniha
 Mały|Malý
+Przejścia między stronami|Přechody mezi stránkami
+Zapadnia|Padací dveře
+Przesunięcie|Posunutí
+Zanikanie|Prolnutí
+Bez przejść|Bez přechodů
+Rodzaj ognia|Druh ohně
+Latarnie|Lucerny
+Pnącza|Popínavé rostliny
+Świetliki|Světlušky
+Płatki wiśni|Třešňové květy
+Dźwięk kliknięcia|Zvuk kliknutí
+Klik|Klik
+Drewno|Dřevo
+Pękająca wędka|Praskající prut
+Doświadczenie|Zkušenosti
+Podniesienie przedmiotu|Sebrání předmětu
+Blok dźwiękowy|Hrací blok
+Skrzynia|Truhla
+Kowadło|Kovadlina
+Style Trap Creators|Styly Trap Creators
+Style administracji|Styly administrace
+Tylko dla administracji|Jen pro administraci
+Blok poleceń|Příkazový blok
+Strzała|Šíp
+Wędka|Rybářský prut
+Pochodnia|Pochodeň
+Miecz z netherytu|Netheritový meč
+Korona|Koruna
+Zaklęty miecz|Očarovaný meč
+＋ Dodaj siebie|＋ Přidat sebe
+Edytuj swoją kartę|Upravit svou kartu
+Zwiń|Sbalit
+Pokaż wszystkich|Zobrazit všechny
+Włącz przesuwanie|Zapnout posouvání
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Tvoje hodnost ti umožňuje přidat vlastní kartu. Zadej nick v Minecraftu a skin se načte sám.
+Powiadomienia o opiniach: włączone|Oznámení o recenzích: zapnuto
+Powiadomienia o opiniach: wyłączone|Oznámení o recenzích: vypnuto
+Nowa opinia o Tobie|Nová recenze o tobě
+Nowa opinia o Twoim trapie|Nová recenze tvé pasti
+Nowa opinia o trapie|Nová recenze pasti
+Nowa opinia o stronie|Nová recenze webu
+Nowa opinia o Trap Creatorze|Nová recenze Trap Creatora
+Start strony|Spuštění webu
+Startujemy już niedługo|Brzy spouštíme
+dni|dní
+godz.|hod.
+sek|s
+Administracja ogłosi datę startu.|Administrace oznámí datum spuštění.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|Web se otevře sám, až odpočet dojde na nulu.
+Logowanie dla administracji|Přihlášení administrace
+Strona jest otwarta dla wszystkich.|Web je otevřený pro všechny.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|Web je zavřený. Vstoupí jen administrace a Trap Creators.
+Zaplanowany start:|Plánované spuštění:
+🚀 Uruchom stronę teraz|🚀 Spustit web teď
+Data i godzina startu|Datum a čas spuštění
+Zamknij do tej daty|Zavřít do tohoto data
+Zamknij bez daty|Zavřít bez data
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Zavřít web pro všechny kromě administrace a Trap Creators?
+Start zaplanowany.|Spuštění naplánováno.
+Strona działa dla wszystkich.|Web funguje pro všechny.
+Wybierz datę w przyszłości.|Vyber datum v budoucnosti.
 `;
 
 export const helper = {

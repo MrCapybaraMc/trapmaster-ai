@@ -27,6 +27,8 @@ export default function CreatorsPage() {
   const [rank, setRank] = useState("trapcreator");
   const [found, setFound] = useState<Found[]>([]);
   const [message, setMessage] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [still, setStill] = useState(false);
 
   const load = useCallback(async () => {
     const { data: list } = await db.rpc("tm_creator_directory");
@@ -62,6 +64,12 @@ export default function CreatorsPage() {
   const manager = owner || roles.includes("headadmin");
   const ranks = owner ? RANKS : RANKS.filter(([key]) => key !== "headadmin");
 
+  const listed = creators.some((c) => c.user_id === userId && c.minecraft_username);
+  // Several creators ride slowly from right to left. The row is repeated until it
+  // is wider than the page, then doubled, so the loop has no visible seam.
+  const riding = creators.length > 2 && !still;
+  const lap = riding ? Math.ceil(5 / creators.length) : 1;
+
   async function saveMine(event: FormEvent) {
     event.preventDefault();
     const socials: Record<string, string> = { discord: discord.trim() };
@@ -72,7 +80,7 @@ export default function CreatorsPage() {
     }
     const { error } = await db.rpc("tm_save_my_creator_profile", { p_minecraft_username: mc.trim(), p_bio: bio.trim(), p_socials: socials });
     setMessage(error ? error.message : "Twoja karta została zapisana.");
-    if (!error) await load();
+    if (!error) { setEditing(false); await load(); }
   }
 
   async function search(event: FormEvent) {
@@ -95,60 +103,62 @@ export default function CreatorsPage() {
     }
   }
 
+  const card = (c: Creator, copy: number) => {
+    const body = skinBody(c.minecraft_username);
+    const face = skinHead(c.minecraft_username);
+    const file = skinFile(c.minecraft_username);
+    const key = `${copy}:${c.user_id}`;
+    // Copies only keep the row full while it moves, so keyboards and readers skip them.
+    const tab = copy ? -1 : undefined;
+    return (
+      <article key={key} aria-hidden={copy > 0 || undefined} data-copy={copy > 0 || undefined} className="tm-legend tm-lift text-center">
+        <div className="tm-legend-stage flex h-64 items-end justify-center pt-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {body ? <img src={body} alt="" loading="lazy" className="tm-float h-52" /> : <span className="pb-16 text-7xl">🕸️</span>}
+        </div>
+        <div className="relative p-5">
+          {face && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={face} alt={`Główka skina ${c.minecraft_username}`} className="tm-face mx-auto -mt-14 mb-3 h-20 w-20" />
+          )}
+          <h2 data-noedit className="tm-legend-title break-words text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
+          {c.minecraft_username && <p data-noedit className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
+          <p data-noedit className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>
+          <div className="mt-3 flex justify-center"><ScoreLine score={scores.creators[c.user_id]} /></div>
+          <p className="mt-3 text-sm font-bold text-red-300">Trapów: {counts[c.user_id] ?? 0}</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">
+            {c.socials?.discord && <span data-noedit className="tm-chip">Discord: {c.socials.discord}</span>}
+            {SOCIALS.map((s) => {
+              const url = socialUrl(c.socials?.[s.key], s.hosts);
+              return url && <a key={s.key} tabIndex={tab} className="tm-chip" href={url} target="_blank" rel="noreferrer nofollow">{s.icon} {s.label}</a>;
+            })}
+            {file && <a tabIndex={tab} className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
+          </div>
+          <button type="button" tabIndex={tab} className="tm-ghost mt-4 text-sm" aria-expanded={opened === key} onClick={() => setOpened(opened === key ? "" : key)}>Oceny i opinie</button>
+          {opened === key && <div className="mt-3"><Reviews db={db} kind="creator" target={c.user_id} signedIn={!!userId} staff={roles.some((r) => ["admin", "headadmin", "owner"].includes(r))} own={c.user_id === userId} onChange={() => void refreshScores()} /></div>}
+        </div>
+      </article>
+    );
+  };
+
   return (
-    <main className="min-h-screen px-4 py-8 text-white sm:px-8">
+    <main className="min-h-screen overflow-x-clip px-4 py-8 text-white sm:px-8">
       <div className="mx-auto max-w-6xl">
         <TopBar active="/update-1/creators" />
         <header className="tm-legend tm-legend-hero mb-10 px-6 py-16 text-center">
           <p className="text-sm font-bold tracking-[.4em] text-red-300">✦ TRAPMASTERS ✦</p>
           <h1 className="tm-legend-title mt-3 text-5xl font-black md:text-7xl">TRAP CREATORS</h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/70">Ludzie, którzy budują trapy, które potem łapią wszystkich innych.</p>
+          {canEdit && userId && <button type="button" className="tm-btn relative z-10 mt-6" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? "Zwiń" : listed ? "Edytuj swoją kartę" : "＋ Dodaj siebie"}</button>}
         </header>
 
         {message && <p role="status" className="tm-panel mb-6 p-3">{message}</p>}
 
-        <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {creators.map((c) => {
-            const body = skinBody(c.minecraft_username);
-            const face = skinHead(c.minecraft_username);
-            const file = skinFile(c.minecraft_username);
-            return (
-              <article key={c.id} className="tm-legend tm-lift text-center">
-                <div className="tm-legend-stage flex h-64 items-end justify-center pt-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {body ? <img src={body} alt="" loading="lazy" className="tm-float h-52" /> : <span className="pb-16 text-7xl">🕸️</span>}
-                </div>
-                <div className="relative p-5">
-                  {face && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={face} alt={`Główka skina ${c.minecraft_username}`} className="tm-face mx-auto -mt-14 mb-3 h-20 w-20" />
-                  )}
-                  <h2 data-noedit className="tm-legend-title text-2xl font-black">{c.account_nick ?? c.minecraft_username ?? "TrapCreator"}</h2>
-                  {c.minecraft_username && <p data-noedit className="text-sm text-white/50">MC: {c.minecraft_username}</p>}
-                  <p data-noedit className="mt-3 whitespace-pre-wrap text-sm text-white/80">{c.bio}</p>
-                  <div className="mt-3 flex justify-center"><ScoreLine score={scores.creators[c.user_id]} /></div>
-                  <p className="mt-3 text-sm font-bold text-red-300">Trapów: {counts[c.user_id] ?? 0}</p>
-                  <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">
-                    {c.socials?.discord && <span data-noedit className="tm-chip">Discord: {c.socials.discord}</span>}
-                    {SOCIALS.map((s) => {
-                      const url = socialUrl(c.socials?.[s.key], s.hosts);
-                      return url && <a key={s.key} className="tm-chip" href={url} target="_blank" rel="noreferrer nofollow">{s.icon} {s.label}</a>;
-                    })}
-                    {file && <a className="tm-chip" href={file} target="_blank" rel="noreferrer">⬇ Pobierz skina</a>}
-                  </div>
-                  <button type="button" className="tm-ghost mt-4 text-sm" aria-expanded={opened === c.user_id} onClick={() => setOpened(opened === c.user_id ? "" : c.user_id)}>Oceny i opinie</button>
-                  {opened === c.user_id && <div className="mt-3"><Reviews db={db} kind="creator" target={c.user_id} signedIn={!!userId} staff={roles.some((r) => ["admin", "headadmin", "owner"].includes(r))} own={c.user_id === userId} onChange={() => void refreshScores()} /></div>}
-                </div>
-              </article>
-            );
-          })}
-          {!creators.length && <p className="tm-panel p-8 text-center text-white/60 sm:col-span-2 lg:col-span-3">Jeszcze nikogo tu nie ma.</p>}
-        </section>
-
-        {canEdit && userId && (
-          <form onSubmit={saveMine} className="tm-panel mt-10 grid gap-3 p-6 md:grid-cols-2">
+        {canEdit && userId && editing && (
+          <form onSubmit={saveMine} className="tm-panel mb-10 grid gap-3 p-6 md:grid-cols-2">
             <h2 className="text-2xl font-black md:col-span-2">{creators.some((c) => c.user_id === userId) ? "Twoja karta" : "Dodaj siebie"}</h2>
-            <input className="tm-input" maxLength={16} placeholder="Nick Minecraft" value={mc} onChange={(e) => setMc(e.target.value)} />
+            <p className="text-sm text-white/70 md:col-span-2">Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.</p>
+            <input className="tm-input" required minLength={3} maxLength={16} pattern="[A-Za-z0-9_]+" placeholder="Nick Minecraft" value={mc} onChange={(e) => setMc(e.target.value)} />
             <input className="tm-input" maxLength={60} placeholder="Discord" value={discord} onChange={(e) => setDiscord(e.target.value)} />
             {SOCIALS.map((s) => (
               <input key={s.key} className="tm-input" type="url" pattern="https://.*" maxLength={200} placeholder={`${s.icon} ${s.label} (https://…)`}
@@ -157,6 +167,20 @@ export default function CreatorsPage() {
             <textarea className="tm-input md:col-span-2" rows={4} maxLength={500} placeholder="Kilka słów o sobie" value={bio} onChange={(e) => setBio(e.target.value)} />
             <button className="tm-btn justify-self-start">Zapisz</button>
           </form>
+        )}
+
+        {creators.length > 2 && <div className="mb-3 flex justify-end"><button type="button" className="tm-chip" onClick={() => { setStill(!still); setOpened(""); }}>{still ? "Włącz przesuwanie" : "Pokaż wszystkich"}</button></div>}
+        {riding ? (
+          <section className="tm-ride" data-paused={!!opened || undefined}>
+            <div className="tm-ride-track" style={{ animationDuration: `${creators.length * lap * 9}s` }}>
+              {Array.from({ length: lap * 2 }, (_, copy) => creators.map((c) => card(c, copy)))}
+            </div>
+          </section>
+        ) : (
+          <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {creators.map((c) => card(c, 0))}
+            {!creators.length && <p className="tm-panel p-8 text-center text-white/60 sm:col-span-2 lg:col-span-3">Jeszcze nikogo tu nie ma.</p>}
+          </section>
         )}
 
         {manager && (

@@ -1,21 +1,34 @@
-// The TrapMasters sign: a redstone T between dripstone jaws. The same drawing is
-// the tab icon in app/icon.svg.
-type Rect = [number, number, number, number, string];
+// The TrapMasters sign: a steel trap about to close on a redstone T.
+// app/icon.svg is the same drawing with fixed colours.
+const R = 27;
+const point = (angle: number, radius: number) => {
+  const a = (angle * Math.PI) / 180;
+  return `${(32 + Math.cos(a) * radius).toFixed(2)} ${(32 + Math.sin(a) * radius).toFixed(2)}`;
+};
 
-const teeth = (down: boolean): Rect[] => [3, 7, 11, 15, 19].flatMap((x, i) => {
-  const tall = [5, 3, 2, 3, 5][i];
-  const at = (from: number, h: number) => (down ? from : 24 - from - h);
-  return [[x - 1, at(3, 2), 4, 2, "#8a6a55"], [x, at(5, tall - 1), 2, tall - 1, "#b08d74"], [x, at(5, tall - 1), 1, tall - 1, "#d6b79e"], [x, at(4 + tall, 1), 1, 1, "#d6b79e"]] as Rect[];
-});
-export const LOGO: Rect[] = [
-  [1, 0, 22, 24, "#5e5e67"], [0, 1, 24, 22, "#5e5e67"], [1, 0, 22, 1, "#a9a9b3"], [0, 1, 1, 22, "#8d8d97"], [1, 23, 22, 1, "#35353c"], [23, 1, 1, 22, "#43434b"],
-  [2, 2, 20, 20, "#160809"], [2, 2, 20, 1, "#2a0f10"],
-  ...teeth(true), ...teeth(false),
-  [6, 7, 12, 4, "#7d1a10"], [10, 8, 4, 10, "#7d1a10"],
-  [6, 7, 12, 3, "#ff3b26"], [10, 9, 4, 8, "#ff3b26"], [6, 7, 12, 1, "#ff9a80"], [10, 10, 1, 7, "#ff7a5c"],
-  [1, 1, 1, 1, "#d8d8e0"], [22, 1, 1, 1, "#d8d8e0"], [1, 22, 1, 1, "#d8d8e0"], [22, 22, 1, 1, "#d8d8e0"],
-];
+// One jaw: a thick bow, then its teeth on the way back along the inner edge.
+const LONG = [7, 10, 9, 6, 9, 10, 7];
+export const JAW = `M${point(188, R)} A${R} ${R} 0 0 1 ${point(352, R)} L${point(352, R - 5)} ${LONG.map((long, i) => {
+  const middle = 337 - i * (134 / 6);
+  return `L${point(middle + 8, R - 5)} L${point(middle, R - 5 - long)} L${point(middle - 8, R - 5)}`;
+}).join(" ")} L${point(188, R - 5)} Z`;
+export const LETTER = "M21 23h22v7h-7v16h-8V30h-7z";
 
-export default function Logo({ className = "h-9 w-9" }: { className?: string }) {
-  return <svg viewBox="0 0 24 24" className={`tm-pixel inline-block shrink-0 align-middle ${className}`} aria-hidden="true">{LOGO.map(([x, y, w, h, fill], i) => <rect key={i} x={x} y={y} width={w} height={h} fill={fill} />)}</svg>;
+export default function Logo({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={`tm-logo inline-block shrink-0 align-middle ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id="tm-steel" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="30"><stop offset="0" stopColor="#ffffff" /><stop offset=".45" stopColor="#b4b7c4" /><stop offset="1" stopColor="#626674" /></linearGradient>
+        <linearGradient id="tm-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff9a80" /><stop offset=".3" stopColor="#ff3b26" /><stop offset="1" stopColor="#a81408" /></linearGradient>
+        <radialGradient id="tm-pit"><stop offset="0" stopColor="#7d1a10" /><stop offset="1" stopColor="#120607" /></radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill="#120607" />
+      <circle cx="32" cy="32" r="24" fill="url(#tm-pit)" />
+      <g className="tm-jaw-top"><path d={JAW} fill="url(#tm-steel)" stroke="#1d1e25" strokeLinejoin="round" /></g>
+      <g className="tm-jaw-bottom"><path d={JAW} transform="rotate(180 32 32)" fill="url(#tm-steel)" stroke="#1d1e25" strokeLinejoin="round" /></g>
+      {[5, 59].map((x) => <g key={x}><circle cx={x} cy="32" r="4.4" fill="#41434e" stroke="#1d1e25" /><circle cx={x - 0.8} cy="31" r="1.6" fill="#e6e7ee" /></g>)}
+      <path d={LETTER} fill="url(#tm-red)" stroke="#120607" strokeWidth="3.5" paintOrder="stroke" strokeLinejoin="round" />
+      <path d="M22 24h20v1.5H22z" fill="#fff" opacity=".6" />
+    </svg>
+  );
 }

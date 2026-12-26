@@ -388,6 +388,67 @@ Klasyczny|Klassiek
 Czat z gry|Spelchat
 Książka|Boek
 Mały|Klein
+Przejścia między stronami|Paginaovergangen
+Zapadnia|Valluik
+Przesunięcie|Schuiven
+Zanikanie|Vervagen
+Bez przejść|Geen overgangen
+Rodzaj ognia|Soort vuur
+Latarnie|Lantaarns
+Pnącza|Klimplanten
+Świetliki|Vuurvliegjes
+Płatki wiśni|Kersenbloesem
+Dźwięk kliknięcia|Klikgeluid
+Klik|Klik
+Drewno|Hout
+Pękająca wędka|Brekende hengel
+Doświadczenie|Ervaring
+Podniesienie przedmiotu|Voorwerp oprapen
+Blok dźwiękowy|Nootblok
+Skrzynia|Kist
+Kowadło|Aambeeld
+Style Trap Creators|Stijlen van Trap Creators
+Style administracji|Stijlen van het team
+Tylko dla administracji|Alleen voor het team
+Blok poleceń|Opdrachtblok
+Strzała|Pijl
+Wędka|Hengel
+Pochodnia|Fakkel
+Miecz z netherytu|Netherieten zwaard
+Korona|Kroon
+Zaklęty miecz|Betoverd zwaard
+＋ Dodaj siebie|＋ Jezelf toevoegen
+Edytuj swoją kartę|Je kaart bewerken
+Zwiń|Inklappen
+Pokaż wszystkich|Iedereen tonen
+Włącz przesuwanie|Bewegende rij aanzetten
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Met je rang kun je je eigen kaart toevoegen. Vul je Minecraft-naam in en de skin wordt vanzelf geladen.
+Powiadomienia o opiniach: włączone|Meldingen over reviews: aan
+Powiadomienia o opiniach: wyłączone|Meldingen over reviews: uit
+Nowa opinia o Tobie|Nieuwe review over jou
+Nowa opinia o Twoim trapie|Nieuwe review van je val
+Nowa opinia o trapie|Nieuwe review van een val
+Nowa opinia o stronie|Nieuwe review van de site
+Nowa opinia o Trap Creatorze|Nieuwe review van een Trap Creator
+Start strony|Lancering van de site
+Startujemy już niedługo|We gaan binnenkort open
+dni|dagen
+godz.|uur
+sek|sec
+Administracja ogłosi datę startu.|Het team maakt de openingsdatum bekend.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|De site gaat vanzelf open als de teller op nul staat.
+Logowanie dla administracji|Inloggen voor het team
+Strona jest otwarta dla wszystkich.|De site is open voor iedereen.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|De site is gesloten. Alleen team en Trap Creators kunnen erin.
+Zaplanowany start:|Geplande opening:
+🚀 Uruchom stronę teraz|🚀 Site nu openen
+Data i godzina startu|Datum en tijd van opening
+Zamknij do tej daty|Sluiten tot deze datum
+Zamknij bez daty|Sluiten zonder datum
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Site sluiten voor iedereen behalve team en Trap Creators?
+Start zaplanowany.|Opening gepland.
+Strona działa dla wszystkich.|De site werkt voor iedereen.
+Wybierz datę w przyszłości.|Kies een datum in de toekomst.
 `;
 
 export const helper = {

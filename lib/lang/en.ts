@@ -684,4 +684,65 @@ Książka|Book
 Mały|Small
 Nick widzą wszyscy, więc nie wpisuj w nim adresu e-mail.|Everybody sees your nick, so do not use an e-mail address.
 ✏️ Edytuj|✏️ Edit
+Przejścia między stronami|Page transitions
+Zapadnia|Trapdoor
+Przesunięcie|Slide
+Zanikanie|Fade
+Bez przejść|No transitions
+Rodzaj ognia|Kind of fire
+Latarnie|Lanterns
+Pnącza|Vines
+Świetliki|Fireflies
+Płatki wiśni|Cherry petals
+Dźwięk kliknięcia|Click sound
+Klik|Click
+Drewno|Wood
+Pękająca wędka|Breaking fishing rod
+Doświadczenie|Experience
+Podniesienie przedmiotu|Item pickup
+Blok dźwiękowy|Note block
+Skrzynia|Chest
+Kowadło|Anvil
+Style Trap Creators|Trap Creators styles
+Style administracji|Staff styles
+Tylko dla administracji|Staff only
+Blok poleceń|Command block
+Strzała|Arrow
+Wędka|Fishing rod
+Pochodnia|Torch
+Miecz z netherytu|Netherite sword
+Korona|Crown
+Zaklęty miecz|Enchanted sword
+＋ Dodaj siebie|＋ Add yourself
+Edytuj swoją kartę|Edit your card
+Zwiń|Collapse
+Pokaż wszystkich|Show everyone
+Włącz przesuwanie|Turn on the moving row
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|Your rank lets you add your own card. Enter your Minecraft name and the skin is loaded automatically.
+Powiadomienia o opiniach: włączone|Review notifications: on
+Powiadomienia o opiniach: wyłączone|Review notifications: off
+Nowa opinia o Tobie|New review about you
+Nowa opinia o Twoim trapie|New review of your trap
+Nowa opinia o trapie|New review of a trap
+Nowa opinia o stronie|New review of the website
+Nowa opinia o Trap Creatorze|New review of a Trap Creator
+Start strony|Site launch
+Startujemy już niedługo|We are launching soon
+dni|days
+godz.|hours
+sek|sec
+Administracja ogłosi datę startu.|The team will announce the launch date.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|The site opens by itself when the timer reaches zero.
+Logowanie dla administracji|Staff login
+Strona jest otwarta dla wszystkich.|The site is open to everybody.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|The site is closed. Only staff and Trap Creators can enter.
+Zaplanowany start:|Planned launch:
+🚀 Uruchom stronę teraz|🚀 Launch the site now
+Data i godzina startu|Launch date and time
+Zamknij do tej daty|Close until this date
+Zamknij bez daty|Close without a date
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Close the site for everybody except staff and Trap Creators?
+Start zaplanowany.|Launch planned.
+Strona działa dla wszystkich.|The site works for everybody.
+Wybierz datę w przyszłości.|Choose a date in the future.
 `;

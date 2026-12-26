@@ -388,6 +388,67 @@ Klasyczny|Clássico
 Czat z gry|Chat do jogo
 Książka|Livro
 Mały|Pequeno
+Przejścia między stronami|Transições entre páginas
+Zapadnia|Alçapão
+Przesunięcie|Deslizar
+Zanikanie|Esbater
+Bez przejść|Sem transições
+Rodzaj ognia|Tipo de fogo
+Latarnie|Lanternas
+Pnącza|Trepadeiras
+Świetliki|Pirilampos
+Płatki wiśni|Pétalas de cerejeira
+Dźwięk kliknięcia|Som do clique
+Klik|Clique
+Drewno|Madeira
+Pękająca wędka|Cana de pesca a partir
+Doświadczenie|Experiência
+Podniesienie przedmiotu|Apanhar item
+Blok dźwiękowy|Bloco musical
+Skrzynia|Baú
+Kowadło|Bigorna
+Style Trap Creators|Estilos Trap Creators
+Style administracji|Estilos da equipa
+Tylko dla administracji|Só para a equipa
+Blok poleceń|Bloco de comandos
+Strzała|Flecha
+Wędka|Cana de pesca
+Pochodnia|Tocha
+Miecz z netherytu|Espada de netherite
+Korona|Coroa
+Zaklęty miecz|Espada encantada
+＋ Dodaj siebie|＋ Adiciona-te
+Edytuj swoją kartę|Editar o teu cartão
+Zwiń|Recolher
+Pokaż wszystkich|Mostrar todos
+Włącz przesuwanie|Ativar o movimento
+Twoja ranga pozwala dodać własną kartę. Wpisz nick Minecraft, a skin pobierze się automatycznie.|O teu cargo permite adicionar o teu cartão. Escreve o nome de Minecraft e a skin é carregada automaticamente.
+Powiadomienia o opiniach: włączone|Notificações de opiniões: ligadas
+Powiadomienia o opiniach: wyłączone|Notificações de opiniões: desligadas
+Nowa opinia o Tobie|Nova opinião sobre ti
+Nowa opinia o Twoim trapie|Nova opinião da tua armadilha
+Nowa opinia o trapie|Nova opinião de uma armadilha
+Nowa opinia o stronie|Nova opinião do site
+Nowa opinia o Trap Creatorze|Nova opinião de um Trap Creator
+Start strony|Lançamento do site
+Startujemy już niedługo|Abrimos em breve
+dni|dias
+godz.|horas
+sek|s
+Administracja ogłosi datę startu.|A equipa vai anunciar a data de abertura.
+Strona otworzy się sama, gdy licznik dojdzie do zera.|O site abre sozinho quando o contador chegar a zero.
+Logowanie dla administracji|Entrada da equipa
+Strona jest otwarta dla wszystkich.|O site está aberto a todos.
+Strona jest zamknięta. Wchodzi tylko administracja i Trap Creators.|O site está fechado. Só entram a equipa e os Trap Creators.
+Zaplanowany start:|Abertura prevista:
+🚀 Uruchom stronę teraz|🚀 Abrir o site agora
+Data i godzina startu|Data e hora de abertura
+Zamknij do tej daty|Fechar até esta data
+Zamknij bez daty|Fechar sem data
+Zamknąć stronę dla wszystkich poza administracją i Trap Creators?|Fechar o site a todos exceto a equipa e os Trap Creators?
+Start zaplanowany.|Abertura agendada.
+Strona działa dla wszystkich.|O site funciona para todos.
+Wybierz datę w przyszłości.|Escolhe uma data futura.
 `;
 
 export const helper = {

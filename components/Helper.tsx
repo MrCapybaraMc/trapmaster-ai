@@ -5,7 +5,7 @@ import { createClient } from "../lib/supabase/client";
 import { say, type HelperKey, type Lang } from "../lib/helperTexts";
 import { BUILTIN_SCHEMATICS } from "../lib/schematics";
 import { dictionary } from "../lib/translations";
-import BotFace, { BOTS, type Mood } from "./BotFace";
+import BotFace, { BOTS, botAllowed, type Mood } from "./BotFace";
 import Logo from "./Logo";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
@@ -86,18 +86,20 @@ export default function Helper() {
   const [busy, setBusy] = useState(false);
   const [look, setLook] = useState<Look>(PLAIN);
   const [editing, setEditing] = useState(false);
-  const [creator, setCreator] = useState(false);
+  const [rank, setRank] = useState({ creator: false, staff: false });
+  const { creator, staff } = rank;
   const [skin, setSkin] = useState("");
   const traps = useRef<Trap[]>([]);
   const end = useRef<HTMLDivElement>(null);
 
-  // Names and the special characters belong to Trap Creators, so the rank is
-  // checked here and the look falls back to the robot without it.
+  // Names and the special characters belong to Trap Creators, three of them also
+  // to the staff, so the rank is checked here and the look falls back to the robot without it.
   const who = useCallback(async (id: string | undefined) => {
-    if (!id) { setCreator(false); return; }
+    if (!id) { setRank({ creator: false, staff: false }); return; }
     const { data } = await db.from("user_roles").select("role").eq("user_id", id);
-    const allowed = (data ?? []).some((row: { role: string }) => row.role === "trapcreator" || row.role === "owner");
-    setCreator(allowed);
+    const roles = (data ?? []).map((row: { role: string }) => row.role);
+    const allowed = roles.some((r) => r === "trapcreator" || r === "owner");
+    setRank({ creator: allowed, staff: roles.some((r) => ["owner", "headadmin", "admin"].includes(r)) });
     if (!allowed) return;
     const { data: card } = await db.from("creator_profiles").select("minecraft_username").eq("user_id", id).maybeSingle();
     setSkin(card?.minecraft_username ?? "");
@@ -237,18 +239,17 @@ export default function Helper() {
   }
 
   const tr = (text: string) => dictionary(lang).get(text) ?? text;
-  const special = look.bot === "mine" || !!BOTS[look.bot]?.creator;
-  const bot = (special && !creator) || !(look.bot === "mine" ? skin : BOTS[look.bot]) ? "robot" : look.bot;
+  const bot = botAllowed(look.bot, rank, skin) ? look.bot : "robot";
   const name = (creator && look.name.trim()) || say(lang, "title");
-  const face = (key: string, label: string, locked = false) => (
-    <button key={key} type="button" disabled={locked} aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px] disabled:opacity-45" onClick={() => restyle({ bot: key })}>
+  const face = (key: string, label: string) => (
+    <button key={key} type="button" aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px]" onClick={() => restyle({ bot: key })}>
       <BotFace bot={key} skin={skin} className="h-11 w-11" />{tr(label)}
     </button>
   );
   const chips = (key: "style" | "size", options: string[][]) => <div className="flex flex-wrap gap-1">{options.map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look[key] === value} onClick={() => restyle({ [key]: value })}>{tr(label)}</button>)}</div>;
 
   return (
-    <div data-noedit className="fixed bottom-5 left-5 z-[101] text-sm text-white">
+    <div data-noedit className="tm-corner fixed bottom-5 left-5 z-[101] text-sm text-white">
       {open && (
         <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={look.style} data-size={look.size} style={look.color ? { "--chat": look.color } as React.CSSProperties : undefined} aria-label={name}>
           <Logo className="tm-chat-logo h-24 w-24" />
@@ -260,8 +261,8 @@ export default function Helper() {
             <div className="grid flex-1 content-start gap-2 overflow-y-auto pr-1">
               <p>{tr("Postać")}</p>
               <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator).map(([key, b]) => face(key, b.name))}</div>
-              <p>{tr("Tylko dla Trap Creators")}</p>
-              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name, !creator))}{face("mine", "Mój skin", !creator || !skin)}</div>
+              {creator && <><p>{tr("Tylko dla Trap Creators")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name))}{skin && face("mine", "Mój skin")}</div></>}
+              {staff && !creator && <><p>{tr("Tylko dla administracji")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.staff).map(([key, b]) => face(key, b.name))}</div></>}
               {creator && <label className="grid gap-1">{tr("Nazwa bota (widzisz ją tylko Ty)")}<input className="tm-input" maxLength={20} value={look.name} placeholder="Zapadek" onChange={(e) => restyle({ name: e.target.value })} /></label>}
               <p>{tr("Styl czatu")}</p>{chips("style", STYLES)}
               <p>{tr("Rozmiar czatu")}</p>{chips("size", SIZES)}

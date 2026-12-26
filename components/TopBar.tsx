@@ -22,6 +22,8 @@ export default function TopBar({ active }: { active: string }) {
   const [supabase] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
   const [notices, setNotices] = useState<Notice[]>([]);
   const [creator, setCreator] = useState(false);
+  // null: this account has no such switch
+  const [alerts, setAlerts] = useState<boolean | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [open, setOpen] = useState(false);
   const known = useRef<Set<string> | null>(null);
@@ -47,12 +49,22 @@ export default function TopBar({ active }: { active: string }) {
       if (!userId || stopped) return;
       setSignedIn(true);
       const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
-      setCreator((roles ?? []).some((row: { role: string }) => ["trapcreator", "owner"].includes(row.role)));
+      const mine = (roles ?? []).map((row: { role: string }) => row.role);
+      setCreator(mine.some((role) => ["trapcreator", "owner"].includes(role)));
+      if (mine.some((role) => ["trapcreator", "admin", "headadmin", "owner"].includes(role))) {
+        const { data: on, error } = await supabase.rpc("tm_review_alerts");
+        if (!stopped && !error) setAlerts(on === true);
+      }
       void poll();
     });
     const timer = window.setInterval(() => { if (userId) void poll(); }, 10000);
     return () => { stopped = true; window.clearInterval(timer); };
   }, [supabase]);
+
+  async function switchAlerts() {
+    const { data, error } = await supabase.rpc("tm_review_alerts", { p_on: !alerts });
+    if (!error) setAlerts(data === true);
+  }
 
   async function markAllRead() {
     const ids = notices.filter((item) => !item.read_at).map((item) => item.id);
@@ -68,7 +80,7 @@ export default function TopBar({ active }: { active: string }) {
   return (
     <header className="tm-panel relative z-50 mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
       <Link href="/" className="flex items-center gap-2 text-xl font-black"><Logo /><span>TRAP<span className="text-red-500">MASTERS</span></span></Link>
-      <nav className="flex flex-wrap items-center gap-2 text-sm">
+      <nav className="tm-nav flex flex-wrap items-center gap-2 text-sm">
         {links.map(([href, label]) => (
           <Link key={href} href={href} className="tm-chip" aria-pressed={active === href}>{label}</Link>
         ))}
@@ -82,9 +94,10 @@ export default function TopBar({ active }: { active: string }) {
       </nav>
       {open && (
         <div className="tm-panel absolute right-2 top-full mt-2 max-h-96 w-80 max-w-[90vw] overflow-y-auto p-4 text-sm">
-          <div className="mb-3 flex gap-2">
+          <div className="mb-3 flex flex-wrap gap-2">
             <button type="button" className="tm-chip" onClick={() => void markAllRead()}>Oznacz przeczytane</button>
-            <button type="button" className="tm-chip" onClick={() => void Notification?.requestPermission()}>Włącz dymki</button>
+            <button type="button" className="tm-chip" onClick={() => { if ("Notification" in window) void Notification.requestPermission(); }}>Włącz dymki</button>
+            {alerts !== null && <button type="button" className="tm-chip" aria-pressed={alerts} onClick={() => void switchAlerts()}>{alerts ? "Powiadomienia o opiniach: włączone" : "Powiadomienia o opiniach: wyłączone"}</button>}
           </div>
           {notices.map((item) => (
             <Link key={item.id} href={item.href?.startsWith("/") && !item.href.startsWith("//") ? item.href : "/update-1/community"} className={`mb-2 block rounded-lg p-3 ${item.read_at ? "bg-white/5" : "bg-red-600/30"}`}>

@@ -12,6 +12,8 @@ export function pixelCanvas(w: number, h: number, paint: Paint) {
   const texture = new THREE.CanvasTexture(canvas);
   texture.magFilter = texture.minFilter = THREE.NearestFilter;
   texture.generateMipmaps = false;
+  // Blocks far away would flicker without smaller copies of the picture.
+  if (w === 16 && h === 16) { texture.minFilter = THREE.NearestMipmapLinearFilter; texture.generateMipmaps = true; texture.anisotropy = 4; }
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
@@ -22,9 +24,10 @@ const hash = (x: number, y: number, seed: number) => {
 };
 const dot = (c: CanvasRenderingContext2D, x: number, y: number, color: string, w = 1, h = 1) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
 
-// Every pixel gets one of the colours; repeated colours are more common.
+// Every pixel gets one of the colours. Neighbours lean the same way, so the
+// result has soft clumps instead of plain noise; the middle colours are common.
 const speckle = (colors: string[], seed: number): Paint => (c, w, h) => {
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) dot(c, x, y, colors[Math.floor(hash(x, y, seed) * colors.length)]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) dot(c, x, y, colors[Math.floor((hash(x, y, seed) * 0.62 + hash(x >> 1, y >> 1, seed + 40) * 0.38) * colors.length)]);
 };
 // Short sideways strokes, like stone.
 const strokes = (colors: string[], seed: number, longest: number): Paint => (c, w, h) => {
@@ -41,8 +44,8 @@ const tinted = (paint: Paint, tint: string): Paint => (c, w, h) => {
   c.globalCompositeOperation = "source-over";
 };
 
-const GREYS = ["#ffffff", "#e8e8e8", "#d2d2d2", "#d2d2d2", "#bcbcbc", "#a4a4a4"];
-const DIRT = ["#866043", "#866043", "#79553a", "#79553a", "#966c4a", "#b9855c", "#593d29", "#6c6c6c"];
+const GREYS = ["#f6f6f6", "#e6e6e6", "#d9d9d9", "#d2d2d2", "#c6c6c6", "#b2b2b2"];
+const DIRT = ["#5f422c", "#6d4c33", "#79553a", "#866043", "#866043", "#966c4a", "#a87a54", "#77706a"];
 const STONE = ["#7f7f7f", "#7f7f7f", "#747474", "#8f8f8f", "#686868"];
 
 const cobble: Paint = (c) => {
@@ -96,6 +99,18 @@ const frame = (base: Paint, edge: string): Paint => (c) => { base(c, 16, 16); do
 const chest = frame(tinted(planks, "#a8742c"), "#3b2710");
 const sand = (colors: string[]) => speckle(colors, 3);
 
+// A block of metal: bevelled plate with a shine from the upper left.
+const plate = (tones: string[]): Paint => (c) => {
+  strokes([tones[2], tones[2], tones[3]], 41, 7)(c, 16, 16);
+  dot(c, 0, 0, tones[4], 16); dot(c, 0, 0, tones[4], 1, 16); dot(c, 0, 15, tones[0], 16); dot(c, 15, 0, tones[0], 1, 16);
+  dot(c, 2, 2, tones[1], 12); dot(c, 2, 2, tones[1], 1, 12); dot(c, 2, 13, tones[4], 12); dot(c, 13, 2, tones[4], 1, 12);
+  for (let i = 0; i < 5; i++) { dot(c, 4 + i, 8 - i, tones[5]); dot(c, 6 + i, 10 - i, tones[4]); }
+};
+const soulsand: Paint = (c) => {
+  speckle(["#3b2b22", "#46342a", "#513d31", "#5b4639", "#665042"], 24)(c, 16, 16);
+  [[2, 3], [9, 2], [5, 9], [11, 10]].forEach(([x, y]) => { dot(c, x, y, "#2a1d17", 3, 2); dot(c, x + 1, y + 2, "#2a1d17"); dot(c, x, y - 1, "#735b4b", 3); });
+};
+
 // name → [top, side, front]. A "#tint" may follow the name after a colon.
 function painters(name: string, tint: string): [Paint, Paint, Paint?] {
   switch (name) {
@@ -118,6 +133,9 @@ function painters(name: string, tint: string): [Paint, Paint, Paint?] {
     case "endstone": { const p = strokes(["#dedea3", "#e6e6b4", "#d2d293", "#c3c384", "#eeeec5"], 17, 3); return [p, p]; }
     case "cactus": return [tinted(rings, "#79c95a"), (c) => { speckle(["#4e8a32", "#5a9b3a", "#467c2d"], 18)(c, 16, 16); [1, 5, 9, 13].forEach((x) => dot(c, x, 0, "#2f5a1f", 1, 16)); for (let y = 1; y < 16; y += 4) [3, 11].forEach((x) => dot(c, x, y, "#e9f2c8")); }];
     case "glow": { const p = strokes(["#ffe39a", "#ffcf63", "#fff4cc", "#d99a3c"], 19, 3); return [p, p]; }
+    case "soulsand": return [soulsand, soulsand];
+    case "diamondblock": { const p = plate(METAL.diamond); return [p, p]; }
+    case "netheriteblock": { const p = plate(METAL.netherite); return [p, p]; }
     case "glass": { const p = frame(tinted(speckle(["#ffffff"], 1), "#bfe6f2"), "#f4fbff"); return [p, p]; }
     case "chest": return [chest, (c) => { chest(c, 16, 16); dot(c, 0, 5, "#3b2710", 16); }, (c) => { chest(c, 16, 16); dot(c, 0, 5, "#3b2710", 16); dot(c, 7, 4, "#d9d9d9", 2, 4); dot(c, 7, 7, "#8a8a8a", 2); }];
     case "furnace": return [frame(strokes(STONE, 5, 4), "#565656"), frame(cobble, "#565656"), (c) => { frame(cobble, "#565656")(c, 16, 16); dot(c, 4, 3, "#2b2b2b", 8, 3); dot(c, 3, 9, "#2b2b2b", 10, 5); dot(c, 4, 11, "#ff8a1f", 8, 3); dot(c, 5, 10, "#ffd24a", 2, 3); dot(c, 9, 10, "#ffd24a", 2, 3); }];
@@ -138,6 +156,18 @@ export function blockMaterials(kind: string, light: THREE.Color) {
   return [sideMap, sideMap, topMap, bottom, frontMap, sideMap].map((map, i) => new THREE.MeshBasicMaterial({ map, color: light.clone().multiplyScalar(name === "glow" ? bright : SHADE[i]) }));
 }
 
+// A spruce trapdoor with four windows.
+export const hatchTexture = () => pixelCanvas(16, 16, (c) => {
+  tinted(planks, "#8a6237")(c, 16, 16);
+  dot(c, 0, 0, "#4d3519", 16, 2); dot(c, 0, 14, "#4d3519", 16, 2); dot(c, 0, 0, "#4d3519", 2, 16); dot(c, 14, 0, "#4d3519", 2, 16); dot(c, 7, 2, "#5d4222", 2, 12); dot(c, 2, 7, "#5d4222", 12, 2);
+  [[3, 3], [10, 3], [3, 10], [10, 10]].forEach(([x, y]) => c.clearRect(x, y, 3, 3));
+  dot(c, 1, 3, "#b9bcc6", 1, 2); dot(c, 1, 11, "#b9bcc6", 1, 2);
+});
+export const paneTexture = () => pixelCanvas(16, 16, (c) => {
+  dot(c, 0, 0, "#d9f1f7", 16); dot(c, 0, 15, "#a9ccd6", 16); dot(c, 0, 0, "#d9f1f7", 1, 16); dot(c, 15, 0, "#a9ccd6", 1, 16);
+  [[3, 6], [4, 5], [5, 4], [6, 3], [9, 12], [10, 11], [11, 10], [12, 9], [11, 12], [12, 11]].forEach(([x, y]) => dot(c, x, y, "#ffffff"));
+});
+
 export const waterTexture = (lava: boolean) => {
   const map = pixelCanvas(16, 16, strokes(lava ? ["#e2560e", "#f28a1c", "#c93f08", "#ffb93b"] : ["#3f76e4", "#4a82ec", "#3568d0", "#5c92f2"], 23, 6));
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -156,50 +186,46 @@ export const tuftTexture = (tint: string, flower = "") => pixelCanvas(16, 16, (c
 
 // Armour --------------------------------------------------------------------
 const METAL = {
-  netherite: ["#1f1a1c", "#312a2c", "#443b3e", "#504a4d", "#6b6367", "#8a8085"],
-  diamond: ["#0c4a47", "#17807b", "#2bb8b0", "#3fdcd2", "#7af2e6", "#d4fffa"],
+  netherite: ["#1b1618", "#2b2527", "#3d3638", "#4d4548", "#665d60", "#93878a"],
+  diamond: ["#0d5450", "#1a8a84", "#27b3ab", "#3bd6cc", "#74efe4", "#d9fffb"],
 };
 export type Piece = "helmet" | "chest" | "sleeve" | "belt" | "leg" | "boot";
+
+// Each side is drawn by hand: 0 is the darkest tone, 5 the shine, a dot is a hole.
+type Side = "front" | "back" | "side" | "top";
+const ART: Record<Piece, Record<Side, string[]>> = {
+  helmet: {
+    front: ["34444443", "45555554", "34433443", "22211222", "3..22..2", "2..11..2", "2......1", "1......1"],
+    side: ["34444443", "45555554", "34443333", "33333332", "23333322", "22333221", "12222211", ".111111."],
+    back: ["34444443", "45555554", "34443333", "33333332", "23333322", "22333221", "12222211", ".111111."],
+    top: ["23333332", "34444443", "34455443", "34455443", "34455443", "34455443", "34444443", "23333332"],
+  },
+  chest: {
+    front: ["44....33", "4553.332", "45544332", "35544322", "24433321", "11222211", "24455332", "23444322", "23344321", "12333211", "01222110"],
+    side: ["3443", "4543", "4433", "3432", "3332", "2221", "3432", "3332", "2322", "2221", "1110"],
+    back: ["443..333", "45444433", "45544332", "44433332", "34433322", "23322221", "34433322", "33433221", "23332221", "12222110", "01111100"],
+    top: ["33433433", "34433443", "34433443", "23333332"],
+  },
+  sleeve: { front: ["4554", "4543", "3432", "2221", "3432", "1111"], side: ["4554", "5443", "3432", "2221", "3432", "1111"], back: ["4443", "4432", "3322", "2221", "3322", "1111"], top: ["3443", "4554", "4554", "3443"] },
+  belt: { front: ["34455443", "11155111", "00111100"], side: ["3443", "1111", "0000"], back: ["33444433", "11111111", "00000000"], top: ["2222", "2222"] },
+  leg: { front: ["2332", "3443", "3543", "2332", "1221", "2442", "2332", "1..1"], side: ["2332", "3443", "3432", "3332", "2221", "2332", "2322", "1221"], back: ["2332", "3332", "3332", "2322", "1221", "2332", "2322", "1..1"], top: ["22", "22"] },
+  boot: { front: ["3443", "4554", "3433", "2332", "0000"], side: ["3443", "3543", "3433", "2332", "0000"], back: ["3443", "3433", "3332", "2222", "0000"], top: ["22", "22"] },
+};
 
 // One pixel of armour is as large as one pixel of the skin under it.
 export function armorMaterials(kind: "netherite" | "diamond", piece: Piece, size: [number, number, number]) {
   const metal = METAL[kind];
-  const face = (side: "front" | "back" | "side" | "top", width: number, height: number) => {
-    const [w, h] = [Math.max(2, Math.round(width)), Math.max(2, Math.round(height))];
+  const face = (side: Side, w: number, h: number) => {
+    const rows = ART[piece][side];
     const map = pixelCanvas(w, h, (c) => {
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const n = hash(x, y, piece.length * 7 + side.length);
-        let tone = n > 0.78 ? 4 : n > 0.3 ? 3 : 2;
-        if (y === 0 || x === 0) tone = 4;
-        if (y === h - 1 || x === w - 1) tone = 1;
-        if (side === "top" && piece === "helmet" && (x === Math.floor(w / 2) || x === Math.floor(w / 2) - 1)) tone = 5;
-        if (piece === "chest" && side === "front") {
-          if (y === 5 || (x === Math.floor(w / 2) && y > 5)) tone = 1;
-          if (y === 6 || y === 2) tone = 5;
-          if (y > 8 && (x < 2 || x > w - 3)) tone = 1;
-        }
-        if (piece === "belt") tone = y === 0 ? 5 : 1;
-        if (piece === "sleeve" && y === 1) tone = 5;
-        if (piece === "leg" && side === "front" && y > 3 && y < 7 && x > 0 && x < w - 1) tone = y === 4 ? 5 : 3;
-        if (piece === "boot" && y >= h - 2) tone = y === h - 1 ? 0 : 2;
-        dot(c, x, y, metal[tone]);
+        const row = rows[Math.floor(((y + 0.5) * rows.length) / h)];
+        const tone = row[Math.floor(((x + 0.5) * row.length) / w)];
+        if (tone !== ".") dot(c, x, y, metal[Number(tone)]);
       }
-      const hole = (x: number, y: number, a: number, b: number) => c.clearRect(x, y, a, b);
-      if (piece === "helmet" && side === "front") {
-        // Open face with a guard down the nose and along the cheeks.
-        hole(1, 3, w - 2, h - 3);
-        [0, w - 1].forEach((x) => { for (let y = 3; y < h - 1; y++) dot(c, x, y, metal[y % 3 ? 3 : 2]); hole(x, h - 1, 1, 1); });
-        dot(c, Math.floor(w / 2) - 1, 2, metal[5], 2, 3);
-        dot(c, 0, 2, metal[1], w); dot(c, Math.floor(w / 2) - 1, 2, metal[5], 2);
-      }
-      if (piece === "helmet" && side === "side") { hole(0, h - 2, w, 2); }
-      if (piece === "helmet" && side === "back") hole(0, h - 1, w, 1);
-      if (piece === "chest" && side !== "top" && side !== "side") { hole(3, 0, w - 6, 1); hole(0, h - 1, 1, 1); hole(w - 1, h - 1, 1, 1); }
-      if (piece === "sleeve" && side !== "top") { hole(0, h - 1, 1, 1); hole(w - 1, h - 1, 1, 1); }
-      if (piece === "leg" && side !== "top") hole(Math.floor(w / 2), h - 1, 1, 1);
     });
     return new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide });
   };
   const [w, h, d] = size;
-  return [face("side", d, h), face("side", d, h), face("top", w, d), new THREE.MeshLambertMaterial({ color: metal[1], visible: piece === "boot" }), face("front", w, h), face("back", w, h)];
+  return [face("side", d, h), face("side", d, h), face("top", w, d), new THREE.MeshLambertMaterial({ color: metal[0], visible: piece === "boot" }), face("front", w, h), face("back", w, h)];
 }

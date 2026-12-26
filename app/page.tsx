@@ -1146,7 +1146,7 @@ export default function Home() {
               <Logo className="h-11 w-11" /><span>TRAP<span className="text-purple-500">MASTERS</span></span>
             </Link>
 
-            <nav className="flex flex-wrap items-center gap-4 text-sm text-gray-200">
+            <nav className="tm-nav flex flex-wrap items-center gap-4 text-sm text-gray-200">
               <a href="#oferta" className="hover:text-purple-400">
                 {t.offer}
               </a>
@@ -1220,12 +1220,12 @@ export default function Home() {
 
         <>
             {/* HERO */}
-            <section className="mx-auto flex min-h-[650px] max-w-7xl flex-col items-center justify-center px-6 py-24 text-center">
+            <section className="mx-auto flex min-h-[72svh] max-w-7xl flex-col items-center justify-center px-5 py-14 sm:min-h-[650px] sm:px-6 sm:py-24 text-center">
               <div className="tm-panel mb-6 px-8 py-4 text-2xl font-black text-red-300 md:text-4xl">
                 {language === "en" ? "100% FREE" : "100% ZA DARMO"}
               </div>
 
-              <h1 className="text-5xl font-black leading-tight md:text-7xl">
+              <h1 className="text-[2.6rem] font-black leading-tight sm:text-5xl md:text-7xl">
                 {t.heroTitle}
                 <span className="block text-purple-400">{t.heroTitle2}</span>
               </h1>
@@ -1234,7 +1234,7 @@ export default function Home() {
                 {t.heroDescription}
               </p>
 
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <div className="tm-actions mt-10 flex flex-wrap justify-center gap-4">
                 <a href="/update-1" className="tm-btn px-8 py-4">
                   {t.seeOffer}
                 </a>

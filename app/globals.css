@@ -266,20 +266,50 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 .tm-deco { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
 .tm-pixel { shape-rendering: crispEdges; image-rendering: pixelated; }
 .tm-cluster { position: absolute; width: clamp(72px, 13vw, 190px); height: auto; opacity: 0.92; }
-.tm-drop { position: absolute; top: 0; width: 5px; height: 9px; background: #ff7a18; box-shadow: 0 0 10px #ff7a18; opacity: 0; }
-.tm-ember { position: absolute; bottom: -10px; width: 4px; height: 4px; background: var(--c400); box-shadow: 0 0 8px var(--c500); opacity: 0; }
-.tm-torch { position: absolute; top: 42%; width: 28px; filter: drop-shadow(0 0 18px #ffb02e); }
-.tm-flame { transform-origin: 50% 100%; }
+.tm-web { position: absolute; top: 0; width: clamp(80px, 13vw, 190px); opacity: 0.4; }
+.tm-vines { position: absolute; top: 0; width: clamp(90px, 14vw, 210px); filter: drop-shadow(0 4px 5px rgb(0 0 0 / 45%)); }
+.tm-drop { position: absolute; top: 0; width: 6px; height: 12px; background: linear-gradient(#ffd35a, #ff7a18 45%, #c93a0c); box-shadow: 0 0 12px rgb(255 122 24 / 70%); opacity: 0; }
+.tm-ember { position: absolute; bottom: -10px; width: var(--size); height: var(--size); background: var(--c300); box-shadow: 0 0 7px 1px var(--c500); opacity: 0; }
+.tm-snow { position: absolute; top: -12px; width: var(--size); height: var(--size); background: #f2f8ff; opacity: 0; }
+html[data-mode="light"] .tm-snow { background: #9dbad6; }
+.tm-petal { position: absolute; top: -14px; width: calc(var(--size) * 1.9); height: calc(var(--size) * 1.3); background: linear-gradient(120deg, #ffd9e8, #f28fb6); border-radius: 80% 10% 80% 20%; opacity: 0; }
+.tm-firefly { position: absolute; width: 4px; height: 4px; background: #f6ff9e; box-shadow: 0 0 10px 3px rgb(214 255 84 / 55%); opacity: 0; }
+
+/* Torches: a sprite of eight flame frames over a wooden holder */
+.tm-deco { --torch-gap: clamp(4px, 1.6vw, 26px); --f0: #fffbe0; --f1: #ffd84f; --f2: #ff9a1f; --f3: #dd4a12; --halo: 255 158 52; }
+html[data-torchkind="soul"] .tm-deco { --f0: #f0ffff; --f1: #8ff4f2; --f2: #35c7d6; --f3: #13789c; --halo: 70 208 226; }
+html[data-torchkind="redstone"] .tm-deco { --f0: #ffe3d6; --f1: #ff7a5c; --f2: #ef2f1c; --f3: #9c1208; --halo: 255 52 30; }
+.tm-torch { position: absolute; top: 40%; width: clamp(20px, 2.9vw, 42px); }
+.tm-fire { position: relative; display: block; width: 100%; overflow: hidden; }
+.tm-holder { position: relative; display: block; width: 66.7%; margin: -9% auto 0; }
+.tm-halo { position: absolute; left: 50%; top: 22%; width: 13em; height: 13em; font-size: clamp(14px, 1.9vw, 26px); translate: -50% -50%; border-radius: 50%; background: radial-gradient(rgb(var(--halo) / 34%), rgb(var(--halo) / 13%) 32%, rgb(var(--halo) / 4%) 55%, transparent 70%); }
+.tm-spark { position: absolute; top: 18%; width: 3px; height: 3px; background: var(--f1); opacity: 0; }
+.tm-lantern { position: absolute; top: 0; width: clamp(26px, 3vw, 44px); margin-left: -1.5vw; transform-origin: 50% 0; }
+.tm-lantern .tm-halo { --halo: 255 176 66; top: auto; bottom: -5em; translate: -50% 0; }
+.tm-chain { display: block; width: 6px; margin: 0 auto; background: repeating-linear-gradient(#7d8396 0 3px, #3a3e4b 3px 6px, transparent 6px 7px); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .tm-drop { animation: tm-drip 4.5s ease-in infinite; }
-  .tm-ember { animation: tm-rise-ember 9s linear infinite; }
-  .tm-flame { animation: tm-flicker 0.5s steps(3) infinite; }
+  .tm-drop { animation: tm-drip 4.5s cubic-bezier(0.6, 0, 0.9, 0.5) infinite; }
+  .tm-ember { animation: tm-rise-ember var(--pace) linear infinite; }
+  .tm-snow { animation: tm-fall calc(var(--pace) * 1.2) linear infinite; }
+  .tm-petal { animation: tm-fall calc(var(--pace) * 1.1) linear infinite, tm-turn 3.4s ease-in-out infinite alternate; }
+  .tm-firefly { animation: tm-wander var(--pace) ease-in-out infinite; }
+  .tm-fire-strip { animation: tm-fire 0.88s steps(8) infinite; }
+  .tm-halo { animation: tm-glow 3.1s ease-in-out infinite; }
+  .tm-spark { animation: tm-spark 2.9s ease-out infinite; }
+  .tm-lantern { animation: tm-swing 5.5s ease-in-out infinite; }
 }
-@keyframes tm-drip { 0% { translate: 0 60px; opacity: 0; } 15% { opacity: 1; } 80%, 100% { translate: 0 92vh; opacity: 0; } }
-@keyframes tm-rise-ember { 0% { translate: 0 0; opacity: 0; } 10% { opacity: 0.9; } 100% { translate: 30px -80vh; opacity: 0; } }
-@keyframes tm-flicker { 50% { scale: 1.12 0.9; filter: brightness(1.25); } }
+@keyframes tm-drip { 0%, 12% { translate: 0 60px; opacity: 0; scale: 1 0.4; } 22% { translate: 0 62px; opacity: 1; scale: 1; } 80%, 100% { translate: 0 94vh; opacity: 0; } }
+@keyframes tm-rise-ember { 0% { translate: 0 0; opacity: 0; } 8% { opacity: 0.9; } 55% { opacity: 0.6; } 100% { translate: var(--drift) -80vh; opacity: 0; } }
+@keyframes tm-fall { 0% { translate: 0 0; opacity: 0; } 8%, 86% { opacity: 0.85; } 50% { translate: var(--drift) 52vh; } 100% { translate: 0 104vh; opacity: 0; } }
+@keyframes tm-turn { from { rotate: -30deg; } to { rotate: 75deg; } }
+@keyframes tm-wander { 0%, 100% { translate: 0 0; opacity: 0; } 25% { translate: var(--drift) -30px; opacity: 1; } 45% { opacity: 0.15; } 65% { translate: 20px 26px; opacity: 0.9; } }
+@keyframes tm-fire { to { transform: translateX(-96px); } }
+@keyframes tm-glow { 0%, 100% { opacity: 0.92; scale: 1; } 18% { opacity: 0.8; scale: 0.97; } 37% { opacity: 1; scale: 1.03; } 61% { opacity: 0.84; scale: 0.98; } 82% { opacity: 0.97; scale: 1.02; } }
+@keyframes tm-spark { 0%, 20% { translate: 0 0; opacity: 0; } 28% { opacity: 1; } 100% { translate: var(--drift) -64px; opacity: 0; } }
+@keyframes tm-swing { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
 [data-deco] { display: none; }
-html[data-dripstones="on"] [data-deco="dripstones"], html[data-cobwebs="on"] [data-deco="cobwebs"], html[data-torches="on"] [data-deco="torches"], html[data-lava="on"] [data-deco="lava"], html[data-embers="on"] [data-deco="embers"], html:not([data-dripstones]) [data-deco="dripstones"] { display: block; }
+html[data-dripstones="on"] [data-deco="dripstones"], html[data-cobwebs="on"] [data-deco="cobwebs"], html[data-torches="on"] [data-deco="torches"], html[data-lava="on"] [data-deco="lava"], html[data-embers="on"] [data-deco="embers"], html[data-vines="on"] [data-deco="vines"], html[data-lanterns="on"] [data-deco="lanterns"], html[data-snow="on"] [data-deco="snow"], html[data-petals="on"] [data-deco="petals"], html[data-fireflies="on"] [data-deco="fireflies"], html:not([data-dripstones]) [data-deco="dripstones"] { display: block; }
 
 /* Dripstone kinds and layouts */
 html[data-dripkind="ice"] { --d0: #eaf8ff; --d1: #bfe4f7; --d2: #8fc6e6; --d3: #669fc9; --d4: #46769f; }
@@ -298,12 +328,45 @@ html[data-drip="ceiling"] [data-drip="ceiling"] { display: flex; }
 .tm-shaft { flex: 1; margin: -1px 22.5% -1px 20%; background: repeating-linear-gradient(0deg, transparent 0 58px, rgb(0 0 0 / 28%) 58px 62px), linear-gradient(90deg, var(--d0) 0 27.3%, var(--d1) 27.3% 54.5%, var(--d2) 54.5% 72.7%, var(--d3) 72.7% 100%); }
 
 /* Redstone lamp and lever */
-.tm-lamp { position: relative; width: 64px; height: 64px; cursor: pointer; perspective: 340px; transition: filter 0.25s; }
-.tm-lamp-scene { position: absolute; left: 50%; top: 54%; display: block; transform-style: preserve-3d; transform: rotateX(-18deg) rotateY(-34deg); }
-.tm-lamp[data-lit="true"] { filter: drop-shadow(0 0 14px #ffc24d); }
-.tm-lamp:active { transform: scale(0.96); }
-.tm-lever-stick { transform: translateZ(var(--out)) rotateX(62deg); transition: transform 0.16s cubic-bezier(0.4, 0, 0.7, 1); }
-.tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-50deg); }
+.tm-lamp { position: relative; width: 82px; height: 82px; cursor: pointer; perspective: 420px; -webkit-tap-highlight-color: transparent; }
+.tm-lamp-scene { position: absolute; left: 50%; top: 53%; display: block; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(-33deg); transition: transform 0.25s; }
+.tm-lamp:hover .tm-lamp-scene { transform: rotateX(-22deg) rotateY(-26deg); }
+.tm-lamp-glow { position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(rgb(255 205 100 / 55%), rgb(255 176 60 / 16%) 40%, transparent 66%); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.tm-lamp[data-lit="true"] .tm-lamp-glow { opacity: 1; }
+.tm-lever-stick { transform: translateZ(var(--out)) rotateX(58deg); transition: transform 0.14s cubic-bezier(0.5, 0, 0.8, 0.6); }
+.tm-lamp[data-lit="true"] .tm-lever-stick { transform: translateZ(var(--out)) rotateX(-46deg); }
+
+/* The sign: the trap snaps a little when touched */
+.tm-logo { overflow: visible; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 45%)); }
+.tm-jaw-top, .tm-jaw-bottom { transition: transform 0.12s ease-in; }
+:is(a, button):hover > .tm-logo .tm-jaw-top { transform: translateY(3px); }
+:is(a, button):hover > .tm-logo .tm-jaw-bottom { transform: translateY(-3px); }
+
+/* Armour metals in the trap picker */
+.tm-metal { position: relative; overflow: hidden; isolation: isolate; background: var(--tile); image-rendering: pixelated; }
+.tm-metal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(8 8 12 / 82%) 25%, rgb(8 8 12 / 34%)); }
+.tm-metal[aria-pressed="true"]::before { background: linear-gradient(100deg, rgb(8 8 12 / 70%) 25%, rgb(8 8 12 / 8%)); }
+/* Only enchanted sets shimmer. */
+.tm-metal:not([data-metal="plain"])::after { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(115deg, transparent 0 40px, rgb(150 92 255 / 26%) 52px 60px, transparent 74px 120px); background-size: 200% 100%; mix-blend-mode: screen; }
+
+/* From page to page. "travel" is chosen in Settings. */
+@view-transition { navigation: auto; }
+::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
+::view-transition-old(root), ::view-transition-old(.tm-page) { animation: tm-away 0.32s ease both; }
+::view-transition-new(root), ::view-transition-new(.tm-page) { animation: tm-hatch 0.42s cubic-bezier(0.3, 0, 0.2, 1) both; }
+html[data-travel="fade"]::view-transition-new(root), html[data-travel="fade"]::view-transition-new(.tm-page) { animation: tm-fade 0.3s ease both; }
+html[data-travel="slide"]::view-transition-old(root), html[data-travel="slide"]::view-transition-old(.tm-page) { animation: tm-slide-out 0.34s ease both; }
+html[data-travel="slide"]::view-transition-new(root), html[data-travel="slide"]::view-transition-new(.tm-page) { animation: tm-slide-in 0.34s ease both; }
+html[data-travel="portal"]::view-transition-new(root), html[data-travel="portal"]::view-transition-new(.tm-page) { animation: tm-portal 0.55s ease-in-out both; }
+html:is([data-travel="off"], [data-motion="off"], [data-perf="low"])::view-transition-group(*), html:is([data-travel="off"], [data-motion="off"], [data-perf="low"])::view-transition-old(*), html:is([data-travel="off"], [data-motion="off"], [data-perf="low"])::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@keyframes tm-away { to { opacity: 0.25; transform: scale(0.985); } }
+@keyframes tm-fade { from { opacity: 0; } }
+/* A trapdoor that opens from the middle. */
+@keyframes tm-hatch { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+@keyframes tm-slide-out { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes tm-slide-in { from { opacity: 0; transform: translateX(60px); } }
+@keyframes tm-portal { from { clip-path: circle(0 at 50% 45%); filter: hue-rotate(60deg) saturate(2.2) brightness(1.5); } to { clip-path: circle(110% at 50% 45%); } }
 
 /* Light mode: the palette is turned around in lib/themes.ts, white and black swap here. */
 html[data-mode="light"] { --foreground: #241a1a; --color-white: #1d1515; --color-black: #ffffff; --ink: #1d1515; --well: rgb(255 255 255 / 75%); --web: #7b7b7b; --accent: var(--c300); }
@@ -324,6 +387,7 @@ html[data-mode="light"] :is([class*="from-purple"], [class*="from-red"]).text-wh
 
 /* Cursor chosen in Settings */
 html[data-cursor="on"], html[data-cursor="on"] *:not(input, textarea) { cursor: var(--cursor), auto !important; }
+html[data-cursor="on"] :is(a, button, summary, label, select, [role="button"]):not(:disabled), html[data-cursor="on"] :is(a, button, summary, label, [role="button"]):not(:disabled) * { cursor: var(--cursor-hot), pointer !important; }
 
 /* Weak computers: flat colours, system font, nothing moves, nothing is blurred. */
 html[data-perf="low"] body { background: var(--background); }
@@ -334,6 +398,12 @@ html[data-perf="low"] :is(.tm-panel, .tm-legend) { background: var(--panel); bor
 html[data-perf="low"] .tm-btn { background: var(--c700); }
 html[data-perf="low"] .tm-legend-title { background: none; color: var(--accent) !important; }
 html[data-perf="low"] .tm-legend-hero::after { display: none; }
+
+/* The three styles of the staff have their own frames. */
+html[data-theme="ad_command"] .tm-panel { border: 2px solid; border-image: repeating-linear-gradient(90deg, var(--c500) 0 14px, var(--c800) 14px 20px, var(--glow2) 20px 26px) 2; }
+html[data-theme="ad_bedrock"] .tm-panel { border: 3px solid; border-color: var(--c500) var(--c800) var(--c900) var(--c600); border-radius: 3px; box-shadow: inset 0 0 0 3px rgb(0 0 0 / 35%), 0 18px 50px rgb(0 0 0 / 55%); }
+html[data-theme="ad_wither"] .tm-panel { border-color: color-mix(in srgb, #ffd76a 45%, transparent); box-shadow: inset 0 0 40px rgb(255 215 106 / 6%), 0 0 34px color-mix(in srgb, var(--c600) 35%, transparent); }
+html[data-theme="ad_wither"]:not([data-mode="light"]) { --accent: #ffd76a; }
 
 /* Set before the first paint while the chosen language is still loading. */
 html[data-wait] body { visibility: hidden; }
@@ -347,7 +417,8 @@ html[data-wait] body { visibility: hidden; }
 .tm-verdict[data-tone="bad"] { background: #b3261e; }
 
 /* The chat bot and the looks of its window */
-.tm-bot { display: block; overflow: visible; image-rendering: pixelated; object-fit: contain; }
+.tm-bot { display: block; overflow: visible; object-fit: contain; }
+img.tm-bot { image-rendering: pixelated; }
 .tm-bot-button { display: grid; place-items: center; width: 68px; height: 68px; padding: 6px; cursor: pointer; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c500) 55%, transparent); background: var(--panel, #160809); box-shadow: 0 8px 24px rgb(0 0 0 / 45%); transition: transform 0.15s; }
 .tm-bot-button:hover { transform: translateY(-3px); }
 .tm-bot-button .tm-bot { width: 100%; height: 100%; }
@@ -378,7 +449,53 @@ html[data-wait] body { visibility: hidden; }
   html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="win"] { animation: tm-hop 0.35s steps(4) 3; }
   html:not([data-motion="off"]):not([data-perf="low"]) .tm-bot[data-mood="think"] { animation: tm-tilt 0.6s steps(4) infinite alternate; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-bot[data-bot="soul"] { animation: tm-float 4s ease-in-out infinite; }
+  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 32px 58px; }
+  .tm-soul-heart { animation: tm-beat 1.4s ease-in-out infinite; transform-origin: 32px 52px; }
+}
+@keyframes tm-soul { from { transform: scale(0.98, 1) skewX(-1.5deg); } to { transform: scale(1.02, 1.04) skewX(1.5deg); } }
+@keyframes tm-beat { 0%, 60%, 100% { transform: scale(1); } 15%, 40% { transform: scale(1.16); } }
 @keyframes tm-hop { 50% { transform: translateY(-5px); } }
 @keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: no-preference) { .tm-blink { animation: tm-blink 5s steps(1) infinite; } }
 @keyframes tm-blink { 0%, 95% { opacity: 1; } 96%, 98% { opacity: 0; } 99% { opacity: 1; } }
+
+/* Trap Creators riding slowly from right to left */
+.tm-ride { overflow: hidden; margin-inline: calc(50% - 50vw); padding: 14px 0 34px; mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent); }
+.tm-ride-track { display: flex; align-items: flex-start; width: max-content; animation: tm-ride linear infinite; }
+.tm-ride-track > * { width: min(330px, 78vw); margin-right: 24px; flex: none; }
+.tm-ride:is(:hover, :focus-within, [data-paused]) .tm-ride-track { animation-play-state: paused; }
+@keyframes tm-ride { to { transform: translateX(-50%); } }
+/* Without movement it is a row to scroll by hand, without the copies. */
+html:is([data-motion="off"], [data-perf="low"]) .tm-ride { overflow-x: auto; }
+html:is([data-motion="off"], [data-perf="low"]) .tm-ride [data-copy] { display: none; }
+@media (prefers-reduced-motion: reduce) { .tm-ride { overflow-x: auto; } .tm-ride-track { animation: none; } .tm-ride [data-copy] { display: none; } }
+
+/* Phones */
+.tm-corner { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (max-width: 640px) {
+  /* Smaller letters make iPhones zoom the page when typing. */
+  input, textarea, select, .tm-input { font-size: 16px; }
+  .tm-chip { padding: 0.5rem 0.85rem; }
+  .tm-nav { flex-wrap: nowrap; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 0 6px; mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .tm-nav > * { flex: none; }
+  .tm-nav > :last-child { margin-right: 2.5rem; }
+  .tm-corner { bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
+  .tm-corner.right-5 { right: 0.6rem; }
+  .tm-corner.left-5 { left: 0.6rem; }
+  .tm-bot-button { width: 58px; height: 58px; }
+  .tm-lamp { scale: 0.8; margin: -8px -10px; }
+  /* Settings and the chat use the whole width. */
+  .tm-sheet, .tm-chat, .tm-chat[data-size] { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(5rem + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0; }
+  .tm-sheet { max-height: 72svh; }
+  .tm-chat, .tm-chat[data-size="large"] { height: 70svh; }
+  .tm-chat[data-size="small"] { height: 52svh; }
+  .tm-actions > * { flex: 1 1 100%; text-align: center; }
+  .tm-cluster { width: 58px; opacity: 0.8; }
+  .tm-pillar { width: 16px; opacity: 0.75; }
+  .tm-torch { top: 58%; opacity: 0.9; }
+  .tm-panel { border-radius: 16px; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
+}
