@@ -2,6 +2,8 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
+import { readFile } from "../lib/gameTextures";
+import AdminTextures from "./AdminTextures";
 import BotFace from "./BotFace";
 
 // The Owner makes assistants for the chat: a picture, a name and a description.
@@ -45,7 +47,10 @@ export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof c
 
   async function pick(file: File | undefined) {
     if (!file) return;
-    try { const picture = await shrink(file); setDraft((now) => ({ ...now, picture })); setMessage(""); } catch { setMessage("Nie udało się wczytać obrazka."); }
+    // A GIF or a film keeps moving, so it is taken as it is.
+    const moving = /^(image\/gif|video\/(mp4|webm))$/.test(file.type);
+    if (moving && file.size > 2000000) { setMessage("GIF albo film może mieć najwyżej 2 MB."); return; }
+    try { const picture = moving ? await readFile(file) : await shrink(file); setDraft((now) => ({ ...now, picture })); setMessage(""); } catch { setMessage("Nie udało się wczytać obrazka."); }
   }
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -79,9 +84,8 @@ export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof c
       {owner && (
         <form onSubmit={(e) => void save(e)} className="grid gap-3 rounded-lg bg-white/5 p-5 sm:grid-cols-[auto_1fr]">
           <label className="grid h-36 w-36 cursor-pointer place-items-center overflow-hidden rounded-lg border-2 border-dashed border-white/25 bg-black/25 text-center text-sm hover:border-white/60">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {draft.picture ? <img src={draft.picture} alt="Obrazek asystenta" className="h-full w-full object-cover" /> : <span className="p-3">Wybierz obrazek</span>}
-            <input type="file" aria-label="Obrazek asystenta" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+            {draft.picture ? <BotFace bot="robot" picture={draft.picture} className="h-full w-full" /> : <span className="p-3">Wybierz obrazek, GIF albo MP4</span>}
+            <input type="file" aria-label="Obrazek asystenta" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" className="sr-only" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
           <div className="grid content-start gap-3">
             <h2 className="text-lg font-bold">{draft.id ? "Zmień asystenta" : "Nowy asystent"}</h2>
@@ -111,6 +115,7 @@ export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof c
           </>}
         </article>
       ))}
+      {owner && <AdminTextures db={db} />}
     </section>
   );
 }

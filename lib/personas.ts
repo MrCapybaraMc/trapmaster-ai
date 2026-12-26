@@ -82,16 +82,16 @@ export const PERSONAS: Record<string, Persona> = {
       win: ["Sssss... the fuse went out. You win."], lose: ["BOOM! I win."], draw: ["A dud. It's a draw."],
     },
   },
-  trapper: {
+  fox: {
     likes: /paj[eę]czyn|cobweb|\bweb|d[oó]ł|dziur|\bpit|las|forest|li[sś]ci|natural|zapadni/i,
     pl: {
-      hello: ["Ciii. Traper z tej strony. Tropy są świeże. Powiedz, co nosi zwierzyna i w jakim biomie chodzi."],
+      hello: ["Ciii. Tu Lis. Tropy są świeże. Powiedz, co nosi zwierzyna i w jakim biomie chodzi."],
       strategy: ["Idź śladem celu przez jeden dzień. Trap stawiaj tam, gdzie chodzi co wieczór, a nie tam, gdzie jest Ci wygodnie. Dół przykryj tym samym blokiem co ścieżka.", "Pajęczyna na dnie, liście na górze. Zwierzyna, która się szarpie, zostaje dłużej."],
       recommend: ["Na taką zwierzynę zabieram to:"], unknown: ["Tego tropu nie znam. Zapytaj o trapy, biom albo zbroję celu."],
       win: ["Sprytna zwierzyna. Uciekłeś mi."], lose: ["Sidła zaciśnięte. Mam Cię."], draw: ["Ślad się urwał. Remis."],
     },
     en: {
-      hello: ["Shh. Trapper here. The tracks are fresh. Tell me what the prey wears and in which biome it walks."],
+      hello: ["Shh. Fox here. The tracks are fresh. Tell me what the prey wears and in which biome it walks."],
       strategy: ["Follow the target for a day. Build where it walks every evening, not where it is comfortable for you. Cover the pit with the same block as the path.", "Cobweb at the bottom, leaves on top. Prey that struggles stays longer."],
       recommend: ["For prey like this I take:"], unknown: ["I don't know this track. Ask about traps, the biome or the target's armor."],
       win: ["Clever prey. You got away."], lose: ["The snare is tight. Got you."], draw: ["The trail went cold. A draw."],

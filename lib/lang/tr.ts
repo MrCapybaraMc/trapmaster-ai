@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Varsayılan ayarlara dön
+Lis|Tilki
+KROK|ADIM
+KROK 01|ADIM 01
+KROK 02|ADIM 02
+KROK 03|ADIM 03
+KROK 04|ADIM 04
 Kółko i krzyżyk|XOX
 Wróć do rozmowy|Sohbete dön
 Asystenci|Asistanlar

@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Ripristina impostazioni predefinite
+Lis|Volpe
+KROK|PASSO
+KROK 01|PASSO 01
+KROK 02|PASSO 02
+KROK 03|PASSO 03
+KROK 04|PASSO 04
 Kółko i krzyżyk|Tris
 Wróć do rozmowy|Torna alla chat
 Asystenci|Assistenti

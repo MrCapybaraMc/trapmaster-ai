@@ -111,12 +111,12 @@ export default function Helper() {
   const learn = useCallback(async () => {
     const { data: session } = await db.auth.getSession();
     setRanked(!!session.session);
-    await Promise.all([who(session.session?.user.id), meet()]);
+    await who(session.session?.user.id);
     const { data } = session.session
       ? await db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false })
       : await db.rpc("tm_public_traps");
     if (data) traps.current = data as Trap[];
-  }, [db, who, meet]);
+  }, [db, who]);
 
   useEffect(() => {
     let saved = PLAIN;
@@ -151,9 +151,11 @@ export default function Helper() {
     if (!open) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void learn();
+    // Pictures can be large, so they come once and not every 30 seconds.
+    void meet();
     const timer = window.setInterval(() => void learn(), 30000);
     return () => window.clearInterval(timer);
-  }, [open, learn]);
+  }, [open, learn, meet]);
 
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [lines, game, open]);
 

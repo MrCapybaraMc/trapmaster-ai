@@ -429,8 +429,12 @@ html:is([data-theme^="tc_"], [data-theme^="ad_"])[data-mode="light"] :is(h1, h2)
 .tm-banner:hover { filter: brightness(1.2); }
 @media (prefers-reduced-motion: no-preference) { .tm-banner { animation: tm-shine 7s linear infinite; } }
 
-/* The scene on the home page, framed like a window in a wall */
-.tm-window { overflow: hidden; border: 6px solid; border-color: #7a5636 #3b2710 #3b2710 #7a5636; background: #1b1310; }
+/* Settings */
+.tm-set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.6rem 0; text-align: left; cursor: pointer; }
+.tm-switch { position: relative; flex: none; width: 44px; height: 24px; border-radius: 6px; border: 2px solid rgb(255 255 255 / 25%); background: rgb(0 0 0 / 45%); transition: background 0.15s; }
+.tm-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 3px; background: #a9a3a4; transition: transform 0.15s; }
+[aria-checked="true"] > .tm-switch { background: var(--c600); border-color: var(--c400); }
+[aria-checked="true"] > .tm-switch::after { transform: translateX(20px); background: #fff; }
 
 /* Games of the chat bot */
 .tm-game { padding: 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c500) 40%, transparent); background: color-mix(in srgb, var(--color-black) 45%, transparent); }
@@ -532,11 +536,7 @@ img.tm-bot { image-rendering: pixelated; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .tm-bot[data-bot="soul"] { animation: tm-float 4s ease-in-out infinite; }
-  .tm-soul-hair { animation: tm-soul 1.9s ease-in-out infinite alternate; transform-origin: 60px 40px; }
-  .tm-bell { animation: tm-bell 2.4s ease-in-out infinite; transform-origin: 60px 78px; }
 }
-@keyframes tm-soul { from { transform: skewX(-0.8deg); } to { transform: scale(1.01, 1.01) skewX(0.8deg); } }
-@keyframes tm-bell { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(9deg); } 80% { transform: rotate(-9deg); } }
 @keyframes tm-hop { 50% { transform: translateY(-5px); } }
 @keyframes tm-tilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: no-preference) { .tm-blink { animation: tm-blink 5s steps(1) infinite; } }

@@ -26,6 +26,8 @@ const DEFAULTS: Prefs = {
 const ATTRIBUTES: Key[] = ["theme", "mode", "accent", "font", "text", "panels", "corners", "motion", "perf", "dripstones", "dripkind", "drip", "cobwebs", "vines", "lanterns", "snow", "petals", "fireflies", "torchkind", "travel", "torches", "lava", "embers"];
 
 type Option = [string, string];
+// Details of a decoration or sound are shown only while it is on.
+const NEEDS: Partial<Record<Key, Key>> = { dripkind: "dripstones", drip: "dripstones", torchkind: "torches", click: "sfx" };
 const SHOW: Option[] = [["on", "Pokaż"], ["off", "Ukryj"]];
 const SWITCH: Option[] = [["on", "Włączone"], ["off", "Wyłączone"]];
 const TABS: [string, [Key, string, Option[]][]][] = [
@@ -232,6 +234,16 @@ export default function SiteSettings() {
     if (key === "perf") window.dispatchEvent(new Event("trapmasters-perf-change"));
   }
 
+  function reset() {
+    if (!window.confirm("Przywrócić domyślne ustawienia?")) return;
+    const next = { ...DEFAULTS, language: prefs.language };
+    setPrefs(next);
+    (Object.keys(KEYS) as Key[]).forEach((key) => { if (next[key] !== prefs[key]) localStorage.setItem(KEYS[key], next[key]); });
+    void paint(next, test, mc);
+    window.dispatchEvent(new CustomEvent("trapmasters-music-change", { detail: false }));
+    window.dispatchEvent(new Event("trapmasters-perf-change"));
+  }
+
   function startTest(event: FormEvent) {
     event.preventDefault();
     const nick = draft.nick.trim();
@@ -281,13 +293,19 @@ export default function SiteSettings() {
     <div className="tm-corner fixed bottom-5 right-5 z-[100]">
       {open && (
         <div className="tm-panel tm-sheet mb-3 max-h-[75vh] w-[26rem] max-w-[90vw] overflow-y-auto p-5 text-white">
-          <h2 className="mb-3 text-lg font-bold">Ustawienia</h2>
+          <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-bold">Ustawienia</h2><button type="button" className="tm-ghost text-sm" onClick={() => setOpen(false)}>Zamknij</button></div>
           <div className="mb-4 flex flex-wrap gap-2 border-b border-white/10 pb-3">
             {tabs.map((name, i) => <button key={name} type="button" className="tm-chip" aria-pressed={tab === i} onClick={() => setTab(i)}>{name}</button>)}
           </div>
-          {TABS[tab]?.[1].map(([key, label, options]) => (
+          {TABS[tab]?.[1].filter(([key]) => !NEEDS[key] || prefs[NEEDS[key]!] === "on").map(([key, label, options]) => options === SHOW || options === SWITCH || key === "sound" || key === "perf" ? (
+            <button key={key} type="button" role="switch" className="tm-set" aria-checked={prefs[key] === (key === "sound" ? "true" : key === "perf" ? "low" : "on")} onClick={() => { const [on, off] = key === "sound" ? ["true", "false"] : key === "perf" ? ["low", "normal"] : ["on", "off"]; change(key, prefs[key] === on ? off : on); }}>
+              <span>{label}{key === "perf" && <span className="block text-xs text-white/60">Najprostszy, bez lagów</span>}</span><span className="tm-switch" aria-hidden="true" />
+            </button>
+          ) : key === "language" ? (
+            <label key={key} className="mb-4 block"><span className="mb-2 block">{label}</span><select className="tm-input" value={prefs.language} onChange={(e) => change("language", e.target.value)}>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>
+          ) : (
             <div key={key} className="mb-4" data-quiet={key === "click" || undefined}>
-              <p className="mb-2 text-sm text-white/60">{label}</p>
+              <p className="mb-2">{label}</p>
               <div className="flex flex-wrap gap-2">
                 {options.map(([value, text]) => (
                   <button key={value} type="button" className="tm-chip" aria-pressed={prefs[key] === value} onClick={() => change(key, value)}>{text}</button>
@@ -342,6 +360,7 @@ export default function SiteSettings() {
             </form>
           )}
           {tab === 6 && owner && <LaunchControl />}
+          {tab < 5 && <button type="button" className="mb-3 text-sm underline" onClick={reset}>Przywróć domyślne ustawienia</button>}
           <div className="border-t border-white/10 pt-3 text-sm">
             {account && <p data-noedit className="mb-2 break-all text-white/60">{account}</p>}
             <a href={account ? "/account" : "/login"} className="tm-btn block text-center">{account ? "Personalizuj konto" : "Zaloguj się"}</a>

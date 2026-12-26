@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Rétablir les réglages par défaut
+Lis|Renard
+KROK|ÉTAPE
+KROK 01|ÉTAPE 01
+KROK 02|ÉTAPE 02
+KROK 03|ÉTAPE 03
+KROK 04|ÉTAPE 04
 Kółko i krzyżyk|Morpion
 Wróć do rozmowy|Retour à la discussion
 Asystenci|Assistants

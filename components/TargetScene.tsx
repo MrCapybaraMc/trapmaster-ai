@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { armorMaterials, blockMaterials, hatchTexture, paneTexture, pixelCanvas, tuftTexture, waterTexture, type Piece } from "../lib/blocks";
+import { loadGameTextures, type GameTextures } from "../lib/gameTextures";
 
 // The chosen player in the chosen place. One block is 16 units, like in the game.
 export type SceneOptions = {
@@ -16,25 +17,35 @@ export type SceneOptions = {
   place: string;
   // Only the player, in a small armoury. Dragging turns the player, not the room.
   studio?: boolean;
-  // The wheel scrolls the page instead of zooming.
-  calm?: boolean;
 };
 type Engine = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; world: THREE.Group; draw: () => void; tick: ((time: number) => void)[]; turn: { angle: number; touched: number } };
 
 const B = 16;
+let game: GameTextures = {};
 
 const pixelTexture = (size: number, paint: (context: CanvasRenderingContext2D) => void) => pixelCanvas(size, size, paint);
 
 // Player ----------------------------------------------------------------------
-function skinBox(map: THREE.Texture, [w, h, d]: number[], [u, v]: number[], grow = 0) {
+function skinBox(map: THREE.Texture, [w, h, d]: number[], [u, v]: number[], grow = 0, tall = 64) {
   const geometry = new THREE.BoxGeometry(w + grow, h + grow, d + grow);
   const faces = [[u + d + w, v + d, d, h], [u, v + d, d, h], [u + d, v, w, d], [u + d + w, v, w, d], [u + d, v + d, w, h], [u + 2 * d + w, v + d, w, h]];
   const uv = geometry.attributes.uv as THREE.BufferAttribute;
   faces.forEach(([x, y, fw, fh], i) => {
-    const [l, r, t, b] = [x / 64, (x + fw) / 64, 1 - y / 64, 1 - (y + fh) / 64];
+    const [l, r, t, b] = [x / 64, (x + fw) / 64, 1 - y / tall, 1 - (y + fh) / tall];
     [[l, t], [r, t], [l, b], [r, b]].forEach(([a, c], k) => uv.setXY(i * 4 + k, a, c));
   });
   return new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: grow ? THREE.DoubleSide : THREE.FrontSide }));
+}
+
+// The picture itself and, for the shine, where it is not empty.
+function gameTexture(image: HTMLImageElement) {
+  const paint = (mask: boolean) => pixelCanvas(image.width, image.height, (c) => {
+    c.drawImage(image, 0, 0);
+    if (!mask) return;
+    c.globalCompositeOperation = "source-in"; c.fillStyle = "#fff"; c.fillRect(0, 0, image.width, image.height);
+    c.globalCompositeOperation = "destination-over"; c.fillStyle = "#000"; c.fillRect(0, 0, image.width, image.height);
+  });
+  return { map: paint(false), mask: paint(true) };
 }
 
 function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] | null, glints: THREE.Texture[]) {
@@ -91,6 +102,29 @@ function player(map: THREE.Texture, slim: boolean, armor: SceneOptions["armor"] 
       layer.scale.setScalar(1.008);
       part.add(layer);
     };
+    if (game[metal] && game[`${metal}_legs`]) {
+      const [outer, legs] = [gameTexture(game[metal]), gameTexture(game[`${metal}_legs`])];
+      // Sizes and places on the picture are those of the game.
+      const dress = (part: THREE.Group, sheet: typeof outer, size: number[], uv: number[], grow: number, y: number, mirrored = false) => {
+        const mesh = skinBox(sheet.map, size, uv, grow, 32);
+        mesh.position.y = y;
+        if (mirrored) mesh.scale.x = -1;
+        part.add(mesh);
+        if (!shine) return;
+        const glow = shine.clone();
+        glow.alphaMap = sheet.mask;
+        const layer = new THREE.Mesh(mesh.geometry, glow);
+        layer.position.y = y;
+        layer.scale.set(mirrored ? -1.008 : 1.008, 1.008, 1.008);
+        part.add(layer);
+      };
+      dress(head, outer, [8, 8, 8], [0, 0], 2, 4);
+      dress(body, legs, [8, 12, 4], [16, 16], 1.02, 0);
+      dress(body, outer, [8, 12, 4], [16, 16], 2, 0);
+      [rightArm, leftArm].forEach((part, i) => dress(part, outer, [4, 12, 4], [40, 16], 2.08 + i * 0.03, -4, i === 1));
+      [rightLeg, leftLeg].forEach((part, i) => { dress(part, legs, [4, 12, 4], [0, 16], 1 + i * 0.04, -6, i === 1); dress(part, outer, [4, 12, 4], [0, 16], 1.8 + i * 0.05, -6, i === 1); });
+      return { root, head, rightArm, leftArm };
+    }
     wear(head, "helmet", [8, 8, 8], 2, 4);
     wear(body, "belt", [8, 12, 4], 1.02, 0);
     wear(body, "chest", [8, 12, 4], 2, 0);
@@ -117,10 +151,30 @@ const TOTEM_INK = { d: "#8f5f12", o: "#d19a2c", y: "#f7d54f", Y: "#fff7b8", g: "
 const PEARL = ["..kkkk..", ".kllEEk.", "klwEEEEk", "klEEEEek", "kEEEEeek", "kEEEeeek", ".kEeeek.", "..kkkk.."];
 const PEARL_INK = { k: "#0a332e", l: "#8fe3cd", w: "#e9fff8", E: "#2b9c88", e: "#12594e" };
 
+// The totem picture from the game becomes cubes, one per pixel.
+function gameTotem(image: HTMLImageElement) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 16;
+  const c = canvas.getContext("2d")!;
+  c.imageSmoothingEnabled = false;
+  c.drawImage(image, 0, 0, 16, 16);
+  const { data } = c.getImageData(0, 0, 16, 16);
+  const ink: Record<string, string> = {};
+  const rows = Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => {
+    const at = (y * 16 + x) * 4;
+    if (data[at + 3] < 128) return ".";
+    const sign = String.fromCharCode(0x100 + y * 16 + x);
+    ink[sign] = `rgb(${data[at]}, ${data[at + 1]}, ${data[at + 2]})`;
+    return sign;
+  }).join(""));
+  return { rows, ink };
+}
+
 type Model = ReturnType<typeof player>;
 function hold(model: Model, totems: number) {
+  const look = game.totem ? gameTotem(game.totem) : { rows: TOTEM, ink: TOTEM_INK };
   ([[model.rightArm, -1], [model.leftArm, 1]] as const).slice(0, totems).forEach(([part, side]) => {
-    const item = voxels(TOTEM, TOTEM_INK, 0.62, 1.9);
+    const item = voxels(look.rows, look.ink, 0.62, 1.9);
     item.position.set(side * 0.6, -10.5, 4.9);
     part.add(item);
     part.rotation.x = -0.5;
@@ -561,7 +615,7 @@ async function loadSkin(url: string) {
 export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px] md:h-[520px]", ...options }: SceneOptions & { onPick?: () => void; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
-  const { skin, armor, totems, puller, biome, terrain, place, studio = false, calm = false } = options;
+  const { skin, armor, totems, puller, biome, terrain, place, studio = false } = options;
 
   useEffect(() => {
     const element = host.current!;
@@ -580,7 +634,6 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
     controls.minDistance = 60;
     controls.maxDistance = 135;
     controls.maxPolarAngle = Math.PI * 0.52;
-    controls.enableZoom = !calm;
     // The building stands behind the target, so the camera stays in front of it.
     controls.minAzimuthAngle = -1;
     controls.maxAzimuthAngle = 1;
@@ -643,15 +696,17 @@ export default function TargetScene({ onPick, className = "h-[380px] sm:h-[420px
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, [studio, calm]);
+  }, [studio]);
 
   useEffect(() => {
     let stopped = false;
     void Promise.all([
       loadSkin(skin).catch(() => loadSkin("/skins/zenek.png")),
       puller ? loadSkin(skin.includes("zenek") ? "/skins/capi.png" : "/skins/zenek.png").catch(() => null) : null,
-    ]).then(([own, friend]) => {
+      loadGameTextures(),
+    ]).then(([own, friend, textures]) => {
       if (stopped || !engine.current) return;
+      game = textures;
       clear(engine.current);
       build(engine.current, { skin, armor, totems, puller, biome, terrain, place, studio }, own.map, own.slim, friend?.map ?? null);
       engine.current.draw();

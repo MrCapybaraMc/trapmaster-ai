@@ -8,7 +8,7 @@ const CSP = [
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
-  "media-src 'self' blob: https:",
+  "media-src 'self' data: blob: https:",
   "font-src 'self' data:",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://mc-heads.net${dev ? " ws: http://localhost:*" : ""}`,
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",

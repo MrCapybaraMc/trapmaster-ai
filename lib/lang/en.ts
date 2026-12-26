@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Restore default settings
+Lis|Fox
+KROK|STEP
+KROK 01|STEP 01
+KROK 02|STEP 02
+KROK 03|STEP 03
+KROK 04|STEP 04
 Kółko i krzyżyk|Tic tac toe
 Wróć do rozmowy|Back to the chat
 Asystenci|Assistants

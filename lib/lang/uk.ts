@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Відновити типові налаштування
+Lis|Лис
+KROK|КРОК
+KROK 01|КРОК 01
+KROK 02|КРОК 02
+KROK 03|КРОК 03
+KROK 04|КРОК 04
 Kółko i krzyżyk|Хрестики-нулики
 Wróć do rozmowy|Назад до розмови
 Asystenci|Помічники

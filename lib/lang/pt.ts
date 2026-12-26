@@ -1,5 +1,12 @@
 // One interface string per line: Polish original|translation.
 export const text = `
+Przywróć domyślne ustawienia|Repor definições predefinidas
+Lis|Raposa
+KROK|PASSO
+KROK 01|PASSO 01
+KROK 02|PASSO 02
+KROK 03|PASSO 03
+KROK 04|PASSO 04
 Kółko i krzyżyk|Jogo do galo
 Wróć do rozmowy|Voltar à conversa
 Asystenci|Assistentes
