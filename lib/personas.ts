@@ -37,6 +37,21 @@ export const PERSONAS: Record<string, Persona> = {
       win: ["Nice. You earned a melon."], lose: ["Oh, I won. No worries, try again."], draw: ["A draw. The best result, nobody is sad."],
     },
   },
+  claude: {
+    likes: /redstone|piston|sprytn|clever|prost|simple|mechani/i,
+    pl: {
+      hello: ["Cześć! Tu bot Claude. Pomogę Ci dobrać trap, wyjaśnię taktykę albo zagram z Tobą. Napisz, co ma na sobie cel, a zaczniemy od konkretów."],
+      strategy: ["Zacząłbym od trzech pytań: co cel nosi, którędy zwykle chodzi i czym ucieka. Zbroja mówi, ile obrażeń potrzebujesz, droga mówi, gdzie budować, a perły mówią, czy potrzebujesz sufitu. Najczęstszy błąd: trap bez testu.", "Krótko: najpierw zatrzymaj, potem zadaj obrażenia. Pistony albo pajęczyna odbierają ruch, a dopiero wtedy dripstone czy TNT ma sens. Na totem dołóż drugie źródło obrażeń."],
+      recommend: ["Sprawdziłem bibliotekę. Najlepiej pasują te:"], unknown: ["Szczerze: tego nie wiem i wolę nie zmyślać. Mogę pomóc z trapami, zbroją celu, taktyką albo stroną."],
+      win: ["Dobra gra! Nie zauważyłem tego ruchu, punkt dla Ciebie."], lose: ["Tym razem wygrałem. Podpowiedź: pilnuj środka. Rewanż?"], draw: ["Remis, czyli obie strony grały rozsądnie. Jeszcze raz?"],
+    },
+    en: {
+      hello: ["Hi! This is the Claude bot. I can pick a trap, explain tactics or play a game with you. Tell me what your target wears and we'll start with specifics."],
+      strategy: ["I'd start with three questions: what the target wears, where it usually walks and how it escapes. Armor tells you the damage you need, the route tells you where to build, and pearls tell you if you need a ceiling. The most common mistake is an untested trap.", "In short: stop first, then deal damage. Pistons or cobwebs take away movement, and only then do dripstone or TNT make sense. For a totem, add a second damage source."],
+      recommend: ["I checked the library. These fit best:"], unknown: ["Honestly, I don't know that and I'd rather not make it up. I can help with traps, the target's armor, tactics or the site."],
+      win: ["Good game! I missed that move, your point."], lose: ["I got this one. A hint: hold the centre. Rematch?"], draw: ["A draw, so both sides played sensibly. Again?"],
+    },
+  },
   sans: {
     likes: /dripstone|spad|upad|fall|wysoko|bone|szkielet|skeleton|grawit|anvil|kowad/i,
     pl: {

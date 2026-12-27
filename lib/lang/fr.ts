@@ -28,6 +28,49 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
+Otwarta biblioteka|Bibliothèque ouverte
+Obie biblioteki|Les deux bibliothèques
+Uwaga na trapy z otwartej biblioteki|Attention aux pièges de la bibliothèque ouverte
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Ils sont ajoutés par des joueurs, pas par nos Trap Creators. Ils peuvent ne pas marcher ou ne pas être des pièges. Teste-les d'abord sur une copie de ton monde.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|La bibliothèque ouverte démarre le 1er janvier 2027 à 00:00.
++ Dodaj swój trap|+ Ajouter ton piège
+Zaloguj się, aby dodać własny trap.|Connecte-toi pour ajouter ton piège.
+Zgłoś trap|Signaler le piège
+Najstarsze|Plus anciens
+Od najlepszych ocen|Mieux notés d'abord
+Od najgorszych ocen|Moins bien notés d'abord
+Najwięcej ocen|Plus d'avis
+Najmniej ocen|Moins d'avis
+Najmniej pobrań|Moins de téléchargements
+Najwięcej polubień|Plus de j'aime
+Od A do Z|De A à Z
+Gdzie szukać trapów?|Où chercher les pièges ?
+Tylko oficjalna biblioteka|Seulement la bibliothèque officielle
+Tylko otwarta biblioteka graczy|Seulement la bibliothèque ouverte des joueurs
+Trapy graczy mogą nie działać albo nie być trapami.|Les pièges des joueurs peuvent ne pas marcher ou ne pas en être.
+Szukamy Artystów!|On cherche des artistes !
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Un artiste crée des bots de chat, dessine des styles du site, des photos de profil et des bannières. Il peut les utiliser, les offrir à des amis ou les publier pour tous.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Tu veux nous rejoindre ? Viens sur Discord, ouvre un ticket et montre tes créations.
+Otwórz ticket na Discordzie|Ouvrir un ticket sur Discord
+Ranking Artystów|Classement des artistes
+Artysta|Artiste
+Artyści|Artistes
+Aplikacja TrapMasters|L'application TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Sur ordinateur et téléphone. Le même site et le même compte, donc toutes les nouveautés tout de suite.
+Instalacja z przeglądarki|Installer depuis le navigateur
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Aucun fichier à télécharger, donc rien à bloquer pour l'antivirus.
+Zainstaluj teraz|Installer maintenant
+Profile|Profils
+Profile graczy|Profils des joueurs
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Écris un pseudo pour voir un profil. Les statistiques sont visibles si la personne les partage.
+Moje statystyki|Mes statistiques
+Pokaż moje statystyki wszystkim|Montrer mes statistiques à tous
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|L'Owner et les HeadAdmin voient toujours les statistiques, même privées.
+Prezenty od Artystów|Cadeaux des artistes
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Envoyé incognito. C'est un pseudonyme, pas un pseudo de ce site.
+Przerwa techniczna|Pause technique
+Strona została zamknięta|Le site a fermé
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Le site reviendra tout seul quand nous aurons fini. Pas besoin d'actualiser.
 Pobierz na Windows|Télécharger pour Windows
 TrapMasters na Windows|TrapMasters pour Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Le même site et le même compte, avec en plus ce que le navigateur n'a pas.

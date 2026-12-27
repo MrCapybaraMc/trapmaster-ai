@@ -29,6 +29,49 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Otwarta biblioteka|Open bibliotheek
+Obie biblioteki|Beide bibliotheken
+Uwaga na trapy z otwartej biblioteki|Pas op met vallen uit de open bibliotheek
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Ze komen van spelers, niet van onze Trap Creators. Ze werken misschien niet of zijn helemaal geen vallen. Test ze eerst in een kopie van je wereld.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|De open bibliotheek start op 1 januari 2027 om 00:00.
++ Dodaj swój trap|+ Voeg je val toe
+Zaloguj się, aby dodać własny trap.|Log in om je eigen val toe te voegen.
+Zgłoś trap|Val melden
+Najstarsze|Oudste
+Od najlepszych ocen|Beste beoordeling eerst
+Od najgorszych ocen|Slechtste beoordeling eerst
+Najwięcej ocen|Meeste beoordelingen
+Najmniej ocen|Minste beoordelingen
+Najmniej pobrań|Minste downloads
+Najwięcej polubień|Meeste likes
+Od A do Z|A tot Z
+Gdzie szukać trapów?|Waar naar vallen zoeken?
+Tylko oficjalna biblioteka|Alleen de officiële bibliotheek
+Tylko otwarta biblioteka graczy|Alleen de open bibliotheek van spelers
+Trapy graczy mogą nie działać albo nie być trapami.|Vallen van spelers werken misschien niet of zijn geen vallen.
+Szukamy Artystów!|Wij zoeken artiesten!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Een artiest maakt chatbots en tekent sitestijlen, profielfoto's en banners. Zelf gebruiken, aan vrienden geven of voor iedereen publiceren.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Wil je meedoen? Kom op Discord, open een ticket en laat je werk zien.
+Otwórz ticket na Discordzie|Open een ticket op Discord
+Ranking Artystów|Artiestenranglijst
+Artysta|Artiest
+Artyści|Artiesten
+Aplikacja TrapMasters|De TrapMasters-app
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Voor computer en telefoon. Dezelfde site en hetzelfde account, dus je hebt al het nieuws meteen.
+Instalacja z przeglądarki|Installeren via de browser
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Geen bestand om te downloaden, dus een virusscanner heeft niets te blokkeren.
+Zainstaluj teraz|Nu installeren
+Profile|Profielen
+Profile graczy|Spelersprofielen
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Typ een nick om een profiel te zien. Statistieken zie je als die persoon ze deelt.
+Moje statystyki|Mijn statistieken
+Pokaż moje statystyki wszystkim|Toon mijn statistieken aan iedereen
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|De Owner en HeadAdmins zien statistieken altijd, ook als ze privé zijn.
+Prezenty od Artystów|Cadeaus van artiesten
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Incognito verstuurd. Dit is een pseudoniem, geen nick van deze site.
+Przerwa techniczna|Technische pauze
+Strona została zamknięta|De site is gesloten
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|De site komt vanzelf terug als we klaar zijn. Vernieuwen hoeft niet.
 Pobierz na Windows|Downloaden voor Windows
 TrapMasters na Windows|TrapMasters voor Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Dezelfde site en hetzelfde account, plus dingen die de browser niet heeft.

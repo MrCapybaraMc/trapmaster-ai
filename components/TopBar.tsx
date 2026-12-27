@@ -12,6 +12,7 @@ const LINKS = [
   ["/update-1/stats", "Rankingi"],
   ["/update-1/opinions", "Opinie"],
   ["/update-1/community", "Społeczność"],
+  ["/update-1/player", "Profile"],
   ["/capybarasmp", "CapybarasSMP"],
   ["/account", "Konto"],
 ] as const;
@@ -22,6 +23,7 @@ export default function TopBar({ active }: { active: string }) {
   const [supabase] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
   const [notices, setNotices] = useState<Notice[]>([]);
   const [creator, setCreator] = useState(false);
+  const [artist, setArtist] = useState(false);
   // null: this account has no such switch
   const [alerts, setAlerts] = useState<boolean | null>(null);
   const [signedIn, setSignedIn] = useState(false);
@@ -51,6 +53,7 @@ export default function TopBar({ active }: { active: string }) {
       const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
       const mine = (roles ?? []).map((row: { role: string }) => row.role);
       setCreator(mine.some((role) => ["trapcreator", "owner"].includes(role)));
+      setArtist(mine.some((role) => ["artist", "owner"].includes(role)));
       if (mine.some((role) => ["trapcreator", "admin", "headadmin", "owner"].includes(role))) {
         const { data: on, error } = await supabase.rpc("tm_review_alerts");
         if (!stopped && !error) setAlerts(on === true);
@@ -75,7 +78,7 @@ export default function TopBar({ active }: { active: string }) {
   }
 
   const unread = notices.filter((item) => !item.read_at).length;
-  const links = creator ? [...LINKS, ["/update-1/chat", "Czat twórców"] as const] : LINKS;
+  const links = [...LINKS, ...(creator ? [["/update-1/chat", "Czat twórców"] as const] : []), ...(artist ? [["/update-1/studio", "Pracownia"] as const] : [])];
 
   return (
     <header className="tm-panel relative z-50 mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-3">

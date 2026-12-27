@@ -28,6 +28,49 @@ Pobierasz schemat i budujesz trap.|Завантажуєш схему й буду
 O projekcie|Про проєкт
 Załóż konto|Створити акаунт
 Dodaj do ulubionych|Додати до улюблених
+Otwarta biblioteka|Відкрита бібліотека
+Obie biblioteki|Обидві бібліотеки
+Uwaga na trapy z otwartej biblioteki|Обережно з пастками з відкритої бібліотеки
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Їх додають гравці, а не наші Trap Creators. Вони можуть не працювати або взагалі не бути пастками. Спершу перевір їх на копії світу.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|Відкрита бібліотека стартує 1 січня 2027 о 00:00.
++ Dodaj swój trap|+ Додати свою пастку
+Zaloguj się, aby dodać własny trap.|Увійди, щоб додати власну пастку.
+Zgłoś trap|Поскаржитися
+Najstarsze|Найстаріші
+Od najlepszych ocen|Від найкращих оцінок
+Od najgorszych ocen|Від найгірших оцінок
+Najwięcej ocen|Найбільше оцінок
+Najmniej ocen|Найменше оцінок
+Najmniej pobrań|Найменше завантажень
+Najwięcej polubień|Найбільше вподобань
+Od A do Z|Від А до Я
+Gdzie szukać trapów?|Де шукати пастки?
+Tylko oficjalna biblioteka|Лише офіційна бібліотека
+Tylko otwarta biblioteka graczy|Лише відкрита бібліотека гравців
+Trapy graczy mogą nie działać albo nie być trapami.|Пастки гравців можуть не працювати або не бути пастками.
+Szukamy Artystów!|Шукаємо художників!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Художник створює ботів для чату, малює стилі сайту, аватарки й банери. Може користуватися сам, дарувати друзям або опублікувати для всіх.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Хочеш приєднатися? Заходь у Discord, відкрий тікет і покажи свої роботи.
+Otwórz ticket na Discordzie|Відкрити тікет у Discord
+Ranking Artystów|Рейтинг художників
+Artysta|Художник
+Artyści|Художники
+Aplikacja TrapMasters|Застосунок TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Для комп'ютера й телефона. Той самий сайт і той самий акаунт, тож усі новинки одразу.
+Instalacja z przeglądarki|Встановлення з браузера
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Без завантаження файлу, тож антивірусу нічого блокувати.
+Zainstaluj teraz|Встановити зараз
+Profile|Профілі
+Profile graczy|Профілі гравців
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Введи нік, щоб побачити профіль. Статистику видно, якщо людина нею ділиться.
+Moje statystyki|Моя статистика
+Pokaż moje statystyki wszystkim|Показати мою статистику всім
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner і HeadAdmin завжди бачать статистику, навіть приватну.
+Prezenty od Artystów|Подарунки від художників
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Надіслано інкогніто. Це псевдонім, а не нік із цього сайту.
+Przerwa techniczna|Технічна перерва
+Strona została zamknięta|Сайт закрито
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Сайт повернеться сам, коли закінчимо. Оновлювати не треба.
 Pobierz na Windows|Завантажити для Windows
 TrapMasters na Windows|TrapMasters для Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Той самий сайт і той самий акаунт, а ще те, чого немає в браузері.

@@ -101,6 +101,7 @@ export default function TrapmasterAIPage() {
   const [language, setLanguage] = useState("en");
   const [step, setStep] = useState(1);
   const [where, setWhere] = useState({ biome: "", terrain: "", place: "" });
+  const [source, setSource] = useState("traps");
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem("trapmasters-language");
@@ -330,6 +331,7 @@ export default function TrapmasterAIPage() {
       puller: puller ? "yes" : "no",
       feather: totems === "Nie" ? (featherFalling === "Tak" ? "yes" : "no") : "any",
       ...where,
+      c: source,
     };
     router.push(`/update-1?${new URLSearchParams(fits)}`);
   }
@@ -428,6 +430,9 @@ export default function TrapmasterAIPage() {
                 totems={totems === "Nie" ? 0 : totems === totemOptions[1] ? 1 : 2} puller={puller} {...where} />
               <p className="mt-3 text-center text-xs text-white/60">Przeciągnij, aby obrócić. Kółkiem myszy przybliżysz.</p>
               {puller && <p className="mt-2 text-center text-xs text-white/60">Kolega stoi przy perle celu. Gdy zamknie klapę, perła teleportuje cel z trapa.</p>}
+              <p className="mt-5 text-sm font-bold">Gdzie szukać trapów?</p>
+              <div className="mt-2 grid gap-2">{[["traps", "Tylko oficjalna biblioteka"], ["open", "Tylko otwarta biblioteka graczy"], ["both", "Obie biblioteki"]].map(([key, label]) => <button key={key} type="button" className="tm-chip text-left" aria-pressed={source === key} onClick={() => setSource(key)}>{label}</button>)}</div>
+              {source !== "traps" && <p className="mt-2 text-xs text-amber-200">Trapy graczy mogą nie działać albo nie być trapami.</p>}
               <div className="mt-5 grid gap-3 sm:grid-cols-[auto_1fr]">
                 <button type="button" onClick={() => setStep(1)} className="tm-ghost px-5 py-4 text-sm">← Zmień itemy</button>
                 <button type="button" onClick={showTraps} className="tm-btn px-5 py-4 text-sm font-black tracking-wide">{isEnglish ? "SHOW MATCHING TRAPS" : "POKAŻ PASUJĄCE TRAPY"}</button>

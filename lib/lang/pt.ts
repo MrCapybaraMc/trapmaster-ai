@@ -29,6 +29,49 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Otwarta biblioteka|Biblioteca aberta
+Obie biblioteki|As duas bibliotecas
+Uwaga na trapy z otwartej biblioteki|Cuidado com as armadilhas da biblioteca aberta
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|São adicionadas por jogadores, não pelos nossos Trap Creators. Podem não funcionar ou nem ser armadilhas. Testa-as primeiro numa cópia do mundo.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|A biblioteca aberta começa a 1 de janeiro de 2027 às 00:00.
++ Dodaj swój trap|+ Adicionar a tua armadilha
+Zaloguj się, aby dodać własny trap.|Inicia sessão para adicionar a tua armadilha.
+Zgłoś trap|Denunciar armadilha
+Najstarsze|Mais antigas
+Od najlepszych ocen|Melhor avaliação primeiro
+Od najgorszych ocen|Pior avaliação primeiro
+Najwięcej ocen|Mais avaliações
+Najmniej ocen|Menos avaliações
+Najmniej pobrań|Menos transferências
+Najwięcej polubień|Mais gostos
+Od A do Z|De A a Z
+Gdzie szukać trapów?|Onde procurar armadilhas?
+Tylko oficjalna biblioteka|Só a biblioteca oficial
+Tylko otwarta biblioteka graczy|Só a biblioteca aberta dos jogadores
+Trapy graczy mogą nie działać albo nie być trapami.|As armadilhas de jogadores podem não funcionar ou não ser armadilhas.
+Szukamy Artystów!|Procuramos artistas!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Um artista cria bots de chat e desenha estilos do site, fotos de perfil e banners. Pode usá-los, oferecê-los a amigos ou publicá-los para todos.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Queres juntar-te? Entra no Discord, abre um ticket e mostra os teus trabalhos.
+Otwórz ticket na Discordzie|Abrir ticket no Discord
+Ranking Artystów|Ranking de artistas
+Artysta|Artista
+Artyści|Artistas
+Aplikacja TrapMasters|A app TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Para computador e telemóvel. O mesmo site e a mesma conta, por isso tens logo as novidades.
+Instalacja z przeglądarki|Instalar a partir do navegador
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Sem ficheiro para transferir, por isso o antivírus não tem nada para bloquear.
+Zainstaluj teraz|Instalar agora
+Profile|Perfis
+Profile graczy|Perfis de jogadores
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Escreve um nick para ver um perfil. As estatísticas aparecem se a pessoa as partilhar.
+Moje statystyki|As minhas estatísticas
+Pokaż moje statystyki wszystkim|Mostrar as minhas estatísticas a todos
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|O Owner e os HeadAdmin veem sempre as estatísticas, mesmo privadas.
+Prezenty od Artystów|Presentes de artistas
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Enviado incógnito. É um pseudónimo, não um nick deste site.
+Przerwa techniczna|Pausa técnica
+Strona została zamknięta|O site foi encerrado
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|O site volta sozinho quando terminarmos. Não precisas de atualizar.
 Pobierz na Windows|Baixar para Windows
 TrapMasters na Windows|TrapMasters para Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|O mesmo site e a mesma conta, mais coisas que o navegador não tem.

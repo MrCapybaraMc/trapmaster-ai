@@ -1,17 +1,16 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from "react";
+import AccountStats, { type Stat } from "@/components/AccountStats";
+import Gifts from "@/components/Gifts";
 import TopBar from "@/components/TopBar";
+import { bannerStyle } from "@/lib/banners";
+import { wearPicture } from "@/lib/pictures";
 import { createClient } from "@/lib/supabase/client";
 import { ARMORS } from "@/lib/traps";
 
-type Profile = { nickname: string; bio: string; minecraft_nick: string; accent: string; banner: string; favorite_armor: string; avatar_url: string | null };
-const EMPTY: Profile = { nickname: "", bio: "", minecraft_nick: "", accent: "red", banner: "dripstone", favorite_armor: "", avatar_url: null };
-const BANNERS: Record<string, string> = {
-  dripstone: "linear-gradient(135deg,#3b0a0a,#7f1d1d 45%,#140809)",
-  lava: "linear-gradient(135deg,#7c2d12,#dc2626 50%,#450a0a)",
-  obsidian: "linear-gradient(135deg,#000,#1c0b12 60%,#3b0764)",
-};
+type Profile = { nickname: string; bio: string; minecraft_nick: string; accent: string; banner: string; favorite_armor: string; avatar_url: string | null; banner_url: string | null };
+const EMPTY: Profile = { nickname: "", bio: "", minecraft_nick: "", accent: "red", banner: "dripstone", favorite_armor: "", avatar_url: null, banner_url: null };
 const ACCENTS = [["red", "Czerwony"], ["crimson", "Karmazyn"], ["ember", "Lawa"], ["bone", "Kość"]] as const;
 type Named = { id: string; title: string };
 type Joined = { traps: Named | Named[] | null };
@@ -25,6 +24,8 @@ export default function AccountPage() {
   const [downloads, setDownloads] = useState<Named[]>([]);
   const [usesPuller, setUsesPuller] = useState(false);
   const [staff, setStaff] = useState(false);
+  const [stats, setStats] = useState<Stat[]>([]);
+  const [shared, setShared] = useState(false);
   const [message, setMessage] = useState("");
 
   const load = useCallback(async () => {
@@ -32,12 +33,13 @@ export default function AccountPage() {
     setUser(auth.user);
     if (!auth.user) return;
     const [{ data: row, error }, { data: favs }, { data: got }, { data: settings }, { data: isStaff }] = await Promise.all([
-      db.from("profiles").select("nickname,bio,minecraft_nick,accent,banner,favorite_armor,avatar_url").eq("user_id", auth.user.id).maybeSingle(),
+      db.from("profiles").select("nickname,bio,minecraft_nick,accent,banner,favorite_armor,avatar_url,banner_url").eq("user_id", auth.user.id).maybeSingle(),
       db.from("trap_favorites").select("traps(id,title)"),
       db.from("tm_download_events").select("traps(id,title)").eq("user_id", auth.user.id).order("downloaded_at", { ascending: false }).limit(20),
       db.from("tm_user_settings").select("uses_puller").eq("user_id", auth.user.id).maybeSingle(),
       db.rpc("tm_has_role", { p_roles: ["admin", "headadmin", "owner"] }),
     ]);
+    void db.rpc("tm_account_stats", { p_nick: null }).then(({ data }) => { setStats((data as { stats?: Stat[] } | null)?.stats ?? []); setShared((data as { public?: boolean } | null)?.public === true); });
     if (error) setMessage("Nie udało się wczytać profilu: " + error.message);
     if (row) setProfile({ ...EMPTY, ...row, nickname: row.nickname ?? "", minecraft_nick: row.minecraft_nick ?? "" });
     setFavorites(titles(favs));
@@ -65,16 +67,20 @@ export default function AccountPage() {
     setMessage("Zapisano.");
   }
 
-  async function uploadAvatar(event: ChangeEvent<HTMLInputElement>) {
+  async function upload(event: ChangeEvent<HTMLInputElement>, kind: "avatar" | "banner") {
     const file = event.target.files?.[0];
     if (!file || !user) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) { setMessage("Wybierz PNG, JPG lub WEBP do 3 MB."); return; }
-    const target = `${user.id}/avatar.${file.type.split("/")[1]}`;
-    const { error: uploadError } = await db.storage.from("avatars").upload(target, file, { upsert: true, contentType: file.type });
-    if (uploadError) { setMessage(uploadError.message); return; }
-    const avatar_url = `${db.storage.from("avatars").getPublicUrl(target).data.publicUrl}?v=${Date.now()}`;
-    const { error } = await db.from("profiles").update({ avatar_url }).eq("user_id", user.id);
-    if (error) setMessage(error.message); else set({ avatar_url });
+    try { const url = await wearPicture(db, user.id, kind, file); set(kind === "avatar" ? { avatar_url: url } : { banner_url: url }); } catch (error) { setMessage((error as Error).message); }
+  }
+
+  async function removeBanner() {
+    const { error } = await db.from("profiles").update({ banner_url: null }).eq("user_id", user!.id);
+    if (error) setMessage(error.message); else set({ banner_url: null });
+  }
+  async function share(next: boolean) {
+    const { error } = await db.rpc("tm_my_prefs", { p_stats: next });
+    if (error) setMessage(error.message); else setShared(next);
   }
 
   async function savePuller(next: boolean) {
@@ -93,7 +99,7 @@ export default function AccountPage() {
         {user === null && <div className="tm-panel p-8 text-center"><h1 className="text-3xl font-black">Moje konto</h1><a href="/login" className="tm-btn mt-5 inline-block">Zaloguj się / Załóż konto</a></div>}
         {user && <>
           <section className="tm-panel overflow-hidden">
-            <div className="h-32" style={{ background: BANNERS[profile.banner] ?? BANNERS.dripstone }} />
+            <div className="aspect-[4/1] max-h-56 w-full" style={bannerStyle(profile.banner, profile.banner_url)} />
             <div className="flex flex-wrap items-end gap-4 p-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={profile.avatar_url ?? (mc ? `https://mc-heads.net/avatar/${mc}/96` : "/skins/zenek.png")} alt="" className="-mt-16 h-24 w-24 rounded-2xl border-4 border-red-600 bg-black object-cover" />
@@ -113,13 +119,24 @@ export default function AccountPage() {
             <label className="text-sm">Baner<select className="tm-input mt-1" value={profile.banner} onChange={(e) => set({ banner: e.target.value })}><option value="dripstone">Dripstone</option><option value="lava">Lawa</option><option value="obsidian">Obsydian</option></select></label>
             <label className="text-sm">Ulubiona zbroja<select className="tm-input mt-1" value={profile.favorite_armor} onChange={(e) => set({ favorite_armor: e.target.value })}><option value="">—</option>{ARMORS.map((a) => <option key={a}>{a}</option>)}</select></label>
             <div className="text-sm">Kolor nagłówków<div className="mt-2 flex flex-wrap gap-2">{ACCENTS.map(([key, label]) => <button key={key} type="button" className="tm-chip" aria-pressed={profile.accent === key} onClick={() => set({ accent: key })}>{label}</button>)}</div></div>
-            <label className="text-sm">Avatar (PNG/JPG/WEBP do 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full" onChange={uploadAvatar} /></label>
+            <label className="text-sm">Avatar (PNG/JPG/WEBP do 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full" onChange={(e) => void upload(e, "avatar")} /></label>
+            <div className="text-sm"><label>Własny baner (PNG/JPG/WEBP do 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full" onChange={(e) => void upload(e, "banner")} /></label>{profile.banner_url && <button type="button" className="mt-2 underline" onClick={() => void removeBanner()}>Usuń własny baner</button>}</div>
             <label className="flex items-center gap-2 text-sm md:col-span-2"><input type="checkbox" checked={usesPuller} onChange={(e) => void savePuller(e.target.checked)} /> Korzystam z Pullera (ukryj backupy dla graczy bez Pullera)</label>
             <div className="flex flex-wrap gap-3 md:col-span-2">
               <button className="tm-btn">Zapisz profil</button>
               <button type="button" className="tm-ghost" onClick={() => void db.auth.signOut().then(() => window.location.assign("/"))}>Wyloguj się</button>
             </div>
           </form>
+
+          <section className="tm-panel mt-6 p-5">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">Moje statystyki</h2>
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={shared} onChange={(e) => void share(e.target.checked)} /> <span>Pokaż moje statystyki wszystkim</span></label></div>
+            <AccountStats stats={stats} />
+            <p className="mt-3 text-xs text-white/60">Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.</p>
+            <a href="/update-1/player" className="tm-ghost mt-3 inline-block text-sm">Zobacz profile innych</a>
+          </section>
+
+          <Gifts db={db} userId={user.id} onWorn={() => void load()} />
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {([["Ulubione trapy", favorites], ["Ostatnio pobierane", downloads]] as const).map(([label, list]) => (

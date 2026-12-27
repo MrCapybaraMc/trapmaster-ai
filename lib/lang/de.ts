@@ -28,6 +28,49 @@ Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust di
 O projekcie|Über das Projekt
 Załóż konto|Konto erstellen
 Dodaj do ulubionych|Zu Favoriten hinzufügen
+Otwarta biblioteka|Offene Bibliothek
+Obie biblioteki|Beide Bibliotheken
+Uwaga na trapy z otwartej biblioteki|Vorsicht bei Fallen aus der offenen Bibliothek
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Sie kommen von Spielern, nicht von unseren Trap Creators. Sie funktionieren vielleicht nicht oder sind gar keine Fallen. Teste sie zuerst in einer Kopie deiner Welt.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|Die offene Bibliothek startet am 1. Januar 2027 um 00:00 Uhr.
++ Dodaj swój trap|+ Eigene Falle hinzufügen
+Zaloguj się, aby dodać własny trap.|Melde dich an, um eine eigene Falle hinzuzufügen.
+Zgłoś trap|Falle melden
+Najstarsze|Älteste
+Od najlepszych ocen|Beste Bewertung zuerst
+Od najgorszych ocen|Schlechteste Bewertung zuerst
+Najwięcej ocen|Meiste Bewertungen
+Najmniej ocen|Wenigste Bewertungen
+Najmniej pobrań|Wenigste Downloads
+Najwięcej polubień|Meiste Likes
+Od A do Z|A bis Z
+Gdzie szukać trapów?|Wo nach Fallen suchen?
+Tylko oficjalna biblioteka|Nur die offizielle Bibliothek
+Tylko otwarta biblioteka graczy|Nur die offene Bibliothek der Spieler
+Trapy graczy mogą nie działać albo nie być trapami.|Fallen von Spielern funktionieren vielleicht nicht oder sind keine Fallen.
+Szukamy Artystów!|Wir suchen Künstler!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Ein Künstler baut Chatbots und zeichnet Seitenstile, Profilbilder und Banner. Er kann sie selbst nutzen, Freunden schenken oder für alle veröffentlichen.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Willst du mitmachen? Komm auf Discord, öffne ein Ticket und zeig deine Werke.
+Otwórz ticket na Discordzie|Ticket auf Discord öffnen
+Ranking Artystów|Künstler-Rangliste
+Artysta|Künstler
+Artyści|Künstler
+Aplikacja TrapMasters|Die TrapMasters-App
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Für Computer und Handy. Dieselbe Seite und dasselbe Konto, also hast du alles Neue sofort.
+Instalacja z przeglądarki|Installation aus dem Browser
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Ohne Datei-Download, also kann kein Virenscanner etwas blockieren.
+Zainstaluj teraz|Jetzt installieren
+Profile|Profile
+Profile graczy|Spielerprofile
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Gib einen Nick ein, um ein Profil zu sehen. Statistiken siehst du, wenn die Person sie teilt.
+Moje statystyki|Meine Statistiken
+Pokaż moje statystyki wszystkim|Meine Statistiken allen zeigen
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner und HeadAdmins sehen Statistiken immer, auch private.
+Prezenty od Artystów|Geschenke von Künstlern
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Inkognito gesendet. Das ist ein Pseudonym, kein Nick von dieser Seite.
+Przerwa techniczna|Wartungspause
+Strona została zamknięta|Die Seite wurde geschlossen
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Die Seite kommt von selbst zurück, wenn wir fertig sind. Neu laden ist nicht nötig.
 Pobierz na Windows|Für Windows herunterladen
 TrapMasters na Windows|TrapMasters für Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Dieselbe Seite und dasselbe Konto, dazu Dinge, die es im Browser nicht gibt.

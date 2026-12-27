@@ -2,14 +2,19 @@
 
 import { useCallback, useEffect, useState } from "react";
 import LikeBar, { BigHeart } from "@/components/LikeBar";
+import OpenTraps from "@/components/OpenTraps";
 import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
 import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
+import { pickerClock } from "@/lib/pickerOpens";
+import { scanSchematic } from "@/lib/schemScan";
 import { skinHead } from "@/lib/socials";
 import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, WHERE, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
 
-const SORTS = [["new", "Najnowsze"], ["best", "Najlepiej oceniane"], ["rated", "Najczęściej oceniane"], ["downloads", "Najczęściej pobierane"], ["likes", "Najbardziej lubiane"]] as const;
+const SORTS = [["new", "Najnowsze"], ["old", "Najstarsze"], ["best", "Od najlepszych ocen"], ["worst", "Od najgorszych ocen"], ["rated", "Najwięcej ocen"], ["unrated", "Najmniej ocen"], ["downloads", "Najwięcej pobrań"], ["quiet", "Najmniej pobrań"], ["likes", "Najwięcej polubień"], ["name", "Od A do Z"]] as const;
+type View = Trap["collection"] | "both";
+const VIEWS: [View, string][] = [["traps", "Trapy"], ["library", "Biblioteka"], ["backup", "Backupy"], ["open", "Otwarta biblioteka"], ["both", "Obie biblioteki"]];
 const MIN_SCORES = [0, 5, 7, 8, 9];
 
 function toCreators(rows: unknown) {
@@ -35,8 +40,10 @@ export default function TrapLibraryPage() {
   const [traps, setTraps] = useState<Trap[]>([]);
   const [creators, setCreators] = useState<CreatorOption[]>([]);
   const [selection, setSelection] = useState<Selection>(ANY_SELECTION);
-  const [collection, setCollection] = useState<Trap["collection"]>("traps");
+  const [collection, setCollection] = useState<View>("traps");
   const [search, setSearch] = useState("");
+  // The open library starts together with the trap picker.
+  const [closed, setClosed] = useState(false);
   const [server, setServer] = useState("");
   const [type, setType] = useState("");
   const [composer, setComposer] = useState<{ editing: Trap | null } | null>(null);
@@ -84,11 +91,15 @@ export default function TrapLibraryPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather"), biome: query.get("biome") ?? "", terrain: query.get("terrain") ?? "", place: query.get("place") ?? "" });
     setOnlySaved(query.get("list") === "saved");
+    const view = VIEWS.find(([key]) => key === query.get("c"));
+    if (view) setCollection(view[0]);
+    setClosed(pickerClock().closed);
     void load();
   }, [load]);
 
   const staff = roles.some((r) => ["admin", "headadmin", "owner"].includes(r));
   const canAdd = staff || roles.includes("trapcreator");
+  const waiting = closed && !canAdd;
 
   async function save(blob: Blob, name: string) {
     const link = document.createElement("a");
@@ -99,6 +110,16 @@ export default function TrapLibraryPage() {
   }
 
   async function downloadTrap(trap: Trap) {
+    if (trap.collection === "open" && trap.schematic_path) {
+      // Files from strangers are read once more before they reach the disk.
+      const { data, error: fileError } = await db.storage.from("open-files").download(trap.schematic_path);
+      if (fileError || !data) { setMessage("Nie udało się pobrać pliku."); return; }
+      if (!(await scanSchematic(data, trap.schematic_path)).ok) { setMessage("Bot zatrzymał ten plik, bo to nie jest prawdziwy schemat. Zgłoś ten trap."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const { error: countError } = await db.rpc("tm_record_trap_download", { p_trap_id: trap.id });
+      if (countError) { setMessage(countError.message); return; }
+      await save(data, `${trap.title.replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "trap"}.${trap.schematic_path.split(".").pop()}`);
+      return;
+    }
     const { error } = await db.rpc("tm_record_trap_download", { p_trap_id: trap.id });
     if (error) { setMessage(error.message); return; }
     if (trap.schematic_path) {
@@ -140,22 +161,24 @@ export default function TrapLibraryPage() {
     if (!liked.includes(id)) void mark("trap_likes", id, true);
   }
 
-  async function report(id: string) {
+  async function report(id: string, open: boolean) {
     const details = window.prompt("Co jest nie tak z tym trapem?");
     if (!details?.trim()) return;
+    if (open) { const { error } = await db.rpc("tm_report_open_trap", { p_id: id, p_why: details }); setMessage(error ? error.message : "Zgłoszenie wysłane."); return; }
     const { error } = await db.from("trap_bug_reports").insert({ trap_id: id, user_id: userId, category: "other", details });
     setMessage(error ? error.message : "Zgłoszenie wysłane.");
   }
 
-  async function remove(id: string) {
+  async function remove(id: string, open: boolean) {
     if (!window.confirm("Usunąć ten trap z biblioteki?")) return;
-    const { error } = await db.from("traps").delete().eq("id", id);
+    const { error } = open ? await db.rpc("tm_delete_open_trap", { p_id: id }) : await db.from("traps").delete().eq("id", id);
     setMessage(error ? error.message : "Trap usunięty.");
     if (!error) await load();
   }
 
   const visible = traps.filter((trap) =>
-    (onlySaved ? saved.includes(trap.id) : trap.collection === collection) &&
+    (onlySaved ? saved.includes(trap.id) : collection === "both" ? trap.collection !== "backup" : trap.collection === collection) &&
+    !(waiting && trap.collection === "open") &&
     trapMatches(trap, selection) &&
     (!server || trap.servers?.includes(server)) &&
     (!type || trap.trap_type === type) &&
@@ -164,6 +187,12 @@ export default function TrapLibraryPage() {
   // A few missing votes count as average, the same way the rankings do it.
   const weighted = (id: string) => { const s = scores.traps[id]; return s?.n ? (s.avg * s.n + 5.5 * 3) / (s.n + 3) : 0; };
   if (sort === "best") visible.sort((a, b) => weighted(b.id) - weighted(a.id));
+  // Traps nobody has rated yet are neither the best nor the worst.
+  if (sort === "worst") visible.sort((a, b) => (weighted(a.id) || 99) - (weighted(b.id) || 99));
+  if (sort === "old") visible.sort((a, b) => a.created_at.localeCompare(b.created_at));
+  if (sort === "name") visible.sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === "unrated") visible.sort((a, b) => (scores.traps[a.id]?.n ?? 0) - (scores.traps[b.id]?.n ?? 0));
+  if (sort === "quiet") visible.sort((a, b) => (scores.traps[a.id]?.downloads ?? 0) - (scores.traps[b.id]?.downloads ?? 0));
   if (sort === "rated") visible.sort((a, b) => (scores.traps[b.id]?.n ?? 0) - (scores.traps[a.id]?.n ?? 0));
   if (sort === "downloads") visible.sort((a, b) => (scores.traps[b.id]?.downloads ?? 0) - (scores.traps[a.id]?.downloads ?? 0));
 
@@ -195,7 +224,7 @@ export default function TrapLibraryPage() {
         {userId !== null && <>
           {message && <p role="status" className="tm-panel mb-4 p-3">{message}</p>}
           <div className="mb-4 flex flex-wrap gap-2">
-            {([["traps", "Trapy"], ["library", "Biblioteka"], ["backup", "Backupy"]] as const).map(([key, label]) => (
+            {VIEWS.map(([key, label]) => (
               <button key={key} type="button" className="tm-chip" aria-pressed={!onlySaved && collection === key} onClick={() => { setOnlySaved(false); setCollection(key); }}>{label}</button>
             ))}
             {userId && <button type="button" className="tm-chip" aria-pressed={onlySaved} onClick={() => setOnlySaved(true)}>Ulubione</button>}
@@ -204,6 +233,13 @@ export default function TrapLibraryPage() {
 
           {composer && userId && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} staff={staff} editing={composer.editing}
             onCancel={() => setComposer(null)} onDone={() => { setComposer(null); setMessage("Zapisano."); void load(); }} />}
+
+          {!onlySaved && (collection === "open" || collection === "both") && (waiting
+            ? <p className="tm-panel mb-6 p-5">Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.</p>
+            : <>
+              <p role="note" className="mb-4 rounded-lg border-2 border-amber-400/60 bg-amber-950/60 p-4 text-amber-100"><strong className="block">Uwaga na trapy z otwartej biblioteki</strong><span>Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.</span></p>
+              {collection === "open" && (userId ? <OpenTraps db={db} userId={userId} onAdded={() => void load()} /> : <p className="tm-panel mb-6 p-4">Zaloguj się, aby dodać własny trap.</p>)}
+            </>)}
 
           <section className="tm-panel mb-6 grid gap-3 p-4 md:grid-cols-3">
             <input className="tm-input" placeholder="Szukaj…" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -240,11 +276,14 @@ export default function TrapLibraryPage() {
                   })()}
                   <p data-noedit className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
                 </div>
+                {trap.collection === "open" && <span className="tm-chip mt-3 inline-block text-xs">Otwarta biblioteka</span>}
                 <h2 data-noedit className="mt-3 text-2xl font-black">{trap.title}</h2>
                 <div className="mt-2"><ScoreLine score={scores.traps[trap.id]} /></div>
                 <p data-noedit className="mt-3 whitespace-pre-wrap">{trap.description || trap.summary}</p>
                 {variantTexts(trap, selection).map((text, i) => <p key={i} className="mt-3 whitespace-pre-wrap rounded-xl border-l-4 border-red-500 bg-red-950/50 p-3">{text}</p>)}
                 {trap.dynamic_description && <p className="mt-2 text-xs text-white/50">Część opisu zależy od wybranych filtrów.</p>}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {safeUrl(trap.image_url) && <img src={trap.image_url!} alt="" loading="lazy" className="mt-4 max-h-[32rem] w-full rounded-xl bg-black/40 object-contain" />}
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
                 {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.filter((s) => SERVERS.some((known) => known === s)).map((s) => <span key={s} className="tm-chip">{s}</span>)}{WHERE.flatMap(([key, column, , , options]) => (trap[column] ?? []).map((v) => <span key={key + v} className="tm-chip">{options.find(([o]) => o === v)?.[1] ?? v}</span>))}</div>
@@ -264,9 +303,9 @@ export default function TrapLibraryPage() {
                 {userId && <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>Pobierz schemat</button>}
                   {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
-                  <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
-                  {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
-                  {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
+                  <button type="button" className="tm-ghost" onClick={() => void report(trap.id, trap.collection === "open")}>{trap.collection === "open" ? "Zgłoś trap" : "Zgłoś błąd"}</button>
+                  {trap.collection !== "open" && (staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
+                  {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id, trap.collection === "open")}>Usuń</button>}
                 </div>}
                 <button type="button" className="tm-ghost mt-3 text-sm" aria-expanded={opened === trap.id} onClick={() => setOpened(opened === trap.id ? "" : trap.id)}>Oceny i opinie</button>
                 {opened === trap.id && <div className="mt-3"><Reviews db={db} kind="trap" target={trap.id} signedIn={!!userId} staff={staff} own={!!userId && (trap.author_user_id ?? trap.created_by) === userId} onChange={() => void refreshScores()} /></div>}

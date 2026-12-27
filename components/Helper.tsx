@@ -10,6 +10,7 @@ import BotGames, { GAMES, RULES, type Game, type Result } from "./BotGames";
 import { Pixels } from "./LampLever";
 import Logo from "./Logo";
 import { likedFirst, personaLine } from "../lib/personas";
+import { flavour, ownAnswer, ownLine, type Behaviour, type Place } from "../lib/botBehaviour";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
@@ -57,7 +58,8 @@ const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
 const COLORS = ["", "#c22a1c", "#b5651d", "#2f8f3a", "#1f7fb8", "#7a3fc0", "#c0448f"];
 
 // Assistants made by the Owner. The database sends only those this person may use.
-type Assistant = { id: string; name: string; description: string; picture: string | null; builtin: string | null };
+type Assistant = { id: string; name: string; description: string; picture: string | null; builtin: string | null; behaviour?: Behaviour; place?: Place; slots?: string[] };
+const DISCORD = "https://discord.gg/YPbJNKRJZp";
 const keyOf = (a: Assistant) => a.builtin ?? `a:${a.id}`;
 
 // Small pictures for the buttons, one square per pixel.
@@ -67,6 +69,7 @@ const ICONS = {
   close: ["##....##", "###..###", ".######.", "..####..", "..####..", ".######.", "###..###", "##....##"],
   send: ["##......", "#####...", "#######.", "..######", "..######", "#######.", "#####...", "##......"],
   games: ["........", ".######.", "########", "#.####.#", "...##.##", "#.####.#", "##.##.##", "##....##"],
+  music: ["...#####", "...#####", "...#...#", "...#...#", "...#...#", ".###.###", "####.###", ".##...#."],
   help: ["..####..", ".##..##.", ".....##.", "....##..", "...##...", "...##...", "........", "...##..."],
 };
 const Icon = ({ name }: { name: keyof typeof ICONS }) => <span className="tm-icon" aria-hidden="true"><Pixels rows={ICONS[name]} ink={{ "#": "currentColor" }} /></span>;
@@ -84,6 +87,9 @@ export default function Helper() {
   const [ranked, setRanked] = useState(false);
   const [look, setLook] = useState<Look>(PLAIN);
   const [given, setGiven] = useState<Assistant[]>([]);
+  // Pictures for moods and games, and music, of the bots of artists.
+  const [media, setMedia] = useState<Record<string, Record<string, string>>>({});
+  const [playing, setPlaying] = useState(false);
   const [rules, setRules] = useState(false);
   const [editing, setEditing] = useState(false);
   const [rank, setRank] = useState({ creator: false, staff: false });
@@ -124,7 +130,7 @@ export default function Helper() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLook(saved);
     localStorage.removeItem("trapmasters-bot-picture");
-    if (saved.bot.startsWith("a:")) void meet();
+    if (saved.bot.startsWith("a:") || BOTS[saved.bot]?.hidden) void meet();
     // The button already needs the rank when a creator's character is saved.
     if (saved.name || saved.bot === "mine" || BOTS[saved.bot]?.creator) void db.auth.getSession().then(({ data }) => who(data.session?.user.id));
   }, [db, who, meet]);
@@ -161,11 +167,23 @@ export default function Helper() {
 
   const helper = given.find((a) => keyOf(a) === look.bot);
   const bot = helper || botAllowed(look.bot, rank, skin) ? look.bot : "robot";
-  const picture = helper?.picture ?? "";
+  const parts = (helper && media[helper.id]) || {};
+  const picture = parts[mood] || (mood === "idle" && game ? parts[game] : "") || (helper?.picture ?? "");
   const voice = BOTS[bot] ? bot : "robot";
+
+  const helperId = helper?.slots?.length ? helper.id : "";
+  useEffect(() => {
+    if (!open || !helperId || media[helperId]) return;
+    void db.rpc("tm_bot_media", { p_id: helperId }).then(({ data }) => setMedia((all) => ({ ...all, [helperId]: (data ?? {}) as Record<string, string> })));
+  }, [db, open, helperId, media]);
 
   function answer(question: string, noted: Trap[]): Line[] {
     const q = question.toLowerCase();
+    // Every bot knows the way to our Discord, whoever made it.
+    if (/discord|дискорд|\bdc\b/.test(q)) return [{ key: "here", links: [[DISCORD, "Discord"]] }];
+    const own = ownAnswer(helper?.behaviour, question);
+    if (own) return [{ text: own }];
+    if (bot === "claude" && /kim (ty )?jeste|jeste[śs] (ai|botem|prawdziw|claude|cloude)|who are you|are you (an? )?(ai|real|bot|claude)/.test(q)) return [{ text: lang === "pl" ? "Jestem botem tej strony w stylu Claude'a od Anthropic. Mówię podobnie, ale odpowiadam z gotowych zasad i z biblioteki trapów, a nie z prawdziwego modelu AI." : "I am a bot of this site in the style of Claude by Anthropic. I talk in a similar way, but I answer from prepared rules and the trap library, not from a real AI model." }];
     const about = /na czym polega|zasad|jak (si[eę] )?gra[ćc]|o co chodzi|\brules?\b|how (do i|to) play|regeln|spielregel|reglas|r[eè]gles|regole|правил|kurallar|pravidl|spelregels|reguli|regras/.test(q);
     const wants: [RegExp, Game][] = [[/cztery|czw[óo]rk|4 w rz|connect.?(four|4)|four in|vier gewinnt|conecta 4|puissance 4/, "four"], [/lampy redstone|pami[eę][cć]|memory|simon|lamps/, "lamps"], [/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик/, "ttt"], [/zagra|\bgra(my|j)?\b|\bgry\b|\bplay\b|\bgames?\b/, "ttt"]];
     const chosenGame = wants.find(([pattern]) => pattern.test(q));
@@ -203,7 +221,6 @@ export default function Helper() {
     if (/polec|najleps|jaki trap|co wybra|recommend|suggest|best trap|which trap|empfiehl|recomiend|conseil|порад/.test(q) && traps.current.length) return [...list(likedFirst(bot, traps.current.filter((t) => t.collection === "traps"))), { key: "strategy", turn: turn.current }];
     if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy", turn: turn.current }];
     if (/capybar|kapibar|serwer|server|\bip\b|lifesteal/.test(q)) return [{ key: "capybara", links: [["/capybarasmp", "CapybarasSMP"]] }];
-    if (/discord|dc\b/.test(q)) return [{ key: "here", links: [["https://discord.gg/YPbJNKRJZp", "Discord"]] }];
     if (/ustawie|motyw|kolor|język|jezyk|czcion|setting|theme|language|einstell|ajustes|réglage|налаштув/.test(q)) return [{ text: "⚙️ ↘" }];
     const pages = PAGES.filter(([pattern]) => pattern.test(q)).slice(0, 3).map(([, href, label]) => [href, label] as [string, string]);
     return pages.length ? [{ key: "here", links: pages }] : [{ key: "unknown" }];
@@ -221,7 +238,8 @@ export default function Helper() {
     const noted = ((data ?? []) as { trap_id: string }[]).flatMap(({ trap_id }) => traps.current.filter((t) => t.id === trap_id));
     const answers = answer(question, noted);
     setLines((all) => [...all, ...answers].slice(-40));
-    window.setTimeout(() => setMood((now) => (now === "think" ? "idle" : now)), 700);
+    window.setTimeout(() => setMood((now) => (now === "think" ? "talk" : now)), 700);
+    window.setTimeout(() => setMood((now) => (now === "talk" ? "idle" : now)), 3500);
     if (ranked) void db.rpc("tm_log_bot_message").then(() => {});
   }
 
@@ -234,7 +252,9 @@ export default function Helper() {
   const tr = (text: string) => dictionary(lang).get(text) ?? text;
   const acting = look.persona !== "off";
   const name = helper?.name || (creator && look.name.trim()) || (acting && voice !== "robot" ? tr(BOTS[voice].name) : say(lang, "title"));
-  const talk = (key: HelperKey, count = 0) => (key === "hello" && helper?.description) || (acting && personaLine(voice, lang, key, count)) || say(lang, key);
+  const behaviour = acting ? helper?.behaviour : undefined;
+  const talk = (key: HelperKey, count = 0) => (key === "hello" && (behaviour?.say?.hello || helper?.description)) || ownLine(behaviour, key, lang === "pl") || (behaviour?.about ? flavour(behaviour, say(lang, key), count, lang === "pl") : "") || (acting && personaLine(voice, lang, key, count)) || say(lang, key);
+  const place = helper?.place?.stand ? helper.place : null;
   const face = (key: string, label: string) => (
     <button key={key} type="button" aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px]" onClick={() => restyle({ bot: key })}>
       <BotFace bot={key} skin={skin} picture={given.find((a) => keyOf(a) === key)?.picture ?? ""} className="h-12 w-12" />{tr(label)}
@@ -249,13 +269,15 @@ export default function Helper() {
           <header className="tm-chat-head">
             <BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="h-12 w-12 shrink-0" />
             <h2 className="min-w-0 flex-1 break-words font-bold leading-tight">{editing ? tr("Wygląd czatu") : name}</h2>
+            {parts.music && <button type="button" className="tm-icon-btn" aria-pressed={playing} aria-label={tr("Muzyka")} title={tr("Muzyka")} onClick={() => setPlaying(!playing)}><Icon name="music" /></button>}
+            {parts.music && playing && <audio key={helper!.id} src={parts.music} autoPlay loop />}
             <button type="button" className="tm-icon-btn" aria-label={editing ? tr("Wróć do rozmowy") : tr("Wygląd czatu")} title={editing ? tr("Wróć do rozmowy") : tr("Wygląd czatu")} onClick={() => setEditing(!editing)}><Icon name={editing ? "back" : "look"} /></button>
             <button type="button" className="tm-icon-btn" aria-label={tr("Zamknij")} title={tr("Zamknij")} onClick={() => setOpen(false)}><Icon name="close" /></button>
           </header>
           {editing && (
             <div className="tm-chat-body grid flex-1 content-start gap-2 overflow-y-auto">
               <p>{tr("Postać")}</p>
-              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator).map(([key, b]) => face(key, b.name))}</div>
+              <div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => !b.creator && !b.hidden).map(([key, b]) => face(key, b.name))}</div>
               {!!given.length && <><p>{tr("Asystenci")}</p><div className="flex flex-wrap gap-1">{given.map((a) => face(keyOf(a), a.name))}</div></>}
               {creator && <><p>{tr("Tylko dla Trap Creators")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.creator).map(([key, b]) => face(key, b.name))}{skin && face("mine", "Mój skin")}</div></>}
               {staff && !creator && <><p>{tr("Tylko dla administracji")}</p><div className="flex flex-wrap gap-1">{Object.entries(BOTS).filter(([, b]) => b.staff).map(([key, b]) => face(key, b.name))}</div></>}
@@ -294,6 +316,7 @@ export default function Helper() {
             )}
             <div ref={end} />
           </div>
+          {place && <div className="pointer-events-none absolute z-10" aria-hidden="true" style={{ left: `${Math.min(100, Math.max(0, Number(place.x) || 0))}%`, top: `${Math.min(100, Math.max(0, Number(place.y) || 0))}%`, width: Math.min(240, Math.max(40, Number(place.size) || 90)), translate: "-50% -50%" }}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="w-full" /></div>}
           <div className="tm-chat-foot">
             <div className={lines.length > 1 || game ? "tm-quick" : "tm-quick tm-quick-first"}>
               {(["chipTrap", "chipStrategy", "chipWhere"] as const).map((key) => (
@@ -302,7 +325,7 @@ export default function Helper() {
               <button type="button" className="tm-chip shrink-0" aria-pressed={!!game} onClick={() => { setMood("idle"); setGame(game ? null : "ttt"); }}><Icon name="games" />{tr("Gry")}</button>
             </div>
             <form className="flex gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); void ask(input); }}>
-              <input className="tm-input" maxLength={300} value={input} aria-label={say(lang, "input")} placeholder={say(lang, "input")} onChange={(e) => setInput(e.target.value)} />
+              <input className="tm-input" maxLength={300} value={input} aria-label={say(lang, "input")} placeholder={say(lang, "input")} onChange={(e) => { setInput(e.target.value); setMood(e.target.value ? "write" : "idle"); }} />
               <button className="tm-btn !px-4" aria-label={say(lang, "send")} title={say(lang, "send")}><Icon name="send" /></button>
             </form>
           </div></>}

@@ -2,33 +2,15 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
-import { readFile } from "../lib/gameTextures";
+import { pickPicture } from "../lib/pictures";
 import AdminTextures from "./AdminTextures";
 import BotFace from "./BotFace";
 
 // The Owner makes assistants for the chat: a picture, a name and a description.
 // The Owner and HeadAdmins give the personal ones to chosen accounts.
 type Assistant = { id: string; name: string; description: string; picture: string | null; builtin: string | null; audience: string; people: { id: string; nick: string }[] };
-const AUDIENCES: [string, string][] = [["owner", "Tylko dla mnie"], ["person", "Dla wybranych osób"], ["creators", "Dla Trap Creators"], ["everyone", "Dla każdego"]];
+const AUDIENCES: [string, string][] = [["owner", "Tylko dla mnie"], ["person", "Dla wybranych osób"], ["creators", "Dla Trap Creators"], ["artists", "Dla Artystów"], ["staff", "Dla administracji"], ["everyone", "Dla każdego"]];
 const EMPTY = { id: "", name: "", description: "", picture: null as string | null, audience: "person" };
-
-// Pictures are cut to a square and made small enough to live next to the assistant.
-async function shrink(file: File) {
-  const image = await createImageBitmap(file);
-  const side = Math.min(image.width, image.height);
-  for (const size of [320, 224, 160, 112]) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = size;
-    const context = canvas.getContext("2d")!;
-    // Pixel art stays sharp, photographs stay smooth.
-    context.imageSmoothingEnabled = side > size;
-    context.imageSmoothingQuality = "high";
-    context.drawImage(image, (image.width - side) / 2, (image.height - side) / 6, side, side, 0, 0, size, size);
-    const data = canvas.toDataURL("image/webp", 0.9);
-    if (data.length <= 250000) return data;
-  }
-  throw new Error("too large");
-}
 
 export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof createClient>; owner: boolean }) {
   const [list, setList] = useState<Assistant[]>([]);
@@ -47,10 +29,7 @@ export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof c
 
   async function pick(file: File | undefined) {
     if (!file) return;
-    // A GIF or a film keeps moving, so it is taken as it is.
-    const moving = /^(image\/gif|video\/(mp4|webm))$/.test(file.type);
-    if (moving && file.size > 2000000) { setMessage("GIF albo film może mieć najwyżej 2 MB."); return; }
-    try { const picture = moving ? await readFile(file) : await shrink(file); setDraft((now) => ({ ...now, picture })); setMessage(""); } catch { setMessage("Nie udało się wczytać obrazka."); }
+    try { const picture = await pickPicture(file); setDraft((now) => ({ ...now, picture })); setMessage(""); } catch (error) { setMessage((error as Error).message.startsWith("GIF") ? (error as Error).message : "Nie udało się wczytać obrazka."); }
   }
   async function save(event: FormEvent) {
     event.preventDefault();

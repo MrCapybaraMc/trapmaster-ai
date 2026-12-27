@@ -12,6 +12,8 @@ const GROUPS: [string, [string, string, Unit][]][] = [
   ["Gry", [["p_ttt", "Kółko i krzyżyk: najwięcej punktów", "points"], ["p_four", "Cztery w rzędzie: najwięcej punktów", "points"], ["p_lamps", "Lampy redstone: najdłuższa seria", "rounds"]]],
   ["Trapy", [["t_best", "Najlepiej oceniane", "score"], ["t_rated", "Najczęściej oceniane", "count"], ["t_downloads", "Najczęściej pobierane", "count"], ["t_searched", "Najczęściej wyszukiwane", "count"]]],
   ["Trap Creators", [["c_traps", "Najwięcej wstawionych trapów", "count"], ["c_downloads", "Najwięcej pobrań", "count"], ["c_best", "Najlepsze opinie o twórcy", "score"], ["c_trap_best", "Najlepiej oceniane trapy twórcy", "score"]]],
+  ["Twórcy z otwartej biblioteki", [["o_downloads", "Najwięcej pobrań", "count"], ["o_best", "Najlepsze oceny", "score"], ["o_rated", "Najwięcej ocen", "count"], ["o_likes", "Najwięcej polubień", "count"], ["o_traps", "Najwięcej dodanych trapów", "count"]]],
+  ["Artyści", [["a_sent", "Najwięcej wysłanych prezentów", "count"], ["a_worn", "Najwięcej przyjętych prezentów", "count"], ["a_published", "Najwięcej opublikowanych prac", "count"], ["a_private", "Najwięcej prywatnych prac", "count"], ["a_styles", "Najwięcej opublikowanych stylów", "count"]]],
 ];
 const TOTALS = [["total_accounts", "Liczba kont"], ["site_visits", "Łączna liczba odwiedzin"], ["total_downloads", "Łączna liczba pobrań schematów"], ["traps", "Opublikowane trapy"]];
 
@@ -31,10 +33,10 @@ export default function RankingsPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    void Promise.all([db.rpc("tm_rankings"), db.rpc("tm_public_stats", {}), db.rpc("tm_game_rankings")]).then(([ranks, stats, games]) => {
+    void Promise.all([db.rpc("tm_rankings"), db.rpc("tm_public_stats", {}), db.rpc("tm_game_rankings"), db.rpc("tm_community_rankings")]).then(([ranks, stats, games, community]) => {
       if (ranks.error) setMessage(ranks.error.message);
       // The old board of wins never shows up in place of the points.
-      setBoards({ ...(ranks.data ?? {}), p_ttt: [], ...(games.data ?? {}) } as Record<string, Row[]>);
+      setBoards({ ...(ranks.data ?? {}), p_ttt: [], ...(games.data ?? {}), ...(community.data ?? {}) } as Record<string, Row[]>);
       setTotals((stats.data ?? {}) as Record<string, unknown>);
     });
   }, [db]);

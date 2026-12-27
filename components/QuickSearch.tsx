@@ -6,6 +6,7 @@ const PLACES = [
   ["/", "Strona główna"], ["/update-1", "Trapy i schematy"], ["/trapmaster-ai", "Dobierz trap"], ["/update-1/creators", "Trap Creators"],
   ["/capybarasmp", "CapybarasSMP"], ["/account", "Moje konto"], ["/update-1/community", "Społeczność"], ["/update-1/opinions", "Opinie"],
   ["/update-1/stats", "Rankingi"], ["/ogloszenia", "Ogłoszenia"], ["/aktualizacje", "Aktualizacje"], ["/forum", "Forum"],
+  ["/update-1?c=open", "Otwarta biblioteka"], ["/update-1/player", "Profile graczy"], ["/update-1/studio", "Pracownia Artysty"],
 ];
 
 // Ctrl+K (or Cmd+K) jumps to any page.

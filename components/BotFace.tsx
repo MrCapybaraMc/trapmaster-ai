@@ -2,10 +2,11 @@
 
 // The characters of the chat bot are pixel art, like in the game.
 // Zapadek himself is the redstone robot.
-export type Mood = "idle" | "think" | "win" | "lose";
+export type Mood = "idle" | "think" | "talk" | "write" | "win" | "lose";
 type Rect = [x: number, y: number, w: number, h: number, color: string];
 type Eye = [number, number, number, number][];
-type Bot = { name: string; creator?: boolean; staff?: boolean } & ({ body: Rect[]; eyes: Eye; ink: string } | { rows: string[]; ink: Record<string, string>; eyes: Eye; pupil: string });
+// "hidden" ones are never in the ordinary list: the database hands them out.
+type Bot = { name: string; creator?: boolean; staff?: boolean; hidden?: boolean } & ({ body: Rect[]; eyes: Eye; ink: string } | { rows: string[]; ink: Record<string, string>; eyes: Eye; pupil: string });
 
 const spots = (color: string, cells: [number, number][]): Rect[] => cells.map(([x, y]) => [x, y, 1, 1, color]);
 const blink = (mood: Mood) => (mood === "idle" ? "tm-blink" : undefined);
@@ -20,6 +21,11 @@ export const BOTS: Record<string, Bot> = {
     name: "Kapibara", pupil: "#20130b", eyes: [[3, 6, 2, 2], [11, 6, 2, 2]],
     rows: [".......gGg......","......ooOo......","..dd..oooo..dd..","..dBBBBBBBBBBd..","..BLLBBBBBBBBB..","..BLBBBBBBBBBB..","..BBBBBBBBBBBB..","..BBBBBBBBBBBB..","..BBMMMMMMMMBB..","..BMMnnnnnnMMB..","..BMMNnnnnNMMB..","..BMMMMnnMMMMB..","..dMMMnMMnMMMd..","..ddMMMMMMMMdd..","...dddddddddd...","..dBBBBBBBBBBd.."],
     ink: {"B":"#a8713f","L":"#c99058","d":"#6f4726","M":"#c18c58","n":"#3a2316","N":"#5d3d28","o":"#ff9a24","O":"#ffd08a","g":"#4c9a34","G":"#6cc24a"},
+  },
+  claude: {
+    name: "Claude", hidden: true, pupil: "#2a1410", eyes: [[5, 5, 1, 3], [10, 5, 1, 3]],
+    rows: ["...........y....", "..........yYy...", "...........y....", "..LLLLLLLLLLLL..", "..LooooooooooL..", "..oooooooooooo..", "..oooooooooooo..", "oooooooooooooooo", "oooooooooooooooo", "..oooooooooooo..", "..oooooooooood..", "..dddddddddddd..", "..dd.dd..dd.dd..", "..dd.dd..dd.dd..", "................", "................"],
+    ink: { o: "#d97757", L: "#eb9b7e", d: "#a9512f", y: "#ffd9a8", Y: "#ffffff" },
   },
   sans: {
     name: "Kostek", creator: true, staff: true, pupil: "#ffffff", eyes: [[4, 7, 1, 1], [11, 7, 1, 1]],
@@ -58,7 +64,7 @@ export type Rank = { creator: boolean; staff: boolean };
 export const botAllowed = (key: string, rank: Rank, skin: string) => {
   if (key === "mine") return rank.creator && !!skin;
   const bot = BOTS[key];
-  return !!bot && ((!bot.creator && !bot.staff) || (!!bot.creator && rank.creator) || (!!bot.staff && rank.staff));
+  return !!bot && !bot.hidden && ((!bot.creator && !bot.staff) || (!!bot.creator && rank.creator) || (!!bot.staff && rank.staff));
 };
 
 // Neighbouring pixels of one colour are one path.

@@ -29,6 +29,49 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Otwarta biblioteka|Libreria aperta
+Obie biblioteki|Entrambe le librerie
+Uwaga na trapy z otwartej biblioteki|Attenzione alle trappole della libreria aperta
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Le aggiungono i giocatori, non i nostri Trap Creators. Potrebbero non funzionare o non essere trappole. Provale prima su una copia del mondo.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|La libreria aperta parte il 1º gennaio 2027 alle 00:00.
++ Dodaj swój trap|+ Aggiungi la tua trappola
+Zaloguj się, aby dodać własny trap.|Accedi per aggiungere la tua trappola.
+Zgłoś trap|Segnala trappola
+Najstarsze|Più vecchie
+Od najlepszych ocen|Migliori voti prima
+Od najgorszych ocen|Peggiori voti prima
+Najwięcej ocen|Più voti
+Najmniej ocen|Meno voti
+Najmniej pobrań|Meno download
+Najwięcej polubień|Più mi piace
+Od A do Z|Dalla A alla Z
+Gdzie szukać trapów?|Dove cercare le trappole?
+Tylko oficjalna biblioteka|Solo la libreria ufficiale
+Tylko otwarta biblioteka graczy|Solo la libreria aperta dei giocatori
+Trapy graczy mogą nie działać albo nie być trapami.|Le trappole dei giocatori potrebbero non funzionare o non essere trappole.
+Szukamy Artystów!|Cerchiamo artisti!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Un artista crea bot per la chat e disegna stili del sito, foto profilo e banner. Può usarli, regalarli agli amici o pubblicarli per tutti.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Vuoi unirti? Entra su Discord, apri un ticket e mostra i tuoi lavori.
+Otwórz ticket na Discordzie|Apri un ticket su Discord
+Ranking Artystów|Classifica artisti
+Artysta|Artista
+Artyści|Artisti
+Aplikacja TrapMasters|L'app TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Per computer e telefono. Lo stesso sito e lo stesso account, quindi hai subito ogni novità.
+Instalacja z przeglądarki|Installa dal browser
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Nessun file da scaricare, quindi l'antivirus non ha nulla da bloccare.
+Zainstaluj teraz|Installa ora
+Profile|Profili
+Profile graczy|Profili dei giocatori
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Scrivi un nick per vedere un profilo. Le statistiche si vedono se la persona le condivide.
+Moje statystyki|Le mie statistiche
+Pokaż moje statystyki wszystkim|Mostra le mie statistiche a tutti
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner e HeadAdmin vedono sempre le statistiche, anche private.
+Prezenty od Artystów|Regali degli artisti
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Inviato in incognito. È uno pseudonimo, non un nick di questo sito.
+Przerwa techniczna|Pausa tecnica
+Strona została zamknięta|Il sito è stato chiuso
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Il sito tornerà da solo quando avremo finito. Non serve ricaricare.
 Pobierz na Windows|Scarica per Windows
 TrapMasters na Windows|TrapMasters per Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Lo stesso sito e lo stesso account, più cose che nel browser non ci sono.

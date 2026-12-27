@@ -29,6 +29,49 @@ O projekcie|O projekte
 Administracja|Administrácia
 Załóż konto|Vytvoriť účet
 Dodaj do ulubionych|Pridať k obľúbeným
+Otwarta biblioteka|Otvorená knižnica
+Obie biblioteki|Obe knižnice
+Uwaga na trapy z otwartej biblioteki|Pozor na pasce z otvorenej knižnice
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Pridávajú ich hráči, nie naši Trap Creators. Nemusia fungovať alebo to vôbec nemusia byť pasce. Najprv ich vyskúšaj na kópii sveta.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|Otvorená knižnica štartuje 1. januára 2027 o 00:00.
++ Dodaj swój trap|+ Pridať svoju pascu
+Zaloguj się, aby dodać własny trap.|Prihlás sa a pridaj vlastnú pascu.
+Zgłoś trap|Nahlásiť pascu
+Najstarsze|Najstaršie
+Od najlepszych ocen|Najlepšie hodnotené
+Od najgorszych ocen|Najhoršie hodnotené
+Najwięcej ocen|Najviac hodnotení
+Najmniej ocen|Najmenej hodnotení
+Najmniej pobrań|Najmenej stiahnutí
+Najwięcej polubień|Najviac lajkov
+Od A do Z|Od A po Z
+Gdzie szukać trapów?|Kde hľadať pasce?
+Tylko oficjalna biblioteka|Len oficiálna knižnica
+Tylko otwarta biblioteka graczy|Len otvorená knižnica hráčov
+Trapy graczy mogą nie działać albo nie być trapami.|Pasce hráčov nemusia fungovať alebo to nemusia byť pasce.
+Szukamy Artystów!|Hľadáme umelcov!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Umelec tvorí chatovacích botov, kreslí štýly webu, profilovky a bannery. Môže ich používať sám, posielať priateľom ako darček alebo zverejniť pre všetkých.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Chceš sa pridať? Príď na Discord, otvor ticket a ukáž svoju tvorbu.
+Otwórz ticket na Discordzie|Otvoriť ticket na Discorde
+Ranking Artystów|Rebríček umelcov
+Artysta|Umelec
+Artyści|Umelci
+Aplikacja TrapMasters|Aplikácia TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Pre počítač aj telefón. Rovnaký web a rovnaký účet, takže všetky novinky máš hneď.
+Instalacja z przeglądarki|Inštalácia z prehliadača
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Bez sťahovania súboru, takže antivírus nemá čo blokovať.
+Zainstaluj teraz|Nainštalovať
+Profile|Profily
+Profile graczy|Profily hráčov
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Napíš nick a uvidíš niečí profil. Štatistiky vidno, keď ich daná osoba zdieľa.
+Moje statystyki|Moje štatistiky
+Pokaż moje statystyki wszystkim|Ukázať moje štatistiky všetkým
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner a HeadAdmin vidia štatistiky vždy, aj súkromné.
+Prezenty od Artystów|Darčeky od umelcov
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Poslané inkognito. Je to pseudonym, nie nick z tejto stránky.
+Przerwa techniczna|Technická prestávka
+Strona została zamknięta|Stránka bola zatvorená
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Stránka sa vráti sama, keď skončíme. Nemusíš obnovovať.
 Pobierz na Windows|Stiahnuť pre Windows
 TrapMasters na Windows|TrapMasters pre Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Rovnaký web a rovnaký účet, a navyše veci, ktoré v prehliadači nie sú.

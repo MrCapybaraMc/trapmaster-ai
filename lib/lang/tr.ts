@@ -29,6 +29,49 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Otwarta biblioteka|Açık kütüphane
+Obie biblioteki|İki kütüphane
+Uwaga na trapy z otwartej biblioteki|Açık kütüphanedeki tuzaklara dikkat
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Bunları Trap Creators değil, oyuncular ekler. Çalışmayabilir ya da tuzak olmayabilir. Önce dünyanın bir kopyasında dene.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|Açık kütüphane 1 Ocak 2027 saat 00:00'da açılıyor.
++ Dodaj swój trap|+ Tuzağını ekle
+Zaloguj się, aby dodać własny trap.|Kendi tuzağını eklemek için giriş yap.
+Zgłoś trap|Tuzağı bildir
+Najstarsze|En eski
+Od najlepszych ocen|En iyi puan önce
+Od najgorszych ocen|En kötü puan önce
+Najwięcej ocen|En çok puanlanan
+Najmniej ocen|En az puanlanan
+Najmniej pobrań|En az indirilen
+Najwięcej polubień|En çok beğenilen
+Od A do Z|A'dan Z'ye
+Gdzie szukać trapów?|Tuzaklar nerede aransın?
+Tylko oficjalna biblioteka|Yalnızca resmî kütüphane
+Tylko otwarta biblioteka graczy|Yalnızca oyuncuların açık kütüphanesi
+Trapy graczy mogą nie działać albo nie być trapami.|Oyuncu tuzakları çalışmayabilir ya da tuzak olmayabilir.
+Szukamy Artystów!|Sanatçılar arıyoruz!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Sanatçı sohbet botları yapar, site stilleri, profil resimleri ve bannerlar çizer. Kendi kullanabilir, arkadaşlarına hediye edebilir ya da herkese yayınlayabilir.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Katılmak ister misin? Discord'a gel, ticket aç ve işlerini göster.
+Otwórz ticket na Discordzie|Discord'da ticket aç
+Ranking Artystów|Sanatçı sıralaması
+Artysta|Sanatçı
+Artyści|Sanatçılar
+Aplikacja TrapMasters|TrapMasters uygulaması
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Bilgisayar ve telefon için. Aynı site ve aynı hesap, yani tüm yenilikler anında sende.
+Instalacja z przeglądarki|Tarayıcıdan kurulum
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|İndirilecek dosya yok, bu yüzden antivirüsün engelleyeceği bir şey de yok.
+Zainstaluj teraz|Şimdi kur
+Profile|Profiller
+Profile graczy|Oyuncu profilleri
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Birinin profilini görmek için nick yaz. İstatistikler, o kişi paylaşırsa görünür.
+Moje statystyki|İstatistiklerim
+Pokaż moje statystyki wszystkim|İstatistiklerimi herkese göster
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner ve HeadAdmin istatistikleri her zaman görür, özel olsa bile.
+Prezenty od Artystów|Sanatçılardan hediyeler
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Gizli gönderildi. Bu bir takma ad, bu sitedeki bir nick değil.
+Przerwa techniczna|Teknik ara
+Strona została zamknięta|Site kapatıldı
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|İşimiz bitince site kendiliğinden döner. Yenilemen gerekmez.
 Pobierz na Windows|Windows için indir
 TrapMasters na Windows|Windows için TrapMasters
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Aynı site ve aynı hesap, üstüne tarayıcıda olmayan şeyler.

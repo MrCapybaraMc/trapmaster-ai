@@ -636,3 +636,19 @@ html[data-theme="classic"] :is(.tm-sheet, .tm-chat[data-look="classic"]) { backg
 
 /* Nobody needs to download the app inside the app. */
 html[data-app] .tm-windows { display: none; }
+
+/* The studio of artists: the drawing board and the additions of their styles */
+.tm-pad { display: block; cursor: crosshair; touch-action: none; image-rendering: pixelated; border: 2px solid rgb(255 255 255 / 30%); border-radius: 6px; background: conic-gradient(#3a3a40 25%, #2c2c31 0 50%, #3a3a40 0 75%, #2c2c31 0) 0 0 / 16px 16px; }
+.tm-extra { position: fixed; z-index: 5; pointer-events: none; image-rendering: pixelated; translate: -50% -50%; max-width: none; }
+html[data-perf="low"] .tm-extra { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .tm-extra[data-move="float"] { animation: tm-extra-float 4s ease-in-out infinite; }
+  html:not([data-motion="off"]) .tm-extra[data-move="spin"] { animation: tm-extra-spin 14s linear infinite; }
+  html:not([data-motion="off"]) .tm-extra[data-move="swing"] { animation: tm-extra-swing 3.4s ease-in-out infinite; }
+}
+@keyframes tm-extra-float { 50% { transform: translateY(-14px); } }
+@keyframes tm-extra-spin { to { transform: rotate(360deg); } }
+@keyframes tm-extra-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+
+/* The installed app does not offer itself. */
+@media (display-mode: standalone) { .tm-windows { display: none !important; } }

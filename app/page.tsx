@@ -1237,6 +1237,18 @@ export default function Home() {
               </div>
             </section>
 
+            <section className="px-5 pt-10 sm:px-6">
+              <div className="tm-legend mx-auto max-w-4xl px-6 py-12 text-center">
+                <h2 className="tm-legend-title text-3xl font-black sm:text-5xl">Szukamy Artystów!</h2>
+                <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/80">Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.</p>
+                <p className="mx-auto mt-3 max-w-2xl text-white/80">Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.</p>
+                <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
+                  <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer" className="tm-btn px-8 py-4">Otwórz ticket na Discordzie</a>
+                  <Link href="/update-1/stats" className="tm-ghost px-8 py-4 font-bold">Ranking Artystów</Link>
+                </div>
+              </div>
+            </section>
+
             <WindowsApp />
 
             {/* COMMUNITY PLATFORM */}

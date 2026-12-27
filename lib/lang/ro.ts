@@ -29,6 +29,49 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Otwarta biblioteka|Biblioteca deschisă
+Obie biblioteki|Ambele biblioteci
+Uwaga na trapy z otwartej biblioteki|Atenție la capcanele din biblioteca deschisă
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|Sunt adăugate de jucători, nu de Trap Creators. Pot să nu funcționeze sau să nu fie capcane. Testează-le întâi pe o copie a lumii.
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|Biblioteca deschisă pornește pe 1 ianuarie 2027, ora 00:00.
++ Dodaj swój trap|+ Adaugă capcana ta
+Zaloguj się, aby dodać własny trap.|Autentifică-te ca să adaugi capcana ta.
+Zgłoś trap|Raportează capcana
+Najstarsze|Cele mai vechi
+Od najlepszych ocen|Cele mai bune note întâi
+Od najgorszych ocen|Cele mai slabe note întâi
+Najwięcej ocen|Cele mai multe note
+Najmniej ocen|Cele mai puține note
+Najmniej pobrań|Cele mai puține descărcări
+Najwięcej polubień|Cele mai multe aprecieri
+Od A do Z|De la A la Z
+Gdzie szukać trapów?|Unde căutăm capcane?
+Tylko oficjalna biblioteka|Doar biblioteca oficială
+Tylko otwarta biblioteka graczy|Doar biblioteca deschisă a jucătorilor
+Trapy graczy mogą nie działać albo nie być trapami.|Capcanele jucătorilor pot să nu funcționeze sau să nu fie capcane.
+Szukamy Artystów!|Căutăm artiști!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|Un artist creează boți de chat și desenează stiluri, poze de profil și bannere. Le poate folosi singur, le poate dărui prietenilor sau publica pentru toți.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Vrei să te alături? Intră pe Discord, deschide un ticket și arată-ți lucrările.
+Otwórz ticket na Discordzie|Deschide un ticket pe Discord
+Ranking Artystów|Clasamentul artiștilor
+Artysta|Artist
+Artyści|Artiști
+Aplikacja TrapMasters|Aplicația TrapMasters
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|Pentru calculator și telefon. Același site și același cont, deci ai imediat toate noutățile.
+Instalacja z przeglądarki|Instalare din browser
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|Fără fișier de descărcat, deci antivirusul nu are ce bloca.
+Zainstaluj teraz|Instalează acum
+Profile|Profiluri
+Profile graczy|Profilurile jucătorilor
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Scrie un nick ca să vezi un profil. Statisticile se văd dacă persoana le împarte.
+Moje statystyki|Statisticile mele
+Pokaż moje statystyki wszystkim|Arată statisticile mele tuturor
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|Owner și HeadAdmin văd mereu statisticile, chiar și cele private.
+Prezenty od Artystów|Cadouri de la artiști
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Trimis incognito. Este un pseudonim, nu un nick de pe acest site.
+Przerwa techniczna|Pauză tehnică
+Strona została zamknięta|Site-ul a fost închis
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|Site-ul revine singur când terminăm. Nu trebuie să reîncarci.
 Pobierz na Windows|Descarcă pentru Windows
 TrapMasters na Windows|TrapMasters pentru Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Același site și același cont, plus lucruri care nu există în browser.

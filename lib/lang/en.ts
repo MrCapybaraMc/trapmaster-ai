@@ -28,6 +28,333 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Prezent wysłany. Ta osoba sama wybierze, czy go przyjąć.|Gift sent. This person decides whether to accept it.
+Wyślij jako prezent|Send as a gift
+Nick osoby na stronie|The person's nick on this site
+Wiadomość (nieobowiązkowa)|Message (optional)
+Wyślij incognito|Send incognito
+Pseudonim, którym się podpiszesz|The pseudonym you sign with
+Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito. Jeśli go zgłosi, administracja zobaczy, kto go wysłał.|This person sees the pseudonym and a note that the gift was sent incognito. If they report it, the staff will see who sent it.
+Wyślij prezent|Send the gift
+Tylko ja i najwyżej 2 osoby|Only me and at most 2 people
+Więcej osób (do 25)|More people (up to 25)
+Wszyscy Trap Creators|All Trap Creators
+Wszyscy Artyści|All Artists
+Cała administracja|The whole staff
+Każdy na stronie|Everyone on the site
+Myśli|Thinks
+Mówi|Speaks
+Ktoś do niego pisze|Somebody is typing
+Wygrywa|Wins
+Przegrywa|Loses
+Gdy się wita|Greeting
+Gdy poleca trapy|Recommending traps
+Gdy radzi taktykę|Giving tactics
+Gdy czegoś nie wie|Not knowing something
+Gdy gracz wygra|The player wins
+Gdy bot wygra|The bot wins
+Gdy jest remis|A draw
+Muzyka może mieć najwyżej 2 MB.|Music can be at most 2 MB.
+Nie udało się wczytać pliku.|The file could not be loaded.
+Najpierw wpisz nazwę.|Type a name first.
+Zapisano. Jeśli bot ma być dla większej liczby osób, administracja musi go najpierw zatwierdzić.|Saved. If the bot is meant for more people, the staff has to approve it first.
+Zapisano. Znajdziesz go w czacie, w wyborze postaci.|Saved. You will find it in the chat, in the choice of characters.
+Usunąć tego bota? Znikną też jego obrazki i muzyka.|Delete this bot? Its pictures and music will be gone too.
+Bot usunięty.|Bot deleted.
+Rysuj|Draw
++ Nowy bot|+ New bot
+Czeka na zatwierdzenie|Waiting for approval
+Odpowiedź administracji:|Answer from the staff:
+Nie masz jeszcze żadnego bota. Zacznij od nazwy, resztę podpowiemy.|You have no bots yet. Start with a name and we will help with the rest.
+Kim jest|Who it is
+Znajdź w internecie|Look it up online
+Stwórz duszka|Create a ghost
+Wybierz, o kogo chodzi. Opis pochodzi z Wikipedii (CC BY-SA), a duszek jest naszym własnym rysunkiem.|Choose who you mean. The description comes from Wikipedia (CC BY-SA), and the ghost is our own drawing.
+Nic nie znaleziono. Opisz postać samodzielnie.|Nothing found. Describe the character yourself.
+Krótki opis. Bot przywita się tym tekstem.|A short description. The bot greets people with it.
+Zachowanie|Behaviour
+Opisz, jaki jest. Na przykład: nieśmiały duszek, odpowiada krótko, zawsze mówi: ojejku|Describe it. For example: a shy ghost, short answers, always says: oh dear
+Źródło opisu:|Source of the description:
+Bot rozumie te cechy (kliknij, żeby dodać):|The bot understands these traits (click to add):
+Zna też polecenia: „odpowiada krótko”, „krzyczy”, „pisze małymi literami”, „zawsze mówi: …” i „zaczyna zdanie od: …”.|It also knows: "short answers", "shouts", "lower case", "always says: …" and "starts with: …".
+Własne teksty|Own lines
+Gdy ktoś napisze…|When somebody writes…
+Słowa, po przecinku|Words, separated by commas
+Bot odpowie tak|The bot answers this
++ Dodaj odpowiedź|+ Add an answer
+Sprawdź, co odpowie|Test its answer
+Obrazek, GIF albo MP4 do 2 MB. Puste miejsca pokazują główny wygląd.|A picture, GIF or MP4 up to 2 MB. Empty places show the main look.
+Nic nie robi|Idle
+Rysujesz:|You are drawing:
+Dodaj muzykę (do 2 MB)|Add music (up to 2 MB)
+Miejsce w czacie|Place in the chat
+Postać stoi w oknie czatu|The character stands in the chat window
+Kliknij albo przeciągnij, żeby ją postawić.|Click or drag to place it.
+Wielkość|Size
+To zatwierdza administracja. Do tego czasu bot działa tylko u Ciebie i u osób, którym go wyślesz.|The staff approves this. Until then the bot works only for you and the people you send it to.
+Zapisz bota|Save the bot
+Zapisano. Styl włączysz w Ustawieniach, w zakładce Style.|Saved. Turn the style on in Settings, on the Styles tab.
+Usunąć ten styl?|Delete this style?
+Styl usunięty.|Style deleted.
++ Nowy styl|+ New style
+Nie masz jeszcze własnego stylu. Możesz narysować każdy przycisk i dodać swoje ozdoby.|You have no style of your own yet. You can draw every button and add your own decorations.
+Podgląd stylu|Style preview
+Główny przycisk|Main button
+Zwykły przycisk|Plain button
+Mały przycisk|Small button
+Wybrany|Selected
+Pole do pisania|Text field
+Nazwa stylu|Style name
+Główny kolor|Main colour
+Drugi kolor|Second colour
+Siła koloru|Colour strength
+Wzór tła|Background pattern
+Kolor napisów na narysowanych przyciskach|Text colour on drawn buttons
+Narysuj elementy|Draw the elements
+Czego nie narysujesz, zostaje w kolorach Twojego stylu.|What you do not draw keeps the colours of your style.
+Własne dodatki|Own extras
+Do 6 naklejek, które stoją na stronie. Nie zasłaniają przycisków.|Up to 6 stickers that stay on the page. They never block buttons.
+Dodatek|Extra
++ Dodatek|+ Extra
+Położenie w poziomie|Horizontal position
+Położenie w pionie|Vertical position
+Ruch|Movement
+Usuń dodatek|Remove the extra
+Kto może używać stylu|Who can use the style
+To zatwierdza administracja. Do tego czasu styl działa tylko u Ciebie i u osób, którym go wyślesz.|The staff approves this. Until then the style works only for you and the people you send it to.
+Zapisz styl|Save the style
+Pisak|Pen
+Gumka|Eraser
+Wiadro|Fill
+Pipeta|Pick colour
+Tablica do rysowania|Drawing board
+Cofnij|Undo
+Wyczyść|Clear
+Wczytaj obrazek|Load a picture
+Własny kolor|Own colour
+Bot do czatu|Chat bot
+Profilowe|Profile picture
+Baner konta|Account banner
+Styl|Style
+Prezent odrzucony.|Gift declined.
+Bot czeka w czacie, w wyborze postaci.|The bot is waiting in the chat, in the choice of characters.
+Styl włączysz w Ustawieniach, w zakładce Style.|Turn the style on in Settings, on the Styles tab.
+Założone na Twoje konto.|Now on your account.
+Co jest nie tak z tym prezentem?|What is wrong with this gift?
+Zgłoszenie wysłane. Administracja sprawdzi prezent i nadawcę.|Report sent. The staff will check the gift and its sender.
+Prezenty od Artystów|Gifts from Artists
+Nie przyjmuję prezentów|I do not accept gifts
+Od:|From:
+Dla:|For:
+Wysłane incognito. To pseudonim, a nie nick z tej strony.|Sent incognito. This is a pseudonym, not a nick from this site.
+Zgłoszone|Reported
+Przyjmij|Accept
+Załóż|Wear it
+Przyjęty|Accepted
+Odrzucony|Declined
+Zgłoś|Report
+Czeka na sprawdzenie|Waiting for a check
+Opublikowany|Published
+Dodaj zdjęcie albo nagranie do 15 MB (PNG, JPG, WEBP, GIF, MP4, WEBM).|Add a picture or a recording up to 15 MB (PNG, JPG, WEBP, GIF, MP4, WEBM).
+Dodaj plik schematu.|Add a schematic file.
+Dodaj zdjęcie albo nagranie trapa.|Add a picture or a recording of the trap.
+Bot sprawdza zgłoszenie…|The bot is checking your trap…
+Filtr znalazł niedozwolone słowa. Popraw tekst.|The filter found forbidden words. Correct the text.
+Za dużo plików na dziś. Spróbuj jutro.|Too many files for today. Try tomorrow.
+Trap jest już w otwartej bibliotece.|The trap is now in the open library.
+Trap wysłany. Administracja go sprawdzi, a Ty dostaniesz powiadomienie.|Trap sent. The staff will check it and you will get a notification.
+Usunąć ten trap z biblioteki?|Delete this trap from the library?
++ Dodaj swój trap|+ Add your trap
+Nowy trap w otwartej bibliotece|New trap in the open library
+Nazwa trapa|Trap name
+Krótki opis: jak działa i na kogo jest|A short description: how it works and who it is for
+Zmień schemat|Change the schematic
+Wybierz plik schematu|Choose a schematic file
+Zmień zdjęcie lub nagranie|Change the picture or recording
+Wybierz zdjęcie lub nagranie|Choose a picture or recording
+Sprawdzanie pliku…|Checking the file…
+Prawdziwy schemat|A real schematic
+Bot nie widzi w nim części trapa, więc sprawdzi go człowiek.|The bot sees no trap parts in it, so a person will check it.
+Pliki: .schem, .schematic, .litematic, .lit, .mcworld, .mcstructure, .nbt do 10 MB.|Files: .schem, .schematic, .litematic, .lit, .mcworld, .mcstructure, .nbt up to 10 MB.
+Na jaką zbroję działa?|Which armor does it work on?
+Dodawaj tylko trapy, które masz prawo udostępnić. Pierwszy trap każdego konta sprawdza człowiek.|Add only traps you have the right to share. A person checks the first trap of every account.
+Wyślij trap|Send the trap
+Moje trapy|My traps
+To nie jest prawdziwy plik schematu.|This is not a real schematic file.
+Dozwolone są tylko pliki schematów.|Only schematic files are allowed.
+Plik schematu może mieć najwyżej 10 MB.|A schematic file can be at most 10 MB.
+GIF albo film może mieć najwyżej 2 MB.|A GIF or a video can be at most 2 MB.
+Otwórz tę stronę w Edge albo Chrome.|Open this page in Edge or Chrome.
+Kliknij ikonę instalacji po prawej stronie paska adresu.|Click the install icon on the right side of the address bar.
+Potwierdź przyciskiem Zainstaluj.|Confirm with Install.
+Otwórz tę stronę w Chrome, Chromium, Brave albo Edge.|Open this page in Chrome, Chromium, Brave or Edge.
+Aplikacja pojawi się na liście programów.|The app appears in your list of programs.
+W Safari wybierz z menu Plik, a potem Dodaj do Docka.|In Safari choose File, then Add to Dock.
+W Chrome kliknij ikonę instalacji po prawej stronie paska adresu.|In Chrome click the install icon on the right side of the address bar.
+Otwórz tę stronę w Chrome.|Open this page in Chrome.
+Otwórz menu z trzema kropkami.|Open the three-dot menu.
+Wybierz Dodaj do ekranu głównego, a potem Zainstaluj.|Choose Add to Home screen, then Install.
+Otwórz tę stronę w Safari.|Open this page in Safari.
+Dotknij przycisku Udostępnij.|Tap the Share button.
+Wybierz Do ekranu początkowego.|Choose Add to Home Screen.
+Aplikacja TrapMasters|The TrapMasters app
+Na komputer i telefon. Ta sama strona i to samo konto, więc wszystkie nowości masz od razu.|For computers and phones. The same site and the same account, so you get everything new at once.
+Instalacja z przeglądarki|Install from the browser
+Bez pobierania pliku, więc antywirus nie ma czego blokować.|No file to download, so there is nothing for an antivirus to block.
+Zainstaluj teraz|Install now
+Pełna wersja na Windows|Full version for Windows
+Ma dodatki do gry, których nie ma w przeglądarce.|It has extras for the game that a browser cannot offer.
+Windows 10 i 11. Ten plik jest nowy i nie ma płatnego podpisu, więc Windows albo antywirus może go zablokować. Wtedy zainstaluj aplikację z przeglądarki.|Windows 10 and 11. This file is new and has no paid signature, so Windows or an antivirus may block it. In that case install the app from the browser.
+Strona została zamknięta|The site has been closed
+Przerwa techniczna|Technical break
+Dziękujemy, że z nami byliście.|Thank you for being with us.
+Strona wróci sama, gdy skończymy. Nie musisz odświeżać.|The site comes back by itself when we are done. No need to refresh.
+Zamknąć stronę na stałe? Wejdzie tylko administracja. Możesz to potem cofnąć.|Close the site for good? Only the staff will get in. You can undo it later.
+Włączyć przerwę techniczną? Wejdzie tylko administracja.|Start a technical break? Only the staff will get in.
+Przerwa jest włączona.|The break is on.
+Przerwa jest wyłączona.|The break is off.
+Strona jest zamknięta na stałe.|The site is closed for good.
+Trwa przerwa techniczna.|A technical break is on.
+Wiadomość dla graczy (nieobowiązkowa)|Message for players (optional)
+Przerwa do odwołania|Break until I end it
+Zamknij na zawsze|Close for good
+Zakończ przerwę|End the break
+Style Artystów|Styles by Artists
+Profile|Profiles
+Pracownia|Studio
+Otwarta biblioteka|Open library
+Profile graczy|Player profiles
+Pracownia Artysty|Artist's studio
+Dla Artystów|For Artists
+Dla administracji|For the staff
+Okienko|Window
+Górny pasek|Top bar
+Przycisk bota|Bot button
+Tło strony|Page background
+Stoi|Still
+Unosi się|Floats
+Kręci się|Spins
+Kołysze się|Swings
+Bez wzoru|No pattern
+Kratka|Grid
+Deski|Planks
+Paski|Stripes
+Piksele|Pixels
+Fale|Waves
+Kręgi|Rings
+Gwiazdy|Stars
+Zmierzch|Dusk
+Duszek|Ghost
+Nieśmiały|Shy
+Zły|Angry
+Wesoły|Cheerful
+Smutny|Sad
+Sarkastyczny|Sarcastic
+Tajemniczy|Mysterious
+Pirat|Pirate
+Śpioch|Sleepy
+Władca|Royal
+Kot|Cat
+Miły|Kind
+Boty|Bots
+Style strony|Site styles
+Banery|Banners
+Wysłane|Sent
+Czeka na odpowiedź|Waiting for an answer
+Twórz boty, style strony, profilowe i banery. Dla siebie, dla znajomych albo dla wszystkich.|Make bots, site styles, profile pictures and banners. For yourself, for friends or for everyone.
+To miejsce jest dla rangi Artysta. Chcesz ją dostać? Wejdź na Discorda i napisz na tickecie, co umiesz stworzyć.|This place is for the Artist rank. Want it? Join our Discord and write on a ticket what you can create.
+Otwórz ticket na Discordzie|Open a ticket on Discord
+Narysuj profilowe|Draw a profile picture
+Narysuj baner konta|Draw an account banner
+Załóż na swoje konto|Put it on my account
+Incognito jako|Incognito as
+Nic jeszcze nie wysłano.|Nothing sent yet.
+Artysta|Artist
+Wpisz nick, żeby zobaczyć czyjś profil. Statystyki widać, gdy ta osoba je udostępni.|Type a nick to see somebody's profile. Statistics are visible when that person shares them.
+Szukaj|Search
+Nie znaleziono konta o takim nicku.|No account with this nick.
+Ta osoba nie udostępnia statystyk.|This person does not share statistics.
+Najstarsze|Oldest
+Od najlepszych ocen|Best ratings first
+Od najgorszych ocen|Worst ratings first
+Najwięcej ocen|Most ratings
+Najmniej ocen|Fewest ratings
+Najmniej pobrań|Fewest downloads
+Najwięcej polubień|Most likes
+Od A do Z|A to Z
+Obie biblioteki|Both libraries
+Bot zatrzymał ten plik, bo to nie jest prawdziwy schemat. Zgłoś ten trap.|The bot stopped this file, because it is not a real schematic. Report this trap.
+Co jest nie tak z tym trapem?|What is wrong with this trap?
+Otwarta biblioteka rusza 1 stycznia 2027, godz. 00:00.|The open library starts on 1 January 2027 at 00:00 (Polish time).
+Uwaga na trapy z otwartej biblioteki|Careful with traps from the open library
+Dodają je gracze, a nie nasi Trap Creators. Mogą nie działać albo wcale nie być trapami. Sprawdź je najpierw na kopii świata.|They are added by players, not by our Trap Creators. They may not work or may not be traps at all. Try them on a copy of your world first.
+Zaloguj się, aby dodać własny trap.|Log in to add your own trap.
+Zgłoś trap|Report the trap
+Twórcy z otwartej biblioteki|Open library creators
+Najlepsze oceny|Best ratings
+Najwięcej dodanych trapów|Most traps added
+Artyści|Artists
+Najwięcej wysłanych prezentów|Most gifts sent
+Najwięcej przyjętych prezentów|Most gifts accepted
+Najwięcej opublikowanych prac|Most published works
+Najwięcej prywatnych prac|Most private works
+Najwięcej opublikowanych stylów|Most published styles
+Własny baner (PNG/JPG/WEBP do 3 MB)|Own banner (PNG/JPG/WEBP up to 3 MB)
+Usuń własny baner|Remove my banner
+Moje statystyki|My statistics
+Pokaż moje statystyki wszystkim|Show my statistics to everyone
+Owner i HeadAdmin widzą statystyki zawsze, także gdy są prywatne.|The Owner and HeadAdmins always see statistics, also private ones.
+Zobacz profile innych|See other profiles
+Czas na stronie|Time on the site
+Pobrane trapy|Downloaded traps
+Wystawione opinie|Reviews written
+Polubione trapy|Liked traps
+Wiadomości do bota|Messages to the bot
+Punkty: kółko i krzyżyk|Points: tic tac toe
+Punkty: cztery w rzędzie|Points: four in a row
+Rekord: lampy redstone|Record: redstone lamps
+Dodane trapy|Traps added
+Pobrania moich trapów|Downloads of my traps
+Polubienia moich trapów|Likes on my traps
+Opublikowane boty i style|Published bots and styles
+Gdzie szukać trapów?|Where to look for traps?
+Tylko oficjalna biblioteka|Only the official library
+Tylko otwarta biblioteka graczy|Only the open library of players
+Trapy graczy mogą nie działać albo nie być trapami.|Traps by players may not work or may not be traps.
+Szukamy Artystów!|We are looking for Artists!
+Artysta tworzy boty do czatu, rysuje style strony, profilowe i banery. Może używać ich sam, wysyłać znajomym jako prezent albo opublikować dla wszystkich.|An Artist makes chat bots and draws site styles, profile pictures and banners. They can use them alone, send them to friends as gifts or publish them for everyone.
+Chcesz dołączyć? Wejdź na Discorda, otwórz ticket i pokaż swoje prace.|Want to join? Come to our Discord, open a ticket and show your work.
+Ranking Artystów|Artist ranking
+To jest dostępne dla Artystów.|This is available to Artists.
+Nazwa musi mieć od 2 do 30 znaków.|The name needs 2 to 30 characters.
+Możesz mieć najwyżej 15 botów.|You can have at most 15 bots.
+Możesz mieć najwyżej 15 stylów.|You can have at most 15 styles.
+Obrazki i muzyka jednego bota mogą mieć razem najwyżej 6 MB.|Pictures and music of one bot can be at most 6 MB together.
+Nie możesz wysłać prezentu sobie.|You cannot send a gift to yourself.
+Ta osoba nie przyjmuje prezentów.|This person does not accept gifts.
+Wpisz pseudonim, którym się podpiszesz.|Type the pseudonym you sign with.
+Taki nick ma już ktoś inny. Wybierz inny pseudonim.|Somebody already has this nick. Choose another pseudonym.
+Za dużo prezentów na dziś. Spróbuj jutro.|Too many gifts for today. Try tomorrow.
+Najpierw coś narysuj.|Draw something first.
+Ta osoba już to dostała.|This person already got it.
+Osiągnięto limit osób. Więcej osób wymaga zgody administracji.|The limit of people is reached. More people need the staff's approval.
+Otwarta biblioteka rusza 1 stycznia 2027.|The open library starts on 1 January 2027.
+Nazwa trapa musi mieć od 3 do 80 znaków.|The trap name needs 3 to 80 characters.
+Opis musi mieć od 20 do 600 znaków.|The description needs 20 to 600 characters.
+Ten schemat jest już w bibliotece.|This schematic is already in the library.
+Możesz dodać najwyżej 3 trapy dziennie.|You can add at most 3 traps a day.
+Poczekaj 5 minut przed dodaniem kolejnego trapa.|Wait 5 minutes before adding the next trap.
+Masz już 3 trapy czekające na sprawdzenie.|You already have 3 traps waiting for a check.
+Ten trap jest już przez Ciebie zgłoszony.|You have already reported this trap.
+Masz prezent wysłany incognito|You got a gift sent incognito
+Masz nowy prezent|You got a new gift
+Administracja zatwierdziła Twoją pracę|The staff approved your work
+Administracja odrzuciła Twoją pracę|The staff rejected your work
+Bot czeka na zatwierdzenie|A bot is waiting for approval
+Styl czeka na zatwierdzenie|A style is waiting for approval
+Trap czeka na zatwierdzenie|A trap is waiting for approval
+Zgłoszono prezent|A gift was reported
+Zgłoszono trap z otwartej biblioteki|A trap from the open library was reported
 Pobierz na Windows|Download for Windows
 TrapMasters na Windows|TrapMasters for Windows
 Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|The same site and the same account, plus things the browser does not have.

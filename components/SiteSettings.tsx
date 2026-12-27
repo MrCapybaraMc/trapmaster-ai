@@ -6,6 +6,7 @@ import { LANGUAGES } from "../lib/translations";
 import { SOUNDS, playSound } from "../lib/sounds";
 import LampLever from "./LampLever";
 import { LaunchControl } from "./Launch";
+import { artistCss, loadArtistStyle, styleTheme, type Extra } from "../lib/artistStyle";
 
 type Looks = typeof import("../lib/themes");
 const loadLooks = () => import("../lib/themes");
@@ -99,7 +100,13 @@ const TEST_KEY = "trapmasters-look-test";
 const ORNAMENTS: Key[] = ["dripstones", "cobwebs", "torches", "lanterns", "vines", "lava", "embers", "fireflies", "snow", "petals"];
 const BEFORE_CLASSIC = "trapmasters-before-classic";
 
+// Styles drawn by artists are kept as "s:" and their number.
+const ARTIST = /^s:([0-9a-f-]{36})$/;
+type ArtistStyle = { id: string; name: string; h: number; s: number; by: string | null };
+
 export default function SiteSettings() {
+  const [extras, setExtras] = useState<Extra[]>([]);
+  const [drawn, setDrawn] = useState<ArtistStyle[]>([]);
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState(0);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
@@ -129,12 +136,20 @@ export default function SiteSettings() {
     const cursorTest = trial && trial.what !== "site";
     try {
       let vars: Record<string, string> = {};
+      const drawnId = next.theme.match(ARTIST)?.[1];
+      const spec = drawnId && !siteTest ? await loadArtistStyle(drawnId) : null;
+      if (turn !== run.current) return;
+      let sheet = document.getElementById("tm-artist-style");
+      if (spec && !sheet) { sheet = document.createElement("style"); sheet.id = "tm-artist-style"; document.head.append(sheet); }
+      if (sheet) sheet.textContent = spec ? artistCss(spec) : "";
+      setExtras(spec?.extras ?? []);
+      if (spec) root.dataset.theme = "artist";
       // A style that no longer exists becomes the default one.
-      if (next.theme !== "red" && next.theme !== "skin" && !(await loadLooks()).THEMES[next.theme]) { next = { ...next, theme: "red" }; root.dataset.theme = "red"; localStorage.setItem(KEYS.theme, "red"); setPrefs((now) => ({ ...now, theme: "red" })); }
+      if (!spec && !(drawnId && siteTest) && next.theme !== "red" && next.theme !== "skin" && !(await loadLooks()).THEMES[next.theme]) { next = { ...next, theme: "red" }; root.dataset.theme = "red"; localStorage.setItem(KEYS.theme, "red"); setPrefs((now) => ({ ...now, theme: "red" })); }
       if (siteTest || next.theme !== "red" || next.mode === "light") {
         const themes = await loadLooks();
         const wanted = siteTest ? trial.nick : next.theme === "skin" ? skin : "";
-        const theme = wanted ? await themes.skinTheme(wanted) : themes.THEMES[next.theme] ?? themes.THEMES.red;
+        const theme = spec ? styleTheme(spec) : wanted ? await themes.skinTheme(wanted) : themes.THEMES[next.theme] ?? themes.THEMES.red;
         vars = themes.themeVars(theme, next.mode);
       }
       if (turn !== run.current) return;
@@ -221,6 +236,14 @@ export default function SiteSettings() {
   }, [open, looks]);
 
   useEffect(() => {
+    if (!open) return;
+    const load = () => void createClient().rpc("tm_my_styles").then(({ data }) => setDrawn((data ?? []) as ArtistStyle[]));
+    load();
+    window.addEventListener("trapmasters-styles-change", load);
+    return () => window.removeEventListener("trapmasters-styles-change", load);
+  }, [open]);
+
+  useEffect(() => {
     if (!open || !looks || !creator || !mc) return;
     void looks.headCursor(mc).then((image) => setCursors((all) => ({ ...all, head: image }))).catch(() => {});
   }, [open, looks, creator, mc]);
@@ -302,7 +325,11 @@ export default function SiteSettings() {
   const all = looks ? Object.entries(looks.THEMES) : [];
   const tabs = owner ? [...TABS.map(([name]) => name), "Test (Owner)", "Start strony"] : TABS.map(([name]) => name);
 
-  return (
+  return (<>
+    {extras.map((item, i) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img key={i} src={item.img} alt="" className="tm-extra" data-move={item.move} style={{ left: `${item.x}%`, top: `${item.y}%`, width: `min(${item.size}px, 24vw)` }} />
+    ))}
     <div className="tm-corner fixed bottom-5 right-5 z-[100]">
       {open && (
         <div className="tm-panel tm-sheet mb-3 max-h-[75vh] w-[26rem] max-w-[90vw] overflow-y-auto p-5 text-white">
@@ -330,6 +357,13 @@ export default function SiteSettings() {
             {!looks && <p className="text-sm text-white/60">Ładowanie...</p>}
             <p className="mb-2 text-sm text-white/60">Styl strony</p>
             <div className="mb-4 flex flex-wrap gap-2">{all.filter(([, t]) => !t.creator && !t.staff).map(themeButton)}</div>
+            {!!drawn.length && <>
+              <p className="mb-2 text-sm text-white/60">Style Artystów</p>
+              <div className="mb-4 flex flex-wrap gap-2">{drawn.map((style) => (
+                <button key={style.id} type="button" className="tm-chip flex items-center gap-2" aria-pressed={prefs.theme === `s:${style.id}`} onClick={() => change("theme", `s:${style.id}`)}>
+                  <span className="h-4 w-4 shrink-0 rounded-sm" style={{ background: `hsl(${Number(style.h) || 0} ${Number(style.s) || 0}% 50%)` }} /><span data-noedit>{style.name}{style.by ? ` · ${style.by}` : ""}</span>
+                </button>))}</div>
+            </>}
             {/* Nobody hears about looks they cannot have. */}
             {creator && <>
               <p className="mb-2 text-sm text-white/60">Style Trap Creators</p>
@@ -390,5 +424,5 @@ export default function SiteSettings() {
         </button>
       </div>
     </div>
-  );
+  </>);
 }

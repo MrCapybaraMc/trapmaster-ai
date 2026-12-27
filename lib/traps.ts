@@ -62,7 +62,9 @@ export type Trap = {
   terrains?: string[];
   places?: string[];
   trap_type: string;
-  collection: "traps" | "library" | "backup";
+  collection: "traps" | "library" | "backup" | "open";
+  // The picture of a trap from the open library.
+  image_url?: string | null;
   author_name: string;
   author_user_id: string | null;
   dynamic_description: boolean;
