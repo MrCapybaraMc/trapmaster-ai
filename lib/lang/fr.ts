@@ -339,6 +339,7 @@ Czarno-niebieski|Noir et bleu
 Czarno-złoty|Noir et or
 Czarno-różowy|Noir et rose
 Czarno-biały|Noir et blanc
+Stary styl|Ancien style
 Jak motyw|Comme le thème
 Kość|Os
 Złoty|Or

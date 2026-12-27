@@ -404,6 +404,7 @@ Czarno-niebieski|Čierno-modrý
 Czarno-złoty|Čierno-zlatý
 Czarno-różowy|Čierno-ružový
 Czarno-biały|Čierno-biely
+Stary styl|Starý štýl
 Jak motyw|Podľa motívu
 Kość|Kosť
 Złoty|Zlatá

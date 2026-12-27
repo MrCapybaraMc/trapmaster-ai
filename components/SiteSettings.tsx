@@ -95,6 +95,9 @@ const GEAR = ["....###....", ".##.###.##.", ".#########.", "..##...##..", "###..
 type Test = { nick: string; what: "cursor" | "site" | "both" };
 const STAFF = ["owner", "headadmin", "admin"];
 const TEST_KEY = "trapmasters-look-test";
+// The old style had no ornaments. What was on is remembered and comes back with another style.
+const ORNAMENTS: Key[] = ["dripstones", "cobwebs", "torches", "lanterns", "vines", "lava", "embers", "fireflies", "snow", "petals"];
+const BEFORE_CLASSIC = "trapmasters-before-classic";
 
 export default function SiteSettings() {
   const [open, setOpen] = useState(false);
@@ -224,6 +227,16 @@ export default function SiteSettings() {
 
   function change(key: Key, value: string) {
     const next = { ...prefs, [key]: value };
+    if (key === "theme" && value !== prefs.theme) {
+      if (value === "classic") {
+        localStorage.setItem(BEFORE_CLASSIC, ORNAMENTS.filter((name) => prefs[name] === "on").join());
+        ORNAMENTS.forEach((name) => { next[name] = "off"; });
+      } else if (prefs.theme === "classic") {
+        const before = (localStorage.getItem(BEFORE_CLASSIC) ?? "").split(",");
+        ORNAMENTS.forEach((name) => { if (before.includes(name)) next[name] = "on"; });
+      }
+      ORNAMENTS.forEach((name) => { if (next[name] !== prefs[name]) localStorage.setItem(KEYS[name], next[name]); });
+    }
     setPrefs(next);
     localStorage.setItem(KEYS[key], value);
     void paint(next, test, mc);

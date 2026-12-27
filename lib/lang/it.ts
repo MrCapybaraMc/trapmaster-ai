@@ -404,6 +404,7 @@ Czarno-niebieski|Nero e blu
 Czarno-złoty|Nero e oro
 Czarno-różowy|Nero e rosa
 Czarno-biały|Nero e bianco
+Stary styl|Vecchio stile
 Jak motyw|Come il tema
 Kość|Osso
 Złoty|Oro

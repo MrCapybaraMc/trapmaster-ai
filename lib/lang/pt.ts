@@ -404,6 +404,7 @@ Czarno-niebieski|Preto e azul
 Czarno-złoty|Preto e dourado
 Czarno-różowy|Preto e rosa
 Czarno-biały|Preto e branco
+Stary styl|Estilo antigo
 Jak motyw|Como o tema
 Kość|Osso
 Złoty|Dourado

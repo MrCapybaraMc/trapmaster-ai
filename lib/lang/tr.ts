@@ -404,6 +404,7 @@ Czarno-niebieski|Siyah-mavi
 Czarno-złoty|Siyah-altın
 Czarno-różowy|Siyah-pembe
 Czarno-biały|Siyah-beyaz
+Stary styl|Eski stil
 Jak motyw|Temaya göre
 Kość|Kemik
 Złoty|Altın

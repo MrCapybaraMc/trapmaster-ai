@@ -339,6 +339,7 @@ Czarno-niebieski|Чорно-синя
 Czarno-złoty|Чорно-золота
 Czarno-różowy|Чорно-рожева
 Czarno-biały|Чорно-біла
+Stary styl|Старий стиль
 Jak motyw|Як тема
 Kość|Кістка
 Złoty|Золотий

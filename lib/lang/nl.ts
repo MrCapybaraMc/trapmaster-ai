@@ -404,6 +404,7 @@ Czarno-niebieski|Zwart-blauw
 Czarno-złoty|Zwart-goud
 Czarno-różowy|Zwart-roze
 Czarno-biały|Zwart-wit
+Stary styl|Oude stijl
 Jak motyw|Zoals thema
 Kość|Bot
 Złoty|Goud

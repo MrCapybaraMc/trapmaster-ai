@@ -404,6 +404,7 @@ Czarno-niebieski|Negru și albastru
 Czarno-złoty|Negru și auriu
 Czarno-różowy|Negru și roz
 Czarno-biały|Negru și alb
+Stary styl|Stilul vechi
 Jak motyw|Ca tema
 Kość|Os
 Złoty|Auriu

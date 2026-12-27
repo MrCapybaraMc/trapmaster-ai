@@ -2,12 +2,14 @@
 // style, switches to light mode or opens Settings.
 type Hsl = { h: number; s: number };
 type Pattern = "none" | "grid" | "planks" | "stripes" | "scan" | "pixels" | "waves" | "lava" | "rings" | "stars" | "dusk" | "command" | "bedrock" | "wither";
-type Theme = { name: string; base: Hsl | string[]; second?: number; pattern?: Pattern; creator?: boolean; staff?: boolean; tile?: string };
+// "tone" colours the backgrounds of a style with a ready list of shades.
+type Theme = { name: string; base: Hsl | string[]; tone?: Hsl; second?: number; pattern?: Pattern; creator?: boolean; staff?: boolean; tile?: string };
 
 const hex = (list: string) => list.split(" ").map((c) => "#" + c);
 
 export const THEMES: Record<string, Theme> = {
   red: { name: "Czarno-czerwony", base: hex("fef2f2 fee2e2 fecaca fca5a5 f87171 ef4444 c81e1e a31616 7f1d1d 5c1212 2b0707") },
+  classic: { name: "Stary styl", base: hex("faf5ff f3e8ff e9d5ff d8b4fe c084fc a855f7 9333ea 7e22ce 6b21a8 581c87 3b0764"), tone: { h: 228, s: 78 }, second: 266 },
   green: { name: "Czarno-zielony", base: { h: 138, s: 68 }, second: 96, pattern: "pixels" },
   purple: { name: "Czarno-fioletowy", base: { h: 270, s: 85 }, second: 318, pattern: "rings" },
   blue: { name: "Czarno-niebieski", base: { h: 214, s: 90 }, second: 188, pattern: "waves" },
@@ -49,11 +51,11 @@ const PATTERNS: Record<Pattern, string> = {
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const LIGHT = [96, 91, 83, 73, 62, 52, 43, 35, 27, 19, 10];
 
-export function themeVars(theme: Pick<Theme, "base" | "second" | "pattern" | "tile">, mode: string) {
+export function themeVars(theme: Pick<Theme, "base" | "tone" | "second" | "pattern" | "tile">, mode: string) {
   const { base } = theme;
   const red = Array.isArray(base);
-  const h = red ? 0 : base.h;
-  const s = red ? 72 : base.s;
+  const h = red ? theme.tone?.h ?? 0 : base.h;
+  const s = red ? theme.tone?.s ?? 72 : base.s;
   const h2 = theme.second ?? h;
   const colors = red ? base : LIGHT.map((l) => `hsl(${h} ${s}% ${l}%)`);
   const light = mode === "light";

@@ -339,6 +339,7 @@ Czarno-niebieski|Negro y azul
 Czarno-złoty|Negro y dorado
 Czarno-różowy|Negro y rosa
 Czarno-biały|Blanco y negro
+Stary styl|Estilo antiguo
 Jak motyw|Como el tema
 Kość|Hueso
 Złoty|Dorado

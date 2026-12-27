@@ -339,6 +339,7 @@ Czarno-niebieski|Schwarz-Blau
 Czarno-złoty|Schwarz-Gold
 Czarno-różowy|Schwarz-Pink
 Czarno-biały|Schwarz-Weiß
+Stary styl|Alter Stil
 Jak motyw|Wie Schema
 Kość|Knochen
 Złoty|Gold

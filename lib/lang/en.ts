@@ -372,6 +372,7 @@ Czarno-niebieski|Black and blue
 Czarno-złoty|Black and gold
 Czarno-różowy|Black and pink
 Czarno-biały|Black and white
+Stary styl|Old style
 Jak motyw|Match theme
 Kość|Bone
 Złoty|Gold
