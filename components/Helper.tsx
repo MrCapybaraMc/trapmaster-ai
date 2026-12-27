@@ -10,7 +10,7 @@ import BotGames, { GAMES, RULES, type Game, type Result } from "./BotGames";
 import { Pixels } from "./LampLever";
 import Logo from "./Logo";
 import { likedFirst, personaLine } from "../lib/personas";
-import { flavour, ownAnswer, ownLine, type Behaviour, type Place } from "../lib/botBehaviour";
+import { chatLook, flavour, hasCharacter, ownAnswer, ownLine, personal, type Behaviour, type Place } from "../lib/botBehaviour";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
@@ -170,12 +170,23 @@ export default function Helper() {
   const parts = (helper && media[helper.id]) || {};
   const picture = parts[mood] || (mood === "idle" && game ? parts[game] : "") || (helper?.picture ?? "");
   const voice = BOTS[bot] ? bot : "robot";
+  const acting = look.persona !== "off";
 
   const helperId = helper?.slots?.length ? helper.id : "";
   useEffect(() => {
     if (!open || !helperId || media[helperId]) return;
     void db.rpc("tm_bot_media", { p_id: helperId }).then(({ data }) => setMedia((all) => ({ ...all, [helperId]: (data ?? {}) as Record<string, string> })));
   }, [db, open, helperId, media]);
+
+  // Some bots start talking by themselves, at most three times for one opened chat.
+  const idle = look.persona !== "off" && !game && !editing ? (helper?.behaviour?.idle ?? []).filter((x) => x.trim()).join("\n") : "";
+  useEffect(() => {
+    if (!open || !idle) return;
+    const list = idle.split("\n");
+    let said = 0;
+    const timer = window.setInterval(() => { if (document.hidden) return; const text = list[said % list.length]; setLines((all) => [...all, { text }].slice(-40)); if (++said >= 3) window.clearInterval(timer); }, 40000);
+    return () => window.clearInterval(timer);
+  }, [open, idle]);
 
   function answer(question: string, noted: Trap[]): Line[] {
     const q = question.toLowerCase();
@@ -184,6 +195,8 @@ export default function Helper() {
     const own = ownAnswer(helper?.behaviour, question);
     if (own) return [{ text: own }];
     if (bot === "claude" && /kim (ty )?jeste|jeste[śs] (ai|botem|prawdziw|claude|cloude)|who are you|are you (an? )?(ai|real|bot|claude)/.test(q)) return [{ text: lang === "pl" ? "Jestem botem tej strony w stylu Claude'a od Anthropic. Mówię podobnie, ale odpowiadam z gotowych zasad i z biblioteki trapów, a nie z prawdziwego modelu AI." : "I am a bot of this site in the style of Claude by Anthropic. I talk in a similar way, but I answer from prepared rules and the trap library, not from a real AI model." }];
+    const small = acting && personal(helper?.behaviour, helper?.name ?? "", helper?.description ?? "", question, turn.current, lang === "pl");
+    if (small) return [{ text: small }];
     const about = /na czym polega|zasad|jak (si[eę] )?gra[ćc]|o co chodzi|\brules?\b|how (do i|to) play|regeln|spielregel|reglas|r[eè]gles|regole|правил|kurallar|pravidl|spelregels|reguli|regras/.test(q);
     const wants: [RegExp, Game][] = [[/cztery|czw[óo]rk|4 w rz|connect.?(four|4)|four in|vier gewinnt|conecta 4|puissance 4/, "four"], [/lampy redstone|pami[eę][cć]|memory|simon|lamps/, "lamps"], [/k[óo]łko|krzy[żz]yk|tic.?tac|morpion|tres en raya|хрестик/, "ttt"], [/zagra|\bgra(my|j)?\b|\bgry\b|\bplay\b|\bgames?\b/, "ttt"]];
     const chosenGame = wants.find(([pattern]) => pattern.test(q));
@@ -250,11 +263,14 @@ export default function Helper() {
   }
 
   const tr = (text: string) => dictionary(lang).get(text) ?? text;
-  const acting = look.persona !== "off";
   const name = helper?.name || (creator && look.name.trim()) || (acting && voice !== "robot" ? tr(BOTS[voice].name) : say(lang, "title"));
   const behaviour = acting ? helper?.behaviour : undefined;
-  const talk = (key: HelperKey, count = 0) => (key === "hello" && (behaviour?.say?.hello || helper?.description)) || ownLine(behaviour, key, lang === "pl") || (behaviour?.about ? flavour(behaviour, say(lang, key), count, lang === "pl") : "") || (acting && personaLine(voice, lang, key, count)) || say(lang, key);
+  const talk = (key: HelperKey, count = 0) => (key === "hello" && (behaviour?.say?.hello || helper?.description)) || ownLine(behaviour, key, lang === "pl") || (behaviour && hasCharacter(behaviour) ? flavour(behaviour, say(lang, key), count, lang === "pl") : "") || (acting && personaLine(voice, lang, key, count)) || say(lang, key);
   const place = helper?.place?.stand ? helper.place : null;
+  // The artist's look shows until this person chooses an own one.
+  const art = chatLook(helper?.behaviour?.look);
+  const drawn = look.style === "classic" && !look.color;
+  const chatStyle = { ...(drawn ? art.vars : {}), ...(look.color ? { "--chat": look.color } : {}) } as React.CSSProperties;
   const face = (key: string, label: string) => (
     <button key={key} type="button" aria-pressed={bot === key} title={tr(label)} className="tm-chip !flex w-[31%] !flex-col !items-center !gap-1 !rounded-xl !px-1 !py-2 text-center !text-[11px]" onClick={() => restyle({ bot: key })}>
       <BotFace bot={key} skin={skin} picture={given.find((a) => keyOf(a) === key)?.picture ?? ""} className="h-12 w-12" />{tr(label)}
@@ -265,9 +281,9 @@ export default function Helper() {
   return (
     <div data-noedit className="tm-corner fixed bottom-5 left-5 z-[101] text-sm text-white">
       {open && (
-        <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={look.style} data-size={look.size} style={look.color ? { "--chat": look.color } as React.CSSProperties : undefined} aria-label={name}>
+        <section className="tm-panel tm-chat relative mb-3 flex flex-col p-3" data-look={(drawn && art.style) || look.style} data-own={drawn ? art.own : undefined} data-size={look.size} style={chatStyle} aria-label={name}>
           <header className="tm-chat-head">
-            <BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="h-12 w-12 shrink-0" />
+            <span className="tm-move shrink-0" data-move={place ? "none" : art.move}><span className="block" style={art.face}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="h-12 w-12" /></span></span>
             <h2 className="min-w-0 flex-1 break-words font-bold leading-tight">{editing ? tr("Wygląd czatu") : name}</h2>
             {parts.music && <button type="button" className="tm-icon-btn" aria-pressed={playing} aria-label={tr("Muzyka")} title={tr("Muzyka")} onClick={() => setPlaying(!playing)}><Icon name="music" /></button>}
             {parts.music && playing && <audio key={helper!.id} src={parts.music} autoPlay loop />}
@@ -316,7 +332,7 @@ export default function Helper() {
             )}
             <div ref={end} />
           </div>
-          {place && <div className="pointer-events-none absolute z-10" aria-hidden="true" style={{ left: `${Math.min(100, Math.max(0, Number(place.x) || 0))}%`, top: `${Math.min(100, Math.max(0, Number(place.y) || 0))}%`, width: Math.min(240, Math.max(40, Number(place.size) || 90)), translate: "-50% -50%" }}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="w-full" /></div>}
+          {place && <div className="pointer-events-none absolute z-10" aria-hidden="true" style={{ left: `${Math.min(100, Math.max(0, Number(place.x) || 0))}%`, top: `${Math.min(100, Math.max(0, Number(place.y) || 0))}%`, width: Math.min(240, Math.max(40, Number(place.size) || 90)), translate: "-50% -50%" }}><div className="tm-move" data-move={art.move}><div style={art.face}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="w-full" /></div></div></div>}
           <div className="tm-chat-foot">
             <div className={lines.length > 1 || game ? "tm-quick" : "tm-quick tm-quick-first"}>
               {(["chipTrap", "chipStrategy", "chipWhere"] as const).map((key) => (

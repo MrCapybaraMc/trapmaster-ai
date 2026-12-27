@@ -64,7 +64,7 @@ export default function AdminReview({ db }: { db: ReturnType<typeof createClient
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {item.image && <img src={item.image} alt="" className="max-h-96 rounded-lg object-contain" />}
             {item.video && <video src={item.video} controls preload="metadata" className="max-h-96 rounded-lg" />}
-            {item.behaviour && <details className="text-sm"><summary className="cursor-pointer">Zachowanie i teksty</summary><div data-noedit className="mt-2 grid gap-1 whitespace-pre-wrap">{item.behaviour.about}{Object.values(item.behaviour.say ?? {}).filter(Boolean).map((line, i) => <p key={i}>• {line}</p>)}{item.behaviour.rules?.map(([a, b], i) => <p key={`r${i}`}>{a} → {b}</p>)}</div></details>}
+            {item.behaviour && <details className="text-sm"><summary className="cursor-pointer">Zachowanie i teksty</summary><div data-noedit className="mt-2 grid gap-1 whitespace-pre-wrap">{item.behaviour.about}{[item.behaviour.persona, item.behaviour.calls, item.behaviour.emoji, item.behaviour.likes, item.behaviour.hates, ...(item.behaviour.idle ?? [])].filter(Boolean).map((line, i) => <p key={`p${i}`}>• {line}</p>)}{Object.values(item.behaviour.say ?? {}).filter(Boolean).map((line, i) => <p key={i}>• {line}</p>)}{item.behaviour.rules?.map(([a, b], i) => <p key={`r${i}`}>{a} → {b}</p>)}</div></details>}
             {spec && <div className="flex flex-wrap items-center gap-2"><span className="h-10 w-10 rounded" style={{ background: `hsl(${spec.h} ${spec.s}% 50%)` }} />
               {[...SLOTS.flatMap(([key]) => spec[key] ?? []), ...spec.extras.map((extra) => extra.img)].map((image, i) => (
                 // eslint-disable-next-line @next/next/no-img-element

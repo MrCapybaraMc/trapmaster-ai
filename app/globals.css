@@ -646,6 +646,22 @@ html[data-perf="low"] .tm-extra { display: none; }
   html:not([data-motion="off"]) .tm-extra[data-move="spin"] { animation: tm-extra-spin 14s linear infinite; }
   html:not([data-motion="off"]) .tm-extra[data-move="swing"] { animation: tm-extra-swing 3.4s ease-in-out infinite; }
 }
+/* The look and the movement that an artist gave to a bot. */
+.tm-chat.tm-chat[data-own~="bg"] { background: var(--bot-bg); color: var(--bot-ink); }
+.tm-chat[data-own~="bg"] :is(h2, .tm-chat-body > p) { color: var(--bot-ink); -webkit-text-fill-color: currentColor; text-shadow: none; }
+.tm-chat.tm-chat[data-own~="bubble"] .tm-bubble:not([data-mine="true"]) { background: var(--bot-bubble); color: var(--bot-bubble-ink); text-shadow: none; }
+.tm-chat.tm-chat[data-own~="mine"]:not([data-look="game"], [data-look="book"], [data-look="terminal"]) .tm-bubble[data-mine="true"] { background: var(--chat); color: var(--bot-mine-ink); text-shadow: none; }
+.tm-chat.tm-chat[data-own~="bg"] :is(.tm-chat-foot, .tm-game) :is(.tm-input, .tm-chip:not([aria-pressed="true"])) { background: #1c0d10; color: #fff; }
+.tm-chat.tm-chat[data-own~="bg"] .tm-chat-foot .tm-input::placeholder { color: rgb(255 255 255 / 65%); }
+.tm-move { display: block; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="float"] { animation: tm-extra-float 4s ease-in-out infinite; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="swing"] { animation: tm-extra-swing 3.4s ease-in-out infinite; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="spin"] { animation: tm-extra-spin 8s linear infinite; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="bounce"] { animation: tm-hop 0.7s ease-in-out infinite; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="shake"] { animation: tm-tilt 0.18s linear infinite alternate; }
+html:not([data-motion="off"]):not([data-perf="low"]) .tm-move[data-move="pulse"] { animation: tm-move-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tm-move[data-move][data-move] { animation: none !important; } }
+@keyframes tm-move-pulse { 50% { transform: scale(1.1); } }
 @keyframes tm-extra-float { 50% { transform: translateY(-14px); } }
 @keyframes tm-extra-spin { to { transform: rotate(360deg); } }
 @keyframes tm-extra-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }

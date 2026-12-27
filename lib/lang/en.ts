@@ -28,6 +28,76 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Gadatliwość|Talkativeness
+Małomówny|Quiet
+Gaduła|Chatterbox
+Energia|Energy
+Spokojny|Calm
+Energiczny|Energetic
+Życzliwość|Kindness
+Oschły|Cold
+Serdeczny|Warm
+Humor|Humour
+Poważny|Serious
+Żartowniś|Joker
+Tło czatu|Chat background
+Dymki bota|Bot bubbles
+Dymki gracza|Player bubbles
+Poświata postaci|Character glow
+Ten bot ma za dużo tekstu. Skróć opis albo usuń kilka odpowiedzi.|This bot has too much text. Shorten the description or remove some answers.
+Opis i historia postaci|Description and story
+Kim jest, skąd pochodzi, co robi. Bot opowie o tym, gdy ktoś zapyta, kim jest.|Who it is, where it comes from, what it does. The bot tells this when somebody asks who it is.
+Osobowość|Personality
+Wylosuj osobowość|Random personality
+Napisz, jaki jest i jak się zachowuje. Bot będzie tak rozmawiać.|Write what it is like and how it behaves. The bot will talk that way.
+Na przykład: nieśmiały duszek, boi się ciemności, odpowiada krótko, zawsze mówi: ojejku|For example: a shy ghost, scared of the dark, short answers, always says: oh dear
+Jak zwraca się do gracza|What it calls the player
+Na przykład: wędrowcze|For example: traveller
+Emotki na końcu zdania|Emojis after a sentence
+Co lubi (po przecinku)|What it likes (with commas)
+Czego nie lubi (po przecinku)|What it dislikes (with commas)
+Mówi sam z siebie|Speaks on its own
+Gdy nikt nie pisze, bot powie jeden z tych tekstów.|When nobody writes, the bot says one of these lines.
+Wygląd czatu z tym botem|Chat look with this bot
+Kto ustawił sobie własny wygląd czatu, zobaczy swój.|People who chose their own chat look see their own.
+Domyślny|Default
+Ruch postaci|Character movement
+Odwróć w drugą stronę|Turn the other way
+Bez ruchu|No movement
+Podskakuje|Bounces
+Trzęsie się|Shakes
+Pulsuje|Pulses
+Rycerz|Knight
+Naukowiec|Scientist
+Tchórz|Coward
+Chwalipięta|Show-off
+Poeta|Poet
+Wampir|Vampire
+Detektyw|Detective
+Trap z otwartej biblioteki|Trap from the open library
+Zgłoszony prezent|Reported gift
+Pierwszy trap tego konta|First trap of this account
+Możliwe brzydkie słowa|Possible bad words
+Link w tekście|Link in the text
+Bot nie widzi części trapa|The bot sees no trap parts
+Zgłoszenia graczy|Reports by players
+Dlaczego odrzucasz? Autor to zobaczy.|Why do you reject it? The author will see this.
+Prawdziwy schemat z częściami trapa.|A real schematic with trap parts.
+Prawdziwy schemat, ale bez typowych części trapa.|A real schematic, but without the usual trap parts.
+Do zatwierdzenia|To approve
+Autor:|Author:
+Podpis incognito:|Incognito signature:
+Dla kogo:|For whom:
+Powód zgłoszenia:|Reason of the report:
+Zachowanie i teksty|Behaviour and texts
+Bez dodatkowych obrazków i muzyki.|No extra pictures or music.
+Pokaż wszystkie obrazki i muzykę|Show all pictures and music
+Sprawdź i pobierz schemat|Check and download the schematic
+Prezent jest w porządku|The gift is fine
+Zatwierdź|Approve
+Usuń prezent|Delete the gift
+Nic nie czeka na sprawdzenie.|Nothing is waiting for a check.
+Uruchom stronę teraz|Open the site now
 Prezent wysłany. Ta osoba sama wybierze, czy go przyjąć.|Gift sent. This person decides whether to accept it.
 Wyślij jako prezent|Send as a gift
 Nick osoby na stronie|The person's nick on this site

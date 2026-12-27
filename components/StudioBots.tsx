@@ -5,7 +5,7 @@ import type { createClient } from "../lib/supabase/client";
 import { readFile } from "../lib/gameTextures";
 import { pickPicture } from "../lib/pictures";
 import { GHOST_MOODS, drawGhost, type GhostMood } from "../lib/ghost";
-import { TRAITS, flavour, ownAnswer, ownLine, traitsOf, type Behaviour, type Place, type SayKey } from "../lib/botBehaviour";
+import { CHAT_STYLES, MOVES, TRAITS, anIdea, characterOf, chatLook, flavour, ownAnswer, ownLine, personal, traitsOf, type Behaviour, type ChatLook, type Place, type SayKey, type Tune } from "../lib/botBehaviour";
 import BotFace from "./BotFace";
 import PixelPad from "./PixelPad";
 import SendGift from "./SendGift";
@@ -16,6 +16,9 @@ const EMPTY: Draft = { id: "", name: "", description: "", picture: "", behaviour
 export const WANTED: [string, string][] = [["", "Tylko ja i najwyżej 2 osoby"], ["many", "Więcej osób (do 25)"], ["creators", "Wszyscy Trap Creators"], ["artists", "Wszyscy Artyści"], ["staff", "Cała administracja"], ["everyone", "Każdy na stronie"]];
 const SLOTS: [string, string][] = [["think", "Myśli"], ["talk", "Mówi"], ["write", "Ktoś do niego pisze"], ["win", "Wygrywa"], ["lose", "Przegrywa"], ["ttt", "Kółko i krzyżyk"], ["four", "Cztery w rzędzie"], ["lamps", "Lampy redstone"]];
 const SAYS: [SayKey, string][] = [["hello", "Gdy się wita"], ["recommend", "Gdy poleca trapy"], ["strategy", "Gdy radzi taktykę"], ["unknown", "Gdy czegoś nie wie"], ["win", "Gdy gracz wygra"], ["lose", "Gdy bot wygra"], ["draw", "Gdy jest remis"]];
+const TUNES: [keyof Tune, string, [string, string, string]][] = [["talk", "Gadatliwość", ["Małomówny", "Zwykła", "Gaduła"]], ["energy", "Energia", ["Spokojny", "Zwykła", "Energiczny"]], ["kind", "Życzliwość", ["Oschły", "Zwykła", "Serdeczny"]], ["humour", "Humor", ["Poważny", "Zwykły", "Żartowniś"]]];
+const STYLE_NAMES: Record<string, string> = { classic: "Klasyczny", redstone: "Redstone", game: "Czat z gry", book: "Książka", terminal: "Terminal" };
+const CHAT_COLOURS: [keyof ChatLook & ("bg" | "bubble" | "mine" | "glow"), string, string][] = [["bg", "Tło czatu", "#2a1140"], ["bubble", "Dymki bota", "#4b2170"], ["mine", "Dymki gracza", "#a31616"], ["glow", "Poświata postaci", "#b57bff"]];
 type Found = { title: string; text: string; url: string };
 
 export default function StudioBots({ db }: { db: ReturnType<typeof createClient> }) {
@@ -45,7 +48,9 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
 
   async function open(bot: Bot | null) {
     setNote(""); setFound(null); setDrawing(""); setChanged([]); setMedia({}); setSending("");
-    setDraft(bot ? { id: bot.id, name: bot.name, description: bot.description, picture: bot.picture ?? "", behaviour: bot.behaviour ?? {}, place: { ...EMPTY.place, ...bot.place }, wanted: bot.wanted ?? (bot.audience !== "person" ? bot.audience : bot.max > 2 ? "many" : "") } : EMPTY);
+    // Older bots kept the personality in the description.
+    const kept = bot?.behaviour ?? {}, behaviour: Behaviour = kept.persona === undefined && kept.about && !kept.source ? { ...kept, persona: kept.about, about: "" } : kept;
+    setDraft(bot ? { id: bot.id, name: bot.name, description: bot.description, picture: bot.picture ?? "", behaviour, place: { ...EMPTY.place, ...bot.place }, wanted: bot.wanted ?? (bot.audience !== "person" ? bot.audience : bot.max > 2 ? "many" : "") } : EMPTY);
     if (bot?.slots.length) { const { data } = await db.rpc("tm_bot_media", { p_id: bot.id }); setMedia((data ?? {}) as Record<string, string>); }
   }
 
@@ -73,7 +78,7 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
   }
 
   // Draws the ghost and all its moods from the name and the description.
-  function ghost(about = draft?.behaviour.about ?? "") {
+  function ghost(about = [draft?.behaviour.persona, draft?.behaviour.about].filter(Boolean).join(", ")) {
     if (!draft) return;
     put({ picture: drawGhost(draft.name, about, "idle") });
     GHOST_MOODS.filter((mood): mood is Exclude<GhostMood, "idle"> => mood !== "idle").forEach((mood) => slot(mood, drawGhost(draft.name, about, mood)));
@@ -82,7 +87,7 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
     if (!draft) return;
     const about = [page.text.slice(0, 500), draft.behaviour.about].filter(Boolean).join("\n").slice(0, 1000);
     put({ description: draft.description || `${draft.name}: ${page.text}`.slice(0, 290), behaviour: { ...draft.behaviour, about, source: page.url.slice(0, 200) } });
-    ghost(about);
+    ghost([draft.behaviour.persona, about].filter(Boolean).join(", "));
     setFound(null);
   }
 
@@ -90,7 +95,8 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
     event.preventDefault();
     if (!draft) return;
     setBusy(true);
-    const behaviour: Behaviour = { ...draft.behaviour, rules: draft.behaviour.rules?.filter(([a, b]) => a.trim() && b.trim()) };
+    const behaviour: Behaviour = { ...draft.behaviour, rules: draft.behaviour.rules?.filter(([a, b]) => a.trim() && b.trim()), idle: draft.behaviour.idle?.filter((line) => line.trim()) };
+    if (JSON.stringify(behaviour).length > 11000) { setBusy(false); setNote("Ten bot ma za dużo tekstu. Skróć opis albo usuń kilka odpowiedzi."); return; }
     const { data, error } = await db.rpc("tm_save_bot", { p_id: draft.id || null, p_name: draft.name, p_description: draft.description, p_picture: draft.picture, p_behaviour: behaviour, p_place: draft.place, p_wanted: draft.wanted || null });
     if (error) { setBusy(false); setNote(error.message); return; }
     for (const key of changed) {
@@ -144,8 +150,8 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
     </section>
   );
 
-  const b = draft.behaviour, traits = traitsOf(b.about ?? "");
-  const sample = question.trim() ? ownAnswer(b, question) ?? flavour(b, "Netherite ogranicza odrzut, więc nie licz na wypychanie.", 0, true) : b.say?.hello || draft.description || ownLine(b, "hello", true) || "Cześć!";
+  const b = draft.behaviour, traits = traitsOf(characterOf(b)), art = chatLook(b.look);
+  const sample = question.trim() ? ownAnswer(b, question) ?? personal(b, draft.name || "Bot", draft.description, question, question.length, true) ?? flavour(b, "Netherite ogranicza odrzut, więc nie licz na wypychanie.", question.length, true) : b.say?.hello || draft.description || ownLine(b, "hello", true) || "Cześć!";
   return (
     <form onSubmit={(e) => void save(e)} className="grid gap-5">
       {note && <p role="status" className="tm-panel p-3">{note}</p>}
@@ -158,15 +164,28 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
           {found.map((page) => <button key={page.url} type="button" data-noedit className="rounded-lg bg-black/30 p-3 text-left text-sm hover:bg-black/50" onClick={() => take(page)}><strong>{page.title}</strong><span className="block text-white/70">{page.text.slice(0, 180)}</span></button>)}</div>
           : <p className="text-sm">Nic nie znaleziono. Opisz postać samodzielnie.</p>)}
         <textarea className="tm-input" rows={2} maxLength={300} placeholder="Krótki opis. Bot przywita się tym tekstem." value={draft.description} onChange={(e) => put({ description: e.target.value })} />
+        <label className="grid gap-1 text-sm"><span className="font-bold">Opis i historia postaci</span><textarea className="tm-input" rows={3} maxLength={1000} placeholder="Kim jest, skąd pochodzi, co robi. Bot opowie o tym, gdy ktoś zapyta, kim jest." value={b.about ?? ""} onChange={(e) => act({ about: e.target.value })} /></label>
+        {b.source && <p className="text-xs text-white/60"><span>Źródło opisu:</span> <a data-noedit className="break-all underline" href={b.source} target="_blank" rel="noreferrer">{b.source}</a></p>}
       </section>
 
       <section className="tm-panel grid gap-3 p-5">
-        <h2 className="text-xl font-bold">Zachowanie</h2>
-        <textarea className="tm-input" rows={4} maxLength={1000} placeholder="Opisz, jaki jest. Na przykład: nieśmiały duszek, odpowiada krótko, zawsze mówi: ojejku" value={b.about ?? ""} onChange={(e) => act({ about: e.target.value })} />
-        {b.source && <p className="text-xs text-white/60"><span>Źródło opisu:</span> <a data-noedit className="break-all underline" href={b.source} target="_blank" rel="noreferrer">{b.source}</a></p>}
+        <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-bold">Osobowość</h2>
+          <button type="button" className="tm-ghost" onClick={() => act(anIdea())}>Wylosuj osobowość</button></div>
+        <p className="text-sm text-white/60">Napisz, jaki jest i jak się zachowuje. Bot będzie tak rozmawiać.</p>
+        <textarea className="tm-input" aria-label="Osobowość" rows={3} maxLength={800} placeholder="Na przykład: nieśmiały duszek, boi się ciemności, odpowiada krótko, zawsze mówi: ojejku" value={b.persona ?? ""} onChange={(e) => act({ persona: e.target.value })} />
         <p className="text-sm text-white/60">Bot rozumie te cechy (kliknij, żeby dodać):</p>
-        <div className="flex flex-wrap gap-1">{TRAITS.map((trait) => <button key={trait.name} type="button" className="tm-chip" aria-pressed={traits.includes(trait)} onClick={() => { if (!trait.match.test(b.about ?? "")) act({ about: `${b.about ? `${b.about.trim()}, ` : ""}${trait.name.toLowerCase()}`.slice(0, 1000) }); }}>{trait.name}</button>)}</div>
+        <div className="flex flex-wrap gap-1">{TRAITS.map((trait) => <button key={trait.name} type="button" className="tm-chip" aria-pressed={traits.includes(trait)} onClick={() => { const now = b.persona ?? "", word = trait.name.toLowerCase();
+          act({ persona: (trait.match.test(now) ? now.split(",").filter((x) => x.trim().toLowerCase() !== word).join(",").trim() : `${now.trim() ? `${now.trim()}, ` : ""}${word}`).slice(0, 800) }); }}>{trait.name}</button>)}</div>
         <p className="text-xs text-white/60">Zna też polecenia: „odpowiada krótko”, „krzyczy”, „pisze małymi literami”, „zawsze mówi: …” i „zaczyna zdanie od: …”.</p>
+        <div className="grid gap-3 sm:grid-cols-2">{TUNES.map(([key, label, names]) => <div key={key} role="group" aria-label={label} className="grid gap-1 text-sm"><span>{label}</span><div className="flex flex-wrap gap-1">{names.map((text, n) => <button key={text} type="button" className="tm-chip" aria-pressed={(b.tune?.[key] ?? 1) === n} onClick={() => act({ tune: { ...b.tune, [key]: n } })}>{text}</button>)}</div></div>)}</div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1 text-sm"><span>Jak zwraca się do gracza</span><input className="tm-input" maxLength={30} placeholder="Na przykład: wędrowcze" value={b.calls ?? ""} onChange={(e) => act({ calls: e.target.value })} /></label>
+          <label className="grid gap-1 text-sm"><span>Emotki na końcu zdania</span><input className="tm-input" maxLength={20} placeholder="👻✨" value={b.emoji ?? ""} onChange={(e) => act({ emoji: e.target.value })} /></label>
+          <label className="grid gap-1 text-sm"><span>Co lubi (po przecinku)</span><input className="tm-input" maxLength={200} value={b.likes ?? ""} onChange={(e) => act({ likes: e.target.value })} /></label>
+          <label className="grid gap-1 text-sm"><span>Czego nie lubi (po przecinku)</span><input className="tm-input" maxLength={200} value={b.hates ?? ""} onChange={(e) => act({ hates: e.target.value })} /></label>
+        </div>
+        <details><summary className="cursor-pointer font-bold">Mówi sam z siebie</summary><p className="mt-2 text-sm text-white/60">Gdy nikt nie pisze, bot powie jeden z tych tekstów.</p>
+          <div className="mt-2 grid gap-2">{[0, 1, 2, 3, 4].map((n) => <input key={n} className="tm-input" aria-label="Mówi sam z siebie" maxLength={200} value={b.idle?.[n] ?? ""} onChange={(e) => act({ idle: [0, 1, 2, 3, 4].map((i) => (i === n ? e.target.value : b.idle?.[i] ?? "")) })} />)}</div></details>
         <details><summary className="cursor-pointer font-bold">Własne teksty</summary><div className="mt-3 grid gap-2">{SAYS.map(([key, label]) => <label key={key} className="grid gap-1 text-sm"><span>{label}</span><input className="tm-input" maxLength={400} value={b.say?.[key] ?? ""} onChange={(e) => act({ say: { ...b.say, [key]: e.target.value } })} /></label>)}</div></details>
         <details><summary className="cursor-pointer font-bold">Gdy ktoś napisze…</summary>
           <div className="mt-3 grid gap-2">
@@ -187,6 +206,21 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
           <PixelPad key={drawing} w={32} h={32} value={(drawing === "picture" ? draft.picture : media[drawing] ?? "").startsWith("data:image/") ? (drawing === "picture" ? draft.picture : media[drawing]) : ""} onChange={(data) => (drawing === "picture" ? put({ picture: data }) : slot(drawing, data))} /></div>}
         <div className="flex flex-wrap items-center gap-3 text-sm"><label className="tm-ghost cursor-pointer"><span>Dodaj muzykę (do 2 MB)</span><input type="file" accept="audio/*" className="sr-only" onChange={(e) => { void pick("music", e.target.files?.[0]); e.target.value = ""; }} /></label>
           {media.music && <><audio controls src={media.music} className="h-10" /><button type="button" className="underline" onClick={() => slot("music", "")}>Usuń</button></>}</div>
+      </section>
+
+      <section className="tm-panel grid gap-3 p-5">
+        <h2 className="text-xl font-bold">Wygląd czatu z tym botem</h2>
+        <p className="text-sm text-white/60">Kto ustawił sobie własny wygląd czatu, zobaczy swój.</p>
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Styl czatu">{CHAT_STYLES.map((key) => <button key={key} type="button" className="tm-chip" aria-pressed={(b.look?.style || "classic") === key} onClick={() => act({ look: { ...b.look, style: key } })}>{STYLE_NAMES[key]}</button>)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{CHAT_COLOURS.map(([key, label, first]) => <div key={key} className="grid content-start gap-1 text-sm"><label className="grid gap-1"><span>{label}</span><input type="color" className="h-10 w-full cursor-pointer rounded bg-transparent" value={b.look?.[key] || first} onChange={(e) => act({ look: { ...b.look, [key]: e.target.value } })} /></label>
+          {b.look?.[key] ? <button type="button" className="justify-self-start text-xs underline" onClick={() => act({ look: { ...b.look, [key]: "" } })}>Domyślny</button> : <span className="text-xs text-white/50">Domyślny</span>}</div>)}</div>
+        <p className="text-sm">Ruch postaci</p>
+        <div className="flex flex-wrap gap-1">{MOVES.map(([key, label]) => <button key={key} type="button" className="tm-chip" aria-pressed={(b.look?.move || "none") === key} onClick={() => act({ look: { ...b.look, move: key } })}>{label}</button>)}</div>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!b.look?.flip} onChange={(e) => act({ look: { ...b.look, flip: e.target.checked } })} /> <span>Odwróć w drugą stronę</span></label>
+        <div className="tm-panel tm-chat !h-auto max-w-full" data-look={art.style || "classic"} data-own={art.own} data-size="normal" style={{ ...art.vars, position: "relative", inset: "auto" } as React.CSSProperties}>
+          <div className="tm-chat-head"><span className="tm-move shrink-0" data-move={art.move}><span className="block" style={art.face}><BotFace bot="robot" picture={draft.picture} className="h-12 w-12" /></span></span><h2 data-noedit className="min-w-0 break-words font-bold">{draft.name || "Bot"}</h2></div>
+          <div data-noedit className="tm-chat-body space-y-2"><p className="tm-bubble">{b.say?.hello || draft.description || ownLine(b, "hello", true) || "Cześć!"}</p><p className="tm-bubble" data-mine="true">Netherite?</p><p className="tm-bubble">{flavour(b, "Netherite ogranicza odrzut, więc nie licz na wypychanie.", 1, true)}</p></div>
+        </div>
       </section>
 
       <section className="tm-panel grid gap-3 p-5">
