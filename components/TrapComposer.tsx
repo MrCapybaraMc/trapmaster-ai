@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
+import { skinHead } from "../lib/socials";
+import type { Designer } from "./TrapDesigners";
 import { ARMORS, FIT_KEYS, MAX_FILES, MAX_FILE_BYTES, SERVERS, TRAP_TYPES, WHERE, fileSize, type Attachment, type Fit, type Trap, type Variant } from "@/lib/traps";
 
 export type CreatorOption = { user_id: string; name: string; mc?: string | null };
@@ -33,10 +35,11 @@ function FitPicker({ label, value, onPick }: { label: string; value: Fit; onPick
   );
 }
 
-export default function TrapComposer({ db, userId, creators, staff, editing, onDone, onCancel }: {
+export default function TrapComposer({ db, userId, creators, designers, staff, editing, onDone, onCancel }: {
   db: ReturnType<typeof createClient>;
   userId: string;
   creators: CreatorOption[];
+  designers: Designer[];
   staff: boolean;
   editing: Trap | null;
   onDone: () => void;
@@ -60,6 +63,8 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   const [collection, setCollection] = useState<Trap["collection"]>(editing?.collection ?? "traps");
   const [authorId, setAuthorId] = useState(editing?.author_user_id ?? "");
   const [authorName, setAuthorName] = useState(editing?.author_name ?? "");
+  const [designerId, setDesignerId] = useState(editing?.designer_id ?? "");
+  const [choosing, setChoosing] = useState(false);
   const [dynamic, setDynamic] = useState(editing?.dynamic_description ?? false);
   const [variants, setVariants] = useState<Variant[]>(editing?.variants?.length ? editing.variants : [emptyVariant]);
   const [note, setNote] = useState("");
@@ -93,7 +98,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
   async function submit(event: FormEvent) {
     event.preventDefault();
     const author = creators.find((c) => c.user_id === authorId)?.name ?? authorName.trim();
-    if (!author) { setMessage("Podaj autora albo wybierz Trap Creatora."); return; }
+    if (!author) { setMessage("Podaj autora albo wybierz Trap Creatora lub Trap Designera."); return; }
     if (video && video.size > 50 * 1024 * 1024) { setMessage("Nagranie może mieć maksymalnie 50 MB. Większe wrzuć na YouTube i wklej link."); return; }
     if (schematic && schematic.size > 5 * 1024 * 1024) { setMessage("Schemat może mieć maksymalnie 5 MB."); return; }
     if (!video && !videoUrl.trim()) { setMessage("Dodaj nagranie: plik albo link."); return; }
@@ -112,7 +117,7 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
         puller_fit: fits.puller, totems_fit: fits.totems, feather_fit: fits.feather,
         puller: fits.puller === "yes", totems: fits.totems === "yes", feather_falling: fits.feather === "yes",
         biomes: where.biomes, terrains: where.terrains, places: where.places,
-        servers, trap_type: type, collection, author_user_id: authorId || null, author_name: author,
+        servers, trap_type: type, collection, author_user_id: authorId || null, author_name: author, designer_id: (!authorId && designerId) || null,
         dynamic_description: dynamic, variants: dynamic ? variants.filter((v) => v.text.trim()) : [],
         updated_by: userId, published: true,
       };
@@ -236,11 +241,24 @@ export default function TrapComposer({ db, userId, creators, staff, editing, onD
       </label>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <select className="tm-input" value={authorId} onChange={(e) => setAuthorId(e.target.value)}>
+        <select className="tm-input" value={authorId} onChange={(e) => { setAuthorId(e.target.value); setChoosing(false); if (e.target.value) setDesignerId(""); }}>
           <option value="">Autor spoza listy (wpisz obok)</option>
           {creators.map((c) => <option key={c.user_id} value={c.user_id}>{c.name}</option>)}
         </select>
-        <input className="tm-input" maxLength={60} placeholder="Autor" disabled={Boolean(authorId)} value={authorId ? "" : authorName} onChange={(e) => setAuthorName(e.target.value)} />
+        <div className="flex gap-2">
+          <input className="tm-input min-w-0 flex-1" maxLength={60} placeholder="Autor albo Trap Designer" disabled={Boolean(authorId)} value={authorId ? "" : authorName} onChange={(e) => { setAuthorName(e.target.value); setDesignerId(""); }} />
+          <button type="button" className="tm-ghost shrink-0 !px-4" aria-expanded={choosing} aria-label="Wybierz Trap Designera" title="Wybierz Trap Designera" onClick={() => setChoosing(!choosing)}>{choosing ? "▲" : "▼"}</button>
+        </div>
+        {choosing && <div className="rounded-xl bg-black/40 p-3 md:col-span-2">
+          <p className="mb-2 text-sm text-white/60">Wybierz Trap Designera, czyli osobę, której trap jest na stronie, choć nie robiła go dla nas.</p>
+          <div className="flex max-h-64 flex-wrap gap-2 overflow-y-auto">
+            {designers.map((d) => <button key={d.id} type="button" className="tm-chip !flex items-center gap-2" aria-pressed={designerId === d.id} onClick={() => { setAuthorId(""); setAuthorName(d.mc); setDesignerId(d.id); setChoosing(false); }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={skinHead(d.mc, 48) ?? ""} alt="" className="h-6 w-6" /><span data-noedit>{d.mc}</span></button>)}
+            {!designers.length && <p className="text-sm">Lista jest pusta. HeadAdmin albo Owner doda kogoś w zakładce Trap Designers.</p>}
+          </div>
+        </div>}
+        {designerId && !authorId && <p className="text-sm text-white/60 md:col-span-2"><span>Trap Designer:</span> <strong data-noedit>{authorName}</strong></p>}
       </div>
 
       {message && <p role="alert" className="rounded-lg bg-red-600/25 p-3">{message}</p>}

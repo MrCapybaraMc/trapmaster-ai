@@ -186,6 +186,8 @@ export default function CreatorsPage() {
           </section>
         )}
 
+        <p className="mt-8 text-center"><a href="/update-1/designers" className="tm-ghost inline-block">Zobacz Trap Designers</a></p>
+
         {manager && (
           <section className="tm-panel mt-8 p-6">
             <h2 className="text-2xl font-black">Rangi po e-mailu lub nicku</h2>

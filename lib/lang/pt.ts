@@ -29,6 +29,11 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas pessoas não construíram armadilhas oficialmente para o TrapMasters, mas as suas armadilhas estão neste site. Indicamos o autor para se saber de quem é a ideia.
+Nie chcesz swoich trapów na tej stronie?|Não queres as tuas armadilhas neste site?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre um ticket no nosso Discord. Escreve quais são as armadilhas e mostra provas de que são tuas. A administração tem então de as remover.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|O Owner pode ver estas conversas por segurança. Desaparecem após 30 dias.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|O Owner do site vê quem enviou o quê a quem, também em modo anónimo.
 Otwarta biblioteka|Biblioteca aberta
 Obie biblioteki|As duas bibliotecas
 Uwaga na trapy z otwartej biblioteki|Cuidado com as armadilhas da biblioteca aberta

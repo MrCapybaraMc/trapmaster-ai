@@ -6,6 +6,7 @@ import OpenTraps from "@/components/OpenTraps";
 import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
 import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
+import type { Designer } from "@/components/TrapDesigners";
 import { createClient } from "@/lib/supabase/client";
 import { pickerClock } from "@/lib/pickerOpens";
 import { scanSchematic } from "@/lib/schemScan";
@@ -39,6 +40,8 @@ export default function TrapLibraryPage() {
   const [roles, setRoles] = useState<string[]>([]);
   const [traps, setTraps] = useState<Trap[]>([]);
   const [creators, setCreators] = useState<CreatorOption[]>([]);
+  const [designers, setDesigners] = useState<Designer[]>([]);
+  useEffect(() => { void db.rpc("tm_designer_directory").then(({ data }) => setDesigners((data ?? []) as Designer[])); }, [db]);
   const [selection, setSelection] = useState<Selection>(ANY_SELECTION);
   const [collection, setCollection] = useState<View>("traps");
   const [search, setSearch] = useState("");
@@ -231,7 +234,7 @@ export default function TrapLibraryPage() {
             {canAdd && <button type="button" className="tm-btn ml-auto" onClick={() => setComposer({ editing: null })}>+ Dodaj trap</button>}
           </div>
 
-          {composer && userId && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} staff={staff} editing={composer.editing}
+          {composer && userId && <TrapComposer key={composer.editing?.id ?? "new"} db={db} userId={userId} creators={creators} designers={designers} staff={staff} editing={composer.editing}
             onCancel={() => setComposer(null)} onDone={() => { setComposer(null); setMessage("Zapisano."); void load(); }} />}
 
           {!onlySaved && (collection === "open" || collection === "both") && (waiting
@@ -268,7 +271,7 @@ export default function TrapLibraryPage() {
                 {burst.id === trap.id && <BigHeart key={burst.n} />}
                 <div className="flex items-center gap-3">
                   {(() => {
-                    const face = skinHead(creators.find((c) => c.user_id === trap.author_user_id || c.name === trap.author_name)?.mc);
+                    const face = skinHead(designers.find((d) => d.id === trap.designer_id)?.mc ?? creators.find((c) => c.user_id === trap.author_user_id || c.name === trap.author_name)?.mc);
                     return face
                       // eslint-disable-next-line @next/next/no-img-element
                       ? <img src={face} alt="" className="tm-face h-11 w-11" />
@@ -276,6 +279,7 @@ export default function TrapLibraryPage() {
                   })()}
                   <p data-noedit className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
                 </div>
+                {trap.designer_id && <a href="/update-1/designers" className="tm-chip mt-3 inline-block text-xs">Trap Designer</a>}
                 {trap.collection === "open" && <span className="tm-chip mt-3 inline-block text-xs">Otwarta biblioteka</span>}
                 <h2 data-noedit className="mt-3 text-2xl font-black">{trap.title}</h2>
                 <div className="mt-2"><ScoreLine score={scores.traps[trap.id]} /></div>

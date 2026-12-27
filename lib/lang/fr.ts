@@ -28,6 +28,11 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Ces personnes n'ont pas construit officiellement pour TrapMasters, mais leurs pièges sont sur ce site. Nous les citons pour que l'on sache de qui vient l'idée.
+Nie chcesz swoich trapów na tej stronie?|Tu ne veux pas de tes pièges sur ce site ?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Ouvre un ticket sur notre Discord. Indique quels pièges et montre une preuve qu'ils sont à toi. L'équipe doit alors les supprimer.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Le Owner peut consulter ces conversations par sécurité. Elles disparaissent après 30 jours.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Le Owner du site voit qui a envoyé quoi à qui, même en incognito.
 Otwarta biblioteka|Bibliothèque ouverte
 Obie biblioteki|Les deux bibliothèques
 Uwaga na trapy z otwartej biblioteki|Attention aux pièges de la bibliothèque ouverte

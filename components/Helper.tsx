@@ -19,6 +19,7 @@ type Line = { mine?: boolean; text?: string; rule?: Game; key?: HelperKey; turn?
 
 const PAGES: [RegExp, string, string][] = [
   [/schemat|schematic|pobra|download|herunter|descarg|télécharg|schém|схем|завантаж|trapy|traps|fallen|trampas|pièges|пастк/i, "/update-1", "Trapy"],
+  [/designer/i, "/update-1/designers", "Trap Designers"],
   [/creator|twórc|tworc|ersteller|creador|créateur|автор/i, "/update-1/creators", "Trap Creators"],
   [/dobierz|dopasuj|dobór|item|picker|wählen|elegir|choisir|підібр/i, "/trapmaster-ai", "Dobierz trap"],
   [/konto|account|profil|cuenta|compte|акаунт|avatar|nick/i, "/account", "Konto"],
@@ -168,6 +169,8 @@ export default function Helper() {
   const helper = given.find((a) => keyOf(a) === look.bot);
   const bot = helper || botAllowed(look.bot, rank, skin) ? look.bot : "robot";
   const parts = (helper && media[helper.id]) || {};
+  const tune = parts[`m_${mood}`] || (mood === "idle" && game ? parts[`m_${game}`] : "") || parts.music || "";
+  const musical = Object.keys(parts).some((key) => key === "music" || key.startsWith("m_"));
   const picture = parts[mood] || (mood === "idle" && game ? parts[game] : "") || (helper?.picture ?? "");
   const voice = BOTS[bot] ? bot : "robot";
   const acting = look.persona !== "off";
@@ -253,7 +256,12 @@ export default function Helper() {
     setLines((all) => [...all, ...answers].slice(-40));
     window.setTimeout(() => setMood((now) => (now === "think" ? "talk" : now)), 700);
     window.setTimeout(() => setMood((now) => (now === "talk" ? "idle" : now)), 3500);
-    if (ranked) void db.rpc("tm_log_bot_message").then(() => {});
+    if (ranked) {
+      void db.rpc("tm_log_bot_message").then(() => {});
+      // Said openly under the chat: the Owner may look at these talks.
+      const said = answers.map((line) => [line.rule ? tr(RULES[line.rule]) : line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text ?? "", ...(line.links ?? []).map(([, label]) => `[${label}]`)].filter(Boolean).join(" ")).join("\n");
+      void db.rpc("tm_log_bot_chat", { p_bot: name, p_question: question, p_answer: said.slice(0, 1500) }).then(() => {});
+    }
   }
 
   function finish(result: Result) {
@@ -285,8 +293,8 @@ export default function Helper() {
           <header className="tm-chat-head">
             <span className="tm-move shrink-0" data-move={place ? "none" : art.move}><span className="block" style={art.face}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="h-12 w-12" /></span></span>
             <h2 className="min-w-0 flex-1 break-words font-bold leading-tight">{editing ? tr("Wygląd czatu") : name}</h2>
-            {parts.music && <button type="button" className="tm-icon-btn" aria-pressed={playing} aria-label={tr("Muzyka")} title={tr("Muzyka")} onClick={() => setPlaying(!playing)}><Icon name="music" /></button>}
-            {parts.music && playing && <audio key={helper!.id} src={parts.music} autoPlay loop />}
+            {musical && <button type="button" className="tm-icon-btn" aria-pressed={playing} aria-label={tr("Muzyka")} title={tr("Muzyka")} onClick={() => setPlaying(!playing)}><Icon name="music" /></button>}
+            {playing && tune && <audio key={helper!.id} src={tune} autoPlay loop />}
             <button type="button" className="tm-icon-btn" aria-label={editing ? tr("Wróć do rozmowy") : tr("Wygląd czatu")} title={editing ? tr("Wróć do rozmowy") : tr("Wygląd czatu")} onClick={() => setEditing(!editing)}><Icon name={editing ? "back" : "look"} /></button>
             <button type="button" className="tm-icon-btn" aria-label={tr("Zamknij")} title={tr("Zamknij")} onClick={() => setOpen(false)}><Icon name="close" /></button>
           </header>
@@ -344,6 +352,7 @@ export default function Helper() {
               <input className="tm-input" maxLength={300} value={input} aria-label={say(lang, "input")} placeholder={say(lang, "input")} onChange={(e) => { setInput(e.target.value); setMood(e.target.value ? "write" : "idle"); }} />
               <button className="tm-btn !px-4" aria-label={say(lang, "send")} title={say(lang, "send")}><Icon name="send" /></button>
             </form>
+            {ranked && <p className="tm-chat-notice mt-1 text-[11px] leading-tight opacity-75">{tr("Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.")}</p>}
           </div></>}
         </section>
       )}

@@ -28,6 +28,11 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas personas no construyeron trampas oficialmente para TrapMasters, pero sus trampas están en esta web. Las firmamos para que se sepa de quién es la idea.
+Nie chcesz swoich trapów na tej stronie?|¿No quieres tus trampas en esta web?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre un ticket en nuestro Discord. Escribe qué trampas son y muestra una prueba de que son tuyas. La administración deberá eliminarlas.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|El Owner puede revisar estas conversaciones por seguridad. Se borran a los 30 días.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|El Owner de la web ve quién envió qué a quién, también en incógnito.
 Otwarta biblioteka|Biblioteca abierta
 Obie biblioteki|Ambas bibliotecas
 Uwaga na trapy z otwartej biblioteki|Cuidado con las trampas de la biblioteca abierta

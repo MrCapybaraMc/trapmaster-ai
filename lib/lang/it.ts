@@ -29,6 +29,11 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Queste persone non hanno costruito trappole ufficialmente per TrapMasters, ma le loro trappole sono su questo sito. Le firmiamo perché si sappia di chi è l'idea.
+Nie chcesz swoich trapów na tej stronie?|Non vuoi le tue trappole su questo sito?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Apri un ticket sul nostro Discord. Scrivi quali trappole sono e mostra una prova che sono tue. Lo staff deve allora rimuoverle.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|L'Owner può vedere queste conversazioni per sicurezza. Spariscono dopo 30 giorni.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|L'Owner del sito vede chi ha inviato cosa a chi, anche in incognito.
 Otwarta biblioteka|Libreria aperta
 Obie biblioteki|Entrambe le librerie
 Uwaga na trapy z otwartej biblioteki|Attenzione alle trappole della libreria aperta

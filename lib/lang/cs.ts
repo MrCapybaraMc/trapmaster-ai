@@ -29,6 +29,11 @@ O projekcie|O projektu
 Administracja|Administrace
 Załóż konto|Vytvořit účet
 Dodaj do ulubionych|Přidat k oblíbeným
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Tito lidé nestavěli pasti oficiálně pro TrapMasters, ale jejich pasti jsou na této stránce. Uvádíme je, aby bylo jasné, čí je to nápad.
+Nie chcesz swoich trapów na tej stronie?|Nechceš své pasti na této stránce?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otevři ticket na našem Discordu. Napiš, které pasti to jsou, a ukaž důkaz, že jsou tvoje. Administrace je pak musí odstranit.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Majitel může tyto rozhovory kvůli bezpečnosti prohlížet. Zmizí po 30 dnech.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Majitel stránky vidí, kdo komu co poslal, i při odeslání inkognito.
 Otwarta biblioteka|Otevřená knihovna
 Obie biblioteki|Obě knihovny
 Uwaga na trapy z otwartej biblioteki|Pozor na pasti z otevřené knihovny

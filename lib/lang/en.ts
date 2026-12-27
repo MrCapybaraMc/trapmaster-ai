@@ -28,6 +28,51 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Szukaj Trap Designera|Search for a Trap Designer
+Nikogo nie znaleziono.|Nobody found.
+Zobacz Trap Designers|See Trap Designers
+Lista jest pusta. HeadAdmin albo Owner doda kogoś w zakładce Trap Designers.|The list is empty. A HeadAdmin or the Owner adds people in the Trap Designers tab.
+Znany traper z YouTube i TikToka. Wymyśla sprytne trapy i łapie na nie innych graczy.|A well-known trapper from YouTube and TikTok. Invents clever traps and catches other players in them.
+Na YouTube znany jako Shadow. Projektuje i testuje trapy z redstone.|Known on YouTube as Shadow. Designs and tests redstone traps.
+Robi poradniki do trapów, głównie na serwer DonutSMP.|Makes trap tutorials, mostly for the DonutSMP server.
+Traper z YouTube, znany między innymi ze Strength SMP.|A trapper from YouTube, known among others from Strength SMP.
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|These people did not officially build traps for TrapMasters, but their traps are on this site. We sign them, so it is clear whose idea they are.
+Nie chcesz swoich trapów na tej stronie?|You don't want your traps on this site?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Open a ticket on our Discord. Write which traps they are and show proof that they are yours. The staff must then remove them.
+Trap Designers i usuwanie trapów|Trap Designers and trap removal
++ Dodaj Trap Designera|+ Add a Trap Designer
+Trap Designer zapisany.|Trap Designer saved.
+Usunąć tę osobę z Trap Designers? Jej trapy zostaną na stronie.|Remove this person from Trap Designers? Their traps stay on the site.
+Usunięto z Trap Designers.|Removed from Trap Designers.
+Zmień Trap Designera|Change the Trap Designer
+Nowy Trap Designer|New Trap Designer
+Opis (nieobowiązkowy)|Description (optional)
+Podaj autora albo wybierz Trap Creatora lub Trap Designera.|Enter the author or choose a Trap Creator or Trap Designer.
+Autor albo Trap Designer|Author or Trap Designer
+Wybierz Trap Designera|Choose a Trap Designer
+Wybierz Trap Designera, czyli osobę, której trap jest na stronie, choć nie robiła go dla nas.|Choose a Trap Designer: a person whose trap is on the site although they did not build it for us.
+Lista jest pusta. HeadAdmin albo Owner doda kogoś na stronie Trap Creators.|The list is empty. A HeadAdmin or the Owner adds people on the Trap Creators page.
+Opis może mieć najwyżej 500 znaków.|The description can have at most 500 characters.
+Ten Trap Designer jest już na liście.|This Trap Designer is already on the list.
+Nick Discord jest za długi.|The Discord name is too long.
+Link musi zaczynać się od https://|The link must start with https://
+Nie znaleziono osoby.|Person not found.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|The Owner may look at these talks for safety. They are deleted after 30 days.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|The Owner of the site sees who sent what to whom, also when sent incognito.
+Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito.|This person will see the pseudonym and a note that the gift was sent incognito.
+Muzyka do każdej akcji i gry|Music for every action and game
+Gdy akcja nie ma swojej muzyki, gra ta główna. Wszystko razem może mieć najwyżej 6 MB.|An action without its own music plays the main one. Everything together can have at most 6 MB.
+Zmień|Change
+Wyślij komuś lub incognito|Send to someone or incognito
+Podgląd czatów i prezentów|View of chats and gifts
+Rozmowy z botami|Talks with bots
+Kto komu co wysłał|Who sent what to whom
+Szukaj po nicku|Search by nick
+Rozmowy zalogowanych osób z ostatnich 30 dni. Pod czatem jest informacja, że Owner może je zobaczyć.|Talks of signed-in people from the last 30 days. A note under the chat says that the Owner may see them.
+Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było.|The gift form says that the Owner sees the sender. Older incognito gifts do not show the sender, because that note was not there yet.
+Nie ma tu jeszcze rozmów.|There are no talks here yet.
+Pokaż starsze|Show older
+Nieznany (starszy prezent)|Unknown (older gift)
 Gadatliwość|Talkativeness
 Małomówny|Quiet
 Gaduła|Chatterbox

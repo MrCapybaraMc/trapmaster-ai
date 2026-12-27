@@ -29,6 +29,11 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Deze mensen bouwden niet officieel voor TrapMasters, maar hun vallen staan op deze site. We noemen hen, zodat duidelijk is wiens idee het is.
+Nie chcesz swoich trapów na tej stronie?|Wil je jouw vallen niet op deze site?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Open een ticket op onze Discord. Schrijf welke vallen het zijn en toon bewijs dat ze van jou zijn. Het team moet ze dan verwijderen.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|De Owner kan deze gesprekken bekijken voor de veiligheid. Ze verdwijnen na 30 dagen.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|De Owner van de site ziet wie wat naar wie stuurde, ook incognito.
 Otwarta biblioteka|Open bibliotheek
 Obie biblioteki|Beide bibliotheken
 Uwaga na trapy z otwartej biblioteki|Pas op met vallen uit de open bibliotheek

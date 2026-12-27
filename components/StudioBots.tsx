@@ -58,7 +58,7 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
     if (!file) return;
     try {
       let data = "";
-      if (key === "music") {
+      if (/^(music$|m_)/.test(key)) {
         if (!/^audio\//.test(file.type) || file.size > 2000000) throw new Error("Muzyka może mieć najwyżej 2 MB.");
         data = await readFile(file);
       } else data = await pickPicture(file);
@@ -105,6 +105,7 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
     }
     setBusy(false);
     setDraft(null);
+    setSending(String(data));
     setNote(draft.wanted ? "Zapisano. Jeśli bot ma być dla większej liczby osób, administracja musi go najpierw zatwierdzić." : "Zapisano. Znajdziesz go w czacie, w wyborze postaci.");
     await load();
   }
@@ -139,7 +140,7 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
             <BotFace bot="robot" picture={bot.picture ?? ""} className="h-16 w-16 shrink-0" />
             <div className="min-w-0 flex-1"><strong data-noedit>{bot.name}</strong><p className="text-sm text-white/60">{bot.wanted ? "Czeka na zatwierdzenie" : WANTED.find(([key]) => key === (bot.audience !== "person" ? bot.audience : bot.max > 2 ? "many" : ""))?.[1]}</p>
               {bot.note && <p className="text-sm text-amber-200"><span>Odpowiedź administracji:</span> <span data-noedit>{bot.note}</span></p>}</div>
-            <button type="button" className="tm-ghost" onClick={() => setSending(sending === bot.id ? "" : bot.id)}>Wyślij</button>
+            <button type="button" className="tm-ghost" onClick={() => setSending(sending === bot.id ? "" : bot.id)}>Wyślij komuś lub incognito</button>
             <button type="button" className="tm-ghost" onClick={() => void open(bot)}>Edytuj</button>
             <button type="button" className="tm-ghost" onClick={() => void remove(bot)}>Usuń</button>
           </div>
@@ -206,6 +207,10 @@ export default function StudioBots({ db }: { db: ReturnType<typeof createClient>
           <PixelPad key={drawing} w={32} h={32} value={(drawing === "picture" ? draft.picture : media[drawing] ?? "").startsWith("data:image/") ? (drawing === "picture" ? draft.picture : media[drawing]) : ""} onChange={(data) => (drawing === "picture" ? put({ picture: data }) : slot(drawing, data))} /></div>}
         <div className="flex flex-wrap items-center gap-3 text-sm"><label className="tm-ghost cursor-pointer"><span>Dodaj muzykę (do 2 MB)</span><input type="file" accept="audio/*" className="sr-only" onChange={(e) => { void pick("music", e.target.files?.[0]); e.target.value = ""; }} /></label>
           {media.music && <><audio controls src={media.music} className="h-10" /><button type="button" className="underline" onClick={() => slot("music", "")}>Usuń</button></>}</div>
+        <details><summary className="cursor-pointer font-bold">Muzyka do każdej akcji i gry</summary><p className="mt-2 text-sm text-white/60">Gdy akcja nie ma swojej muzyki, gra ta główna. Wszystko razem może mieć najwyżej 6 MB.</p>
+          <div className="mt-2 grid gap-2">{SLOTS.map(([key, label]) => { const sound = media[`m_${key}`]; return <div key={key} className="flex flex-wrap items-center gap-3 rounded-lg bg-black/25 p-2 text-sm"><span className="w-36">{label}</span>
+            <label className="tm-ghost cursor-pointer"><span>{sound ? "Zmień" : "Dodaj"}</span><input type="file" aria-label={label} data-music={key} accept="audio/*" className="sr-only" onChange={(e) => { void pick(`m_${key}`, e.target.files?.[0]); e.target.value = ""; }} /></label>
+            {sound && <><audio controls src={sound} className="h-10" /><button type="button" className="underline" onClick={() => slot(`m_${key}`, "")}>Usuń</button></>}</div>; })}</div></details>
       </section>
 
       <section className="tm-panel grid gap-3 p-5">

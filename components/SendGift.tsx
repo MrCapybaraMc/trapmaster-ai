@@ -17,7 +17,7 @@ export default function SendGift({ db, kind, item, picture, onSent }: Props) {
   async function send(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
-    const { error } = await db.rpc("tm_send_gift", { p_kind: kind, p_nick: nick, p_item: item ?? null, p_picture: picture ?? null, p_message: text, p_incognito: hidden, p_alias: hidden ? alias : "" });
+    const { error } = await db.rpc("tm_send_gift", { p_kind: kind, p_nick: nick, p_item: item ?? null, p_picture: picture ?? null, p_message: text, p_incognito: hidden, p_alias: hidden ? alias : "", p_told: true });
     setBusy(false);
     setNote(error ? error.message : "Prezent wysłany. Ta osoba sama wybierze, czy go przyjąć.");
     if (!error) { setNick(""); setText(""); onSent?.(); }
@@ -33,8 +33,9 @@ export default function SendGift({ db, kind, item, picture, onSent }: Props) {
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> <span>Wyślij incognito</span></label>
       {hidden && <>
         <input className="tm-input" required minLength={2} maxLength={30} placeholder="Pseudonim, którym się podpiszesz" value={alias} onChange={(e) => setAlias(e.target.value)} />
-        <p className="text-xs text-white/60">Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito. Jeśli go zgłosi, administracja zobaczy, kto go wysłał.</p>
+        <p className="text-xs text-white/60">Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito. </p>
       </>}
+      <p className="text-xs text-white/60">Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.</p>
       <button className="tm-btn justify-self-start" disabled={busy || (!item && !picture)}>Wyślij prezent</button>
       {note && <p role="status" className="text-sm">{note}</p>}
     </form>

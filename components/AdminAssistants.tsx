@@ -5,6 +5,7 @@ import type { createClient } from "../lib/supabase/client";
 import { pickPicture } from "../lib/pictures";
 import AdminTextures from "./AdminTextures";
 import BotFace from "./BotFace";
+import SendGift from "./SendGift";
 
 // The Owner makes assistants for the chat: a picture, a name and a description.
 // The Owner and HeadAdmins give the personal ones to chosen accounts.
@@ -91,6 +92,7 @@ export default function AdminAssistants({ db, owner }: { db: ReturnType<typeof c
           {a.audience === "person" && <>
             <form onSubmit={(e) => void give(e, a)} className="flex flex-col gap-2 sm:flex-row"><input className="tm-input" required placeholder="Nick lub e-mail osoby" value={person[a.id] ?? ""} onChange={(e) => setPerson({ ...person, [a.id]: e.target.value })} /><button className="tm-btn shrink-0">Daj dostęp</button></form>
             {!!a.people.length && <ul data-noedit className="flex flex-wrap gap-2">{a.people.map((p) => <li key={p.id} className="tm-chip">{p.nick} <button type="button" className="ml-1 underline" onClick={() => void take(a, p)}>zabierz</button></li>)}</ul>}
+            {owner && !a.builtin && <SendGift db={db} kind="bot" item={a.id} />}
           </>}
         </article>
       ))}

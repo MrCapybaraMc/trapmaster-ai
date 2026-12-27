@@ -29,6 +29,11 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Bu kişiler TrapMasters için resmi olarak tuzak yapmadı, ama tuzakları bu sitede. Fikrin kime ait olduğu bilinsin diye adlarını yazıyoruz.
+Nie chcesz swoich trapów na tej stronie?|Tuzaklarını bu sitede istemiyor musun?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Discord sunucumuzda bir ticket aç. Hangi tuzaklar olduğunu yaz ve sana ait olduklarını kanıtla. Yönetim onları silmek zorundadır.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Owner, güvenlik için bu konuşmalara bakabilir. 30 gün sonra silinir.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Site Owner'ı, gizli gönderimde bile kimin kime ne gönderdiğini görür.
 Otwarta biblioteka|Açık kütüphane
 Obie biblioteki|İki kütüphane
 Uwaga na trapy z otwartej biblioteki|Açık kütüphanedeki tuzaklara dikkat

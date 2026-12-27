@@ -29,6 +29,11 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Acești oameni nu au construit oficial pentru TrapMasters, dar capcanele lor sunt pe acest site. Le semnăm ca să se știe a cui e ideea.
+Nie chcesz swoich trapów na tej stronie?|Nu vrei capcanele tale pe acest site?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Deschide un ticket pe Discordul nostru. Scrie care sunt capcanele și arată o dovadă că sunt ale tale. Echipa trebuie apoi să le șteargă.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Ownerul poate vedea aceste conversații pentru siguranță. Dispar după 30 de zile.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Ownerul site-ului vede cine ce a trimis cui, și incognito.
 Otwarta biblioteka|Biblioteca deschisă
 Obie biblioteki|Ambele biblioteci
 Uwaga na trapy z otwartej biblioteki|Atenție la capcanele din biblioteca deschisă

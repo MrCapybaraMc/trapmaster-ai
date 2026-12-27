@@ -13,6 +13,7 @@ export default function Footer() {
         <nav className="grid gap-1" aria-label="Strony">
           <Link href="/update-1">Trapy i schematy</Link>
           <Link href="/update-1/creators">Trap Creators</Link>
+          <Link href="/update-1/designers">Trap Designers i usuwanie trapów</Link>
           <Link href="/capybarasmp">CapybarasSMP</Link>
           <Link href="/#aplikacja" className="tm-windows">TrapMasters na Windows</Link>
         </nav>

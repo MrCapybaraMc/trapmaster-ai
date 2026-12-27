@@ -29,6 +29,11 @@ O projekcie|O projekte
 Administracja|Administrácia
 Załóż konto|Vytvoriť účet
 Dodaj do ulubionych|Pridať k obľúbeným
+Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Títo ľudia nestavali pasce oficiálne pre TrapMasters, ale ich pasce sú na tejto stránke. Uvádzame ich, aby bolo jasné, čí je to nápad.
+Nie chcesz swoich trapów na tej stronie?|Nechceš svoje pasce na tejto stránke?
+Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otvor ticket na našom Discorde. Napíš, ktoré pasce to sú, a ukáž dôkaz, že sú tvoje. Administrácia ich potom musí odstrániť.
+Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Owner môže tieto rozhovory kvôli bezpečnosti prezerať. Zmiznú po 30 dňoch.
+Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Owner stránky vidí, kto komu čo poslal, aj pri odoslaní inkognito.
 Otwarta biblioteka|Otvorená knižnica
 Obie biblioteki|Obe knižnice
 Uwaga na trapy z otwartej biblioteki|Pozor na pasce z otvorenej knižnice

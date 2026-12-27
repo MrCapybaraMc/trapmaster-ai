@@ -11,6 +11,7 @@ export const PAGES = {
   "/update-1": ["Trapy i schematy Minecraft – biblioteka", "Biblioteka trapów Minecraft z opisami, ocenami i schematami. Filtruj po zbroi, totemach, pullerze, biomie i terenie."],
   "/trapmaster-ai": ["Dobierz trap do przeciwnika – konfigurator", "Wybierz zbroję, totemy, puller, biom i teren, a TrapMasters pokaże pasujące trapy Minecraft."],
   "/update-1/creators": ["Trap Creators – twórcy trapów Minecraft", "Poznaj twórców trapów TrapMasters, ich skiny, kanały i oceny."],
+  "/update-1/designers": ["Trap Designers – autorzy trapów Minecraft", "Znani autorzy trapów Minecraft, których trapy są na TrapMasters: skiny, kanały i opisy."],
   "/update-1/stats": ["Rankingi trapów i twórców Minecraft", "Najlepiej oceniane i najczęściej pobierane trapy Minecraft oraz rankingi społeczności TrapMasters."],
   "/update-1/opinions": ["Opinie o TrapMasters", "Przeczytaj opinie graczy o TrapMasters i dodaj własną."],
   "/capybarasmp": ["CapybarasSMP – polski serwer Minecraft Lifesteal SMP", "Polski serwer Minecraft Lifesteal SMP z kapibarami, zrzutami i karnetem. IP: CapybarasSmp.pl"],

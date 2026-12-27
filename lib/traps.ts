@@ -67,6 +67,7 @@ export type Trap = {
   image_url?: string | null;
   author_name: string;
   author_user_id: string | null;
+  designer_id?: string | null;
   dynamic_description: boolean;
   variants: Variant[];
   created_by: string;

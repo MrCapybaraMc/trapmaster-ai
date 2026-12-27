@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
 
 type Stats = Record<string, number> & { pages: Record<string, number>; days: { day: string; visits: number }[] };
-export const PAGES = ["/", "/update-1", "/trapmaster-ai", "/update-1/creators", "/update-1/stats", "/update-1/opinions", "/update-1/community", "/update-1/partners", "/update-1/chat", "/update-1/account", "/update-1/admin", "/capybarasmp", "/account", "/login", "/register", "/reset-password", "/forum", "/ogloszenia", "/aktualizacje", "/admin", "/owner"];
+export const PAGES = ["/", "/update-1", "/trapmaster-ai", "/update-1/creators", "/update-1/designers", "/update-1/stats", "/update-1/opinions", "/update-1/community", "/update-1/partners", "/update-1/chat", "/update-1/account", "/update-1/admin", "/capybarasmp", "/account", "/login", "/register", "/reset-password", "/forum", "/ogloszenia", "/aktualizacje", "/admin", "/owner"];
 const TILES = [
   ["visits", "Odwiedziny"], ["visits_today", "Odwiedziny dzisiaj"], ["visits_7d", "Odwiedziny (7 dni)"], ["page_views", "Wyświetlenia stron"],
   ["downloads", "Pobrania trapów"], ["downloads_7d", "Pobrania (7 dni)"], ["traps", "Opublikowane trapy"], ["accounts", "Liczba kont"],
