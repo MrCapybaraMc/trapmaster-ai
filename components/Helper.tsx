@@ -3,7 +3,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "../lib/supabase/client";
 import { say, type HelperKey, type Lang } from "../lib/helperTexts";
-import { BUILTIN_SCHEMATICS } from "../lib/schematics";
 import { PICKER_NOTICE, pickerClock } from "../lib/pickerOpens";
 import { dictionary } from "../lib/translations";
 import BotFace, { BOTS, botAllowed, type Mood } from "./BotFace";
@@ -206,11 +205,6 @@ export default function Helper() {
     if (/capybar|kapibar|serwer|server|\bip\b|lifesteal/.test(q)) return [{ key: "capybara", links: [["/capybarasmp", "CapybarasSMP"]] }];
     if (/discord|dc\b/.test(q)) return [{ key: "here", links: [["https://discord.gg/YPbJNKRJZp", "Discord"]] }];
     if (/ustawie|motyw|kolor|język|jezyk|czcion|setting|theme|language|einstell|ajustes|réglage|налаштув/.test(q)) return [{ text: "⚙️ ↘" }];
-    const railgun = /railgun|piston|webtrap|pizza|dripstone|voodoo/.exec(q);
-    if (railgun) {
-      const files = BUILTIN_SCHEMATICS.filter((f) => f.toLowerCase().includes(railgun[0])).map((f) => "• " + f.split("/")[1].replace(".litematic", ""));
-      if (files.length) return [{ text: files.join("\n"), links: [["/update-1", "Trapy"]] }];
-    }
     const pages = PAGES.filter(([pattern]) => pattern.test(q)).slice(0, 3).map(([, href, label]) => [href, label] as [string, string]);
     return pages.length ? [{ key: "here", links: pages }] : [{ key: "unknown" }];
   }

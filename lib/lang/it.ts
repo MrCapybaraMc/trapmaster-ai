@@ -29,6 +29,21 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Pobierz na Windows|Scarica per Windows
+TrapMasters na Windows|TrapMasters per Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Lo stesso sito e lo stesso account, più cose che nel browser non ci sono.
+Schematy trafiają same do folderu Litematiki|Gli schemi finiscono da soli nella cartella di Litematica
+Okno nad Minecraftem, także przezroczyste|Finestra sopra Minecraft, anche trasparente
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T nasconde e mostra l'app mentre giochi
+Mały tryb w rogu ekranu|Modalità mini nell'angolo dello schermo
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 e 11. L'app è nuova e non ha una firma a pagamento, quindi Windows potrebbe avvisare.
+Ulubione|Preferiti
+Najbardziej lubiane|Più apprezzate
+Polub|Mi piace
+Zapisane|Salvato
+Zaloguj się, aby polubić lub zapisać trap.|Accedi per mettere mi piace o salvare una trappola.
+Otwórz ulubione|Apri i preferiti
+Nie masz jeszcze ulubionych trapów.|Non hai ancora trappole preferite.
 Pobierz schemat|Scarica lo schema
 Zaloguj się, aby pobrać pliki|Accedi per scaricare i file
 Cztery w rzędzie|Forza quattro

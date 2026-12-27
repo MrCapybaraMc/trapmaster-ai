@@ -14,7 +14,7 @@ import LaunchGate from "../components/Launch";
 import { SITE_URL, pageMeta } from "../lib/site";
 
 // Applies the saved look before the first paint, so the page never flashes red.
-const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["vines"],["lanterns"],["snow"],["petals"],["fireflies"],["torchkind"],["travel"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
+const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["vines"],["lanterns"],["snow"],["petals"],["fireflies"],["torchkind"],["travel"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);if(/TrapMastersApp/.test(navigator.userAgent))d.dataset.app="on";d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

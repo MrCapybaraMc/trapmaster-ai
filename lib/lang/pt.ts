@@ -29,6 +29,21 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Pobierz na Windows|Baixar para Windows
+TrapMasters na Windows|TrapMasters para Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|O mesmo site e a mesma conta, mais coisas que o navegador não tem.
+Schematy trafiają same do folderu Litematiki|Os esquemas vão sozinhos para a pasta do Litematica
+Okno nad Minecraftem, także przezroczyste|Janela sobre o Minecraft, também transparente
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T esconde e mostra o app durante o jogo
+Mały tryb w rogu ekranu|Modo mini no canto da tela
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 e 11. O app é novo e não tem assinatura paga, então o Windows pode avisar.
+Ulubione|Favoritos
+Najbardziej lubiane|Mais curtidas
+Polub|Curtir
+Zapisane|Salvo
+Zaloguj się, aby polubić lub zapisać trap.|Entre para curtir ou salvar uma armadilha.
+Otwórz ulubione|Abrir favoritos
+Nie masz jeszcze ulubionych trapów.|Você ainda não tem armadilhas favoritas.
 Pobierz schemat|Baixar esquema
 Zaloguj się, aby pobrać pliki|Entra na conta para baixar os arquivos
 Cztery w rzędzie|Quatro em linha

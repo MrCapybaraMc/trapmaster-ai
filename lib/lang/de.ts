@@ -28,6 +28,21 @@ Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust di
 O projekcie|Über das Projekt
 Załóż konto|Konto erstellen
 Dodaj do ulubionych|Zu Favoriten hinzufügen
+Pobierz na Windows|Für Windows herunterladen
+TrapMasters na Windows|TrapMasters für Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Dieselbe Seite und dasselbe Konto, dazu Dinge, die es im Browser nicht gibt.
+Schematy trafiają same do folderu Litematiki|Schematics landen von selbst im Litematica-Ordner
+Okno nad Minecraftem, także przezroczyste|Fenster über Minecraft, auch durchsichtig
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Strg + Alt + T blendet die App im Spiel aus und ein
+Mały tryb w rogu ekranu|Kleiner Modus in der Bildschirmecke
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 und 11. Die App ist neu und hat keine bezahlte Signatur, daher kann Windows vor ihr warnen.
+Ulubione|Favoriten
+Najbardziej lubiane|Meiste Likes
+Polub|Gefällt mir
+Zapisane|Gespeichert
+Zaloguj się, aby polubić lub zapisać trap.|Melde dich an, um eine Falle zu liken oder zu speichern.
+Otwórz ulubione|Favoriten öffnen
+Nie masz jeszcze ulubionych trapów.|Du hast noch keine Lieblingsfallen.
 Pobierz schemat|Schematic herunterladen
 Zaloguj się, aby pobrać pliki|Melde dich an, um die Dateien herunterzuladen
 Cztery w rzędzie|Vier gewinnt

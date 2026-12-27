@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../lib/supabase/client";
 import CommunityPage from "./update-1/community/page";
+import WindowsApp, { WindowsButton } from "../components/WindowsApp";
 
 type Package = {
   id: "day" | "week" | "month" | "forever";
@@ -1221,6 +1222,7 @@ export default function Home() {
                   OGŁOSZENIA
                 </a>
               </div>
+              <WindowsButton className="mt-5 max-sm:hidden" />
             </section>
 
             {/* RECRUITMENT */}
@@ -1234,6 +1236,8 @@ export default function Home() {
                 </div>
               </div>
             </section>
+
+            <WindowsApp />
 
             {/* COMMUNITY PLATFORM */}
             <section id="oferta" className="mx-auto max-w-6xl px-6 py-24 text-center">

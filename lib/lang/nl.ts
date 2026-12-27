@@ -29,6 +29,21 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Pobierz na Windows|Downloaden voor Windows
+TrapMasters na Windows|TrapMasters voor Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Dezelfde site en hetzelfde account, plus dingen die de browser niet heeft.
+Schematy trafiają same do folderu Litematiki|Schematics gaan vanzelf naar de Litematica-map
+Okno nad Minecraftem, także przezroczyste|Venster boven Minecraft, ook doorzichtig
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T verbergt en toont de app tijdens het spelen
+Mały tryb w rogu ekranu|Minimodus in de hoek van het scherm
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 en 11. De app is nieuw en heeft geen betaalde handtekening, dus Windows kan ervoor waarschuwen.
+Ulubione|Favorieten
+Najbardziej lubiane|Meeste likes
+Polub|Vind ik leuk
+Zapisane|Opgeslagen
+Zaloguj się, aby polubić lub zapisać trap.|Log in om een val te liken of op te slaan.
+Otwórz ulubione|Favorieten openen
+Nie masz jeszcze ulubionych trapów.|Je hebt nog geen favoriete vallen.
 Pobierz schemat|Schematic downloaden
 Zaloguj się, aby pobrać pliki|Log in om de bestanden te downloaden
 Cztery w rzędzie|Vier op een rij

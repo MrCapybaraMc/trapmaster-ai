@@ -14,6 +14,7 @@ export default function Footer() {
           <Link href="/update-1">Trapy i schematy</Link>
           <Link href="/update-1/creators">Trap Creators</Link>
           <Link href="/capybarasmp">CapybarasSMP</Link>
+          <Link href="/#aplikacja" className="tm-windows">TrapMasters na Windows</Link>
         </nav>
         <div className="grid content-start gap-1">
           <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer">Discord</a>

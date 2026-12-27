@@ -29,6 +29,21 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Pobierz na Windows|Windows için indir
+TrapMasters na Windows|Windows için TrapMasters
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Aynı site ve aynı hesap, üstüne tarayıcıda olmayan şeyler.
+Schematy trafiają same do folderu Litematiki|Şemalar kendiliğinden Litematica klasörüne gider
+Okno nad Minecraftem, także przezroczyste|Minecraft'ın üstünde pencere, istersen saydam
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T oyun sırasında uygulamayı gizler ve gösterir
+Mały tryb w rogu ekranu|Ekranın köşesinde mini mod
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 ve 11. Uygulama yeni ve ücretli imzası yok, bu yüzden Windows uyarabilir.
+Ulubione|Favoriler
+Najbardziej lubiane|En çok beğenilen
+Polub|Beğen
+Zapisane|Kaydedildi
+Zaloguj się, aby polubić lub zapisać trap.|Bir tuzağı beğenmek veya kaydetmek için giriş yap.
+Otwórz ulubione|Favorileri aç
+Nie masz jeszcze ulubionych trapów.|Henüz favori tuzağın yok.
 Pobierz schemat|Şemayı indir
 Zaloguj się, aby pobrać pliki|Dosyaları indirmek için giriş yap
 Cztery w rzędzie|Dörtlü sıra

@@ -29,6 +29,21 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Pobierz na Windows|Descarcă pentru Windows
+TrapMasters na Windows|TrapMasters pentru Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Același site și același cont, plus lucruri care nu există în browser.
+Schematy trafiają same do folderu Litematiki|Schemele ajung singure în folderul Litematica
+Okno nad Minecraftem, także przezroczyste|Fereastră deasupra Minecraft, și transparentă
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T ascunde și arată aplicația în timpul jocului
+Mały tryb w rogu ekranu|Mod mini în colțul ecranului
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 și 11. Aplicația e nouă și nu are semnătură plătită, așa că Windows poate avertiza.
+Ulubione|Favorite
+Najbardziej lubiane|Cele mai apreciate
+Polub|Îmi place
+Zapisane|Salvat
+Zaloguj się, aby polubić lub zapisać trap.|Conectează-te ca să apreciezi sau să salvezi o capcană.
+Otwórz ulubione|Deschide favoritele
+Nie masz jeszcze ulubionych trapów.|Nu ai încă capcane favorite.
 Pobierz schemat|Descarcă schema
 Zaloguj się, aby pobrać pliki|Conectează-te ca să descarci fișierele
 Cztery w rzędzie|Patru în linie

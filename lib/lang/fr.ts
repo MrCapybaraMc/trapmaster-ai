@@ -28,6 +28,21 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
+Pobierz na Windows|Télécharger pour Windows
+TrapMasters na Windows|TrapMasters pour Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Le même site et le même compte, avec en plus ce que le navigateur n'a pas.
+Schematy trafiają same do folderu Litematiki|Les schémas vont tout seuls dans le dossier Litematica
+Okno nad Minecraftem, także przezroczyste|Fenêtre au-dessus de Minecraft, même transparente
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T cache et affiche l'application en jeu
+Mały tryb w rogu ekranu|Mode mini dans le coin de l'écran
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 et 11. L'application est nouvelle et sans signature payante, Windows peut donc afficher un avertissement.
+Ulubione|Favoris
+Najbardziej lubiane|Les plus aimés
+Polub|J'aime
+Zapisane|Enregistré
+Zaloguj się, aby polubić lub zapisać trap.|Connecte-toi pour aimer ou enregistrer un piège.
+Otwórz ulubione|Ouvrir les favoris
+Nie masz jeszcze ulubionych trapów.|Tu n'as pas encore de pièges favoris.
 Pobierz schemat|Télécharger le schéma
 Zaloguj się, aby pobrać pliki|Connecte-toi pour télécharger les fichiers
 Cztery w rzędzie|Puissance 4

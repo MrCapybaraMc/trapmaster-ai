@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import LikeBar, { BigHeart } from "@/components/LikeBar";
 import Reviews, { ScoreLine, useScores } from "@/components/Ratings";
 import TopBar from "@/components/TopBar";
 import TrapComposer, { type CreatorOption } from "@/components/TrapComposer";
 import { createClient } from "@/lib/supabase/client";
-import { BUILTIN_SCHEMATICS } from "@/lib/schematics";
 import { skinHead } from "@/lib/socials";
 import { ANY_SELECTION, ARMORS, FIT_KEYS, SERVERS, TRAP_TYPES, WHERE, fileSize, safeUrl, trapMatches, variantTexts, type Attachment, type Fit, type Selection, type Trap } from "@/lib/traps";
 
-const SORTS = [["new", "Najnowsze"], ["best", "Najlepiej oceniane"], ["rated", "Najczęściej oceniane"], ["downloads", "Najczęściej pobierane"]] as const;
+const SORTS = [["new", "Najnowsze"], ["best", "Najlepiej oceniane"], ["rated", "Najczęściej oceniane"], ["downloads", "Najczęściej pobierane"], ["likes", "Najbardziej lubiane"]] as const;
 const MIN_SCORES = [0, 5, 7, 8, 9];
 
 function toCreators(rows: unknown) {
@@ -45,10 +45,12 @@ export default function TrapLibraryPage() {
   const [sort, setSort] = useState<(typeof SORTS)[number][0]>("new");
   const [minScore, setMinScore] = useState(0);
   const [message, setMessage] = useState("");
-  const [hidden, setHidden] = useState<string[]>([]);
+  const [liked, setLiked] = useState<string[]>([]);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [onlySaved, setOnlySaved] = useState(false);
+  const [burst, setBurst] = useState({ id: "", n: 0 });
 
   const load = useCallback(async () => {
-    void db.from("tm_hidden_files").select("path").then(({ data }) => setHidden((data ?? []).map((row: { path: string }) => row.path)));
     const { data: auth } = await db.auth.getUser();
     if (!auth.user) {
       setUserId("");
@@ -60,11 +62,15 @@ export default function TrapLibraryPage() {
       return;
     }
     setUserId(auth.user.id);
-    const [{ data: roleRows }, { data: rows, error }, { data: directory }] = await Promise.all([
+    const [{ data: roleRows }, { data: rows, error }, { data: directory }, { data: likeRows }, { data: savedRows }] = await Promise.all([
       db.from("user_roles").select("role").eq("user_id", auth.user.id),
       db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false }),
       db.rpc("tm_creator_directory"),
+      db.from("trap_likes").select("trap_id"),
+      db.from("trap_favorites").select("trap_id"),
     ]);
+    setLiked((likeRows ?? []).map((row: { trap_id: string }) => row.trap_id));
+    setSaved((savedRows ?? []).map((row: { trap_id: string }) => row.trap_id));
     setRoles((roleRows ?? []).map((row: { role: string }) => row.role));
     if (error) setMessage("Nie udało się pobrać trapów: " + error.message);
     setTraps((rows ?? []) as Trap[]);
@@ -77,6 +83,7 @@ export default function TrapLibraryPage() {
     const fit = (key: string): Fit => (query.get(key) === "yes" ? "yes" : query.get(key) === "no" ? "no" : "any");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather"), biome: query.get("biome") ?? "", terrain: query.get("terrain") ?? "", place: query.get("place") ?? "" });
+    setOnlySaved(query.get("list") === "saved");
     void load();
   }, [load]);
 
@@ -89,13 +96,6 @@ export default function TrapLibraryPage() {
     link.download = name;
     link.click();
     URL.revokeObjectURL(link.href);
-  }
-
-  async function downloadBuiltin(file: string) {
-    const { data } = await db.auth.getSession();
-    const response = await fetch(`/api/schematics?file=${encodeURIComponent(file)}`, { headers: { Authorization: `Bearer ${data.session?.access_token ?? ""}` } });
-    if (!response.ok) { setMessage("Nie udało się pobrać schematu."); return; }
-    await save(await response.blob(), file.split("/")[1]);
   }
 
   async function downloadTrap(trap: Trap) {
@@ -118,9 +118,26 @@ export default function TrapLibraryPage() {
     await save(data, file.name);
   }
 
-  async function favorite(id: string) {
-    const { error } = await db.from("trap_favorites").upsert({ trap_id: id, user_id: userId }, { onConflict: "user_id,trap_id", ignoreDuplicates: true });
-    setMessage(error ? error.message : "Dodano do ulubionych.");
+  // The heart and the bookmark change at once and go back when the database refuses.
+  async function mark(table: "trap_likes" | "trap_favorites", id: string, on: boolean) {
+    if (!userId) { setMessage("Zaloguj się, aby polubić lub zapisać trap."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const set = table === "trap_likes" ? setLiked : setSaved;
+    const put = (now: boolean) => set((list) => (now ? [...new Set([...list, id])] : list.filter((other) => other !== id)));
+    put(on);
+    const { error } = on
+      ? await db.from(table).insert(table === "trap_likes" ? { trap_id: id } : { trap_id: id, user_id: userId })
+      : await db.from(table).delete().eq("trap_id", id).eq("user_id", userId);
+    // 23505: it was already there, for example from another tab.
+    if (error && error.code !== "23505") { put(!on); setMessage(error.message); return; }
+    if (table === "trap_likes") void refreshScores();
+  }
+
+  // Twice on a trap likes it, as in short videos.
+  function twice(event: React.MouseEvent, id: string) {
+    if ((event.target as Element).closest("a,button,input,textarea,select,summary,video,iframe,form")) return;
+    window.getSelection()?.removeAllRanges();
+    if (userId) setBurst({ id, n: burst.n + 1 });
+    if (!liked.includes(id)) void mark("trap_likes", id, true);
   }
 
   async function report(id: string) {
@@ -137,17 +154,8 @@ export default function TrapLibraryPage() {
     if (!error) await load();
   }
 
-  // Built-in schematics are files of the site, so taking one off only hides it.
-  async function toggleFile(file: string) {
-    const off = hidden.includes(file);
-    if (!off && !window.confirm("Usunąć ten schemat z biblioteki? Administracja może go potem przywrócić.")) return;
-    const { error } = off ? await db.from("tm_hidden_files").delete().eq("path", file) : await db.from("tm_hidden_files").insert({ path: file });
-    setMessage(error ? error.message : off ? "Schemat przywrócony." : "Schemat usunięty z biblioteki.");
-    if (!error) setHidden(off ? hidden.filter((path) => path !== file) : [...hidden, file]);
-  }
-
   const visible = traps.filter((trap) =>
-    trap.collection === collection &&
+    (onlySaved ? saved.includes(trap.id) : trap.collection === collection) &&
     trapMatches(trap, selection) &&
     (!server || trap.servers?.includes(server)) &&
     (!type || trap.trap_type === type) &&
@@ -158,6 +166,8 @@ export default function TrapLibraryPage() {
   if (sort === "best") visible.sort((a, b) => weighted(b.id) - weighted(a.id));
   if (sort === "rated") visible.sort((a, b) => (scores.traps[b.id]?.n ?? 0) - (scores.traps[a.id]?.n ?? 0));
   if (sort === "downloads") visible.sort((a, b) => (scores.traps[b.id]?.downloads ?? 0) - (scores.traps[a.id]?.downloads ?? 0));
+
+  if (sort === "likes") visible.sort((a, b) => (scores.traps[b.id]?.likes ?? 0) - (scores.traps[a.id]?.likes ?? 0));
 
   // Traps found by typing feed the "most searched" ranking.
   const foundIds = search.trim().length >= 3 ? visible.slice(0, 5).map((trap) => trap.id).join(",") : "";
@@ -186,8 +196,9 @@ export default function TrapLibraryPage() {
           {message && <p role="status" className="tm-panel mb-4 p-3">{message}</p>}
           <div className="mb-4 flex flex-wrap gap-2">
             {([["traps", "Trapy"], ["library", "Biblioteka"], ["backup", "Backupy"]] as const).map(([key, label]) => (
-              <button key={key} type="button" className="tm-chip" aria-pressed={collection === key} onClick={() => setCollection(key)}>{label}</button>
+              <button key={key} type="button" className="tm-chip" aria-pressed={!onlySaved && collection === key} onClick={() => { setOnlySaved(false); setCollection(key); }}>{label}</button>
             ))}
+            {userId && <button type="button" className="tm-chip" aria-pressed={onlySaved} onClick={() => setOnlySaved(true)}>Ulubione</button>}
             {canAdd && <button type="button" className="tm-btn ml-auto" onClick={() => setComposer({ editing: null })}>+ Dodaj trap</button>}
           </div>
 
@@ -217,7 +228,8 @@ export default function TrapLibraryPage() {
 
           <div className="grid gap-5">
             {visible.map((trap) => (
-              <article key={trap.id} className="tm-panel p-5">
+              <article key={trap.id} className="tm-panel p-5" onDoubleClick={(e) => twice(e, trap.id)}>
+                {burst.id === trap.id && <BigHeart key={burst.n} />}
                 <div className="flex items-center gap-3">
                   {(() => {
                     const face = skinHead(creators.find((c) => c.user_id === trap.author_user_id || c.name === trap.author_name)?.mc);
@@ -236,6 +248,7 @@ export default function TrapLibraryPage() {
                 {safeUrl(trap.video_url) && <div className="mt-4"><Recording url={trap.video_url!} /></div>}
                 {trap.instructions && <details className="mt-3"><summary className="cursor-pointer font-bold">Instrukcja budowy</summary><p className="mt-2 whitespace-pre-wrap text-white/80">{trap.instructions}</p></details>}
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">{trap.armor_types?.map((a) => <span key={a} className="tm-chip">{a}</span>)}{trap.servers?.filter((s) => SERVERS.some((known) => known === s)).map((s) => <span key={s} className="tm-chip">{s}</span>)}{WHERE.flatMap(([key, column, , , options]) => (trap[column] ?? []).map((v) => <span key={key + v} className="tm-chip">{options.find(([o]) => o === v)?.[1] ?? v}</span>))}</div>
+                <LikeBar liked={liked.includes(trap.id)} saved={saved.includes(trap.id)} likes={scores.traps[trap.id]?.likes ?? 0} onLike={() => void mark("trap_likes", trap.id, !liked.includes(trap.id))} onSave={() => void mark("trap_favorites", trap.id, !saved.includes(trap.id))} />
                 {!userId && trap.has_files && <a href="/login" className="tm-ghost mt-4 inline-block">Zaloguj się, aby pobrać pliki</a>}
                 {userId && !!trap.attachments?.length && (
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -251,7 +264,6 @@ export default function TrapLibraryPage() {
                 {userId && <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   {(trap.schematic_path || safeUrl(trap.schematic_url)) && <button type="button" className="tm-btn" onClick={() => void downloadTrap(trap)}>Pobierz schemat</button>}
                   {safeUrl(trap.extra_video_url) && <a className="tm-ghost" href={trap.extra_video_url!} target="_blank" rel="noreferrer">Dodatkowy film</a>}
-                  <button type="button" className="tm-ghost" onClick={() => void favorite(trap.id)}>Dodaj do ulubionych</button>
                   <button type="button" className="tm-ghost" onClick={() => void report(trap.id)}>Zgłoś błąd</button>
                   {(staff || (trap.created_by === userId && roles.includes("trapcreator"))) && <button type="button" className="tm-ghost" onClick={() => setComposer({ editing: trap })}>Edytuj</button>}
                   {staff && <button type="button" className="tm-ghost" onClick={() => void remove(trap.id)}>Usuń</button>}
@@ -260,23 +272,8 @@ export default function TrapLibraryPage() {
                 {opened === trap.id && <div className="mt-3"><Reviews db={db} kind="trap" target={trap.id} signedIn={!!userId} staff={staff} own={!!userId && (trap.author_user_id ?? trap.created_by) === userId} onChange={() => void refreshScores()} /></div>}
               </article>
             ))}
-            {!visible.length && <p className="tm-panel p-8 text-center text-white/60">Brak trapów dla tych filtrów.</p>}
+            {!visible.length && <p className="tm-panel p-8 text-center text-white/60">{onlySaved && !saved.length ? "Nie masz jeszcze ulubionych trapów." : "Brak trapów dla tych filtrów."}</p>}
           </div>
-
-          {userId && <section className="tm-panel mt-8 p-5">
-            <h2 className="text-2xl font-black">Schematy TrapMasters</h2>
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {BUILTIN_SCHEMATICS.filter((file) => staff || !hidden.includes(file)).map((file) => (
-                <div key={file} className="flex items-stretch gap-1">
-                  <button type="button" disabled={hidden.includes(file)} className="tm-ghost min-w-0 flex-1 text-left text-sm disabled:line-through disabled:opacity-50" onClick={() => void downloadBuiltin(file)}>
-                    {file.split("/")[1].replace(".litematic", "")}
-                    <span className="block text-xs text-white/60">{file.split("/")[0]}</span>
-                  </button>
-                  {staff && <button type="button" className="tm-ghost shrink-0 text-xs" onClick={() => void toggleFile(file)}>{hidden.includes(file) ? "Przywróć" : "Usuń"}</button>}
-                </div>
-              ))}
-            </div>
-          </section>}
         </>}
       </div>
     </main>

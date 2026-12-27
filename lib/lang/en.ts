@@ -28,6 +28,21 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Pobierz na Windows|Download for Windows
+TrapMasters na Windows|TrapMasters for Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|The same site and the same account, plus things the browser does not have.
+Schematy trafiają same do folderu Litematiki|Schematics go straight into the Litematica folder
+Okno nad Minecraftem, także przezroczyste|A window on top of Minecraft, see-through if you like
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T hides and shows the app while you play
+Mały tryb w rogu ekranu|Mini mode in the corner of the screen
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 and 11. The app is new and has no paid signature, so Windows may warn about it.
+Ulubione|Favourites
+Najbardziej lubiane|Most liked
+Polub|Like
+Zapisane|Saved
+Zaloguj się, aby polubić lub zapisać trap.|Log in to like or save a trap.
+Otwórz ulubione|Open favourites
+Nie masz jeszcze ulubionych trapów.|You have no favourite traps yet.
 Pobierz schemat|Download schematic
 Zaloguj się, aby pobrać pliki|Log in to download the files
 Konta i bany|Accounts and bans

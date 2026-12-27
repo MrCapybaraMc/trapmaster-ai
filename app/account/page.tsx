@@ -125,7 +125,8 @@ export default function AccountPage() {
             {([["Ulubione trapy", favorites], ["Ostatnio pobierane", downloads]] as const).map(([label, list]) => (
               <section key={label} className="tm-panel p-5">
                 <h2 className="mb-3 text-xl font-bold">{label}</h2>
-                {list.map((t, i) => <p key={`${t.id}-${i}`} className="border-b border-white/10 py-2">{t.title}</p>)}
+                {list === favorites && !!list.length && <a href="/update-1?list=saved" className="tm-ghost mb-2 inline-block text-sm">Otwórz ulubione</a>}
+                {list.map((t, i) => <p data-noedit key={`${t.id}-${i}`} className="border-b border-white/10 py-2">{t.title}</p>)}
                 {!list.length && <p className="text-white/50">Jeszcze pusto.</p>}
               </section>
             ))}

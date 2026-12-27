@@ -28,6 +28,21 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
+Pobierz na Windows|Descargar para Windows
+TrapMasters na Windows|TrapMasters para Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|La misma web y la misma cuenta, más cosas que no hay en el navegador.
+Schematy trafiają same do folderu Litematiki|Los esquemas van solos a la carpeta de Litematica
+Okno nad Minecraftem, także przezroczyste|Ventana encima de Minecraft, también transparente
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T oculta y muestra la app mientras juegas
+Mały tryb w rogu ekranu|Modo mini en la esquina de la pantalla
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 y 11. La app es nueva y no tiene firma de pago, así que Windows puede avisar.
+Ulubione|Favoritos
+Najbardziej lubiane|Con más me gusta
+Polub|Me gusta
+Zapisane|Guardado
+Zaloguj się, aby polubić lub zapisać trap.|Inicia sesión para dar me gusta o guardar una trampa.
+Otwórz ulubione|Abrir favoritos
+Nie masz jeszcze ulubionych trapów.|Aún no tienes trampas favoritas.
 Pobierz schemat|Descargar esquema
 Zaloguj się, aby pobrać pliki|Inicia sesión para descargar los archivos
 Cztery w rzędzie|Cuatro en raya

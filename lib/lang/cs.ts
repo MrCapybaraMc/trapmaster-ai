@@ -29,6 +29,21 @@ O projekcie|O projektu
 Administracja|Administrace
 Załóż konto|Vytvořit účet
 Dodaj do ulubionych|Přidat k oblíbeným
+Pobierz na Windows|Stáhnout pro Windows
+TrapMasters na Windows|TrapMasters pro Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Stejný web a stejný účet, a navíc věci, které v prohlížeči nejsou.
+Schematy trafiają same do folderu Litematiki|Schémata se sama uloží do složky Litematica
+Okno nad Minecraftem, także przezroczyste|Okno nad Minecraftem, i průhledné
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T skryje a ukáže aplikaci během hry
+Mały tryb w rogu ekranu|Malý režim v rohu obrazovky
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 a 11. Aplikace je nová a nemá placený podpis, takže před ní Windows může varovat.
+Ulubione|Oblíbené
+Najbardziej lubiane|Nejvíce lajků
+Polub|To se mi líbí
+Zapisane|Uloženo
+Zaloguj się, aby polubić lub zapisać trap.|Pro lajk nebo uložení pasti se přihlas.
+Otwórz ulubione|Otevřít oblíbené
+Nie masz jeszcze ulubionych trapów.|Zatím nemáš žádné oblíbené pasti.
 Pobierz schemat|Stáhnout schéma
 Zaloguj się, aby pobrać pliki|Přihlas se a stáhni soubory
 Cztery w rzędzie|Čtyři v řadě

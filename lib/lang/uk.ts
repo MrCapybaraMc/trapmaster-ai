@@ -28,6 +28,21 @@ Pobierasz schemat i budujesz trap.|Завантажуєш схему й буду
 O projekcie|Про проєкт
 Załóż konto|Створити акаунт
 Dodaj do ulubionych|Додати до улюблених
+Pobierz na Windows|Завантажити для Windows
+TrapMasters na Windows|TrapMasters для Windows
+Ta sama strona i to samo konto, a do tego rzeczy, których nie ma w przeglądarce.|Той самий сайт і той самий акаунт, а ще те, чого немає в браузері.
+Schematy trafiają same do folderu Litematiki|Схеми самі потрапляють у папку Litematica
+Okno nad Minecraftem, także przezroczyste|Вікно поверх Minecraft, також прозоре
+Ctrl + Alt + T chowa i pokazuje aplikację w trakcie gry|Ctrl + Alt + T ховає і показує застосунок під час гри
+Mały tryb w rogu ekranu|Міні-режим у кутку екрана
+Windows 10 i 11. Aplikacja jest nowa i nie ma płatnego podpisu, więc Windows może o niej ostrzec.|Windows 10 і 11. Застосунок новий і не має платного підпису, тому Windows може попередити.
+Ulubione|Улюблені
+Najbardziej lubiane|Найбільше вподобань
+Polub|Вподобати
+Zapisane|Збережено
+Zaloguj się, aby polubić lub zapisać trap.|Увійди, щоб уподобати або зберегти пастку.
+Otwórz ulubione|Відкрити улюблені
+Nie masz jeszcze ulubionych trapów.|У тебе ще немає улюблених пасток.
 Pobierz schemat|Завантажити схему
 Zaloguj się, aby pobrać pliki|Увійди, щоб завантажити файли
 Cztery w rzędzie|Чотири в ряд

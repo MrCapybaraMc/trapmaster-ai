@@ -621,3 +621,18 @@ html[data-theme="classic"]:is([data-font="pixel"], :not([data-font])) :is(input,
 /* It only has capitals; letters borrowed from the other font must match them. */
 html[data-theme="classic"]:is([data-font="pixel"], :not([data-font])) :is(body, button, select) { text-transform: uppercase; }
 html[data-theme="classic"] :is(.tm-sheet, .tm-chat[data-look="classic"]) { background: var(--panel); }
+
+/* Hearts and bookmarks of traps */
+.tm-like { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 42px; padding: 0.4rem 0.9rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); background: color-mix(in srgb, var(--well) 65%, transparent); color: var(--ink); cursor: pointer; --rim: color-mix(in srgb, var(--ink) 75%, transparent); --core: transparent; }
+.tm-like:hover { border-color: var(--rim); }
+.tm-like[aria-pressed="true"] { --rim: #ff3b4e; --core: #ff6b78; border-color: #ff3b4e; }
+.tm-save[aria-pressed="true"] { --rim: #f2a900; --core: #ffd257; border-color: #f2a900; }
+.tm-rim { fill: var(--rim); }
+.tm-core { fill: var(--core); }
+.tm-big-heart { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; opacity: 0; --rim: #ff3b4e; --core: #ff6b78; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 55%)); }
+@media (prefers-reduced-motion: no-preference) { .tm-beat { display: inline-block; animation: tm-beat 0.35s steps(6); } .tm-big-heart { animation: tm-big-heart 0.8s ease-out; } }
+@keyframes tm-beat { 40% { transform: scale(1.5); } }
+@keyframes tm-big-heart { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 1; transform: scale(1.1); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-40px); } }
+
+/* Nobody needs to download the app inside the app. */
+html[data-app] .tm-windows { display: none; }

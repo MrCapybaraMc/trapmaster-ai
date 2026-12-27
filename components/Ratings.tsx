@@ -5,7 +5,7 @@ import type { createClient } from "../lib/supabase/client";
 import { skinHead } from "../lib/socials";
 
 export type Kind = "site" | "trap" | "creator";
-export type Score = { avg: number; n: number; downloads?: number };
+export type Score = { avg: number; n: number; downloads?: number; likes?: number };
 export type Scores = { site: Score; traps: Record<string, Score>; creators: Record<string, Score> };
 type Review = { id: string; nick: string; mc: string | null; rating: number | null; body: string; created_at: string; mine: boolean };
 type Db = ReturnType<typeof createClient>;

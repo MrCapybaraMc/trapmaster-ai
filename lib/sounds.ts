@@ -67,14 +67,18 @@ export function playSound(context: AudioContext, kind: string, volume: number) {
       burst({ len: 0.05, filter: "highpass", from: 4200, gain: 0.5 });
       [2350, 3140, 3920, 5200].forEach((f, i) => tone({ at: i * 0.022, len: 0.16 - i * 0.02, from: f * p, gain: 0.16 }));
       break;
-    case "rod":
-      // The snap, wood splinters, and the line that lets go.
-      burst({ len: 0.028, filter: "highpass", from: 2600, gain: 1 });
-      tone({ len: 0.08, wave: "triangle", from: 980 * p, to: 150, gain: 0.55 });
-      burst({ at: 0.012, len: 0.12, filter: "bandpass", from: 2100 * p, to: 620, q: 0.8, gain: 0.75 });
-      [0.055, 0.09, 0.135].forEach((at, i) => burst({ at, len: 0.03, filter: "bandpass", from: (1700 - i * 350) * p, q: 3, gain: 0.55 - i * 0.14 }));
-      tone({ at: 0.02, len: 0.2, wave: "sawtooth", from: 410 * p, to: 300, gain: 0.05 });
+    case "rod": {
+      // One dry crack, then smaller and smaller ones for a quarter of a second,
+      // with a dull knock of wood between them.
+      const r = 0.82 + Math.random() * 0.36;
+      burst({ len: 0.11, filter: "highpass", from: 900 * r, gain: 0.8 });
+      burst({ len: 0.1, filter: "bandpass", from: 2700 * r, q: 0.7, gain: 0.9 });
+      [[0.034, 430, 0.9], [0.056, 560, 0.8], [0.074, 470, 0.85], [0.094, 420, 0.6], [0.116, 520, 0.5], [0.17, 460, 0.28], [0.205, 540, 0.12], [0.245, 500, 0.05]]
+        .forEach(([at, hz, gain]) => burst({ at: at / r, len: 0.06, filter: "bandpass", from: hz * r, q: 1.1, gain: gain * 2.2 }));
+      [[0.03, 0.5], [0.063, 0.7], [0.104, 0.4], [0.158, 0.36]].forEach(([at, gain]) => burst({ at: at / r, len: 0.04, filter: "bandpass", from: 2900 * r, q: 0.9, gain }));
+      [[0.03, 0.4], [0.128, 0.34], [0.18, 0.24]].forEach(([at, gain]) => tone({ at: at / r, len: 0.06, from: 210 * r, to: 130 * r, gain }));
       break;
+    }
     case "xp":
       tone({ len: 0.22, from: 1180 * p, gain: 0.3 });
       tone({ len: 0.12, from: 2360 * p, gain: 0.1 });

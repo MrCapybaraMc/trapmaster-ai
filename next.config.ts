@@ -49,9 +49,6 @@ const nextConfig: NextConfig = {
       ...["/login", "/register", "/reset-password", "/health", "/r/:slug", "/update-1/chat", "/update-1/community", "/update-1/partners"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
     ];
   },
-  outputFileTracingIncludes: {
-    "/api/schematics": ["./private/schematics/**/*"],
-  },
   partialPrefetching: true,
   turbopack: {
     rules: {
