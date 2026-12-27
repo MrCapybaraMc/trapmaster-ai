@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Geist, Geist_Mono, Nunito, Pixelify_Sans, Press_Start_2P, VT323 } from "next/font/google";
+import { Cinzel, Geist, Geist_Mono, Nunito, Pixelify_Sans, Press_Start_2P, Silkscreen, VT323 } from "next/font/google";
 import SiteText from "../components/SiteText";
 import Footer from "../components/Footer";
 import Helper from "../components/Helper";
@@ -39,6 +39,8 @@ const minecraftFont = Pixelify_Sans({
 const retro = Press_Start_2P({ variable: "--font-retro", subsets: ["latin", "latin-ext"], weight: "400", preload: false });
 const terminal = VT323({ variable: "--font-terminal", subsets: ["latin", "latin-ext"], weight: "400", preload: false });
 const round = Nunito({ variable: "--font-round", subsets: ["latin", "latin-ext", "cyrillic"], preload: false });
+// The font of the old style. Letters it does not have come from the pixel font above, so no fallback of its own.
+const old = Silkscreen({ variable: "--font-old", subsets: ["latin", "latin-ext"], weight: ["400", "700"], preload: false, adjustFontFallback: false });
 const gothic = Cinzel({ variable: "--font-gothic", subsets: ["latin", "latin-ext"], preload: false });
 
 export const metadata: Metadata = {
@@ -70,7 +72,7 @@ export default function RootLayout({
     <html
       lang="pl"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} ${retro.variable} ${terminal.variable} ${round.variable} ${gothic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} ${retro.variable} ${terminal.variable} ${round.variable} ${gothic.variable} ${old.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />

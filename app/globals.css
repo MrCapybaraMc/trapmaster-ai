@@ -164,7 +164,7 @@ html[data-accent="white"] { --accent: #ffffff; }
 
 /* Pixel letters for the Minecraft character, a clean face for reading. */
 body, input, textarea, select { font-family: var(--font-geist-sans), system-ui, sans-serif; }
-h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip { font-family: var(--font-minecraft), monospace; }
+h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip { font-family: var(--pixel, var(--font-minecraft)), monospace; }
 html[data-font="plain"] body, html[data-font="plain"] :is(h1, h2, h3, h4, button, input, textarea, select, nav a, .tm-btn, .tm-chip) { font-family: system-ui, sans-serif; }
 html[data-font="retro"] :is(h1, h2, h3, h4, button, nav a, .tm-btn, .tm-chip) { font-family: var(--font-retro), monospace; }
 html[data-font="retro"] :is(h1, h2) { font-size: 1.4rem; line-height: 1.5; }
@@ -613,3 +613,11 @@ html[data-theme="classic"] .tm-btn { background: var(--c600); border-color: tran
 html[data-theme="classic"] .tm-btn:hover { background: var(--c500); }
 html[data-theme="classic"][data-mode="light"] .tm-btn { background: var(--c300); }
 html[data-theme="classic"]:not([data-mode="light"]) a[class~="bg-purple-600"] { color: #fff; }
+/* Its font was on everything. Another font chosen in Settings still wins. */
+html[data-theme="classic"] { --pixel: var(--font-old), var(--font-minecraft); }
+html[data-theme="classic"]:is([data-font="pixel"], :not([data-font])) :is(body, select) { font-family: var(--pixel), monospace; }
+/* Typed text needs small letters, so that a nick or an e-mail can be checked. */
+html[data-theme="classic"]:is([data-font="pixel"], :not([data-font])) :is(input, textarea) { font-family: var(--font-minecraft), monospace; }
+/* It only has capitals; letters borrowed from the other font must match them. */
+html[data-theme="classic"]:is([data-font="pixel"], :not([data-font])) :is(body, button, select) { text-transform: uppercase; }
+html[data-theme="classic"] :is(.tm-sheet, .tm-chat[data-look="classic"]) { background: var(--panel); }
