@@ -377,6 +377,9 @@ Otwórz nagranie|Otevřít video
 Zapisz opinię|Uložit názor
 Trapów:|Pastí:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Chceš být Trap Creator? Otevři ticket na
+Szukamy Trap Creatorów!|Hledáme Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Stavíš vlastní pasti? Přidej se k nám, dávej je na web a měj vlastní kartu se svým skinem. Přihlásit se můžeš na Discordu.
+Zgłoś się na Discordzie|Přihlas se na Discordu
 Twoja ocena|Tvé hodnocení
 Zaloguj się, aby korzystać ze społeczności.|Pro komunitu se přihlas.
 Propozycje, współpraca, wiadomości i powiadomienia.|Návrhy, spolupráce, zprávy a oznámení.

@@ -377,6 +377,9 @@ Otwórz nagranie|Videoyu aç
 Zapisz opinię|Yorumu kaydet
 Trapów:|Tuzak:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Trap Creator olmak ister misin? Ticket aç:
+Szukamy Trap Creatorów!|Trap Creator arıyoruz!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Kendi tuzaklarını mı yapıyorsun? Bize katıl, onları sitede paylaş ve skininle kendi kartına sahip ol. Başvurular Discord üzerinden.
+Zgłoś się na Discordzie|Discord'dan başvur
 Twoja ocena|Puanın
 Zaloguj się, aby korzystać ze społeczności.|Topluluk için giriş yap.
 Propozycje, współpraca, wiadomości i powiadomienia.|Öneriler, ortaklık, mesajlar ve bildirimler.

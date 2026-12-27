@@ -377,6 +377,9 @@ Otwórz nagranie|Abrir vídeo
 Zapisz opinię|Salvar avaliação
 Trapów:|Armadilhas:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Quer ser Trap Creator? Abra um ticket no
+Szukamy Trap Creatorów!|Procuramos Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Você constrói suas próprias armadilhas? Junte-se a nós, publique-as no site e tenha seu próprio cartão com sua skin. Inscreva-se no Discord.
+Zgłoś się na Discordzie|Inscreva-se no Discord
 Twoja ocena|Sua nota
 Zaloguj się, aby korzystać ze społeczności.|Entre para usar a comunidade.
 Propozycje, współpraca, wiadomości i powiadomienia.|Sugestões, parcerias, mensagens e avisos.

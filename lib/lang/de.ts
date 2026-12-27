@@ -256,6 +256,9 @@ Dodaj siebie|Füge dich hinzu
 Kilka słów o sobie|Ein paar Worte über dich
 Trapów:|Fallen:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Willst du Trap Creator werden? Öffne ein Ticket auf
+Szukamy Trap Creatorów!|Wir suchen Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Baust du eigene Fallen? Mach mit, stelle sie auf die Website und bekomme deine eigene Karte mit deinem Skin. Bewirb dich auf Discord.
+Zgłoś się na Discordzie|Auf Discord bewerben
 E-mail lub nick konta|E-Mail oder Kontoname
 Szukaj konta|Konto suchen
 Nadaj rangę|Rang vergeben

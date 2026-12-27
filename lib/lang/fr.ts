@@ -256,6 +256,9 @@ Dodaj siebie|Ajoute-toi
 Kilka słów o sobie|Quelques mots sur toi
 Trapów:|Pièges :
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Envie d'être Trap Creator ? Ouvre un ticket sur
+Szukamy Trap Creatorów!|On recherche des Trap Creators !
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Tu construis tes propres pièges ? Rejoins-nous, publie-les sur le site et obtiens ta carte avec ton skin. Les candidatures se font sur Discord.
+Zgłoś się na Discordzie|Postuler sur Discord
 E-mail lub nick konta|E-mail ou pseudo
 Szukaj konta|Chercher le compte
 Nadaj rangę|Donner le rang

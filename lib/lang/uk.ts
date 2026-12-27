@@ -256,6 +256,9 @@ Dodaj siebie|Додайте себе
 Kilka słów o sobie|Кілька слів про себе
 Trapów:|Пасток:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Хочете стати Trap Creator? Відкрийте тікет у
+Szukamy Trap Creatorów!|Шукаємо Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Будуєте власні пастки? Приєднуйтесь, викладайте їх на сайт і отримайте власну картку зі своїм скіном. Заявки приймаємо в Discord.
+Zgłoś się na Discordzie|Подати заявку в Discord
 E-mail lub nick konta|Пошта або нік
 Szukaj konta|Знайти акаунт
 Nadaj rangę|Надати ранг

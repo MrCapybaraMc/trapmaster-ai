@@ -377,6 +377,9 @@ Otwórz nagranie|Otvoriť video
 Zapisz opinię|Uložiť názor
 Trapów:|Pascí:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Chceš byť Trap Creator? Otvor ticket na
+Szukamy Trap Creatorów!|Hľadáme Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Staviaš vlastné pasce? Pridaj sa k nám, dávaj ich na web a maj vlastnú kartu so svojím skinom. Prihlásiť sa môžeš na Discorde.
+Zgłoś się na Discordzie|Prihlás sa na Discorde
 Twoja ocena|Tvoje hodnotenie
 Zaloguj się, aby korzystać ze społeczności.|Pre komunitu sa prihlás.
 Propozycje, współpraca, wiadomości i powiadomienia.|Návrhy, spolupráce, správy a oznámenia.

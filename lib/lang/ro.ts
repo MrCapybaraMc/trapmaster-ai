@@ -377,6 +377,9 @@ Otwórz nagranie|Deschide video
 Zapisz opinię|Salvează părerea
 Trapów:|Capcane:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Vrei să fii Trap Creator? Deschide un ticket pe
+Szukamy Trap Creatorów!|Căutăm Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Îți construiești propriile capcane? Alătură-te nouă, publică-le pe site și primește propriul card cu skinul tău. Înscrierile se fac pe Discord.
+Zgłoś się na Discordzie|Înscrie-te pe Discord
 Twoja ocena|Nota ta
 Zaloguj się, aby korzystać ze społeczności.|Conectează-te pentru comunitate.
 Propozycje, współpraca, wiadomości i powiadomienia.|Propuneri, colaborări, mesaje și notificări.

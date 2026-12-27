@@ -377,6 +377,9 @@ Otwórz nagranie|Apri video
 Zapisz opinię|Salva recensione
 Trapów:|Trappole:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Vuoi diventare Trap Creator? Apri un ticket sul
+Szukamy Trap Creatorów!|Cerchiamo Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Costruisci le tue trappole? Unisciti a noi, pubblicale sul sito e ottieni la tua scheda con la tua skin. Candidati su Discord.
+Zgłoś się na Discordzie|Candidati su Discord
 Twoja ocena|Il tuo voto
 Zaloguj się, aby korzystać ze społeczności.|Accedi per usare la comunità.
 Propozycje, współpraca, wiadomości i powiadomienia.|Proposte, collaborazioni, messaggi e notifiche.

@@ -1223,6 +1223,18 @@ export default function Home() {
               </div>
             </section>
 
+            {/* RECRUITMENT */}
+            <section className="px-5 pt-10 sm:px-6">
+              <div className="tm-legend tm-legend-hero mx-auto max-w-4xl px-6 py-12 text-center">
+                <h2 className="tm-legend-title text-3xl font-black sm:text-5xl">Szukamy Trap Creatorów!</h2>
+                <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/80">Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.</p>
+                <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
+                  <a href="https://discord.gg/YPbJNKRJZp" target="_blank" rel="noreferrer" className="tm-btn px-8 py-4">Zgłoś się na Discordzie</a>
+                  <Link href="/update-1/creators" className="tm-ghost px-8 py-4 font-bold">Zobacz Trap Creators</Link>
+                </div>
+              </div>
+            </section>
+
             {/* COMMUNITY PLATFORM */}
             <section id="oferta" className="mx-auto max-w-6xl px-6 py-24 text-center">
               <p className="mb-3 font-bold tracking-[0.3em] text-emerald-300">TRAPMASTERS</p>

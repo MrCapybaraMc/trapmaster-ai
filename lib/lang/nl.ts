@@ -377,6 +377,9 @@ Otwórz nagranie|Video openen
 Zapisz opinię|Mening opslaan
 Trapów:|Vallen:
 Chcesz zostać Trap Creatorem? Otwórz ticket na|Trap Creator worden? Open een ticket op
+Szukamy Trap Creatorów!|Wij zoeken Trap Creators!
+Budujesz własne trapy? Dołącz do nas, wrzucaj je na stronę i miej własną kartę ze swoim skinem. Zgłoszenia przyjmujemy na Discordzie.|Bouw je je eigen vallen? Doe mee, zet ze op de site en krijg je eigen kaart met je skin. Aanmelden kan op Discord.
+Zgłoś się na Discordzie|Meld je aan op Discord
 Twoja ocena|Jouw score
 Zaloguj się, aby korzystać ze społeczności.|Log in voor de community.
 Propozycje, współpraca, wiadomości i powiadomienia.|Suggesties, samenwerking, berichten en meldingen.
