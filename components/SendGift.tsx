@@ -35,7 +35,6 @@ export default function SendGift({ db, kind, item, picture, onSent }: Props) {
         <input className="tm-input" required minLength={2} maxLength={30} placeholder="Pseudonim, którym się podpiszesz" value={alias} onChange={(e) => setAlias(e.target.value)} />
         <p className="text-xs text-white/60">Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito. </p>
       </>}
-      <p className="text-xs text-white/60">Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.</p>
       <button className="tm-btn justify-self-start" disabled={busy || (!item && !picture)}>Wyślij prezent</button>
       {note && <p role="status" className="text-sm">{note}</p>}
     </form>

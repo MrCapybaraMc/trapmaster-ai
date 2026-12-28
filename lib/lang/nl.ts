@@ -29,8 +29,9 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gesprekken met de bot worden 30 dagen bewaard en de Owner van de site kan ze zien.
-OK, rozumiem|OK, begrepen
+Regulamin i prywatność|Regels en privacy
+Prywatność|Privacy
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gesprekken met de bot worden 30 dagen bewaard en de Owner van de site kan ze zien.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Deze mensen bouwden niet officieel voor TrapMasters, maar hun vallen staan op deze site. We noemen hen, zodat duidelijk is wiens idee het is.
 Nie chcesz swoich trapów na tej stronie?|Wil je jouw vallen niet op deze site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Open een ticket op onze Discord. Schrijf welke vallen het zijn en toon bewijs dat ze van jou zijn. Het team moet ze dan verwijderen.

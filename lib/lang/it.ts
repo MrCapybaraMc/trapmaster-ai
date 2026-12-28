@@ -29,8 +29,9 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Le chat con il bot restano salvate 30 giorni e l'Owner del sito può vederle.
-OK, rozumiem|OK, ho capito
+Regulamin i prywatność|Regole e privacy
+Prywatność|Privacy
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Le chat con il bot restano salvate 30 giorni e l'Owner del sito può vederle.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Queste persone non hanno costruito trappole ufficialmente per TrapMasters, ma le loro trappole sono su questo sito. Le firmiamo perché si sappia di chi è l'idea.
 Nie chcesz swoich trapów na tej stronie?|Non vuoi le tue trappole su questo sito?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Apri un ticket sul nostro Discord. Scrivi quali trappole sono e mostra una prova che sono tue. Lo staff deve allora rimuoverle.

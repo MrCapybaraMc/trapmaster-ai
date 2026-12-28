@@ -10,7 +10,7 @@ const KINDS: Record<string, string> = { bot: "Bot", style: "Styl", avatar: "Prof
 const STATES: Record<string, string> = { sent: "Czeka na odpowiedź", accepted: "Przyjęty", declined: "Odrzucony" };
 const when = (at: string) => new Date(at).toLocaleString();
 
-// Only for the Owner. People are told about it under the chat and in the gift form.
+// Only for the Owner. People are told about it on the page /regulamin.
 export default function AdminWatch({ db }: { db: ReturnType<typeof createClient> }) {
   const [view, setView] = useState<"chats" | "gifts">("chats");
   const [nick, setNick] = useState("");
@@ -38,7 +38,7 @@ export default function AdminWatch({ db }: { db: ReturnType<typeof createClient>
         <button type="button" className="tm-ghost ml-auto" onClick={() => void load(nick.trim())}>Odśwież</button>
       </div>
       <input className="tm-input" maxLength={40} placeholder="Szukaj po nicku" value={nick} onChange={(e) => setNick(e.target.value)} />
-      <p className="text-sm text-white/60">{view === "chats" ? "Rozmowy z ostatnich 30 dni. Zapisują się tylko u zalogowanych osób, które przeczytały informację o tym i kliknęły OK." : "Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było."}</p>
+      <p className="text-sm text-white/60">{view === "chats" ? "Rozmowy zalogowanych osób z ostatnich 30 dni. Informacja o tym jest w regulaminie." : "Informacja o tym jest w regulaminie. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy jej nie było."}</p>
       {note && <p role="status">{note}</p>}
       {view === "chats" && <>
         {chats.map((chat) => (

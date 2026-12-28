@@ -23,6 +23,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="mt-6 text-center text-xs text-white/40">Projekt niezależny. Nie jesteśmy powiązani z Mojang ani Microsoft.</p>
+      <p className="mt-2 text-center text-xs text-white/50"><Link href="/regulamin">Regulamin i prywatność</Link></p>
     </footer>
   );
 }

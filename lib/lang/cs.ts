@@ -29,8 +29,9 @@ O projekcie|O projektu
 Administracja|Administrace
 Załóż konto|Vytvořit účet
 Dodaj do ulubionych|Přidat k oblíbeným
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botem se ukládají na 30 dní a může je vidět Owner stránky.
-OK, rozumiem|OK, rozumím
+Regulamin i prywatność|Pravidla a soukromí
+Prywatność|Soukromí
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botem se ukládají na 30 dní a může je vidět Owner stránky.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Tito lidé nestavěli pasti oficiálně pro TrapMasters, ale jejich pasti jsou na této stránce. Uvádíme je, aby bylo jasné, čí je to nápad.
 Nie chcesz swoich trapów na tej stronie?|Nechceš své pasti na této stránce?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otevři ticket na našem Discordu. Napiš, které pasti to jsou, a ukaž důkaz, že jsou tvoje. Administrace je pak musí odstranit.

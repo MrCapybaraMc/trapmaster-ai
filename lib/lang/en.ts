@@ -28,6 +28,49 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Regulamin i prywatność|Rules and privacy
+Obowiązuje od 28 grudnia 2026.|In force from 28 December 2026.
+Regulamin i informacje o prywatności są tutaj.|The rules and privacy information are here.
+Ogólne zasady|General rules
+Regulamin dotyczy strony TrapMasters i aplikacji TrapMasters. Korzystając z nich, zgadzasz się go przestrzegać.|These rules cover the TrapMasters site and the TrapMasters app. By using them you agree to follow the rules.
+TrapMasters to darmowy, niezależny projekt fanowski. Nie jesteśmy powiązani z Mojang ani Microsoft.|TrapMasters is a free, independent fan project. We are not connected with Mojang or Microsoft.
+Trapy są przeznaczone tylko do gry Minecraft. Używaj ich zgodnie z zasadami serwera, na którym grasz.|The traps are only for the game Minecraft. Use them according to the rules of the server you play on.
+Stronę można oglądać bez konta. Konto jest potrzebne między innymi do pobierania, oceniania i dodawania treści.|You can browse the site without an account. You need one, for example, to download, rate and add content.
+Jeśli masz mniej niż 16 lat, załóż konto za zgodą rodzica lub opiekuna.|If you are under 16, create an account with the consent of a parent or guardian.
+Nie podawaj nikomu hasła. Administracja nigdy o nie nie zapyta.|Never give anyone your password. The staff will never ask for it.
+Nie podszywaj się pod inne osoby ani pod administrację.|Do not pretend to be another person or a member of the staff.
+Zabronione jest obrażanie, nękanie, groźby, spam, oszustwa oraz treści wulgarne, seksualne, rasistowskie i nielegalne.|Insults, harassment, threats, spam, scams and vulgar, sexual, racist or illegal content are forbidden.
+Nie publikuj prywatnych danych innych osób.|Do not publish private data of other people.
+Nie atakuj strony, nie obchodź zabezpieczeń i nie wysyłaj złośliwych plików.|Do not attack the site, bypass its security or send malicious files.
+Nie zawyżaj sztucznie ocen, pobrań, polubień ani miejsc w rankingach.|Do not artificially boost ratings, downloads, likes or places in the rankings.
+Dodawanie trapów i innych treści|Adding traps and other content
+Dodawaj tylko to, co masz prawo udostępnić: trapy, schematy, zdjęcia, nagrania, boty, style i muzykę.|Add only what you have the right to share: traps, schematics, pictures, recordings, bots, styles and music.
+Dodana treść nadal należy do Ciebie. Pozwalasz nam pokazywać ją na stronie, a trapy i schematy także udostępniać do pobrania.|What you add still belongs to you. You allow us to show it on the site and, for traps and schematics, to offer them for download.
+Administracja może sprawdzić, odrzucić, zmienić lub usunąć treść, która łamie regulamin albo nie działa.|The staff may check, reject, change or remove content that breaks the rules or does not work.
+Otwarta biblioteka zawiera trapy graczy, a nie naszych Trap Creators. Sprawdzaj je najpierw na kopii świata.|The open library contains traps by players, not by our Trap Creators. Test them on a copy of your world first.
+Usuwanie trapów na prośbę autora|Removing traps at the author's request
+Na stronie są też trapy osób, które nie robiły ich oficjalnie dla nas. Podpisujemy je w zakładce Trap Designers.|The site also has traps by people who did not officially make them for us. We credit them in the Trap Designers tab.
+Boty i prezenty|Bots and gifts
+Boty na czacie odpowiadają z gotowych zasad i z biblioteki. Nie są prawdziwą sztuczną inteligencją i mogą się mylić.|The chat bots answer from prepared rules and from the library. They are not a real artificial intelligence and they can be wrong.
+Prezent przyjmujesz tylko wtedy, gdy chcesz. Możesz go odrzucić albo zgłosić.|You accept a gift only if you want to. You can refuse it or report it.
+Wysyłka incognito nie zwalnia z regulaminu.|Sending incognito does not free you from the rules.
+Kary|Penalties
+Za łamanie regulaminu administracja może usunąć treść, odebrać rangę albo zablokować konto na jakiś czas lub na stałe.|For breaking the rules the staff may remove content, take away a rank or block an account for some time or permanently.
+Od decyzji możesz się odwołać przez ticket na naszym Discordzie.|You can appeal against a decision with a ticket on our Discord.
+Odpowiedzialność|Responsibility
+Staramy się, żeby strona działała bez błędów, ale nie możemy tego zagwarantować. Mogą się zdarzyć przerwy.|We try to keep the site free of errors, but we cannot guarantee it. Breaks may happen.
+Zanim użyjesz schematu, zrób kopię swojego świata.|Make a copy of your world before you use a schematic.
+Zapisujemy to, co jest potrzebne do działania strony: e-mail i nick konta, ustawienia, pobrania, oceny, polubienia, wyniki gier, wejścia na podstrony i czas spędzony na stronie oraz treści, które dodajesz.|We store what the site needs to work: the e-mail and nickname of your account, settings, downloads, ratings, likes, game results, page visits and time spent on the site, and the content you add.
+Administracja widzi dane kont potrzebne do pomocy i pilnowania zasad, w tym e-mail. Inni gracze go nie widzą.|The staff can see the account data needed to help and to enforce the rules, including the e-mail. Other players cannot see it.
+Dane są przechowywane w usłudze Supabase, a strona działa na serwerach Vercel. Nie sprzedajemy danych.|The data is stored with Supabase and the site runs on Vercel servers. We do not sell data.
+Strona zapisuje w Twojej przeglądarce logowanie i ustawienia, na przykład język i styl.|The site keeps your login and settings, such as language and style, in your browser.
+Jeśli chcesz sprawdzić, poprawić lub usunąć swoje dane albo całe konto, otwórz ticket na naszym Discordzie.|To check, correct or delete your data or your whole account, open a ticket on our Discord.
+Zmiany regulaminu|Changes to the rules
+Regulamin może się zmienić. Aktualna wersja jest zawsze na tej stronie.|The rules may change. The current version is always on this page.
+Prywatność|Privacy
+Otwórz ticket na naszym Discordzie.|Open a ticket on our Discord.
+Rozmowy zalogowanych osób z ostatnich 30 dni. Informacja o tym jest w regulaminie.|Talks of signed-in people from the last 30 days. The site rules say so.
+Informacja o tym jest w regulaminie. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy jej nie było.|The site rules say so. Older incognito gifts do not show the sender, because it was not written there yet.
 Aplikację pobierzesz na stronie głównej.|Get the app on the home page.
 Otwórz ticket na naszym Discordzie i zgłoś swoją kandydaturę.|Open a ticket on our Discord and apply there.
 Wejdź w Trapy, wybierz „Otwarta biblioteka” i dodaj swój trap. Administracja sprawdzi go przed publikacją. Otwarta biblioteka działa od 1 stycznia 2027.|Open Traps, choose “Open library” and add your trap. The staff checks it before it is published. The open library works from 1 January 2027.
@@ -38,12 +81,10 @@ Zaloguj się, znajdź trap w bibliotece i wystaw ocenę. Ocenić możesz też Tr
 Kliknij pędzel na górze tego czatu. Wybierzesz tam postać, styl, rozmiar i kolor.|Click the brush at the top of this chat. Choose a character, style, size and colour there.
 Kliknij koło zębate w prawym dolnym rogu. Zmienisz tam motyw, język, czcionkę, muzykę i tryb dla słabego komputera.|Click the gear in the bottom right corner. Change the theme, language, font, music and the mode for slow computers there.
 W Trapach wpisz słowo w pole „Szukaj…” albo ustaw filtry, na przykład zbroję, totemy, pullera i biom. Możesz też wpisać nazwę trapa tutaj.|In Traps, type a word in the search field or set filters such as armor, totems, puller and biome. You can also type the name of a trap here.
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Talks with the bot are kept for 30 days and the site Owner can see them.
-OK, rozumiem|OK, got it
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Talks with the bot are kept for 30 days and the site Owner can see them.
 Każda postać mówi po swojemu.|Every character talks its own way.
 Gdy pokazuje trapy z biblioteki|Showing traps from the library
 Gdy ktoś prosi o radę|When asked for advice
-Rozmowy z ostatnich 30 dni. Zapisują się tylko u zalogowanych osób, które przeczytały informację o tym i kliknęły OK.|Talks from the last 30 days. They are kept only for signed-in people who have read about it and clicked OK.
 Szukaj Trap Designera|Search for a Trap Designer
 Nikogo nie znaleziono.|Nobody found.
 Zobacz Trap Designers|See Trap Designers
@@ -83,7 +124,6 @@ Podgląd czatów i prezentów|View of chats and gifts
 Rozmowy z botami|Talks with bots
 Kto komu co wysłał|Who sent what to whom
 Szukaj po nicku|Search by nick
-Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było.|The gift form says that the Owner sees the sender. Older incognito gifts do not show the sender, because that note was not there yet.
 Nie ma tu jeszcze rozmów.|There are no talks here yet.
 Pokaż starsze|Show older
 Nieznany (starszy prezent)|Unknown (older gift)

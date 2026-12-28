@@ -28,8 +28,9 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Las charlas con el bot se guardan 30 días y el Owner de la web puede verlas.
-OK, rozumiem|OK, entendido
+Regulamin i prywatność|Normas y privacidad
+Prywatność|Privacidad
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Las charlas con el bot se guardan 30 días y el Owner de la web puede verlas.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas personas no construyeron trampas oficialmente para TrapMasters, pero sus trampas están en esta web. Las firmamos para que se sepa de quién es la idea.
 Nie chcesz swoich trapów na tej stronie?|¿No quieres tus trampas en esta web?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre un ticket en nuestro Discord. Escribe qué trampas son y muestra una prueba de que son tuyas. La administración deberá eliminarlas.

@@ -56,7 +56,6 @@ function selectionFrom(q: string): Selection | null {
 type Look = { bot: string; name: string; style: string; size: string; color: string; persona: string };
 const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "", persona: "on" };
 const LOOK_KEY = "trapmasters-bot";
-const TOLD_KEY = "trapmasters-chat-told";
 const STYLES = [["classic", "Klasyczny"], ["redstone", "Redstone"], ["game", "Czat z gry"], ["book", "Książka"], ["terminal", "Terminal"]];
 const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
 const COLORS = ["", "#c22a1c", "#b5651d", "#2f8f3a", "#1f7fb8", "#7a3fc0", "#c0448f"];
@@ -98,9 +97,6 @@ export default function Helper() {
   const [rank, setRank] = useState({ creator: false, staff: false });
   const { creator, staff } = rank;
   const [skin, setSkin] = useState("");
-  // Talks are kept for the Owner only after this person has read that and pressed OK.
-  const [person, setPerson] = useState("");
-  const [told, setTold] = useState(false);
   const traps = useRef<Trap[]>([]);
   const end = useRef<HTMLDivElement>(null);
 
@@ -123,8 +119,6 @@ export default function Helper() {
   const learn = useCallback(async () => {
     const { data: session } = await db.auth.getSession();
     setRanked(!!session.session);
-    setPerson(session.session?.user.id ?? "");
-    setTold(localStorage.getItem(TOLD_KEY) === session.session?.user.id);
     await who(session.session?.user.id);
     const { data } = session.session
       ? await db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false })
@@ -263,8 +257,9 @@ export default function Helper() {
     window.setTimeout(() => setMood((now) => (now === "talk" ? "idle" : now)), 3500);
     if (ranked) {
       void db.rpc("tm_log_bot_message").then(() => {});
+      // The page /regulamin says that the Owner can see these talks.
       const said = answers.map((line) => [line.rule ? tr(RULES[line.rule]) : line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text ?? "", ...(line.links ?? []).map(([, label]) => `[${label}]`)].filter(Boolean).join(" ")).join("\n");
-      if (told) void db.rpc("tm_log_bot_chat", { p_bot: name, p_question: question, p_answer: said.slice(0, 1500) }).then(() => {});
+      void db.rpc("tm_log_bot_chat", { p_bot: name, p_question: question, p_answer: said.slice(0, 1500) }).then(() => {});
     }
   }
 
@@ -323,12 +318,6 @@ export default function Helper() {
           )}
           {!editing && <><div className="tm-chat-body flex-1 space-y-2 overflow-y-auto" aria-live="polite">
             <Logo stacked className="tm-chat-logo h-16" />
-            {ranked && !told && (
-              <div className="tm-bubble tm-chat-told">
-                <p>{tr("Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.")}</p>
-                <button type="button" className="tm-chip mt-2" onClick={() => { localStorage.setItem(TOLD_KEY, person); setTold(true); }}>{tr("OK, rozumiem")}</button>
-              </div>
-            )}
             {lines.map((line, i) => (
               <div key={i} className="tm-bubble" data-mine={!!line.mine}>
                 {line.rule ? <><b>{tr(GAMES.find(([key]) => key === line.rule)![1])}</b>{"\n"}{tr(RULES[line.rule])}</> : line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text}

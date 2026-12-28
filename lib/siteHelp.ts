@@ -14,5 +14,6 @@ export const SITE_HELP: Help[] = [
   { ask: /jak.{0,15}oceni|(wystawi|doda).{0,10}(ocen|opini)|how.{0,15}(rate|review)/, text: "Zaloguj się, znajdź trap w bibliotece i wystaw ocenę. Ocenić możesz też Trap Creators i całą stronę.", links: [["/update-1", "Trapy"], ["/update-1/creators", "Trap Creators"], ["/update-1/opinions", "Opinie"]] },
   { ask: /(wygl[ąa]d|zmieni|kolor|styl|change).{0,20}(czat|bot|posta|chat)/, text: "Kliknij pędzel na górze tego czatu. Wybierzesz tam postać, styl, rozmiar i kolor.", links: [] },
   { ask: /ustawie|motyw|kolor|j[ęe]zyk|czcion|muzyk|\blag|s[łl]aby komputer|setting|theme|language|einstell|ajustes|réglage|налаштув/, text: "Kliknij koło zębate w prawym dolnym rogu. Zmienisz tam motyw, język, czcionkę, muzykę i tryb dla słabego komputera.", links: [] },
+  { ask: /regulamin|prywatno|privacy|\bterms\b/, text: "Regulamin i informacje o prywatności są tutaj.", links: [["/regulamin", "Regulamin i prywatność"]] },
   { ask: /jak.{0,15}(szuka|znale|filtr|wyszuk)|how.{0,15}(search|find|filter)/, text: "W Trapach wpisz słowo w pole „Szukaj…” albo ustaw filtry, na przykład zbroję, totemy, pullera i biom. Możesz też wpisać nazwę trapa tutaj.", links: [["/update-1", "Trapy"]] },
 ];

@@ -28,8 +28,9 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Les discussions avec le bot sont gardées 30 jours et l'Owner du site peut les voir.
-OK, rozumiem|OK, compris
+Regulamin i prywatność|Règlement et confidentialité
+Prywatność|Confidentialité
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Les discussions avec le bot sont gardées 30 jours et l'Owner du site peut les voir.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Ces personnes n'ont pas construit officiellement pour TrapMasters, mais leurs pièges sont sur ce site. Nous les citons pour que l'on sache de qui vient l'idée.
 Nie chcesz swoich trapów na tej stronie?|Tu ne veux pas de tes pièges sur ce site ?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Ouvre un ticket sur notre Discord. Indique quels pièges et montre une preuve qu'ils sont à toi. L'équipe doit alors les supprimer.

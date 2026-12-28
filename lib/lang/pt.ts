@@ -29,8 +29,9 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
-Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|As conversas com o bot ficam guardadas 30 dias e o Owner do site pode vê-las.
-OK, rozumiem|OK, entendi
+Regulamin i prywatność|Regras e privacidade
+Prywatność|Privacidade
+Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|As conversas com o bot ficam guardadas 30 dias e o Owner do site pode vê-las.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas pessoas não construíram armadilhas oficialmente para o TrapMasters, mas as suas armadilhas estão neste site. Indicamos o autor para se saber de quem é a ideia.
 Nie chcesz swoich trapów na tej stronie?|Não queres as tuas armadilhas neste site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre um ticket no nosso Discord. Escreve quais são as armadilhas e mostra provas de que são tuas. A administração tem então de as remover.

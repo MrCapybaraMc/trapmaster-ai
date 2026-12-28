@@ -17,6 +17,7 @@ export const PAGES = {
   "/capybarasmp": ["CapybarasSMP – polski serwer Minecraft Lifesteal SMP", "Polski serwer Minecraft Lifesteal SMP z kapibarami, zrzutami i karnetem. IP: CapybarasSmp.pl"],
   "/forum": ["Forum TrapMasters – społeczność Minecraft", "Forum graczy Minecraft: pytania o trapy, schematy i redstone."],
   "/ogloszenia": ["Ogłoszenia TrapMasters", "Najnowsze ogłoszenia społeczności TrapMasters."],
+  "/regulamin": ["Regulamin i prywatność – TrapMasters", "Zasady strony TrapMasters oraz co strona zapisuje i kto to widzi."],
   "/aktualizacje": ["Aktualizacje TrapMasters", "Nowe funkcje i zmiany na stronie TrapMasters."],
 } as const;
 
