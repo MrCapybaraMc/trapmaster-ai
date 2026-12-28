@@ -28,10 +28,11 @@ Pobierasz schemat i budujesz trap.|Завантажуєш схему й буду
 O projekcie|Про проєкт
 Załóż konto|Створити акаунт
 Dodaj do ulubionych|Додати до улюблених
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Розмови з ботом зберігаються 30 днів, і Owner сайту може їх бачити.
+OK, rozumiem|OK, зрозуміло
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Ці люди не робили пасток офіційно для TrapMasters, але їхні пастки є на цьому сайті. Ми підписуємо їх, щоб було відомо, чия це ідея.
 Nie chcesz swoich trapów na tej stronie?|Не хочеш своїх пасток на цьому сайті?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Відкрий тікет на нашому Discord. Напиши, які це пастки, і покажи доказ, що вони твої. Адміністрація тоді мусить їх видалити.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Owner може переглядати ці розмови заради безпеки. Вони зникають через 30 днів.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Owner сайту бачить, хто кому що надіслав, навіть інкогніто.
 Otwarta biblioteka|Відкрита бібліотека
 Obie biblioteki|Обидві бібліотеки
@@ -133,7 +134,6 @@ Patrz…|Дивись…
 Zamknij grę|Закрити гру
 Ranking|Рейтинг
 Charakter postaci|Характер персонажа
-Każda postać mówi po swojemu i poleca inne trapy.|Кожен персонаж говорить по-своєму й радить інші пастки.
 Kółko i krzyżyk: najwięcej punktów|Хрестики-нулики: найбільше очок
 Lampy redstone: najdłuższa seria|Лампи з редстоуну: найдовша серія
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Рейтинг найкращих оцінок враховує кількість голосів, тож однієї десятки замало. У хрестиках-нуликах перемога дає 1, 2 або 5 очок залежно від рівня. Час рахується лише тоді, коли вкладка відкрита на екрані.

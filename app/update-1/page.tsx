@@ -94,6 +94,7 @@ export default function TrapLibraryPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelection({ armor: query.get("armor") ?? "", puller: fit("puller"), totems: fit("totems"), feather: fit("feather"), biome: query.get("biome") ?? "", terrain: query.get("terrain") ?? "", place: query.get("place") ?? "" });
     setOnlySaved(query.get("list") === "saved");
+    setSearch(query.get("q") ?? "");
     const view = VIEWS.find(([key]) => key === query.get("c"));
     if (view) setCollection(view[0]);
     setClosed(pickerClock().closed);

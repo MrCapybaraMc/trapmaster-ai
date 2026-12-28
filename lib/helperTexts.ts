@@ -3,12 +3,12 @@ export type Lang = string;
 
 const T = {
   title: ["Zapadek","Zapadek","Zapadek","Zapadek","Zapadek","Zapadek"],
-  hello: ["Tu Zapadek. Pilnuję trapów. Powiedz, co ma na sobie cel, albo gdzie czegoś szukasz. Jak się nudzisz, gramy w kółko i krzyżyk.","Zapadek here. I look after the traps. Tell me what your target wears, or what you are looking for. Bored? We can play tic tac toe.","Hier ist Zapadek. Ich passe auf die Fallen auf. Sag mir, was dein Ziel trägt oder was du suchst. Langweilig? Wir spielen Tic Tac Toe.","Soy Zapadek. Cuido de las trampas. Dime qué lleva tu objetivo o qué buscas. ¿Te aburres? Jugamos al tres en raya.","Ici Zapadek. Je surveille les pièges. Dis-moi ce que porte ta cible ou ce que tu cherches. Tu t'ennuies ? On joue au morpion.","Це Zapadek. Я доглядаю пастки. Скажи, що на цілі або що шукаєш. Нудно? Зіграємо в хрестики-нулики."],
+  hello: ["Tu Zapadek. Pomogę Ci w obsłudze strony i znajdę trap w bibliotece. Jak się nudzisz, możemy zagrać.", "Zapadek here. I help you use the site and find traps in the library. Bored? We can play a game.", "Hier ist Zapadek. Ich helfe dir auf der Seite und finde Fallen in der Bibliothek. Langweilig? Wir können spielen.", "Soy Zapadek. Te ayudo a usar la web y busco trampas en la biblioteca. ¿Te aburres? Podemos jugar.", "Ici Zapadek. Je t'aide à utiliser le site et je trouve des pièges dans la bibliothèque. Tu t'ennuies ? On peut jouer.", "Це Zapadek. Я допоможу користуватися сайтом і знайду пастку в бібліотеці. Нудно? Можемо зіграти."],
   input: ["Napisz pytanie…", "Type a question…", "Frage eingeben…", "Escribe una pregunta…", "Écris une question…", "Напишіть запитання…"],
   send: ["Wyślij", "Send", "Senden", "Enviar", "Envoyer", "Надіслати"],
   open: ["Otwórz", "Open", "Öffnen", "Abrir", "Ouvrir", "Відкрити"],
   here: ["Znajdziesz to tutaj:", "You will find it here:", "Das findest du hier:", "Lo encontrarás aquí:", "Tu le trouveras ici :", "Це тут:"],
-  recommend: ["Na te itemy pasują:", "These traps fit:", "Diese Fallen passen:", "Estas trampas encajan:", "Ces pièges conviennent :", "Підходять ці пастки:"],
+  recommend: ["Znalazłem w bibliotece:", "Found in the library:", "In der Bibliothek gefunden:", "Encontrado en la biblioteca:", "Trouvé dans la bibliothèque :", "Знайдено в бібліотеці:"],
   none: [
     "Nie ma jeszcze opublikowanego trapa na to. Zobacz schematy w zakładce Trapy.",
     "No published trap for that yet. Check the schematics on the Traps page.",
@@ -17,39 +17,8 @@ const T = {
     "Pas encore de piège pour ça. Regarde les schémas dans Pièges.",
     "Для цього ще немає пастки. Перегляньте схеми на сторінці пасток.",
   ],
-  unknown: ["Tego nie mam w notatkach. Pytaj o trapy, itemy celu, taktykę, stronę albo CapybarasSMP.","Not in my notes. Ask about traps, the target's items, tactics, the site or CapybarasSMP.","Steht nicht in meinen Notizen. Frag nach Fallen, Items, Taktik, der Seite oder CapybarasSMP.","No está en mis notas. Pregunta por trampas, objetos, táctica, la web o CapybarasSMP.","Pas dans mes notes. Demande les pièges, les objets, la tactique, le site ou CapybarasSMP.","Цього немає в моїх нотатках. Питай про пастки, предмети, тактику, сайт або CapybarasSMP."],
-  totems: [
-    "Cel z totemami: potrzebujesz dwóch uderzeń pod rząd. Po wybiciu totemu od razu dołóż drugie źródło obrażeń (np. piston + spadający dripstone).",
-    "Target with totems: you need two hits in a row. Right after the pop, add a second damage source (e.g. pistons + falling dripstone).",
-    "Ziel mit Totems: du brauchst zwei Treffer hintereinander. Nach dem Totem sofort eine zweite Schadensquelle (z. B. Kolben + Tropfstein).",
-    "Objetivo con tótems: necesitas dos golpes seguidos. Tras romper el tótem, añade otra fuente de daño (pistones + estalactita).",
-    "Cible avec totems : il faut deux coups d'affilée. Juste après le totem, ajoute une autre source de dégâts (pistons + stalactite).",
-    "Ціль із тотемами: потрібні два удари поспіль. Одразу після тотема додайте друге джерело шкоди.",
-  ],
-  netherite: [
-    "Netherite ogranicza odrzut, więc nie licz na wypychanie. Lepiej zamknąć cel pistonami i pajęczynami.",
-    "Netherite reduces knockback, so don't rely on pushing. Box the target in with pistons and cobwebs instead.",
-    "Netherit verringert Rückstoß. Schließ das Ziel lieber mit Kolben und Spinnweben ein.",
-    "La netherita reduce el empuje. Mejor encierra al objetivo con pistones y telarañas.",
-    "La netherite réduit le recul. Enferme plutôt la cible avec pistons et toiles.",
-    "Незерит зменшує відкидання. Краще замкніть ціль поршнями та павутиною.",
-  ],
-  feather: [
-    "Feather Falling mocno zmniejsza obrażenia od upadku, więc trap oparty tylko na dziurze to za mało.",
-    "Feather Falling cuts fall damage a lot, so a plain pit is not enough.",
-    "Federfall senkt den Fallschaden stark, eine einfache Grube reicht nicht.",
-    "Caída de pluma reduce mucho el daño, un simple foso no basta.",
-    "Chute amortie réduit beaucoup les dégâts, un simple trou ne suffit pas.",
-    "Feather Falling сильно зменшує шкоду від падіння, простої ями замало.",
-  ],
-  strategy: [
-    "Strategia: 1) sprawdź zbroję i totemy celu, 2) odetnij ucieczkę perłą (sufit i ściany), 3) spowolnij pajęczyną, 4) miej przynętę, która wygląda naturalnie, 5) przetestuj trap przed akcją.",
-    "Strategy: 1) check the target's armor and totems, 2) block ender pearl escapes (ceiling and walls), 3) slow with cobwebs, 4) use natural-looking bait, 5) test the trap first.",
-    "Strategie: 1) Rüstung und Totems prüfen, 2) Enderperlen-Flucht blockieren, 3) mit Spinnweben bremsen, 4) natürlicher Köder, 5) Falle vorher testen.",
-    "Estrategia: 1) mira armadura y tótems, 2) bloquea la huida con perlas, 3) frena con telarañas, 4) usa un cebo natural, 5) prueba antes.",
-    "Stratégie : 1) vérifie armure et totems, 2) bloque la fuite par perle, 3) ralentis avec des toiles, 4) appât naturel, 5) teste avant.",
-    "Стратегія: 1) перевірте броню й тотеми, 2) перекрийте втечу перлиною, 3) сповільніть павутиною, 4) природна приманка, 5) спершу перевірте.",
-  ],
+  unknown: ["Tego nie wiem. Zapytaj o obsługę strony albo wpisz nazwę trapa z biblioteki.", "I don't know that. Ask how to use the site or type the name of a trap from the library.", "Das weiß ich nicht. Frag nach der Seite oder nenne eine Falle aus der Bibliothek.", "No lo sé. Pregunta cómo usar la web o escribe el nombre de una trampa de la biblioteca.", "Je ne sais pas. Demande comment utiliser le site ou écris le nom d'un piège de la bibliothèque.", "Цього я не знаю. Запитай про сайт або напиши назву пастки з бібліотеки."],
+  strategy: ["Nie doradzam, jaki trap wybrać ani jak go użyć. Mogę za to poszukać w bibliotece po nazwie, autorze, zbroi, totemach albo biomie.", "I don't advise which trap to choose or how to use it. I can search the library by name, author, armor, totems or biome.", "Ich berate nicht, welche Falle du nehmen sollst. Ich kann die Bibliothek nach Name, Autor, Rüstung, Totems oder Biom durchsuchen.", "No aconsejo qué trampa elegir. Puedo buscar en la biblioteca por nombre, autor, armadura, tótems o bioma.", "Je ne conseille pas quel piège choisir. Je peux chercher dans la bibliothèque par nom, auteur, armure, totems ou biome.", "Я не раджу, яку пастку обрати. Можу шукати в бібліотеці за назвою, автором, бронею, тотемами чи біомом."],
   capybara: [
     "CapybarasSMP to polski serwer Lifesteal (Java 1.21.x). IP: CapybarasSmp.pl. Więcej w zakładce CapybarasSMP.",
     "CapybarasSMP is a Polish Lifesteal server (Java 1.21.x). IP: CapybarasSmp.pl. More on the CapybarasSMP page.",
@@ -64,11 +33,12 @@ const T = {
   draw: ["Remis.", "It's a draw.", "Unentschieden.", "Empate.", "Match nul.", "Нічия."],
   again: ["Jeszcze raz", "Play again", "Nochmal", "Otra vez", "Rejouer", "Ще раз"],
   chipWhere: ["Gdzie są schematy?", "Where are schematics?", "Wo sind Schematics?", "¿Dónde están los esquemas?", "Où sont les schémas ?", "Де схеми?"],
-  chipTrap: ["Jaki trap na netherite z totemami?", "Which trap vs netherite with totems?", "Falle gegen Netherit mit Totems?", "¿Trampa contra netherita con tótems?", "Piège contre netherite avec totems ?", "Пастка проти незериту з тотемами?"],
-  chipStrategy: ["Strategia", "Strategy", "Strategie", "Estrategia", "Stratégie", "Стратегія"],
+  chipTrap: ["Pokaż trapy na netherite", "Show traps for netherite", "Zeig Fallen für Netherite", "Muestra trampas para netherite", "Montre les pièges pour netherite", "Покажи пастки на незерит"],
   chipGame: ["Kółko i krzyżyk", "Tic tac toe", "Tic Tac Toe", "Tres en raya", "Morpion", "Хрестики-нулики"],
   ranked: ["Wygrane liczą się do rankingu.", "Wins count for the ranking.", "Siege zählen für die Rangliste.", "Las victorias cuentan para la clasificación.", "Les victoires comptent au classement.", "Перемоги йдуть у рейтинг."],
   guest: ["Zaloguj się, żeby wygrane liczyły się do rankingu.", "Log in to make your wins count for the ranking.", "Melde dich an, damit Siege zählen.", "Inicia sesión para que tus victorias cuenten.", "Connecte-toi pour que tes victoires comptent.", "Увійди, щоб перемоги йшли в рейтинг."],
+  help: ["Pokażę Ci, gdzie co jest na stronie i jak tego użyć: konto, pobieranie, oceny, ustawienia. Znajdę też trap w bibliotece po nazwie, autorze, zbroi, totemach albo biomie. Możemy też zagrać.", "I show you where things are on the site and how to use them: account, downloads, ratings, settings. I also find traps in the library by name, author, armor, totems or biome. We can play too.", "Ich zeige dir, wo alles auf der Seite ist: Konto, Downloads, Bewertungen, Einstellungen. Ich finde auch Fallen nach Name, Autor, Rüstung, Totems oder Biom. Spielen können wir auch.", "Te enseño dónde está todo en la web: cuenta, descargas, valoraciones, ajustes. También busco trampas por nombre, autor, armadura, tótems o bioma. Y podemos jugar.", "Je te montre où tout se trouve : compte, téléchargements, notes, réglages. Je trouve aussi des pièges par nom, auteur, armure, totems ou biome. On peut aussi jouer.", "Покажу, де що є на сайті: акаунт, завантаження, оцінки, налаштування. Також знайду пастку за назвою, автором, бронею, тотемами чи біомом. Можемо й зіграти."],
+  chipHelp: ["W czym pomożesz?", "What can you help with?", "Wobei hilfst du?", "¿En qué ayudas?", "Tu aides à quoi ?", "Чим допоможеш?"],
 } satisfies Record<string, [string, string, string, string, string, string]>;
 
 const ORDER = ["pl", "en", "de", "es", "fr", "uk"];

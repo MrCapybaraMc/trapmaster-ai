@@ -38,7 +38,7 @@ export default function AdminWatch({ db }: { db: ReturnType<typeof createClient>
         <button type="button" className="tm-ghost ml-auto" onClick={() => void load(nick.trim())}>Odśwież</button>
       </div>
       <input className="tm-input" maxLength={40} placeholder="Szukaj po nicku" value={nick} onChange={(e) => setNick(e.target.value)} />
-      <p className="text-sm text-white/60">{view === "chats" ? "Rozmowy zalogowanych osób z ostatnich 30 dni. Pod czatem jest informacja, że Owner może je zobaczyć." : "Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było."}</p>
+      <p className="text-sm text-white/60">{view === "chats" ? "Rozmowy z ostatnich 30 dni. Zapisują się tylko u zalogowanych osób, które przeczytały informację o tym i kliknęły OK." : "Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było."}</p>
       {note && <p role="status">{note}</p>}
       {view === "chats" && <>
         {chats.map((chat) => (

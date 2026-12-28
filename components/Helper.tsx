@@ -9,12 +9,14 @@ import BotFace, { BOTS, botAllowed, type Mood } from "./BotFace";
 import BotGames, { GAMES, RULES, type Game, type Result } from "./BotGames";
 import { Pixels } from "./LampLever";
 import Logo from "./Logo";
-import { likedFirst, personaLine } from "../lib/personas";
+import { personaLine } from "../lib/personas";
+import { DISCORD, SITE_HELP } from "../lib/siteHelp";
 import { chatLook, flavour, hasCharacter, ownAnswer, ownLine, personal, type Behaviour, type Place } from "../lib/botBehaviour";
 import { ANY_SELECTION, trapMatches, variantTexts, type Selection, type Trap } from "../lib/traps";
 
 // A helper that runs entirely in the browser: it matches the question against the
-// site map and the published traps. No outside AI service, no cost, no keys.
+// site help and the trap library. No outside AI service, no cost, no keys.
+// Bots help with the site and search the library; they give no advice about traps.
 type Line = { mine?: boolean; text?: string; rule?: Game; key?: HelperKey; turn?: number; links?: [string, string][] };
 
 const PAGES: [RegExp, string, string][] = [
@@ -54,13 +56,13 @@ function selectionFrom(q: string): Selection | null {
 type Look = { bot: string; name: string; style: string; size: string; color: string; persona: string };
 const PLAIN: Look = { bot: "robot", name: "", style: "classic", size: "normal", color: "", persona: "on" };
 const LOOK_KEY = "trapmasters-bot";
+const TOLD_KEY = "trapmasters-chat-told";
 const STYLES = [["classic", "Klasyczny"], ["redstone", "Redstone"], ["game", "Czat z gry"], ["book", "Książka"], ["terminal", "Terminal"]];
 const SIZES = [["small", "Mały"], ["normal", "Normalny"], ["large", "Duży"]];
 const COLORS = ["", "#c22a1c", "#b5651d", "#2f8f3a", "#1f7fb8", "#7a3fc0", "#c0448f"];
 
 // Assistants made by the Owner. The database sends only those this person may use.
 type Assistant = { id: string; name: string; description: string; picture: string | null; builtin: string | null; behaviour?: Behaviour; place?: Place; slots?: string[] };
-const DISCORD = "https://discord.gg/YPbJNKRJZp";
 const keyOf = (a: Assistant) => a.builtin ?? `a:${a.id}`;
 
 // Small pictures for the buttons, one square per pixel.
@@ -96,6 +98,9 @@ export default function Helper() {
   const [rank, setRank] = useState({ creator: false, staff: false });
   const { creator, staff } = rank;
   const [skin, setSkin] = useState("");
+  // Talks are kept for the Owner only after this person has read that and pressed OK.
+  const [person, setPerson] = useState("");
+  const [told, setTold] = useState(false);
   const traps = useRef<Trap[]>([]);
   const end = useRef<HTMLDivElement>(null);
 
@@ -118,11 +123,14 @@ export default function Helper() {
   const learn = useCallback(async () => {
     const { data: session } = await db.auth.getSession();
     setRanked(!!session.session);
+    setPerson(session.session?.user.id ?? "");
+    setTold(localStorage.getItem(TOLD_KEY) === session.session?.user.id);
     await who(session.session?.user.id);
     const { data } = session.session
       ? await db.from("traps").select("*").eq("published", true).order("created_at", { ascending: false })
       : await db.rpc("tm_public_traps");
-    if (data) traps.current = data as Trap[];
+    // The open library stays closed until its start, also here.
+    if (data) traps.current = (data as Trap[]).filter((t) => t.collection !== "backup" && !(t.collection === "open" && pickerClock().closed));
   }, [db, who]);
 
   useEffect(() => {
@@ -211,33 +219,30 @@ export default function Helper() {
       return [{ key: ranked ? "ranked" : "guest" }];
     }
     if (pickerClock().closed && /dobierz|dopasuj|match.{0,12}trap/.test(q)) return [{ text: tr(PICKER_NOTICE), links: [["/trapmaster-ai", "Dobierz trap"]] }];
-    const out: Line[] = [];
+    if (q === say(lang, "chipHelp").toLowerCase() || /co (umiesz|potrafisz)|w czym.{0,12}pom|^\s*(help|pomoc|pom[óo][żz])\W*$|what can you do/.test(q)) return [{ key: "help", turn: turn.current }];
     const chosen = selectionFrom(q);
     const named = traps.current.filter((t) => t.title.length > 2 && q.includes(t.title.toLowerCase()));
     if (named.length) {
-      return named.slice(0, 2).map((t) => ({ text: [t.title, t.description, ...variantTexts(t, chosen ?? ANY_SELECTION)].join("\n"), links: [["/update-1", "Trapy"]] }));
+      return named.slice(0, 2).map((t) => ({ text: [t.title, `${tr("Autor")}: ${t.author_name}`, t.description, ...variantTexts(t, chosen ?? ANY_SELECTION)].join("\n"), links: [[`/update-1?${new URLSearchParams({ c: t.collection, q: t.title })}`, t.title]] }));
     }
+    const guide = SITE_HELP.find(({ ask }) => ask.test(q));
+    if (guide) return [{ text: dress(tr(guide.text)), links: guide.links }];
+    const list = (found: Trap[], href = "/update-1"): Line[] => [{ key: "recommend", turn: turn.current }, ...found.slice(0, 5).map((t) => ({ text: `• ${t.title} (${t.author_name}): ${t.description.slice(0, 160)}` })), { text: `${tr("Trapów:")} ${found.length}`, links: [[href, "Trapy"]] }];
+    if (/\bile\b.{0,25}(trap|schem)|how many.{0,20}(trap|schem)/.test(q)) return [{ text: `${tr("Trapów:")} ${traps.current.length}`, links: [["/update-1", "Trapy"]] }];
     if (chosen) {
-      if (chosen.totems === "yes") out.push({ key: "totems" });
-      if (chosen.armor.startsWith("Netherite")) out.push({ key: "netherite" });
-      if (chosen.feather === "yes") out.push({ key: "feather" });
-      // Traps whose hidden note fits come first, then what this character likes.
-      const fits = likedFirst(bot, traps.current.filter((t) => t.collection === "traps" && trapMatches(t, chosen)));
-      const fit = [...fits.filter((t) => noted.includes(t)), ...fits.filter((t) => !noted.includes(t))].slice(0, 3);
-      const query = new URLSearchParams(chosen).toString();
-      if (fit.length) {
-        out.push({ key: "recommend" });
-        fit.forEach((t) => out.push({ text: `• ${t.title}: ${[t.description, ...variantTexts(t, chosen)].join(" ").slice(0, 220)}` }));
-        out.push({ links: [[`/update-1?${query}`, "Trapy"]] });
-      } else out.push({ key: "none", links: [[`/update-1?${query}`, "Trapy"]] });
-      return out;
+      // The same traps, in the same order, as the library shows for these filters.
+      const fits = traps.current.filter((t) => t.collection === "traps" && trapMatches(t, chosen)), href = `/update-1?${new URLSearchParams(chosen)}`;
+      return fits.length ? list(fits, href) : [{ key: "none", links: [[href, "Trapy"]] }];
     }
-    const list = (found: Trap[]): Line[] => [{ key: "recommend", turn: turn.current }, ...found.slice(0, 3).map((t) => ({ text: `• ${t.title}: ${t.description.slice(0, 220)}` })), { links: [["/update-1", "Trapy"]] }];
     if (noted.length) return list(noted);
-    if (/polec|najleps|jaki trap|co wybra|recommend|suggest|best trap|which trap|empfiehl|recomiend|conseil|порад/.test(q) && traps.current.length) return [...list(likedFirst(bot, traps.current.filter((t) => t.collection === "traps"))), { key: "strategy", turn: turn.current }];
-    if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy", turn: turn.current }];
+    const authors = [...new Set(traps.current.map((t) => t.author_name))].filter((a) => a && a.length > 2 && q.includes(a.toLowerCase()));
+    if (authors.length) return list(traps.current.filter((t) => authors.includes(t.author_name)), `/update-1?${new URLSearchParams({ c: "both", q: authors[0] })}`);
+    const words = q.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3 && !/^(trap|schem|poka|szuk|znajd|jaki|kt[óo]r|najl|show|find|search|with|best)/.test(w));
+    const titled = traps.current.filter((t) => words.some((w) => t.title.toLowerCase().includes(w)));
+    if (titled.length) return list(titled, `/update-1?${new URLSearchParams({ c: "both", q: words.find((w) => titled[0].title.toLowerCase().includes(w))! })}`);
+    if (/polec|najleps|jaki trap|co wybra|recommend|suggest|best trap|which trap|empfiehl|recomiend|conseil|порад/.test(q)) return [{ key: "strategy", turn: turn.current, links: [["/update-1", "Trapy"], ["/update-1/stats", "Rankingi"]] }];
+    if (/strateg|taktyk|porad|jak (z?łapa|trapowa|budowa)|tip|how to|wie fange|cómo|comment|як/.test(q)) return [{ key: "strategy", turn: turn.current, links: [["/update-1", "Trapy"]] }];
     if (/capybar|kapibar|serwer|server|\bip\b|lifesteal/.test(q)) return [{ key: "capybara", links: [["/capybarasmp", "CapybarasSMP"]] }];
-    if (/ustawie|motyw|kolor|język|jezyk|czcion|setting|theme|language|einstell|ajustes|réglage|налаштув/.test(q)) return [{ text: "⚙️ ↘" }];
     const pages = PAGES.filter(([pattern]) => pattern.test(q)).slice(0, 3).map(([, href, label]) => [href, label] as [string, string]);
     return pages.length ? [{ key: "here", links: pages }] : [{ key: "unknown" }];
   }
@@ -258,9 +263,8 @@ export default function Helper() {
     window.setTimeout(() => setMood((now) => (now === "talk" ? "idle" : now)), 3500);
     if (ranked) {
       void db.rpc("tm_log_bot_message").then(() => {});
-      // Said openly under the chat: the Owner may look at these talks.
       const said = answers.map((line) => [line.rule ? tr(RULES[line.rule]) : line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text ?? "", ...(line.links ?? []).map(([, label]) => `[${label}]`)].filter(Boolean).join(" ")).join("\n");
-      void db.rpc("tm_log_bot_chat", { p_bot: name, p_question: question, p_answer: said.slice(0, 1500) }).then(() => {});
+      if (told) void db.rpc("tm_log_bot_chat", { p_bot: name, p_question: question, p_answer: said.slice(0, 1500) }).then(() => {});
     }
   }
 
@@ -274,6 +278,7 @@ export default function Helper() {
   const name = helper?.name || (creator && look.name.trim()) || (acting && voice !== "robot" ? tr(BOTS[voice].name) : say(lang, "title"));
   const behaviour = acting ? helper?.behaviour : undefined;
   const talk = (key: HelperKey, count = 0) => (key === "hello" && (behaviour?.say?.hello || helper?.description)) || ownLine(behaviour, key, lang === "pl") || (behaviour && hasCharacter(behaviour) ? flavour(behaviour, say(lang, key), count, lang === "pl") : "") || (acting && personaLine(voice, lang, key, count)) || say(lang, key);
+  const dress = (text: string) => (behaviour && hasCharacter(behaviour) ? flavour(behaviour, text, turn.current, lang === "pl") : text);
   const place = helper?.place?.stand ? helper.place : null;
   // The artist's look shows until this person chooses an own one.
   const art = chatLook(helper?.behaviour?.look);
@@ -308,7 +313,7 @@ export default function Helper() {
               {creator && <label className="grid gap-1">{tr("Nazwa bota (widzisz ją tylko Ty)")}<input className="tm-input" maxLength={20} value={look.name} placeholder="Zapadek" onChange={(e) => restyle({ name: e.target.value })} /></label>}
               <p>{tr("Charakter postaci")}</p>
               <div className="flex flex-wrap gap-1">{[["on", "Włączony"], ["off", "Wyłączony"]].map(([value, label]) => <button key={value} type="button" className="tm-chip" aria-pressed={look.persona === value} onClick={() => restyle({ persona: value })}>{tr(label)}</button>)}</div>
-              <p className="text-xs opacity-70">{tr("Każda postać mówi po swojemu i poleca inne trapy.")}</p>
+              <p className="text-xs opacity-70">{tr("Każda postać mówi po swojemu.")}</p>
               <p>{tr("Styl czatu")}</p>{chips("style", STYLES)}
               <p>{tr("Rozmiar czatu")}</p>{chips("size", SIZES)}
               <p>{tr("Kolor moich wiadomości")}</p>
@@ -318,6 +323,12 @@ export default function Helper() {
           )}
           {!editing && <><div className="tm-chat-body flex-1 space-y-2 overflow-y-auto" aria-live="polite">
             <Logo stacked className="tm-chat-logo h-16" />
+            {ranked && !told && (
+              <div className="tm-bubble tm-chat-told">
+                <p>{tr("Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.")}</p>
+                <button type="button" className="tm-chip mt-2" onClick={() => { localStorage.setItem(TOLD_KEY, person); setTold(true); }}>{tr("OK, rozumiem")}</button>
+              </div>
+            )}
             {lines.map((line, i) => (
               <div key={i} className="tm-bubble" data-mine={!!line.mine}>
                 {line.rule ? <><b>{tr(GAMES.find(([key]) => key === line.rule)![1])}</b>{"\n"}{tr(RULES[line.rule])}</> : line.key ? talk(line.key, line.turn).replace("Zapadek", name) : line.text}
@@ -343,7 +354,7 @@ export default function Helper() {
           {place && <div className="pointer-events-none absolute z-10" aria-hidden="true" style={{ left: `${Math.min(100, Math.max(0, Number(place.x) || 0))}%`, top: `${Math.min(100, Math.max(0, Number(place.y) || 0))}%`, width: Math.min(240, Math.max(40, Number(place.size) || 90)), translate: "-50% -50%" }}><div className="tm-move" data-move={art.move}><div style={art.face}><BotFace bot={bot} skin={skin} picture={picture} mood={mood} className="w-full" /></div></div></div>}
           <div className="tm-chat-foot">
             <div className={lines.length > 1 || game ? "tm-quick" : "tm-quick tm-quick-first"}>
-              {(["chipTrap", "chipStrategy", "chipWhere"] as const).map((key) => (
+              {(["chipHelp", "chipWhere", "chipTrap"] as const).map((key) => (
                 <button key={key} type="button" className="tm-chip shrink-0" onClick={() => void ask(say(lang, key))}>{say(lang, key)}</button>
               ))}
               <button type="button" className="tm-chip shrink-0" aria-pressed={!!game} onClick={() => { setMood("idle"); setGame(game ? null : "ttt"); }}><Icon name="games" />{tr("Gry")}</button>
@@ -352,7 +363,6 @@ export default function Helper() {
               <input className="tm-input" maxLength={300} value={input} aria-label={say(lang, "input")} placeholder={say(lang, "input")} onChange={(e) => { setInput(e.target.value); setMood(e.target.value ? "write" : "idle"); }} />
               <button className="tm-btn !px-4" aria-label={say(lang, "send")} title={say(lang, "send")}><Icon name="send" /></button>
             </form>
-            {ranked && <p className="tm-chat-notice mt-1 text-[11px] leading-tight opacity-75">{tr("Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.")}</p>}
           </div></>}
         </section>
       )}

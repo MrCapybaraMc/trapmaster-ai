@@ -28,10 +28,11 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Las charlas con el bot se guardan 30 días y el Owner de la web puede verlas.
+OK, rozumiem|OK, entendido
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas personas no construyeron trampas oficialmente para TrapMasters, pero sus trampas están en esta web. Las firmamos para que se sepa de quién es la idea.
 Nie chcesz swoich trapów na tej stronie?|¿No quieres tus trampas en esta web?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre un ticket en nuestro Discord. Escribe qué trampas son y muestra una prueba de que son tuyas. La administración deberá eliminarlas.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|El Owner puede revisar estas conversaciones por seguridad. Se borran a los 30 días.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|El Owner de la web ve quién envió qué a quién, también en incógnito.
 Otwarta biblioteka|Biblioteca abierta
 Obie biblioteki|Ambas bibliotecas
@@ -133,7 +134,6 @@ Patrz…|Mira…
 Zamknij grę|Cerrar el juego
 Ranking|Clasificación
 Charakter postaci|Carácter del personaje
-Każda postać mówi po swojemu i poleca inne trapy.|Cada personaje habla a su manera y recomienda otras trampas.
 Kółko i krzyżyk: najwięcej punktów|Tres en raya: más puntos
 Lampy redstone: najdłuższa seria|Lámparas de redstone: racha más larga
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La lista de mejor valoradas tiene en cuenta el número de votos, así que un solo diez no basta. En tres en raya una victoria da 1, 2 o 5 puntos según el nivel. El tiempo cuenta solo con la pestaña abierta en pantalla.

@@ -28,6 +28,22 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Aplikację pobierzesz na stronie głównej.|Get the app on the home page.
+Otwórz ticket na naszym Discordzie i zgłoś swoją kandydaturę.|Open a ticket on our Discord and apply there.
+Wejdź w Trapy, wybierz „Otwarta biblioteka” i dodaj swój trap. Administracja sprawdzi go przed publikacją. Otwarta biblioteka działa od 1 stycznia 2027.|Open Traps, choose “Open library” and add your trap. The staff checks it before it is published. The open library works from 1 January 2027.
+Zaloguj się, wejdź w Trapy, wybierz trap i kliknij „Pobierz schemat”.|Log in, open Traps, pick a trap and click “Download schematic”.
+Zaloguj się, znajdź trap w bibliotece i kliknij pod nim „Zgłoś błąd” albo „Zgłoś trap”.|Log in, find the trap in the library and click “Report a bug” or “Report trap” under it.
+Po zalogowaniu możesz zapisywać trapy. Znajdziesz je w Trapach pod przyciskiem „Ulubione” i na swoim koncie.|After logging in you can save traps. They are in Traps under the “Favourites” button and on your account.
+Zaloguj się, znajdź trap w bibliotece i wystaw ocenę. Ocenić możesz też Trap Creators i całą stronę.|Log in, find the trap in the library and rate it. You can also rate Trap Creators and the whole site.
+Kliknij pędzel na górze tego czatu. Wybierzesz tam postać, styl, rozmiar i kolor.|Click the brush at the top of this chat. Choose a character, style, size and colour there.
+Kliknij koło zębate w prawym dolnym rogu. Zmienisz tam motyw, język, czcionkę, muzykę i tryb dla słabego komputera.|Click the gear in the bottom right corner. Change the theme, language, font, music and the mode for slow computers there.
+W Trapach wpisz słowo w pole „Szukaj…” albo ustaw filtry, na przykład zbroję, totemy, pullera i biom. Możesz też wpisać nazwę trapa tutaj.|In Traps, type a word in the search field or set filters such as armor, totems, puller and biome. You can also type the name of a trap here.
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Talks with the bot are kept for 30 days and the site Owner can see them.
+OK, rozumiem|OK, got it
+Każda postać mówi po swojemu.|Every character talks its own way.
+Gdy pokazuje trapy z biblioteki|Showing traps from the library
+Gdy ktoś prosi o radę|When asked for advice
+Rozmowy z ostatnich 30 dni. Zapisują się tylko u zalogowanych osób, które przeczytały informację o tym i kliknęły OK.|Talks from the last 30 days. They are kept only for signed-in people who have read about it and clicked OK.
 Szukaj Trap Designera|Search for a Trap Designer
 Nikogo nie znaleziono.|Nobody found.
 Zobacz Trap Designers|See Trap Designers
@@ -57,7 +73,6 @@ Ten Trap Designer jest już na liście.|This Trap Designer is already on the lis
 Nick Discord jest za długi.|The Discord name is too long.
 Link musi zaczynać się od https://|The link must start with https://
 Nie znaleziono osoby.|Person not found.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|The Owner may look at these talks for safety. They are deleted after 30 days.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|The Owner of the site sees who sent what to whom, also when sent incognito.
 Ta osoba zobaczy pseudonim i dopisek, że prezent wysłano incognito.|This person will see the pseudonym and a note that the gift was sent incognito.
 Muzyka do każdej akcji i gry|Music for every action and game
@@ -68,7 +83,6 @@ Podgląd czatów i prezentów|View of chats and gifts
 Rozmowy z botami|Talks with bots
 Kto komu co wysłał|Who sent what to whom
 Szukaj po nicku|Search by nick
-Rozmowy zalogowanych osób z ostatnich 30 dni. Pod czatem jest informacja, że Owner może je zobaczyć.|Talks of signed-in people from the last 30 days. A note under the chat says that the Owner may see them.
 Przy wysyłaniu jest informacja, że Owner widzi nadawcę. Starsze prezenty incognito nie pokazują nadawcy, bo wtedy tej informacji nie było.|The gift form says that the Owner sees the sender. Older incognito gifts do not show the sender, because that note was not there yet.
 Nie ma tu jeszcze rozmów.|There are no talks here yet.
 Pokaż starsze|Show older
@@ -163,8 +177,6 @@ Ktoś do niego pisze|Somebody is typing
 Wygrywa|Wins
 Przegrywa|Loses
 Gdy się wita|Greeting
-Gdy poleca trapy|Recommending traps
-Gdy radzi taktykę|Giving tactics
 Gdy czegoś nie wie|Not knowing something
 Gdy gracz wygra|The player wins
 Gdy bot wygra|The bot wins
@@ -558,9 +570,8 @@ Ranking|Ranking
 Charakter postaci|Character's personality
 Włączony|On
 Wyłączony|Off
-Każda postać mówi po swojemu i poleca inne trapy.|Every character talks its own way and recommends different traps.
 🤖 Notka tylko dla bota (opcjonalnie)|🤖 Note only for the bot (optional)
-Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy poleci ten trap. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.|Players will not see it. The bot compares it with a player's question and then recommends this trap. For example: good in mines, for greedy players, cheap, no puller. Only people who can edit the trap can read and change it.
+Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy pokaże ten trap z biblioteki. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.|Players will not see it. The bot compares it with a player's question and then shows this trap from the library. For example: good in mines, for greedy players, cheap, no puller. Only people who can edit the trap can read and change it.
 Kółko i krzyżyk: najwięcej punktów|Tic tac toe: most points
 Lampy redstone: najdłuższa seria|Redstone lamps: longest streak
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|The best-rated ranking takes the number of votes into account, so a single ten is not enough. In tic tac toe a win gives 1, 2 or 5 points, depending on the level. Time counts only while the tab is open on the screen.

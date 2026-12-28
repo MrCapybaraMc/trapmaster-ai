@@ -29,10 +29,11 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gesprekken met de bot worden 30 dagen bewaard en de Owner van de site kan ze zien.
+OK, rozumiem|OK, begrepen
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Deze mensen bouwden niet officieel voor TrapMasters, maar hun vallen staan op deze site. We noemen hen, zodat duidelijk is wiens idee het is.
 Nie chcesz swoich trapów na tej stronie?|Wil je jouw vallen niet op deze site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Open een ticket op onze Discord. Schrijf welke vallen het zijn en toon bewijs dat ze van jou zijn. Het team moet ze dan verwijderen.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|De Owner kan deze gesprekken bekijken voor de veiligheid. Ze verdwijnen na 30 dagen.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|De Owner van de site ziet wie wat naar wie stuurde, ook incognito.
 Otwarta biblioteka|Open bibliotheek
 Obie biblioteki|Beide bibliotheken
@@ -136,7 +137,6 @@ Ranking|Ranglijst
 Charakter postaci|Karakter van het personage
 Włączony|Aan
 Wyłączony|Uit
-Każda postać mówi po swojemu i poleca inne trapy.|Elk personage praat op zijn eigen manier en raadt andere vallen aan.
 Kółko i krzyżyk: najwięcej punktów|Boter-kaas-en-eieren: meeste punten
 Lampy redstone: najdłuższa seria|Redstonelampen: langste reeks
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|De lijst met beste beoordelingen houdt rekening met het aantal stemmen, dus één tien is niet genoeg. Bij boter-kaas-en-eieren levert winst 1, 2 of 5 punten op, afhankelijk van het niveau. Tijd telt alleen als het tabblad op het scherm open is.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Kies een datum in de toekomst.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Zapadek hier. Ik pas op de vallen. Zeg wat je doel draagt of wat je zoekt. Verveeld? Boter-kaas-en-eieren.",
+  "hello": "Zapadek hier. Ik help je met de site en zoek vallen in de bibliotheek. Verveel je je? We kunnen spelen.",
   "input": "Typ een vraag…",
   "send": "Stuur",
   "open": "Open",
   "here": "Dat vind je hier:",
-  "recommend": "Deze vallen passen:",
+  "recommend": "Gevonden in de bibliotheek:",
   "none": "Daar is nog geen val voor. Bekijk de schematics bij Vallen.",
-  "unknown": "Staat niet in mijn notities. Vraag naar vallen, items, tactiek, de site of CapybarasSMP.",
-  "totems": "Doel met totems: je hebt twee treffers achter elkaar nodig. Voeg na het totem direct een tweede schadebron toe (zuigers + druipsteen).",
-  "netherite": "Netheriet vermindert terugslag. Sluit het doel liever in met zuigers en webben.",
-  "feather": "Feather Falling verlaagt valschade flink, een simpele put is niet genoeg.",
-  "strategy": "Strategie: 1) check harnas en totems, 2) blokkeer parels, 3) vertraag met webben, 4) natuurlijk aas, 5) test eerst.",
+  "unknown": "Dat weet ik niet. Vraag iets over de site of typ de naam van een val uit de bibliotheek.",
+  "strategy": "Ik geef geen advies over welke val je kiest. Ik kan de bibliotheek doorzoeken op naam, maker, armor, totems of bioom.",
   "capybara": "CapybarasSMP is een Poolse Lifesteal-server (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "We spelen! Jij bent X.",
   "win": "Je hebt me. Punt voor jou.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Gelijkspel.",
   "again": "Nog een keer",
   "chipWhere": "Waar zijn de schematics?",
-  "chipTrap": "Val tegen netherite met totem?",
-  "chipStrategy": "Strategie",
+  "chipTrap": "Toon vallen voor netherite",
   "chipGame": "Tic tac toe",
   "ranked": "Winst telt mee voor de ranglijst.",
-  "guest": "Log in om winst te laten meetellen."
+  "guest": "Log in om winst te laten meetellen.",
+  "help": "Ik laat zien waar alles staat: account, downloads, beoordelingen, instellingen. Ik vind ook vallen op naam, maker, armor, totems of bioom. We kunnen ook spelen.",
+  "chipHelp": "Waarmee help je?"
 };

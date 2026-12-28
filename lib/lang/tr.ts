@@ -29,10 +29,11 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Botla yapılan konuşmalar 30 gün saklanır ve site Owner'ı görebilir.
+OK, rozumiem|Tamam, anladım
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Bu kişiler TrapMasters için resmi olarak tuzak yapmadı, ama tuzakları bu sitede. Fikrin kime ait olduğu bilinsin diye adlarını yazıyoruz.
 Nie chcesz swoich trapów na tej stronie?|Tuzaklarını bu sitede istemiyor musun?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Discord sunucumuzda bir ticket aç. Hangi tuzaklar olduğunu yaz ve sana ait olduklarını kanıtla. Yönetim onları silmek zorundadır.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Owner, güvenlik için bu konuşmalara bakabilir. 30 gün sonra silinir.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Site Owner'ı, gizli gönderimde bile kimin kime ne gönderdiğini görür.
 Otwarta biblioteka|Açık kütüphane
 Obie biblioteki|İki kütüphane
@@ -136,7 +137,6 @@ Ranking|Sıralama
 Charakter postaci|Karakterin kişiliği
 Włączony|Açık
 Wyłączony|Kapalı
-Każda postać mówi po swojemu i poleca inne trapy.|Her karakter kendine göre konuşur ve farklı tuzaklar önerir.
 Kółko i krzyżyk: najwięcej punktów|XOX: en çok puan
 Lampy redstone: najdłuższa seria|Kızıltaş lambaları: en uzun seri
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|En iyi puanlar sıralaması oy sayısını da hesaba katar, yani tek bir on yetmez. XOX'ta galibiyet seviyeye göre 1, 2 veya 5 puan verir. Süre yalnızca sekme ekranda açıkken sayılır.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Gelecekte bir tarih seç.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Ben Zapadek. Tuzaklara ben bakıyorum. Hedefin ne giydiğini ya da ne aradığını söyle. Sıkıldın mı? XOX oynarız.",
+  "hello": "Ben Zapadek. Siteyi kullanmana yardım eder, kütüphanede tuzak bulurum. Sıkıldın mı? Oyun oynayabiliriz.",
   "input": "Bir soru yaz…",
   "send": "Gönder",
   "open": "Aç",
   "here": "Burada bulursun:",
-  "recommend": "Bu tuzaklar uygun:",
+  "recommend": "Kütüphanede bulundu:",
   "none": "Bunun için henüz tuzak yok. Tuzaklar sayfasındaki şemalara bak.",
-  "unknown": "Notlarımda yok. Tuzak, eşya, taktik, site veya CapybarasSMP hakkında sor.",
-  "totems": "Totemli hedef: art arda iki vuruş gerekir. Totem kırılınca hemen ikinci bir hasar ekle (piston + sarkıt).",
-  "netherite": "Netherite geri tepmeyi azaltır. Hedefi piston ve ağlarla kapat.",
-  "feather": "Feather Falling düşme hasarını çok azaltır, sadece çukur yetmez.",
-  "strategy": "Strateji: 1) zırh ve totemlere bak, 2) inciyle kaçışı engelle, 3) ağla yavaşlat, 4) doğal yem kullan, 5) önce dene.",
+  "unknown": "Bunu bilmiyorum. Siteyi sor ya da kütüphaneden bir tuzağın adını yaz.",
+  "strategy": "Hangi tuzağı seçeceğin konusunda tavsiye vermem. Kütüphanede ad, yapan, zırh, totem veya biyoma göre arayabilirim.",
   "capybara": "CapybarasSMP bir Polonya Lifesteal sunucusudur (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Oynuyoruz! Sen X'sin.",
   "win": "Beni yakaladın. Puan senin.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Berabere.",
   "again": "Tekrar",
   "chipWhere": "Şemalar nerede? schematic",
-  "chipTrap": "Netherite ve totem için tuzak?",
-  "chipStrategy": "Strateji",
+  "chipTrap": "Netherite için tuzakları göster",
   "chipGame": "XOX (tic tac toe)",
   "ranked": "Galibiyetler sıralamaya sayılır.",
-  "guest": "Galibiyetlerin sayılması için giriş yap."
+  "guest": "Galibiyetlerin sayılması için giriş yap.",
+  "help": "Sitede her şeyin yerini gösteririm: hesap, indirme, puanlar, ayarlar. Ayrıca ada, yapana, zırha, toteme veya biyoma göre tuzak bulurum. Oyun da oynayabiliriz.",
+  "chipHelp": "Ne konuda yardım edersin?"
 };

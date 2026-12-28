@@ -28,10 +28,11 @@ Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust di
 O projekcie|Über das Projekt
 Załóż konto|Konto erstellen
 Dodaj do ulubionych|Zu Favoriten hinzufügen
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gespräche mit dem Bot werden 30 Tage gespeichert und der Owner der Seite kann sie sehen.
+OK, rozumiem|OK, verstanden
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Diese Personen haben nicht offiziell für TrapMasters gebaut, aber ihre Fallen sind auf dieser Seite. Wir nennen sie, damit klar ist, wessen Idee es war.
 Nie chcesz swoich trapów na tej stronie?|Du willst deine Fallen nicht auf dieser Seite?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Öffne ein Ticket auf unserem Discord. Schreib, welche Fallen es sind, und zeig einen Beweis, dass sie dir gehören. Das Team muss sie dann entfernen.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Der Owner kann diese Gespräche zur Sicherheit ansehen. Sie verschwinden nach 30 Tagen.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Der Owner der Seite sieht, wer wem was geschickt hat, auch bei Inkognito.
 Otwarta biblioteka|Offene Bibliothek
 Obie biblioteki|Beide Bibliotheken
@@ -133,7 +134,6 @@ Patrz…|Schau hin…
 Zamknij grę|Spiel schließen
 Ranking|Rangliste
 Charakter postaci|Charakter der Figur
-Każda postać mówi po swojemu i poleca inne trapy.|Jede Figur spricht auf ihre Art und empfiehlt andere Fallen.
 Kółko i krzyżyk: najwięcej punktów|Tic-Tac-Toe: meiste Punkte
 Lampy redstone: najdłuższa seria|Redstone-Lampen: längste Serie
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Die Bestenliste berücksichtigt die Zahl der Stimmen, eine einzelne Zehn reicht also nicht. Bei Tic-Tac-Toe gibt ein Sieg je nach Stufe 1, 2 oder 5 Punkte. Zeit zählt nur, wenn der Tab auf dem Bildschirm offen ist.

@@ -236,7 +236,7 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
 
       <label className="grid gap-2 rounded-xl border border-dashed border-red-400/40 p-4">
         <span className="font-bold">🤖 Notka tylko dla bota (opcjonalnie)</span>
-        <span className="text-xs text-white/60">Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy poleci ten trap. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.</span>
+        <span className="text-xs text-white/60">Gracze jej nie zobaczą. Bot porówna ją z pytaniem gracza i wtedy pokaże ten trap z biblioteki. Wpisz np.: dobry na kopalnie, na chciwych graczy, tani, bez pullera. Czytać i zmieniać mogą ją tylko osoby, które mogą edytować trap.</span>
         <textarea className="tm-input" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
 

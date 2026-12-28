@@ -29,10 +29,11 @@ O projekcie|O projektu
 Administracja|Administrace
 Załóż konto|Vytvořit účet
 Dodaj do ulubionych|Přidat k oblíbeným
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botem se ukládají na 30 dní a může je vidět Owner stránky.
+OK, rozumiem|OK, rozumím
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Tito lidé nestavěli pasti oficiálně pro TrapMasters, ale jejich pasti jsou na této stránce. Uvádíme je, aby bylo jasné, čí je to nápad.
 Nie chcesz swoich trapów na tej stronie?|Nechceš své pasti na této stránce?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otevři ticket na našem Discordu. Napiš, které pasti to jsou, a ukaž důkaz, že jsou tvoje. Administrace je pak musí odstranit.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Majitel může tyto rozhovory kvůli bezpečnosti prohlížet. Zmizí po 30 dnech.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Majitel stránky vidí, kdo komu co poslal, i při odeslání inkognito.
 Otwarta biblioteka|Otevřená knihovna
 Obie biblioteki|Obě knihovny
@@ -136,7 +137,6 @@ Ranking|Žebříček
 Charakter postaci|Povaha postavy
 Włączony|Zapnuto
 Wyłączony|Vypnuto
-Każda postać mówi po swojemu i poleca inne trapy.|Každá postava mluví po svém a doporučuje jiné pasti.
 Kółko i krzyżyk: najwięcej punktów|Piškvorky: nejvíc bodů
 Lampy redstone: najdłuższa seria|Redstone lampy: nejdelší série
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Žebříček nejlepších hodnocení počítá s počtem hlasů, takže jedna desítka nestačí. V piškvorkách dává výhra 1, 2 nebo 5 bodů podle obtížnosti. Čas se počítá, jen když je karta otevřená na obrazovce.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Vyber datum v budoucnosti.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Tady Zapadek. Hlídám pasti. Řekni, co má cíl na sobě, nebo co hledáš. Nuda? Zahrajeme piškvorky.",
+  "hello": "Tady Zapadek. Pomůžu ti se stránkou a najdu past v knihovně. Nudíš se? Můžeme si zahrát.",
   "input": "Napiš otázku…",
   "send": "Odeslat",
   "open": "Otevřít",
   "here": "Najdeš to tady:",
-  "recommend": "Tyhle pasti sedí:",
+  "recommend": "Nalezeno v knihovně:",
   "none": "Na tohle ještě past není. Podívej se na schémata v Pastech.",
-  "unknown": "To v poznámkách nemám. Ptej se na pasti, itemy, taktiku, web nebo CapybarasSMP.",
-  "totems": "Cíl s totemy: potřebuješ dva zásahy za sebou. Po totemu hned přidej další poškození (písty + krápník).",
-  "netherite": "Netherit snižuje odhození. Lepší je zavřít cíl písty a pavučinami.",
-  "feather": "Feather Falling hodně snižuje poškození pádem, samotná díra nestačí.",
-  "strategy": "Strategie: 1) zjisti zbroj a totemy, 2) zablokuj únik perlou, 3) zpomal pavučinou, 4) přirozená návnada, 5) nejdřív otestuj.",
+  "unknown": "To nevím. Zeptej se na stránku nebo napiš název pasti z knihovny.",
+  "strategy": "Neradím, kterou past vybrat. Můžu hledat v knihovně podle názvu, autora, zbroje, totemů nebo biomu.",
   "capybara": "CapybarasSMP je polský Lifesteal server (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Hrajeme! Ty jsi X.",
   "win": "Dostal jsi mě. Bod pro tebe.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Remíza.",
   "again": "Znovu",
   "chipWhere": "Kde jsou schémata?",
-  "chipTrap": "Past na netherit s totem?",
-  "chipStrategy": "Strategie",
+  "chipTrap": "Ukaž pasti na netherite",
   "chipGame": "Piškvorky (tic tac toe)",
   "ranked": "Výhry se počítají do žebříčku.",
-  "guest": "Přihlas se, ať se výhry počítají."
+  "guest": "Přihlas se, ať se výhry počítají.",
+  "help": "Ukážu ti, kde co na stránce je: účet, stahování, hodnocení, nastavení. Najdu i past podle názvu, autora, zbroje, totemů nebo biomu. Můžeme si i zahrát.",
+  "chipHelp": "S čím pomůžeš?"
 };

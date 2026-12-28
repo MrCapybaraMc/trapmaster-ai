@@ -29,10 +29,11 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|As conversas com o bot ficam guardadas 30 dias e o Owner do site pode vê-las.
+OK, rozumiem|OK, entendi
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Estas pessoas não construíram armadilhas oficialmente para o TrapMasters, mas as suas armadilhas estão neste site. Indicamos o autor para se saber de quem é a ideia.
 Nie chcesz swoich trapów na tej stronie?|Não queres as tuas armadilhas neste site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Abre um ticket no nosso Discord. Escreve quais são as armadilhas e mostra provas de que são tuas. A administração tem então de as remover.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|O Owner pode ver estas conversas por segurança. Desaparecem após 30 dias.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|O Owner do site vê quem enviou o quê a quem, também em modo anónimo.
 Otwarta biblioteka|Biblioteca aberta
 Obie biblioteki|As duas bibliotecas
@@ -136,7 +137,6 @@ Ranking|Classificação
 Charakter postaci|Personalidade da personagem
 Włączony|Ligado
 Wyłączony|Desligado
-Każda postać mówi po swojemu i poleca inne trapy.|Cada personagem fala à sua maneira e recomenda armadilhas diferentes.
 Kółko i krzyżyk: najwięcej punktów|Jogo do galo: mais pontos
 Lampy redstone: najdłuższa seria|Lâmpadas de redstone: maior sequência
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|A lista dos mais bem avaliados considera o número de votos, por isso um único dez não chega. No jogo do galo uma vitória dá 1, 2 ou 5 pontos, conforme o nível. O tempo só conta com o separador aberto no ecrã.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Escolhe uma data futura.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Aqui é o Zapadek. Eu cuido das armadilhas. Diga o que o alvo usa ou o que procura. Entediado? Jogamos da velha.",
+  "hello": "Aqui é o Zapadek. Ajudo-te a usar o site e encontro armadilhas na biblioteca. Aborrecido? Podemos jogar.",
   "input": "Escreva uma pergunta…",
   "send": "Enviar",
   "open": "Abrir",
   "here": "Você encontra aqui:",
-  "recommend": "Estas armadilhas servem:",
+  "recommend": "Encontrado na biblioteca:",
   "none": "Ainda não há armadilha para isso. Veja os esquemas em Armadilhas.",
-  "unknown": "Não está nas minhas notas. Pergunte sobre armadilhas, itens, tática, site ou CapybarasSMP.",
-  "totems": "Alvo com totens: precisa de dois golpes seguidos. Depois do totem, use logo outra fonte de dano (pistões + estalactite).",
-  "netherite": "A netherita reduz o recuo. Melhor prender o alvo com pistões e teias.",
-  "feather": "Peso pena reduz muito o dano, só um buraco não basta.",
-  "strategy": "Estratégia: 1) veja armadura e totens, 2) bloqueie a fuga com pérolas, 3) use teias, 4) isca natural, 5) teste antes.",
+  "unknown": "Não sei. Pergunta como usar o site ou escreve o nome de uma armadilha da biblioteca.",
+  "strategy": "Não aconselho que armadilha escolher. Posso procurar na biblioteca por nome, autor, armadura, totens ou bioma.",
   "capybara": "CapybarasSMP é um servidor Lifesteal polonês (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Vamos jogar! Você é X.",
   "win": "Você me pegou. Ponto para você.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Empate.",
   "again": "De novo",
   "chipWhere": "Onde estão os esquemas?",
-  "chipTrap": "Armadilha contra netherita com totem?",
-  "chipStrategy": "Estratégia",
+  "chipTrap": "Mostra armadilhas para netherite",
   "chipGame": "Jogo da velha (tic tac toe)",
   "ranked": "As vitórias contam para o ranking.",
-  "guest": "Entre para suas vitórias contarem."
+  "guest": "Entre para suas vitórias contarem.",
+  "help": "Mostro-te onde está tudo: conta, downloads, avaliações, definições. Também encontro armadilhas por nome, autor, armadura, totens ou bioma. Também podemos jogar.",
+  "chipHelp": "Em que ajudas?"
 };

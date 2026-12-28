@@ -29,10 +29,11 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Discuțiile cu botul se păstrează 30 de zile și Ownerul site-ului le poate vedea.
+OK, rozumiem|OK, am înțeles
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Acești oameni nu au construit oficial pentru TrapMasters, dar capcanele lor sunt pe acest site. Le semnăm ca să se știe a cui e ideea.
 Nie chcesz swoich trapów na tej stronie?|Nu vrei capcanele tale pe acest site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Deschide un ticket pe Discordul nostru. Scrie care sunt capcanele și arată o dovadă că sunt ale tale. Echipa trebuie apoi să le șteargă.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Ownerul poate vedea aceste conversații pentru siguranță. Dispar după 30 de zile.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Ownerul site-ului vede cine ce a trimis cui, și incognito.
 Otwarta biblioteka|Biblioteca deschisă
 Obie biblioteki|Ambele biblioteci
@@ -136,7 +137,6 @@ Ranking|Clasament
 Charakter postaci|Caracterul personajului
 Włączony|Pornit
 Wyłączony|Oprit
-Każda postać mówi po swojemu i poleca inne trapy.|Fiecare personaj vorbește în felul lui și recomandă alte capcane.
 Kółko i krzyżyk: najwięcej punktów|X și 0: cele mai multe puncte
 Lampy redstone: najdłuższa seria|Lămpi de redstone: cea mai lungă serie
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Clasamentul celor mai bune note ține cont de numărul de voturi, deci un singur zece nu ajunge. La X și 0 o victorie aduce 1, 2 sau 5 puncte, în funcție de nivel. Timpul contează doar cu fila deschisă pe ecran.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Alege o dată din viitor.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Aici Zapadek. Am grijă de capcane. Spune ce poartă ținta sau ce cauți. Te plictisești? Jucăm X și 0.",
+  "hello": "Aici Zapadek. Te ajut să folosești site-ul și găsesc capcane în bibliotecă. Te plictisești? Putem juca.",
   "input": "Scrie o întrebare…",
   "send": "Trimite",
   "open": "Deschide",
   "here": "Găsești aici:",
-  "recommend": "Se potrivesc capcanele:",
+  "recommend": "Găsit în bibliotecă:",
   "none": "Încă nu există capcană pentru asta. Vezi schemele la Capcane.",
-  "unknown": "Nu e în notițele mele. Întreabă de capcane, iteme, tactică, site sau CapybarasSMP.",
-  "totems": "Țintă cu toteme: ai nevoie de două lovituri la rând. După totem adaugă imediat altă sursă de daune (pistoane + stalactită).",
-  "netherite": "Netherite reduce reculul. Mai bine închide ținta cu pistoane și pânze.",
-  "feather": "Feather Falling reduce mult dauna, o simplă groapă nu ajunge.",
-  "strategy": "Strategie: 1) verifică armura și totemele, 2) blochează perlele, 3) încetinește cu pânze, 4) momeală naturală, 5) testează întâi.",
+  "unknown": "Nu știu. Întreabă despre site sau scrie numele unei capcane din bibliotecă.",
+  "strategy": "Nu dau sfaturi despre ce capcană să alegi. Pot căuta în bibliotecă după nume, autor, armură, totemuri sau biom.",
   "capybara": "CapybarasSMP e un server Lifesteal polonez (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Jucăm! Tu ești X.",
   "win": "M-ai prins. Punct pentru tine.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Egalitate.",
   "again": "Încă o dată",
   "chipWhere": "Unde sunt schemele?",
-  "chipTrap": "Capcană pentru netherite cu totem?",
-  "chipStrategy": "Strategie",
+  "chipTrap": "Arată capcane pentru netherite",
   "chipGame": "X și 0 (tic tac toe)",
   "ranked": "Victoriile contează în clasament.",
-  "guest": "Conectează-te ca victoriile să conteze."
+  "guest": "Conectează-te ca victoriile să conteze.",
+  "help": "Îți arăt unde e totul: cont, descărcări, note, setări. Găsesc și capcane după nume, autor, armură, totemuri sau biom. Putem și juca.",
+  "chipHelp": "Cu ce ajuți?"
 };

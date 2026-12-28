@@ -28,10 +28,11 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Les discussions avec le bot sont gardées 30 jours et l'Owner du site peut les voir.
+OK, rozumiem|OK, compris
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Ces personnes n'ont pas construit officiellement pour TrapMasters, mais leurs pièges sont sur ce site. Nous les citons pour que l'on sache de qui vient l'idée.
 Nie chcesz swoich trapów na tej stronie?|Tu ne veux pas de tes pièges sur ce site ?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Ouvre un ticket sur notre Discord. Indique quels pièges et montre une preuve qu'ils sont à toi. L'équipe doit alors les supprimer.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Le Owner peut consulter ces conversations par sécurité. Elles disparaissent après 30 jours.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Le Owner du site voit qui a envoyé quoi à qui, même en incognito.
 Otwarta biblioteka|Bibliothèque ouverte
 Obie biblioteki|Les deux bibliothèques
@@ -133,7 +134,6 @@ Patrz…|Regarde…
 Zamknij grę|Fermer le jeu
 Ranking|Classement
 Charakter postaci|Caractère du personnage
-Każda postać mówi po swojemu i poleca inne trapy.|Chaque personnage parle à sa façon et conseille d'autres pièges.
 Kółko i krzyżyk: najwięcej punktów|Morpion : le plus de points
 Lampy redstone: najdłuższa seria|Lampes de redstone : la plus longue série
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Le classement des mieux notés tient compte du nombre de votes, un seul dix ne suffit donc pas. Au morpion, une victoire donne 1, 2 ou 5 points selon le niveau. Le temps ne compte que si l'onglet est ouvert à l'écran.

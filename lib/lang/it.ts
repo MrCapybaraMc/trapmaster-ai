@@ -29,10 +29,11 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Le chat con il bot restano salvate 30 giorni e l'Owner del sito può vederle.
+OK, rozumiem|OK, ho capito
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Queste persone non hanno costruito trappole ufficialmente per TrapMasters, ma le loro trappole sono su questo sito. Le firmiamo perché si sappia di chi è l'idea.
 Nie chcesz swoich trapów na tej stronie?|Non vuoi le tue trappole su questo sito?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Apri un ticket sul nostro Discord. Scrivi quali trappole sono e mostra una prova che sono tue. Lo staff deve allora rimuoverle.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|L'Owner può vedere queste conversazioni per sicurezza. Spariscono dopo 30 giorni.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|L'Owner del sito vede chi ha inviato cosa a chi, anche in incognito.
 Otwarta biblioteka|Libreria aperta
 Obie biblioteki|Entrambe le librerie
@@ -136,7 +137,6 @@ Ranking|Classifica
 Charakter postaci|Carattere del personaggio
 Włączony|Attivo
 Wyłączony|Disattivo
-Każda postać mówi po swojemu i poleca inne trapy.|Ogni personaggio parla a modo suo e consiglia trappole diverse.
 Kółko i krzyżyk: najwięcej punktów|Tris: più punti
 Lampy redstone: najdłuższa seria|Lampade di redstone: serie più lunga
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|La classifica dei più votati tiene conto del numero di voti, quindi un solo dieci non basta. A tris una vittoria vale 1, 2 o 5 punti secondo il livello. Il tempo conta solo con la scheda aperta sullo schermo.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Scegli una data futura.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Qui Zapadek. Mi occupo delle trappole. Dimmi cosa indossa il bersaglio o cosa cerchi. Ti annoi? Giochiamo a tris.",
+  "hello": "Qui Zapadek. Ti aiuto a usare il sito e trovo le trappole nella libreria. Ti annoi? Possiamo giocare.",
   "input": "Scrivi una domanda…",
   "send": "Invia",
   "open": "Apri",
   "here": "Lo trovi qui:",
-  "recommend": "Queste trappole vanno bene:",
+  "recommend": "Trovato nella libreria:",
   "none": "Ancora nessuna trappola per questo. Guarda gli schemi in Trappole.",
-  "unknown": "Non è nei miei appunti. Chiedi di trappole, oggetti, tattica, sito o CapybarasSMP.",
-  "totems": "Bersaglio con totem: servono due colpi di fila. Dopo il totem aggiungi subito un'altra fonte di danno (pistoni + stalattite).",
-  "netherite": "La netherite riduce il contraccolpo. Meglio chiudere il bersaglio con pistoni e ragnatele.",
-  "feather": "Caduta piuma riduce molto i danni, una semplice buca non basta.",
-  "strategy": "Strategia: 1) controlla armatura e totem, 2) blocca la fuga con perle, 3) rallenta con ragnatele, 4) esca naturale, 5) prova prima.",
+  "unknown": "Non lo so. Chiedi come usare il sito o scrivi il nome di una trappola della libreria.",
+  "strategy": "Non consiglio quale trappola scegliere. Posso cercare nella libreria per nome, autore, armatura, totem o bioma.",
   "capybara": "CapybarasSMP è un server Lifesteal polacco (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Si gioca! Tu sei X.",
   "win": "Mi hai preso. Punto per te.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Pareggio.",
   "again": "Ancora",
   "chipWhere": "Dove sono gli schemi?",
-  "chipTrap": "Trappola contro netherite con totem?",
-  "chipStrategy": "Strategia",
+  "chipTrap": "Mostra trappole per netherite",
   "chipGame": "Tris (tic tac toe)",
   "ranked": "Le vittorie contano per la classifica.",
-  "guest": "Accedi per far contare le vittorie."
+  "guest": "Accedi per far contare le vittorie.",
+  "help": "Ti mostro dove si trova tutto: account, download, voti, impostazioni. Trovo anche trappole per nome, autore, armatura, totem o bioma. Possiamo anche giocare.",
+  "chipHelp": "In cosa aiuti?"
 };

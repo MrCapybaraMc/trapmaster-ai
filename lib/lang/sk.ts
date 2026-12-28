@@ -29,10 +29,11 @@ O projekcie|O projekte
 Administracja|Administrácia
 Załóż konto|Vytvoriť účet
 Dodaj do ulubionych|Pridať k obľúbeným
+Rozmowy z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botom sa ukladajú na 30 dní a môže ich vidieť Owner stránky.
+OK, rozumiem|OK, rozumiem
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Títo ľudia nestavali pasce oficiálne pre TrapMasters, ale ich pasce sú na tejto stránke. Uvádzame ich, aby bolo jasné, čí je to nápad.
 Nie chcesz swoich trapów na tej stronie?|Nechceš svoje pasce na tejto stránke?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otvor ticket na našom Discorde. Napíš, ktoré pasce to sú, a ukáž dôkaz, že sú tvoje. Administrácia ich potom musí odstrániť.
-Owner może przeglądać te rozmowy dla bezpieczeństwa. Znikają po 30 dniach.|Owner môže tieto rozhovory kvôli bezpečnosti prezerať. Zmiznú po 30 dňoch.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Owner stránky vidí, kto komu čo poslal, aj pri odoslaní inkognito.
 Otwarta biblioteka|Otvorená knižnica
 Obie biblioteki|Obe knižnice
@@ -136,7 +137,6 @@ Ranking|Rebríček
 Charakter postaci|Povaha postavy
 Włączony|Zapnuté
 Wyłączony|Vypnuté
-Każda postać mówi po swojemu i poleca inne trapy.|Každá postava hovorí po svojom a odporúča iné pasce.
 Kółko i krzyżyk: najwięcej punktów|Piškvorky: najviac bodov
 Lampy redstone: najdłuższa seria|Redstone lampy: najdlhšia séria
 Ranking najlepszych ocen bierze pod uwagę liczbę głosów, więc jedna dziesiątka nie wystarczy. W kółko i krzyżyk wygrana daje 1, 2 albo 5 punktów, zależnie od poziomu. Czas liczy się tylko, gdy karta jest otwarta na ekranie.|Rebríček najlepších hodnotení počíta s počtom hlasov, takže jedna desiatka nestačí. V piškvorkách dáva výhra 1, 2 alebo 5 bodov podľa obtiažnosti. Čas sa počíta, len keď je karta otvorená na obrazovke.
@@ -582,18 +582,15 @@ Wybierz datę w przyszłości.|Vyber dátum v budúcnosti.
 
 export const helper = {
   "title": "Zapadek",
-  "hello": "Tu Zapadek. Strážim pasce. Povedz, čo má cieľ na sebe alebo čo hľadáš. Nuda? Zahráme piškvorky.",
+  "hello": "Tu Zapadek. Pomôžem ti so stránkou a nájdem pascu v knižnici. Nudíš sa? Môžeme si zahrať.",
   "input": "Napíš otázku…",
   "send": "Odoslať",
   "open": "Otvoriť",
   "here": "Nájdeš to tu:",
-  "recommend": "Tieto pasce sedia:",
+  "recommend": "Nájdené v knižnici:",
   "none": "Na toto ešte pasca nie je. Pozri schémy v Pasciach.",
-  "unknown": "To v poznámkach nemám. Pýtaj sa na pasce, itemy, taktiku, web alebo CapybarasSMP.",
-  "totems": "Cieľ s totemami: potrebuješ dva zásahy za sebou. Po toteme hneď pridaj ďalšie poškodenie (piesty + kvapeľ).",
-  "netherite": "Netherit znižuje odhodenie. Lepšie je zavrieť cieľ piestami a pavučinami.",
-  "feather": "Feather Falling veľmi znižuje poškodenie pádom, samotná diera nestačí.",
-  "strategy": "Stratégia: 1) zisti brnenie a totemy, 2) zablokuj únik perlou, 3) spomaľ pavučinou, 4) prirodzená návnada, 5) najprv otestuj.",
+  "unknown": "To neviem. Opýtaj sa na stránku alebo napíš názov pasce z knižnice.",
+  "strategy": "Neradím, ktorú pascu vybrať. Môžem hľadať v knižnici podľa názvu, autora, brnenia, totemov alebo biómu.",
   "capybara": "CapybarasSMP je poľský Lifesteal server (Java 1.21.x). IP: CapybarasSmp.pl.",
   "play": "Hráme! Ty si X.",
   "win": "Dostal si ma. Bod pre teba.",
@@ -601,9 +598,10 @@ export const helper = {
   "draw": "Remíza.",
   "again": "Znova",
   "chipWhere": "Kde sú schémy?",
-  "chipTrap": "Pasca na netherit s totem?",
-  "chipStrategy": "Stratégia",
+  "chipTrap": "Ukáž pasce na netherite",
   "chipGame": "Piškvorky (tic tac toe)",
   "ranked": "Výhry sa počítajú do rebríčka.",
-  "guest": "Prihlás sa, nech sa výhry počítajú."
+  "guest": "Prihlás sa, nech sa výhry počítajú.",
+  "help": "Ukážem ti, kde čo je: účet, sťahovanie, hodnotenia, nastavenia. Nájdem aj pascu podľa názvu, autora, brnenia, totemov alebo biómu. Môžeme sa aj zahrať.",
+  "chipHelp": "S čím pomôžeš?"
 };
