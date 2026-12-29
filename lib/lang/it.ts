@@ -29,6 +29,12 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Nessuna connessione. Controlla Internet e riprova.
+Zły e-mail albo hasło.|E-mail o password errati.
+Usuń konto|Elimina account
+Usuń konto na zawsze|Elimina l'account per sempre
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Eliminare l'account per sempre? Non si può annullare.
+Złe hasło.|Password errata.
 Regulamin i prywatność|Regole e privacy
 Prywatność|Privacy
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Le chat con il bot restano salvate 30 giorni e l'Owner del sito può vederle.

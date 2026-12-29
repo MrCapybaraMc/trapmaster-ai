@@ -29,6 +29,12 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Sem ligação. Verifica a internet e tenta de novo.
+Zły e-mail albo hasło.|E-mail ou palavra-passe errados.
+Usuń konto|Eliminar conta
+Usuń konto na zawsze|Eliminar a conta para sempre
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Eliminar a conta para sempre? Não dá para desfazer.
+Złe hasło.|Palavra-passe errada.
 Regulamin i prywatność|Regras e privacidade
 Prywatność|Privacidade
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|As conversas com o bot ficam guardadas 30 dias e o Owner do site pode vê-las.

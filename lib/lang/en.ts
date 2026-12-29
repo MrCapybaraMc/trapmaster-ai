@@ -28,6 +28,30 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|No connection. Check the internet and try again.
+Wystąpił błąd aplikacji. Spróbuj ponownie.|Something went wrong. Please try again.
+Zły e-mail albo hasło.|Wrong e-mail or password.
+Najpierw potwierdź e-mail: kliknij link z wiadomości od nas.|Confirm your e-mail first: click the link in our message.
+Konto z tym e-mailem już istnieje. Zaloguj się.|An account with this e-mail already exists. Log in.
+Ten adres e-mail jest nieprawidłowy.|This e-mail address is not valid.
+To hasło jest za słabe. Wybierz dłuższe.|This password is too weak. Choose a longer one.
+Nowe hasło musi być inne niż stare.|The new password must differ from the old one.
+Wysłano już dużo wiadomości. Poczekaj chwilę i spróbuj ponownie.|Many messages were already sent. Wait a moment and try again.
+Za dużo prób. Poczekaj chwilę i spróbuj ponownie.|Too many attempts. Wait a moment and try again.
+Hasło musi mieć co najmniej 8 znaków. Spacje na początku i końcu się nie liczą.|The password needs at least 8 characters. Spaces at the beginning and end do not count.
+Link wysłany jeszcze raz. Sprawdź też folder SPAM.|The link was sent again. Check the SPAM folder too.
+Wyślij link potwierdzający jeszcze raz|Send the confirmation link again
+Usuń konto|Delete account
+Usuń konto na zawsze|Delete the account for good
+Usuwanie…|Deleting…
+Złe hasło.|Wrong password.
+Nie udało się sprawdzić hasła. Spróbuj ponownie.|The password could not be checked. Try again.
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Delete the account for good? This cannot be undone.
+Znikną Twój profil, polubienia, oceny, wpisy na forum i trapy z otwartej biblioteki. Tego nie da się cofnąć.|Your profile, likes, ratings, forum posts and traps in the open library will disappear. This cannot be undone.
+Zablokowanego konta nie można usunąć. Otwórz ticket na Discordzie.|A blocked account cannot be deleted. Open a ticket on Discord.
+Konto z rangą usuwa administracja. Otwórz ticket na Discordzie.|An account with a rank is deleted by the staff. Open a ticket on Discord.
+Tego konta nie da się usunąć automatycznie. Otwórz ticket na Discordzie.|This account cannot be deleted automatically. Open a ticket on Discord.
+Konto i jego dane możesz usunąć samodzielnie w zakładce Moje konto. W innych sprawach dotyczących danych otwórz ticket na naszym Discordzie.|You can delete your account and its data yourself in the My account tab. For other questions about data open a ticket on our Discord.
 Regulamin i prywatność|Rules and privacy
 Obowiązuje od 28 grudnia 2026.|In force from 28 December 2026.
 Regulamin i informacje o prywatności są tutaj.|The rules and privacy information are here.

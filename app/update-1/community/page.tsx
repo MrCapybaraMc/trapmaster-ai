@@ -47,8 +47,9 @@ export default function CommunityPage() {
   useEffect(() => {
     if (!userId) return;
     const timer = window.setInterval(() => {
+      if (document.hidden) return;
       void db.from("tm_notifications").select("*").order("created_at",{ascending:false}).limit(50).then(({data})=>setNotices((data??[]) as Notice[]));
-    },15000);
+    },30000);
     return () => window.clearInterval(timer);
   },[db,userId]);
 

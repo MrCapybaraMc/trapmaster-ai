@@ -29,6 +29,12 @@ O projekcie|O projekte
 Administracja|Administrácia
 Załóż konto|Vytvoriť účet
 Dodaj do ulubionych|Pridať k obľúbeným
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Žiadne pripojenie. Skontroluj internet a skús to znova.
+Zły e-mail albo hasło.|Nesprávny e-mail alebo heslo.
+Usuń konto|Zmazať účet
+Usuń konto na zawsze|Zmazať účet navždy
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Zmazať účet navždy? Nedá sa to vrátiť.
+Złe hasło.|Nesprávne heslo.
 Regulamin i prywatność|Pravidlá a súkromie
 Prywatność|Súkromie
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botom sa ukladajú na 30 dní a môže ich vidieť Owner stránky.

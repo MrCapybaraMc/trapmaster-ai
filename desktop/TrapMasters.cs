@@ -20,12 +20,12 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("TrapMasters")]
 [assembly: AssemblyProduct("TrapMasters")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 static class App
 {
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
     public const string Site = "https://trapmasters.pl/";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TrapMasters";
 
@@ -232,6 +232,9 @@ class MainWindow : Form
     readonly ToolStripButton pin, mini, update;
     readonly ToolStripDropDownButton glass;
     readonly System.Windows.Forms.Timer keep = new System.Windows.Forms.Timer();
+    readonly System.Windows.Forms.Timer again = new System.Windows.Forms.Timer();
+    DateTime crashed = DateTime.MinValue;
+    string wanted = App.Site;
     Rectangle normal;
     FormWindowState before;
     string lastFile = "";
@@ -289,6 +292,9 @@ class MainWindow : Form
 
         keep.Interval = 1000;
         keep.Tick += delegate { KeepOnTop(); };
+        // Without internet the app tries by itself, so nobody has to press anything.
+        again.Interval = 10000;
+        again.Tick += delegate { if (offline && System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable()) Open(wanted); };
         Shown += delegate { Start(); };
         FormClosed += delegate { tray.Visible = false; tray.Dispose(); UnregisterHotKey(Handle, HotKey); };
     }
@@ -400,7 +406,8 @@ class MainWindow : Form
         core.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs e)
         {
             // Only the site itself opens here; every other address goes to the browser.
-            if (Ours(e.Uri) || e.Uri.StartsWith("data:text/html", StringComparison.Ordinal) || e.Uri == "about:blank") return;
+            if (Ours(e.Uri)) { wanted = e.Uri; return; }
+            if (e.Uri.StartsWith("data:text/html", StringComparison.Ordinal) || e.Uri == "about:blank") return;
             e.Cancel = true;
             if (e.IsUserInitiated) External(e.Uri);
         };
@@ -411,9 +418,17 @@ class MainWindow : Form
         };
         core.NavigationCompleted += delegate(object s, CoreWebView2NavigationCompletedEventArgs e)
         {
-            if (e.IsSuccess) return;
+            if (e.IsSuccess) { if (!offline) again.Stop(); return; }
             CoreWebView2WebErrorStatus why = e.WebErrorStatus;
-            if (why == CoreWebView2WebErrorStatus.HostNameNotResolved || why == CoreWebView2WebErrorStatus.Disconnected || why == CoreWebView2WebErrorStatus.CannotConnect || why == CoreWebView2WebErrorStatus.Timeout || why == CoreWebView2WebErrorStatus.ServerUnreachable) Offline();
+            if (why == CoreWebView2WebErrorStatus.HostNameNotResolved || why == CoreWebView2WebErrorStatus.Disconnected || why == CoreWebView2WebErrorStatus.CannotConnect || why == CoreWebView2WebErrorStatus.Timeout || why == CoreWebView2WebErrorStatus.ConnectionAborted || why == CoreWebView2WebErrorStatus.ConnectionReset || why == CoreWebView2WebErrorStatus.ServerUnreachable) Offline();
+        };
+        // A crashed page is opened again; a second crash within a minute is left alone.
+        core.ProcessFailed += delegate(object s, CoreWebView2ProcessFailedEventArgs e)
+        {
+            if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.RenderProcessExited && e.ProcessFailedKind != CoreWebView2ProcessFailedKind.RenderProcessUnresponsive) return;
+            if ((DateTime.UtcNow - crashed).TotalSeconds < 60) return;
+            crashed = DateTime.UtcNow;
+            BeginInvoke((MethodInvoker)delegate { Open(wanted); });
         };
         core.DownloadStarting += Download;
         // Several files of one trap in a row are normal on this site.
@@ -445,6 +460,7 @@ class MainWindow : Form
     void Offline()
     {
         offline = true;
+        again.Start();
         web.CoreWebView2.NavigateToString("<!doctype html><meta charset=utf-8><style>body{margin:0;height:100vh;display:grid;place-content:center;text-align:center;background:#0a0506;color:#f5eded;font:18px 'Segoe UI',sans-serif}h1{color:#f87171}a{display:inline-block;margin-top:1em;padding:.8em 1.6em;border-radius:10px;background:#a31616;color:#fff;text-decoration:none}</style><div><h1>"
             + T("Brak internetu", "No internet") + "</h1><p>" + T("Sprawdź połączenie i spróbuj jeszcze raz.", "Check the connection and try again.") + "</p><a href='" + App.Site + "'>" + T("Spróbuj ponownie", "Try again") + "</a></div>");
     }

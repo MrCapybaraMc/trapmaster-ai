@@ -155,14 +155,14 @@ export default function Helper() {
     return () => { window.removeEventListener("trapmasters-language-change", onLanguage); window.removeEventListener("trapmasters-language-ready", onReady); };
   }, []);
 
-  // While the chat is open, newly published traps are picked up every 30 seconds.
+  // While the chat is open, newly published traps are picked up every minute.
   useEffect(() => {
     if (!open) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void learn();
-    // Pictures can be large, so they come once and not every 30 seconds.
+    // Pictures can be large, so they come once and not every minute.
     void meet();
-    const timer = window.setInterval(() => void learn(), 30000);
+    const timer = window.setInterval(() => { if (!document.hidden) void learn(); }, 60000);
     return () => window.clearInterval(timer);
   }, [open, learn, meet]);
 

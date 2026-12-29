@@ -2,9 +2,26 @@
 
 import Logo from "@/components/Logo";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "../../lib/supabase/client";
+
+// What the account service answers, in the words of the site.
+const WHY = {
+  invalid_credentials: "Zły e-mail albo hasło.",
+  email_not_confirmed: "Najpierw potwierdź e-mail: kliknij link z wiadomości od nas.",
+  user_already_exists: "Konto z tym e-mailem już istnieje. Zaloguj się.",
+  email_exists: "Konto z tym e-mailem już istnieje. Zaloguj się.",
+  email_address_invalid: "Ten adres e-mail jest nieprawidłowy.",
+  weak_password: "To hasło jest za słabe. Wybierz dłuższe.",
+  same_password: "Nowe hasło musi być inne niż stare.",
+  over_email_send_rate_limit: "Wysłano już dużo wiadomości. Poczekaj chwilę i spróbuj ponownie.",
+  over_request_rate_limit: "Za dużo prób. Poczekaj chwilę i spróbuj ponownie.",
+};
+function explain(error) {
+  if (error?.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed|timed? ?out/i.test(error?.message ?? "")) return "Brak połączenia. Sprawdź internet i spróbuj ponownie.";
+  return WHY[error?.code] ?? error?.message ?? "Wystąpił błąd.";
+}
 
 export default function RegisterPage({ initialMode = "register" }) {
   const supabase = createClient();
@@ -19,6 +36,10 @@ export default function RegisterPage({ initialMode = "register" }) {
   const [loading, setLoading] = useState(false);
   const [recovery, setRecovery] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  // Set at once, unlike state, so that quick taps cannot send the form twice.
+  const busy = useRef(false);
+  // The address that still waits for its link to be clicked.
+  const [unconfirmed, setUnconfirmed] = useState("");
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -36,16 +57,28 @@ export default function RegisterPage({ initialMode = "register" }) {
       if (error) throw error;
       setResetSent(true);
       setMessage("Jeśli konto z tym adresem istnieje, wysłaliśmy link do zmiany hasła. Sprawdź też folder SPAM.");
-    } catch (error) { setMessage(error.message || "Nie udało się wysłać linku."); }
+    } catch (error) { setMessage(explain(error)); }
     finally { setLoading(false); }
+  }
+
+  async function sendAgain() {
+    setLoading(true);
+    const { error } = await supabase.auth.resend({ type: "signup", email: unconfirmed, options: { emailRedirectTo: `${window.location.origin}/login` } });
+    setMessage(error ? explain(error) : "Link wysłany jeszcze raz. Sprawdź też folder SPAM.");
+    if (!error) setUnconfirmed("");
+    setLoading(false);
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (busy.current) return;
+    busy.current = true;
     setMessage("");
     setLoading(true);
+    setUnconfirmed("");
 
     try {
+      if ((recovery || mode === "register") && password.trim().length < 8) throw new Error("Hasło musi mieć co najmniej 8 znaków. Spacje na początku i końcu się nie liczą.");
       if (recovery) {
         const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
@@ -62,7 +95,7 @@ export default function RegisterPage({ initialMode = "register" }) {
         if (problem) throw new Error(problem);
         if (password !== confirmPassword) throw new Error("Hasła nie są identyczne.");
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
           options: { data: { nickname: cleanNickname, display_name: cleanNickname }, emailRedirectTo: `${window.location.origin}/login` },
         });
@@ -72,6 +105,7 @@ export default function RegisterPage({ initialMode = "register" }) {
 
         if (!data.session) {
           setMessage("Konto utworzone! Sprawdź e-mail i potwierdź rejestrację.");
+          setUnconfirmed(email.trim());
         } else {
           setMessage("Konto utworzone! Przekierowuję...");
           router.push("/");
@@ -84,8 +118,10 @@ export default function RegisterPage({ initialMode = "register" }) {
         router.refresh();
       }
     } catch (error) {
-      setMessage(error.message || "Wystąpił błąd.");
+      setMessage(explain(error));
+      if (error?.code === "email_not_confirmed") setUnconfirmed(email.trim());
     } finally {
+      busy.current = false;
       setLoading(false);
     }
   }
@@ -122,6 +158,7 @@ export default function RegisterPage({ initialMode = "register" }) {
         </form>
         {mode === "login" && !recovery && <button type="button" onClick={sendPasswordReset} disabled={loading || resetSent} className="mt-4 text-sm text-purple-300 underline disabled:opacity-50">{resetSent ? "Link resetujący został wysłany" : "Nie pamiętasz hasła? Wyślij link resetujący"}</button>}
         {message && <p role="status" className="mt-4 rounded-xl bg-white/5 p-3 text-sm text-gray-300">{message}</p>}
+        {unconfirmed && <button type="button" onClick={sendAgain} disabled={loading} className="mt-3 text-sm text-purple-300 underline disabled:opacity-50">Wyślij link potwierdzający jeszcze raz</button>}
       </div>
     </main>
   );

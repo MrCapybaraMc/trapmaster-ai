@@ -28,6 +28,12 @@ Pobierasz schemat i budujesz trap.|Завантажуєш схему й буду
 O projekcie|Про проєкт
 Załóż konto|Створити акаунт
 Dodaj do ulubionych|Додати до улюблених
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Немає з'єднання. Перевір інтернет і спробуй ще раз.
+Zły e-mail albo hasło.|Неправильний e-mail або пароль.
+Usuń konto|Видалити акаунт
+Usuń konto na zawsze|Видалити акаунт назавжди
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Видалити акаунт назавжди? Це не можна скасувати.
+Złe hasło.|Неправильний пароль.
 Regulamin i prywatność|Правила та приватність
 Prywatność|Приватність
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Розмови з ботом зберігаються 30 днів, і Owner сайту може їх бачити.

@@ -9,6 +9,11 @@ import { createClient } from "../lib/supabase/client";
 export default function Tracker() {
   const path = usePathname() ?? "/";
 
+  // The page for "no internet". Not in the preview, where files change all the time.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") void navigator.serviceWorker?.register("/sw.js").catch(() => {});
+  }, []);
+
   useEffect(() => {
     let id = sessionStorage.getItem("trapmasters-session");
     if (!id) { id = crypto.randomUUID(); sessionStorage.setItem("trapmasters-session", id); }

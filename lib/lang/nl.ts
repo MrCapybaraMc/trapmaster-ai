@@ -29,6 +29,12 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Geen verbinding. Controleer het internet en probeer opnieuw.
+Zły e-mail albo hasło.|Verkeerd e-mailadres of wachtwoord.
+Usuń konto|Account verwijderen
+Usuń konto na zawsze|Account voorgoed verwijderen
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Account voorgoed verwijderen? Dit kan niet ongedaan worden gemaakt.
+Złe hasło.|Verkeerd wachtwoord.
 Regulamin i prywatność|Regels en privacy
 Prywatność|Privacy
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gesprekken met de bot worden 30 dagen bewaard en de Owner van de site kan ze zien.

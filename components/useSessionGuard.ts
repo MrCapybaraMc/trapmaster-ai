@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { createClient } from "../lib/supabase/client";
 
-// Re-checks every second that the account is still signed in and still holds one
+// Re-checks every 15 seconds, and on coming back to the tab, that the account is still signed in and still holds one
 // of the given roles. This only keeps the screen honest: the real protection is
 // row level security in the database, which checks every request.
 export function useSessionGuard(
@@ -40,7 +40,9 @@ export function useSessionGuard(
       }
     }
 
-    const timer = window.setInterval(() => void check(), 1000);
-    return () => { stopped = true; window.clearInterval(timer); };
+    const timer = window.setInterval(() => void check(), 15000);
+    const onBack = () => void check();
+    document.addEventListener("visibilitychange", onBack);
+    return () => { stopped = true; window.clearInterval(timer); document.removeEventListener("visibilitychange", onBack); };
   }, [db, wanted, active]);
 }

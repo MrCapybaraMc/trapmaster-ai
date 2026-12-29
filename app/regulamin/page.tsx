@@ -80,7 +80,7 @@ const RULES: [string, string[]][] = [
       "Administracja widzi dane kont potrzebne do pomocy i pilnowania zasad, w tym e-mail. Inni gracze go nie widzą.",
       "Dane są przechowywane w usłudze Supabase, a strona działa na serwerach Vercel. Nie sprzedajemy danych.",
       "Strona zapisuje w Twojej przeglądarce logowanie i ustawienia, na przykład język i styl.",
-      "Jeśli chcesz sprawdzić, poprawić lub usunąć swoje dane albo całe konto, otwórz ticket na naszym Discordzie."
+      "Konto i jego dane możesz usunąć samodzielnie w zakładce Moje konto. W innych sprawach dotyczących danych otwórz ticket na naszym Discordzie."
     ]
   ],
   [

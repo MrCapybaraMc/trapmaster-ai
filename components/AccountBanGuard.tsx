@@ -73,7 +73,7 @@ export default function AccountBanGuard({ children }: { children: React.ReactNod
             {ban.reason && <div><dt className="text-sm text-gray-300">Powód</dt><dd data-noedit className="break-words">{ban.reason}</dd></div>}
             <div><dt className="text-sm text-gray-300">Koniec blokady</dt><dd>{ban.expires_at ? <span data-noedit>{new Date(ban.expires_at).toLocaleString()}</span> : "Bez terminu"}</dd></div>
           </dl>}
-          <button onClick={() => createClient().auth.signOut()} className="mt-7 rounded-xl bg-white/10 px-5 py-3 font-bold hover:bg-white/20">Wyloguj</button>
+          <button onClick={() => createClient().auth.signOut({ scope: "local" })} className="mt-7 rounded-xl bg-white/10 px-5 py-3 font-bold hover:bg-white/20">Wyloguj</button>
         </section>
       </main>
     );

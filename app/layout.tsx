@@ -13,6 +13,11 @@ import Tracker from "../components/Tracker";
 import LaunchGate from "../components/Launch";
 import { SITE_URL, pageMeta } from "../lib/site";
 
+// Runs first. Some browsers refuse storage: the site then works, it only forgets.
+// A page translator (Chrome on an Arabic phone, for example) moves texts that React
+// still wants to remove, which would close the whole page with an error.
+const SAFE = `(function(){["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){var m={};try{Object.defineProperty(window,n,{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}})}catch(f){}}});var p=Node.prototype,r=p.removeChild,b=p.insertBefore;p.removeChild=function(c){return c&&c.parentNode!==this?c:r.call(this,c)};p.insertBefore=function(n,x){return b.call(this,n,x&&x.parentNode!==this?null:x)}})();`;
+
 // Applies the saved look before the first paint, so the page never flashes red.
 const BOOT = `try{var d=document.documentElement,l=localStorage,g=function(k){return l.getItem("trapmasters-"+k)};[["theme"],["mode"],["accent"],["font"],["text"],["panels"],["corners"],["motion"],["perf"],["effects","dripstones"],["dripkind"],["drip"],["cobwebs"],["torches"],["vines"],["lanterns"],["snow"],["petals"],["fireflies"],["torchkind"],["travel"],["lava"],["embers"]].forEach(function(k){var v=g(k[0]);if(v)d.dataset[k[1]||k[0]]=v});var v=JSON.parse(g("vars")||"{}");for(var k in v)d.style.setProperty(k,v[k]);if(/TrapMastersApp/.test(navigator.userAgent))d.dataset.app="on";d.dataset.wait="on";setTimeout(function(){delete d.dataset.wait},1500)}catch(e){}`;
 
@@ -75,7 +80,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${minecraftFont.variable} ${retro.variable} ${terminal.variable} ${round.variable} ${gothic.variable} ${old.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: SAFE + BOOT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ABOUT }} />
         <AccountBanGuard><LaunchGate><ViewTransition default="tm-page">{children}</ViewTransition></LaunchGate></AccountBanGuard>
         <Footer />

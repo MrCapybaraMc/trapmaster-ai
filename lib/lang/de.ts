@@ -28,6 +28,12 @@ Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust di
 O projekcie|Über das Projekt
 Załóż konto|Konto erstellen
 Dodaj do ulubionych|Zu Favoriten hinzufügen
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Keine Verbindung. Prüfe das Internet und versuche es erneut.
+Zły e-mail albo hasło.|Falsche E-Mail oder falsches Passwort.
+Usuń konto|Konto löschen
+Usuń konto na zawsze|Konto endgültig löschen
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Konto endgültig löschen? Das lässt sich nicht rückgängig machen.
+Złe hasło.|Falsches Passwort.
 Regulamin i prywatność|Regeln und Datenschutz
 Prywatność|Datenschutz
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gespräche mit dem Bot werden 30 Tage gespeichert und der Owner der Seite kann sie sehen.

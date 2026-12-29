@@ -29,6 +29,12 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Fără conexiune. Verifică internetul și încearcă din nou.
+Zły e-mail albo hasło.|E-mail sau parolă greșită.
+Usuń konto|Șterge contul
+Usuń konto na zawsze|Șterge contul definitiv
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Ștergi contul definitiv? Nu se poate anula.
+Złe hasło.|Parolă greșită.
 Regulamin i prywatność|Reguli și confidențialitate
 Prywatność|Confidențialitate
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Discuțiile cu botul se păstrează 30 de zile și Ownerul site-ului le poate vedea.

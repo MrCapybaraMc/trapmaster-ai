@@ -14,5 +14,5 @@ $forms = "$Sdk\lib\net462\Microsoft.Web.WebView2.WinForms.dll"
   "/resource:$Sdk\runtimes\win-x64\native\WebView2Loader.dll,loader.x64" "/resource:$Sdk\runtimes\win-x86\native\WebView2Loader.dll,loader.x86" `
   "$PSScriptRoot\TrapMasters.cs"
 if ($LASTEXITCODE) { throw "csc failed" }
-[IO.File]::WriteAllText("$out\version.txt", "1.0.0")
+[IO.File]::WriteAllText("$out\version.txt", "1.0.1")
 Get-Item "$out\TrapMasters-Setup.exe" | Select-Object Name, Length

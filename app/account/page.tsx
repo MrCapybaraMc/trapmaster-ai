@@ -27,6 +27,8 @@ export default function AccountPage() {
   const [stats, setStats] = useState<Stat[]>([]);
   const [shared, setShared] = useState(false);
   const [message, setMessage] = useState("");
+  const [erasing, setErasing] = useState(false);
+  const [eraseNote, setEraseNote] = useState("");
 
   const load = useCallback(async () => {
     const { data: auth } = await db.auth.getUser();
@@ -89,6 +91,26 @@ export default function AccountPage() {
     setMessage(error ? error.message : "Zapisano.");
   }
 
+  // The password is asked again, so that nobody deletes an account left open on a shared computer.
+  async function erase(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!user?.email || erasing) return;
+    const password = String(new FormData(event.currentTarget).get("password") ?? "");
+    if (!window.confirm("Usunąć konto na zawsze? Tego nie da się cofnąć.")) return;
+    setErasing(true);
+    setEraseNote("");
+    const { error: wrong } = await db.auth.signInWithPassword({ email: user.email, password });
+    if (wrong) { setEraseNote(wrong.code === "invalid_credentials" ? "Złe hasło." : "Nie udało się sprawdzić hasła. Spróbuj ponownie."); setErasing(false); return; }
+    const { error } = await db.rpc("tm_delete_my_account");
+    if (error) { setEraseNote(error.message); setErasing(false); return; }
+    for (const bucket of ["avatars", "open-media", "open-files"]) {
+      const { data: files } = await db.storage.from(bucket).list(user.id, { limit: 1000 });
+      if (files?.length) await db.storage.from(bucket).remove(files.map((file) => `${user.id}/${file.name}`));
+    }
+    await db.auth.signOut({ scope: "local" });
+    window.location.assign("/");
+  }
+
   const mc = /^[A-Za-z0-9_]{3,16}$/.test(profile.minecraft_nick) ? profile.minecraft_nick : null;
 
   return (
@@ -124,7 +146,7 @@ export default function AccountPage() {
             <label className="flex items-center gap-2 text-sm md:col-span-2"><input type="checkbox" checked={usesPuller} onChange={(e) => void savePuller(e.target.checked)} /> Korzystam z Pullera (ukryj backupy dla graczy bez Pullera)</label>
             <div className="flex flex-wrap gap-3 md:col-span-2">
               <button className="tm-btn">Zapisz profil</button>
-              <button type="button" className="tm-ghost" onClick={() => void db.auth.signOut().then(() => window.location.assign("/"))}>Wyloguj się</button>
+              <button type="button" className="tm-ghost" onClick={() => void db.auth.signOut({ scope: "local" }).then(() => window.location.assign("/"))}>Wyloguj się</button>
             </div>
           </form>
 
@@ -148,6 +170,16 @@ export default function AccountPage() {
               </section>
             ))}
           </div>
+
+          <details className="tm-panel mt-6 p-5">
+            <summary className="cursor-pointer font-bold">Usuń konto</summary>
+            <p className="mt-3 text-sm text-white/70">Znikną Twój profil, polubienia, oceny, wpisy na forum i trapy z otwartej biblioteki. Tego nie da się cofnąć.</p>
+            <form onSubmit={erase} className="mt-4 flex flex-wrap items-end gap-3">
+              <label className="min-w-0 flex-1 text-sm">Twoje hasło<input className="tm-input mt-1" type="password" name="password" required autoComplete="current-password" /></label>
+              <button className="tm-ghost" disabled={erasing}>{erasing ? "Usuwanie…" : "Usuń konto na zawsze"}</button>
+            </form>
+            {eraseNote && <p role="alert" className="mt-3 rounded-lg bg-red-600/25 p-3">{eraseNote}</p>}
+          </details>
         </>}
       </div>
     </main>

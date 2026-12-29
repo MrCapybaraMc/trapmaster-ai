@@ -28,6 +28,12 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Sin conexión. Revisa internet e inténtalo de nuevo.
+Zły e-mail albo hasło.|Correo o contraseña incorrectos.
+Usuń konto|Eliminar cuenta
+Usuń konto na zawsze|Eliminar la cuenta para siempre
+Usunąć konto na zawsze? Tego nie da się cofnąć.|¿Eliminar la cuenta para siempre? No se puede deshacer.
+Złe hasło.|Contraseña incorrecta.
 Regulamin i prywatność|Normas y privacidad
 Prywatność|Privacidad
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Las charlas con el bot se guardan 30 días y el Owner de la web puede verlas.

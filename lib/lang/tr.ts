@@ -29,6 +29,12 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Brak połączenia. Sprawdź internet i spróbuj ponownie.|Bağlantı yok. İnterneti kontrol et ve tekrar dene.
+Zły e-mail albo hasło.|Yanlış e-posta veya şifre.
+Usuń konto|Hesabı sil
+Usuń konto na zawsze|Hesabı kalıcı olarak sil
+Usunąć konto na zawsze? Tego nie da się cofnąć.|Hesap kalıcı olarak silinsin mi? Bu geri alınamaz.
+Złe hasło.|Yanlış şifre.
 Regulamin i prywatność|Kurallar ve gizlilik
 Prywatność|Gizlilik
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Botla yapılan konuşmalar 30 gün saklanır ve site Owner'ı görebilir.

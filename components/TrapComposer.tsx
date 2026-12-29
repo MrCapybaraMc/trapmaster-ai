@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import type { createClient } from "../lib/supabase/client";
 import { skinHead } from "../lib/socials";
 import type { Designer } from "./TrapDesigners";
@@ -76,11 +76,14 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
     if (editedId) void db.rpc("tm_get_trap_note", { p_trap: editedId }).then(({ data }) => setNote((data as string | null) ?? ""));
   }, [db, editedId]);
 
+  // Files of a form that was never finished are of no use to anybody.
+  const sent = useRef<[string, string][]>([]);
   async function upload(bucket: string, file: File) {
     const name = file.name.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80);
     const target = `${userId}/${crypto.randomUUID()}-${name}`;
     const { error } = await db.storage.from(bucket).upload(target, file);
     if (error) throw new Error(error.message);
+    sent.current.push([bucket, target]);
     return target;
   }
 
@@ -126,11 +129,13 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
         ? await db.from("traps").update(payload).eq("id", editing.id)
         : await db.from("traps").insert({ ...payload, id, created_by: userId });
       if (error) throw new Error(error.message);
+      sent.current = [];
       const { error: noteError } = await db.rpc("tm_set_trap_note", { p_trap: id, p_note: note });
       // The trap itself is already saved, so sending the form again would double it.
       if (noteError) window.alert(`Trap zapisany, ale notka dla bota nie: ${noteError.message}`);
       onDone();
     } catch (error) {
+      await Promise.all(sent.current.splice(0).map(([bucket, path]) => db.storage.from(bucket).remove([path])));
       setMessage(error instanceof Error ? error.message : "Nie udało się zapisać.");
     } finally {
       setBusy(false);
@@ -143,7 +148,7 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
     <form onSubmit={submit} className="tm-panel mb-8 grid gap-4 p-5">
       <h2 className="text-2xl font-black">{editing ? "Edytuj trap" : "Nowy trap"}</h2>
       <input className="tm-input" required minLength={3} maxLength={120} placeholder="Nazwa" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <textarea className="tm-input" required rows={4} placeholder="Opis" value={description} onChange={(e) => setDescription(e.target.value)} />
+      <textarea className="tm-input" required rows={4} maxLength={5000} placeholder="Opis" value={description} onChange={(e) => setDescription(e.target.value)} />
 
       <div className="grid gap-3 rounded-xl border border-dashed border-red-400/40 p-4 md:grid-cols-2">
         <label className="text-sm">🎬 Nagranie (MP4/WebM, do 50 MB)
@@ -224,7 +229,7 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
               <p className="text-sm font-bold">Gdy gracz wybierze:</p>
               <Chips options={ARMORS} value={variant.armor} onToggle={(next) => patch(index, { armor: next })} />
               {FIT_KEYS.map(([key, label]) => <FitPicker key={key} label={label} value={variant[key]} onPick={(v) => patch(index, { [key]: v })} />)}
-              <textarea className="tm-input" rows={3} placeholder="…to pokaż ten tekst" value={variant.text} onChange={(e) => patch(index, { text: e.target.value })} />
+              <textarea className="tm-input" rows={3} maxLength={2000} placeholder="…to pokaż ten tekst" value={variant.text} onChange={(e) => patch(index, { text: e.target.value })} />
               {variants.length > 1 && <button type="button" className="tm-ghost justify-self-start text-sm" onClick={() => setVariants(variants.filter((_, i) => i !== index))}>Usuń wariant</button>}
             </div>
           ))}
@@ -232,7 +237,7 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
         </div>
       )}
 
-      <textarea className="tm-input" rows={3} placeholder="Instrukcja budowy (opcjonalnie)" value={instructions} onChange={(e) => setInstructions(e.target.value)} />
+      <textarea className="tm-input" rows={3} maxLength={5000} placeholder="Instrukcja budowy (opcjonalnie)" value={instructions} onChange={(e) => setInstructions(e.target.value)} />
 
       <label className="grid gap-2 rounded-xl border border-dashed border-red-400/40 p-4">
         <span className="font-bold">🤖 Notka tylko dla bota (opcjonalnie)</span>

@@ -47,7 +47,7 @@ export default function CreatorChatPage() {
     if (!allowed) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
-    const timer = window.setInterval(() => void load(), 4000);
+    const timer = window.setInterval(() => { if (!document.hidden) void load(); }, 5000);
     return () => window.clearInterval(timer);
   }, [allowed, load]);
 

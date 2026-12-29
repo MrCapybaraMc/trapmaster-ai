@@ -20,6 +20,14 @@ const LINKS = [
 
 type Notice = { id: string; title: string; body: string; href: string | null; read_at: string | null };
 
+// Phones refuse "new Notification", there only the service worker may show one.
+async function pop(title: string, body: string) {
+  try {
+    const worker = await navigator.serviceWorker?.getRegistration();
+    if (worker) await worker.showNotification(title, { body, icon: "/icon-192.png" }); else new Notification(title, { body });
+  } catch { /* the bell on the page still shows it */ }
+}
+
 export default function TopBar({ active }: { active: string }) {
   const [supabase] = useState(() => (typeof window === "undefined" ? null as unknown as ReturnType<typeof createClient> : createClient()));
   const [notices, setNotices] = useState<Notice[]>([]);
@@ -41,7 +49,7 @@ export default function TopBar({ active }: { active: string }) {
       const list = data as Notice[];
       // Pop a browser notification only for items that arrived while the page was open.
       if (known.current && "Notification" in window && Notification.permission === "granted") {
-        list.filter((item) => !item.read_at && !known.current!.has(item.id)).forEach((item) => new Notification(item.title, { body: item.body }));
+        list.filter((item) => !item.read_at && !known.current!.has(item.id)).slice(0, 3).forEach((item) => void pop(item.title, item.body));
       }
       known.current = new Set(list.map((item) => item.id));
       setNotices(list);
@@ -61,7 +69,9 @@ export default function TopBar({ active }: { active: string }) {
       }
       void poll();
     });
-    const timer = window.setInterval(() => { if (userId) void poll(); }, 10000);
+    let tick = 0;
+    // A tab in the background asks four times less often.
+    const timer = window.setInterval(() => { tick++; if (userId && (!document.hidden || tick % 4 === 0)) void poll(); }, 30000);
     return () => { stopped = true; window.clearInterval(timer); };
   }, [supabase]);
 
