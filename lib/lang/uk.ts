@@ -38,7 +38,7 @@ Złe hasło.|Неправильний пароль.
 Regulamin i prywatność|Правила та приватність
 Prywatność|Приватність
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Розмови з ботом зберігаються 30 днів, і Owner сайту може їх бачити.
-Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Ці люди не робили пасток офіційно для TrapMasters, але їхні пастки є на цьому сайті. Ми підписуємо їх, щоб було відомо, чия це ідея.
+Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Більшість цих людей не робили пасток офіційно для TrapMasters, але їхні пастки є на цьому сайті. Ми підписуємо їх, щоб було відомо, чия це ідея.
 Nie chcesz swoich trapów na tej stronie?|Не хочеш своїх пасток на цьому сайті?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Відкрий тікет на нашому Discord. Напиши, які це пастки, і покажи доказ, що вони твої. Адміністрація тоді мусить їх видалити.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Owner сайту бачить, хто кому що надіслав, навіть інкогніто.

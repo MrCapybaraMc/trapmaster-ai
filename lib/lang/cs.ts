@@ -39,7 +39,7 @@ Złe hasło.|Špatné heslo.
 Regulamin i prywatność|Pravidla a soukromí
 Prywatność|Soukromí
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Rozhovory s botem se ukládají na 30 dní a může je vidět Owner stránky.
-Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Tito lidé nestavěli pasti oficiálně pro TrapMasters, ale jejich pasti jsou na této stránce. Uvádíme je, aby bylo jasné, čí je to nápad.
+Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Většina těchto lidí nestavěla pasti oficiálně pro TrapMasters, ale jejich pasti jsou na této stránce. Uvádíme je, aby bylo jasné, čí je to nápad.
 Nie chcesz swoich trapów na tej stronie?|Nechceš své pasti na této stránce?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Otevři ticket na našem Discordu. Napiš, které pasti to jsou, a ukaž důkaz, že jsou tvoje. Administrace je pak musí odstranit.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Majitel stránky vidí, kdo komu co poslal, i při odeslání inkognito.

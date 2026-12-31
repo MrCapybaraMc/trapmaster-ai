@@ -39,7 +39,7 @@ Złe hasło.|Parolă greșită.
 Regulamin i prywatność|Reguli și confidențialitate
 Prywatność|Confidențialitate
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Discuțiile cu botul se păstrează 30 de zile și Ownerul site-ului le poate vedea.
-Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Acești oameni nu au construit oficial pentru TrapMasters, dar capcanele lor sunt pe acest site. Le semnăm ca să se știe a cui e ideea.
+Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Majoritatea acestor oameni nu au construit oficial pentru TrapMasters, dar capcanele lor sunt pe acest site. Le semnăm ca să se știe a cui e ideea.
 Nie chcesz swoich trapów na tej stronie?|Nu vrei capcanele tale pe acest site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Deschide un ticket pe Discordul nostru. Scrie care sunt capcanele și arată o dovadă că sunt ale tale. Echipa trebuie apoi să le șteargă.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Ownerul site-ului vede cine ce a trimis cui, și incognito.

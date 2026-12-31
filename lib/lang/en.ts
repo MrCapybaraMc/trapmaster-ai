@@ -121,7 +121,7 @@ Na YouTube znany jako Shadow. Projektuje i testuje trapy z redstone.|Known on Yo
 Twórca CapybarasSMP. Na YouTube znany jako MrCapybara. Robi trapy z TNT, railguny i inne maszyny z redstone, a potem łapie na nie graczy.|Creator of CapybarasSMP, known on YouTube as MrCapybara. Builds TNT traps, railguns and other redstone machines, then catches players in them.
 Robi poradniki do trapów, głównie na serwer DonutSMP.|Makes trap tutorials, mostly for the DonutSMP server.
 Traper z YouTube, znany między innymi ze Strength SMP.|A trapper from YouTube, known among others from Strength SMP.
-Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|These people did not officially build traps for TrapMasters, but their traps are on this site. We sign them, so it is clear whose idea they are.
+Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Most of these people did not officially build traps for TrapMasters, but their traps are on this site. We sign them, so it is clear whose idea they are.
 Nie chcesz swoich trapów na tej stronie?|You don't want your traps on this site?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Open a ticket on our Discord. Write which traps they are and show proof that they are yours. The staff must then remove them.
 Trap Designers i usuwanie trapów|Trap Designers and trap removal

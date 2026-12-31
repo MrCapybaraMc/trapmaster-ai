@@ -46,7 +46,7 @@ export default function TrapDesigners({ db, manager }: { db: ReturnType<typeof c
   return (
     <section id="designers">
       <h1 className="tm-legend-title text-center text-4xl font-black md:text-6xl">TRAP DESIGNERS</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-white/70">Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.</p>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-white/70">Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.</p>
       {manager && !draft && <div className="mt-5 text-center"><button type="button" className="tm-btn" onClick={() => { setNote(""); setDraft(EMPTY); }}>+ Dodaj Trap Designera</button></div>}
       {note && <p role="status" className="tm-panel mt-5 p-3">{note}</p>}
       {manager && draft && (

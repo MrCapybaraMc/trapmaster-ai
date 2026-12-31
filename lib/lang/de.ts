@@ -38,7 +38,7 @@ Złe hasło.|Falsches Passwort.
 Regulamin i prywatność|Regeln und Datenschutz
 Prywatność|Datenschutz
 Rozmowy zalogowanych osób z botem zapisują się na 30 dni i może je zobaczyć Owner strony.|Gespräche mit dem Bot werden 30 Tage gespeichert und der Owner der Seite kann sie sehen.
-Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Diese Personen haben nicht offiziell für TrapMasters gebaut, aber ihre Fallen sind auf dieser Seite. Wir nennen sie, damit klar ist, wessen Idee es war.
+Większość tych osób nie robiła trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|Die meisten dieser Personen haben nicht offiziell für TrapMasters gebaut, aber ihre Fallen sind auf dieser Seite. Wir nennen sie, damit klar ist, wessen Idee es war.
 Nie chcesz swoich trapów na tej stronie?|Du willst deine Fallen nicht auf dieser Seite?
 Otwórz ticket na naszym Discordzie. Napisz, które to trapy, i pokaż dowód, że są Twoje. Administracja musi je wtedy usunąć.|Öffne ein Ticket auf unserem Discord. Schreib, welche Fallen es sind, und zeig einen Beweis, dass sie dir gehören. Das Team muss sie dann entfernen.
 Owner strony widzi, kto komu co wysłał, także przy wysyłce incognito.|Der Owner der Seite sieht, wer wem was geschickt hat, auch bei Inkognito.
