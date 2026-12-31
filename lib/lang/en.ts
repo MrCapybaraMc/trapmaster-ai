@@ -118,6 +118,7 @@ Zobacz Trap Designers|See Trap Designers
 Lista jest pusta. HeadAdmin albo Owner doda kogoś w zakładce Trap Designers.|The list is empty. A HeadAdmin or the Owner adds people in the Trap Designers tab.
 Znany traper z YouTube i TikToka. Wymyśla sprytne trapy i łapie na nie innych graczy.|A well-known trapper from YouTube and TikTok. Invents clever traps and catches other players in them.
 Na YouTube znany jako Shadow. Projektuje i testuje trapy z redstone.|Known on YouTube as Shadow. Designs and tests redstone traps.
+Twórca CapybarasSMP. Na YouTube znany jako MrCapybara. Robi trapy z TNT, railguny i inne maszyny z redstone, a potem łapie na nie graczy.|Creator of CapybarasSMP, known on YouTube as MrCapybara. Builds TNT traps, railguns and other redstone machines, then catches players in them.
 Robi poradniki do trapów, głównie na serwer DonutSMP.|Makes trap tutorials, mostly for the DonutSMP server.
 Traper z YouTube, znany między innymi ze Strength SMP.|A trapper from YouTube, known among others from Strength SMP.
 Te osoby nie robiły trapów oficjalnie dla TrapMasters, ale ich trapy są na tej stronie. Podpisujemy je, żeby było wiadomo, czyj to pomysł.|These people did not officially build traps for TrapMasters, but their traps are on this site. We sign them, so it is clear whose idea they are.
