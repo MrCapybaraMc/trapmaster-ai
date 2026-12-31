@@ -64,9 +64,9 @@ export default function TrapDesigners({ db, manager }: { db: ReturnType<typeof c
       <input type="search" className="tm-input mx-auto mt-8 !block max-w-md" maxLength={40} aria-label="Szukaj Trap Designera" placeholder="Szukaj Trap Designera" value={search} onChange={(e) => setSearch(e.target.value)} />
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {shown.map((d) => (
-          <article key={d.id} className="tm-panel tm-lift p-5 text-center">
+          <article key={d.id} className="tm-panel tm-lift @container p-5 text-center">
             <div className="flex h-44 items-center justify-center"><SkinHead skin={skinTexture(d.mc)!} label={`Główka skina ${d.mc}`} /></div>
-            <h3 data-noedit className="break-words text-2xl font-black">{d.mc}</h3>
+            <h3 data-noedit className="break-words font-black" style={{ fontSize: `min(1.5rem, ${Math.floor(125 / d.mc.length)}cqw)` }}>{d.mc}</h3>
             {d.bio && <p className="mt-3 whitespace-pre-wrap text-sm text-white/80">{d.bio}</p>}
             <p className="mt-3 text-sm font-bold text-red-300">Trapów: {d.traps}</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">
