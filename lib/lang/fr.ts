@@ -28,6 +28,7 @@ Pobierasz schemat i budujesz trap.|Tu télécharges le schéma et tu construis l
 O projekcie|À propos du projet
 Załóż konto|Créer un compte
 Dodaj do ulubionych|Ajouter aux favoris
+Dodane przez:|Ajouté par :
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Pas de connexion. Vérifie Internet et réessaie.
 Zły e-mail albo hasło.|E-mail ou mot de passe incorrect.
 Usuń konto|Supprimer le compte

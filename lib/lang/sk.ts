@@ -29,6 +29,7 @@ O projekcie|O projekte
 Administracja|Administrácia
 Załóż konto|Vytvoriť účet
 Dodaj do ulubionych|Pridať k obľúbeným
+Dodane przez:|Pridal/a:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Žiadne pripojenie. Skontroluj internet a skús to znova.
 Zły e-mail albo hasło.|Nesprávny e-mail alebo heslo.
 Usuń konto|Zmazať účet

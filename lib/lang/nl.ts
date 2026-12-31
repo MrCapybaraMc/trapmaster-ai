@@ -29,6 +29,7 @@ O projekcie|Over het project
 Administracja|Het team
 Załóż konto|Account maken
 Dodaj do ulubionych|Toevoegen aan favorieten
+Dodane przez:|Toegevoegd door:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Geen verbinding. Controleer het internet en probeer opnieuw.
 Zły e-mail albo hasło.|Verkeerd e-mailadres of wachtwoord.
 Usuń konto|Account verwijderen

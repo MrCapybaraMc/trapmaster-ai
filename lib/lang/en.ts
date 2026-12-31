@@ -28,6 +28,9 @@ Pobierasz schemat i budujesz trap.|Download the schematic and build the trap.
 O projekcie|About the project
 Załóż konto|Create an account
 Dodaj do ulubionych|Add to favourites
+Dodane przez:|Added by:
+Pokaż wszystkim, że to ja dodaję ten trap|Show everyone that I am adding this trap
+Pod autorem albo Trap Designerem pojawi się Twój nick.|Your nick will appear under the author or Trap Designer.
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|No connection. Check the internet and try again.
 Wystąpił błąd aplikacji. Spróbuj ponownie.|Something went wrong. Please try again.
 Zły e-mail albo hasło.|Wrong e-mail or password.

@@ -28,6 +28,7 @@ Pobierasz schemat i budujesz trap.|Завантажуєш схему й буду
 O projekcie|Про проєкт
 Załóż konto|Створити акаунт
 Dodaj do ulubionych|Додати до улюблених
+Dodane przez:|Додано:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Немає з'єднання. Перевір інтернет і спробуй ще раз.
 Zły e-mail albo hasło.|Неправильний e-mail або пароль.
 Usuń konto|Видалити акаунт

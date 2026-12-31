@@ -29,6 +29,7 @@ O projekcie|Il progetto
 Administracja|Lo staff
 Załóż konto|Crea un account
 Dodaj do ulubionych|Aggiungi ai preferiti
+Dodane przez:|Aggiunto da:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Nessuna connessione. Controlla Internet e riprova.
 Zły e-mail albo hasło.|E-mail o password errati.
 Usuń konto|Elimina account

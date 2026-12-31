@@ -187,7 +187,7 @@ export default function TrapLibraryPage() {
     (!server || trap.servers?.includes(server)) &&
     (!type || trap.trap_type === type) &&
     (!minScore || (scores.traps[trap.id]?.avg ?? 0) >= minScore) &&
-    `${trap.title} ${trap.description} ${trap.author_name}`.toLowerCase().includes(search.trim().toLowerCase()));
+    `${trap.title} ${trap.description} ${trap.author_name} ${trap.uploader_name ?? ""}`.toLowerCase().includes(search.trim().toLowerCase()));
   // A few missing votes count as average, the same way the rankings do it.
   const weighted = (id: string) => { const s = scores.traps[id]; return s?.n ? (s.avg * s.n + 5.5 * 3) / (s.n + 3) : 0; };
   if (sort === "best") visible.sort((a, b) => weighted(b.id) - weighted(a.id));
@@ -280,6 +280,7 @@ export default function TrapLibraryPage() {
                   })()}
                   <p data-noedit className="text-sm"><strong>{trap.author_name || "TrapMasters"}</strong><span className="block text-white/50">{new Date(trap.created_at).toLocaleString("pl-PL")}</span></p>
                 </div>
+                {trap.uploader_name && trap.uploader_name !== trap.author_name && <p className="mt-2 text-sm text-white/70"><span>Dodane przez:</span> <strong data-noedit>{trap.uploader_name}</strong></p>}
                 {trap.designer_id && <a href="/update-1/designers" className="tm-chip mt-3 inline-block text-xs">Trap Designer</a>}
                 {trap.collection === "open" && <span className="tm-chip mt-3 inline-block text-xs">Otwarta biblioteka</span>}
                 <h2 data-noedit className="mt-3 text-2xl font-black">{trap.title}</h2>

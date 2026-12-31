@@ -29,6 +29,7 @@ O projekcie|Proje hakkında
 Administracja|Yönetim
 Załóż konto|Hesap oluştur
 Dodaj do ulubionych|Favorilere ekle
+Dodane przez:|Ekleyen:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Bağlantı yok. İnterneti kontrol et ve tekrar dene.
 Zły e-mail albo hasło.|Yanlış e-posta veya şifre.
 Usuń konto|Hesabı sil

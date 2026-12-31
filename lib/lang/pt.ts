@@ -29,6 +29,7 @@ O projekcie|Sobre o projeto
 Administracja|A equipa
 Załóż konto|Criar conta
 Dodaj do ulubionych|Adicionar aos favoritos
+Dodane przez:|Adicionado por:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Sem ligação. Verifica a internet e tenta de novo.
 Zły e-mail albo hasło.|E-mail ou palavra-passe errados.
 Usuń konto|Eliminar conta

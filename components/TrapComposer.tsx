@@ -64,6 +64,8 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
   const [authorId, setAuthorId] = useState(editing?.author_user_id ?? "");
   const [authorName, setAuthorName] = useState(editing?.author_name ?? "");
   const [designerId, setDesignerId] = useState(editing?.designer_id ?? "");
+  const mine = !editing || editing.created_by === userId;
+  const [signed, setSigned] = useState(editing ? editing.show_uploader === true : true);
   const [choosing, setChoosing] = useState(false);
   const [dynamic, setDynamic] = useState(editing?.dynamic_description ?? false);
   const [variants, setVariants] = useState<Variant[]>(editing?.variants?.length ? editing.variants : [emptyVariant]);
@@ -121,6 +123,7 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
         puller: fits.puller === "yes", totems: fits.totems === "yes", feather_falling: fits.feather === "yes",
         biomes: where.biomes, terrains: where.terrains, places: where.places,
         servers, trap_type: type, collection, author_user_id: authorId || null, author_name: author, designer_id: (!authorId && designerId) || null,
+        ...(mine ? { show_uploader: signed } : {}),
         dynamic_description: dynamic, variants: dynamic ? variants.filter((v) => v.text.trim()) : [],
         updated_by: userId, published: true,
       };
@@ -265,6 +268,11 @@ export default function TrapComposer({ db, userId, creators, designers, staff, e
         </div>}
         {designerId && !authorId && <p className="text-sm text-white/60 md:col-span-2"><span>Trap Designer:</span> <strong data-noedit>{authorName}</strong></p>}
       </div>
+
+      {mine && <label className="flex items-center gap-3">
+        <input type="checkbox" checked={signed} onChange={(e) => setSigned(e.target.checked)} />
+        <span><strong className="block">Pokaż wszystkim, że to ja dodaję ten trap</strong><span className="text-sm text-white/60">Pod autorem albo Trap Designerem pojawi się Twój nick.</span></span>
+      </label>}
 
       {message && <p role="alert" className="rounded-lg bg-red-600/25 p-3">{message}</p>}
       <div className="flex flex-wrap gap-3">

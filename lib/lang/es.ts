@@ -28,6 +28,7 @@ Pobierasz schemat i budujesz trap.|Descargas el esquema y construyes la trampa.
 O projekcie|Sobre el proyecto
 Załóż konto|Crear una cuenta
 Dodaj do ulubionych|Añadir a favoritos
+Dodane przez:|Añadido por:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Sin conexión. Revisa internet e inténtalo de nuevo.
 Zły e-mail albo hasło.|Correo o contraseña incorrectos.
 Usuń konto|Eliminar cuenta

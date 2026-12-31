@@ -28,6 +28,7 @@ Pobierasz schemat i budujesz trap.|Du lädst das Schematic herunter und baust di
 O projekcie|Über das Projekt
 Załóż konto|Konto erstellen
 Dodaj do ulubionych|Zu Favoriten hinzufügen
+Dodane przez:|Hinzugefügt von:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Keine Verbindung. Prüfe das Internet und versuche es erneut.
 Zły e-mail albo hasło.|Falsche E-Mail oder falsches Passwort.
 Usuń konto|Konto löschen

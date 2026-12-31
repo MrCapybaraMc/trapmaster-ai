@@ -29,6 +29,7 @@ O projekcie|Despre proiect
 Administracja|Administrația
 Załóż konto|Creează un cont
 Dodaj do ulubionych|Adaugă la favorite
+Dodane przez:|Adăugat de:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Fără conexiune. Verifică internetul și încearcă din nou.
 Zły e-mail albo hasło.|E-mail sau parolă greșită.
 Usuń konto|Șterge contul

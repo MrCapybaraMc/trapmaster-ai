@@ -29,6 +29,7 @@ O projekcie|O projektu
 Administracja|Administrace
 Załóż konto|Vytvořit účet
 Dodaj do ulubionych|Přidat k oblíbeným
+Dodane przez:|Přidal/a:
 Brak połączenia. Sprawdź internet i spróbuj ponownie.|Žádné připojení. Zkontroluj internet a zkus to znovu.
 Zły e-mail albo hasło.|Špatný e-mail nebo heslo.
 Usuń konto|Smazat účet
